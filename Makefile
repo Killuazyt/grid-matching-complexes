@@ -356,3 +356,7 @@ check-three-ranks-lean:
 	lean -DwarningAsError=true -o "$$d/GridEuler.olean" GridEuler.lean; \
 	lean -DwarningAsError=true -o "$$d/ThreeRanks.olean" ThreeRanks.lean; \
 	lean -DwarningAsError=true ThreeEulerCheck.lean
+
+.PHONY: check-three-ranks-review
+check-three-ranks-review:
+	$(PYTHON) -B research/reviews/three-ranks/check_series.py

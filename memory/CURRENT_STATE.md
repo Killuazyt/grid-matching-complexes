@@ -72,6 +72,10 @@ as input, it proves the exact support, rational equations, uniqueness,
 diagonal ranks and arithmetic windows for desuspension. An independent
 formal check against the actual grid signed enumeration now runs for
 every length. The geometric arguments remain written proofs.
+The [fresh review](../research/reviews/three-ranks) covers
+`ThreeRanks.lean`. Two further Lean checks verify its example
+$12\ne10$ at eleven and the unique parity case of least slack
+in the strict inequality. Run `make check-three-ranks-review`.
 
 ## Earlier handoff
 

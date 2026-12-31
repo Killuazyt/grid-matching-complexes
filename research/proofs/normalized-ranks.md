@@ -168,12 +168,19 @@ coefficient one of $Q$ and the initial term $2x^{10}$ of $R$.
 Theorem `coefficient` identifies them with the original recurrence.
 Theorem `raw_diagonal` recovers $2^j$ by the same leading terms.
 The kernel evaluates both ranks 273 and 2 and the two returns at ten.
+At eleven the size-twelve rank is 12, with 10 paths ending at $J$.
+The other two continue from a length-ten return into $A_0$. See
+the [independent derivation](../reviews/three-ranks) for a path
+calculation retaining the two possible orientations.
 
 The theorems `strip_window` and `attachment_windows` verify the
 integer inequalities needed in the [desuspension](../../paper/geometry.tex)
 and attachment proofs. They include further simultaneous suspensions,
 the case of an edgeless attachment and the strict bound for compression
-into a wedge. The realization lemma, Hurewicz, Freudenthal and the
+into a wedge. Theorem `attachment_endpoint` shows that the gap
+between the strict threshold and the dimension upper bound equals
+one precisely at strip length eleven with even matching number of
+the attachment. The realization lemma, Hurewicz, Freudenthal and the
 passage from these inequalities to a wedge have ordinary written
 proofs, as does the use of the chain transitions as the input ranks.
 

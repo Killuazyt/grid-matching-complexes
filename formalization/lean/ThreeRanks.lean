@@ -163,8 +163,8 @@ theorem step_eq (X : St) (j n : Int) :
 /-- Multiplication by (1-x)(1-x³), written on coefficients. -/
 def L (f : StreamZ) (n : Int) := f n - f (n-1) - f (n-3) + f (n-4)
 
-/-- Forcing and the resulting solution satisfy the same fourth difference
-in the state index. -/
+/-- Operator (E-1)(E³-1) in the state index, where E is the forward shift.
+This fourth-order recurrence passes from the forcing to the solution. -/
 def fourth (h : Nat → StreamZ) :=
   ∀ (k : Nat) (n : Int), h (k+4) n + h k n = h (k+3) n + h (k+1) n
 
@@ -371,7 +371,7 @@ theorem z_support (j n : Int) :
   have := support mode n.toNat j
   cases mode <;> split <;> simp_all <;> omega
 
-/-- A polynomial operator with least exponent d and leading coefficient b. -/
+/-- Compare outputs at the first possible delay d with coefficient b. -/
 def initial (T : StreamZ → StreamZ) (d b : Int) : Prop :=
   ∀ f g n, (∀ m, m < n-d → f m = g m) →
     T f n - T g n = b * (f (n-d) - g (n-d))
@@ -532,5 +532,28 @@ theorem attachment_windows (l r : Int) (hl : 10 ≤ l) (hr : 0 ≤ r) :
 #print axioms coefficient
 #print axioms strip_window
 #print axioms attachment_windows
+
+/-- The strict compression inequality can have only one unit of slack. -/
+theorem attachment_endpoint (l r : Int) (hl : 10 ≤ l) :
+    let m := 3*l/2
+    let h := (3*l+3)/2
+    let connX := (m+r-1)/2 - 1
+    let connA := l + (r-1)/2
+    let dimX := h+r-1
+    let gap := connA+connX+2 - dimX
+    gap = (l+3)/4 - 2 + (if l%2 = 0 then 1 else 0) +
+      (if m%2 = 0 ∧ r%2 = 1 then 1 else 0) ∧
+    (gap = 1 ↔ l = 11 ∧ r%2 = 0) := by
+  dsimp
+  constructor
+  · repeat' split
+    all_goals omega
+  · constructor <;> intro <;> omega
+
+theorem eleven :
+    raw ranks 11 12 J = 12 ∧ raw returns 11 12 J = 10 := by decide +kernel
+
+#print axioms attachment_endpoint
+#print axioms eleven
 
 end ThreeRanks
