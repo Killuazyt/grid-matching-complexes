@@ -42,6 +42,8 @@
 | [PROVED, internal review] | Full mod-three submodule structure in those groups | [Specht modules and direct proof of simplicity](research/proofs/complete-modules.md), [review](research/reviews/complete-graphs.md) |
 | [PROVED, computer-assisted] | Six 3-connected cubic graphs with Moore summands of orders 3, 6, 12, 24, 27 and 36 | [Deletion words and homotopy types](research/proofs/cubic-torsion.md) |
 | [PROVED, internal review] | Any finite complex up to suspension as a wedge summand for planar bipartite graphs of maximum degree three and arbitrarily large girth | [Pentagon transfer](research/proofs/universality.md), [complete splitting](research/proofs/pentagon-splitting.md), [sources](docs/universality.md) |
+| [PROVED, computer-assisted] | Ai–Ramos–Shi Question 8.1, $b_1=3$ and exact first torsion criterion for all capacities | [Proof](research/proofs/first-torsion.md), [two finite checks](experiments/verification/check_first_torsion.py) |
+| [PROVED, internal review] | Explicit upper bounds on $b_i$ for all graphs and all capacities, with a sharper planar bound | [Hall reductions](research/proofs/annihilator-upper.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

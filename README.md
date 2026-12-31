@@ -121,6 +121,27 @@ $2\times2\times2\times n$ for all $n$. It also bounds all links
 with deletions and leaves on the first layer. Run `make check-depth`
 with a C++17 compiler to check the weights.
 
+## The least common annihilator of first torsion
+
+[Ai, Ramos and Shi, Question 8.1 (December 2026)](https://arxiv.org/pdf/2611.27657v2#page=25)
+ask for the least integer $b_1$ killing all first-homology torsion in
+$M_d(G)$, and an explicit upper bound in every degree. Here $d$ is
+the allowed degree of a vertex in an edge set. All $d\ge1$, loops
+and parallel edges are included.
+
+**[PROVED, computer-assisted]** The [exact answer](research/proofs/first-torsion.md)
+is $b_1=3$. Torsion is a single $\mathbb Z/3$ or zero. It requires
+$d=1$ and, after simplification, a graph on exactly seven nonisolated
+vertices containing $K_{3,3}$ with the seventh vertex joined to two
+vertices on each side. These conditions are sufficient too. Run
+`make check-first` to verify the small cases in two ways.
+
+**[PROVED, internal review]** For $p=i+1$ the
+[explicit general bound](research/proofs/annihilator-upper.md)
+is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices
+as an upper bound on the least integer. The proof specifies actual
+annihilators by finite products. It uses no computer calculation.
+
 ## From a pentagon to arbitrary finite complexes
 
 **[PROVED, internal review]** For every nonempty finite simplicial

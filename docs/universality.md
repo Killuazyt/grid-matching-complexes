@@ -83,3 +83,19 @@ These checks did not locate the matching-complex transfer in (4)
 of the proof. In particular the index may miss recent deposits or
 equivalent results in other language. No claim of priority or
 external mathematical review is made.
+
+## Question 8.1 revisited
+
+We checked the precise generality of Theorem 1.6(ii) against
+[v2, pp. 3–4, 17 and 25](https://arxiv.org/pdf/2611.27657v2#page=3).
+The paper points out the lower bound supplied by Bouc. Its upper
+bound is existential. The [first-degree proof](../research/proofs/first-torsion.md)
+and [general bound](../research/proofs/annihilator-upper.md) treat
+the two requests in Question 8.1 separately. The search included
+the exact title, the authors with the question number, the expressions
+“first homology”, “torsion” and “annihilator”, and the 7-vertex and
+13-edge cases. [Karasuma, §5](https://zenodo.org/records/25632758/files/odd_torsion_paper.pdf#page=13)
+is particularly relevant. His calculation includes the smallest
+example in our characterization. We did not find a general
+first-homology classification or an effective answer to Question 8.1
+in these searches. This is a limited search finding.

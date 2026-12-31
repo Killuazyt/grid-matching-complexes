@@ -353,3 +353,12 @@ The second checks the full splitting, using different port choices
 and independent-set enumeration. The generator `pentagon.replace`
 returns the graph order, edge list and suspension count relative
 to the input independence complex.
+
+### The first-degree annihilator
+
+Run `make check-first`. The seven-vertex scan uses two orders and
+two reductions over the integers. It generates the graphs itself,
+checks the orbit sizes and tests the subgraph criterion. It takes
+about two seconds in the standard library on the review machine.
+The proof for arbitrary order and the other capacities is in
+[the first-degree classification](../research/proofs/first-torsion.md).

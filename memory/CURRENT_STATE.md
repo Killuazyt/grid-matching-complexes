@@ -259,3 +259,12 @@ examples in two implementations. The graph of the initial search
 was replaced by a smaller edge list with all three ports cofacial.
 For provenance see the [literature notes](../docs/universality.md).
 The ongoing census is separate.
+
+After 1083711 use [first torsion](../research/proofs/first-torsion.md)
+for the exact $b_1=3$ (`make check-first`) and [annihilator upper
+bounds](../research/proofs/annihilator-upper.md) for all $i$.
+Question 8.1 includes capacities, loops and parallel edges. There
+are 40 exceptional simple graphs. Every one has exactly seven
+nonisolated vertices. Next exploit the pentagon transfer to quantify
+the planar lower bound, and check the fundamental group in the
+small matching-number cases.

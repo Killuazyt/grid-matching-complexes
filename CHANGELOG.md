@@ -133,3 +133,7 @@
 * Proved the transfer of arbitrary finite complexes up to suspension
   to wedge summands in planar matching complexes, with a second
   proof giving all other terms in the transfer.
+
+* Answered both parts of Ai–Ramos–Shi Question 8.1 internally.
+  Proved the exact seven-point criterion for first torsion and
+  effective upper bounds for the unrestricted and planar problems.
