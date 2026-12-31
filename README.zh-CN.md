@@ -12,11 +12,19 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 [六状态递推](research/proofs/euler.md)可以手工核对。它没有排除
 不同维球面的楔和，也不能单独确定首次出现异常同调的列数。
 
+**[PROVED，计算机辅助]** 首次失败恰在第 10 列。此时复形同伦等价于
+273 个九维球面与 2 个十维球面的楔和。每增加十列，都可以分出两份原复形的
+11 次悬挂。因此所有 $n\ge10$ 都是反例，至少有
+$1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
+见[统一证明](research/proofs/propagation.md)和[有限引理](research/lemmas/strip-chains.md)。
+
 用 Python 3.9 或更新版本在仓库根目录运行
 
 ~~~sh
 python3 experiments/verification/check_euler.py
+python3 experiments/verification/check_strip.py
+python3 experiments/verification/check_morse.py
 ~~~
 
-程序用逐列转移和删顶点递归两种算法交叉验证。项目使用人工智能辅助研究，
+程序用逐列转移和删顶点递归两种算法交叉验证。另有两套独立的整数链计算核验十列情形。项目使用人工智能辅助研究，
 目前没有外部数学研究者的独立审稿，也没有宣称首次发现。

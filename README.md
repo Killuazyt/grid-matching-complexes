@@ -13,16 +13,37 @@ A [six-state calculation](research/proofs/euler.md) gives a short proof
 that can be checked by hand. The answer leaves room for a wedge with
 spheres in several dimensions.
 
+## The exact threshold is 10
+
+**[PROVED, computer-assisted]** The prediction holds for $1\le n\le9$
+and fails at every length $n\ge10$. At the first failure,
+
+$$
+M_{10}\simeq\bigvee_{273} S^9\vee\bigvee_2 S^{10}.
+$$
+
+The two higher spheres persist. For $m\ge1$, two copies of
+$\Sigma^{11}M_m$ split off $M_{10+m}$ as a wedge summand. Thus at least
+$1+\lfloor n/10\rfloor$ distinct dimensions carry nonzero reduced homology.
+See the [proof for all lengths](research/proofs/propagation.md) and the
+[finite calculation](research/lemmas/strip-chains.md). The first obstruction
+is invisible to the sign test since $273-2=271$ is positive.
+
 ## Reproduce in a few seconds
 
 ~~~sh
 python3 experiments/verification/check_euler.py
+python3 experiments/verification/check_strip.py
+python3 experiments/verification/check_morse.py
 ~~~
 
-Python 3.9+ with the standard library suffices. The check compares two
+Python 3.9+ with the standard library suffices. The first check compares two
 enumerations, one by column transitions and one by vertex deletion, against
 [the saved tables](experiments/results). The latter method counts
 16,841,658,983,944 matchings, including the empty one, by size for $n=17$.
+
+The other two checks use labelled chains and an independent Morse matching.
+See [reproducibility notes](experiments/README.md).
 
 ## Research record
 
