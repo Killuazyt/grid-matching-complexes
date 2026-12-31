@@ -93,6 +93,11 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 [Steenrod 平方](research/proofs/four-row-sq2.md)，得到另一条证明。
 四行任意长度的完整同伦型仍需研究。
 
+**[PROVED，计算机辅助]** 末列通过任意边连接一个不相交的图 $H$，仍能分裂出
+[一族悬挂分量](research/proofs/four-row-returns.md)。例如，10 列保证有
+8 份 $\Sigma^{15}M(H)$ 和 339 份 $\Sigma^{14}M(H)$。
+[保证保留的分量数](research/proofs/four-row-growth.md)按约 $2.285$ 的底数随列数指数增长。
+
 ## 加边后仍然存在的同调类
 
 **[PROVED，内部核查]** 对有 $N$ 个顶点、至少两个方向长度大于一的任意维长方体网格，

@@ -156,3 +156,12 @@ The [joint test](../research/reviews/four-second.md) compares
 11,262 terminal matrices and uses polynomial cross multiplication.
 The [four-row guide](../research/proofs/four-row-guide.md) organizes
 the dependencies. The checks need no saved in-memory state.
+
+After 8fc1393 the four-row [return proof](../research/proofs/four-row-returns.md)
+gives a geometric splitting for every attached graph. Only genuine
+visits to state 0 can terminate. An intermediate state-1 stop reserves
+a column for the next step. The cohomological quotient argument
+handles the two exceptional transitions. The [growth calculation](../research/proofs/four-row-growth.md)
+gives an exponential total and a lower bound with the correct
+leading coefficient in deficits zero to three. Run
+`python3 experiments/verification/check_four_row_returns.py`.

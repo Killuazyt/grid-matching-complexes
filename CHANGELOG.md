@@ -80,3 +80,7 @@
   top. Established torsion-freeness in the highest three degrees
   and spherical splitting of the second highest even group. Added
   an independent gluing check on 11,262 matrices and a joint identity.
+
+* Constructed simultaneous wedge factors after arbitrary graph
+  attachments in four rows and proved a rational counting formula.
+  Their number grows by a factor of about 2.285 per column.

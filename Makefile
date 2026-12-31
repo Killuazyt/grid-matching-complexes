@@ -35,6 +35,7 @@ check-four-compare:
 check-four-second:
 	$(PYTHON) experiments/verification/check_four_row_even_second.py
 	$(PYTHON) experiments/verification/check_four_row_odd_second.py
+	$(PYTHON) experiments/verification/check_four_row_returns.py
 
 check-four-square:
 	$(PYTHON) experiments/verification/check_four_row_sq2.py

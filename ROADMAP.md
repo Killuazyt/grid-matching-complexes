@@ -16,7 +16,8 @@
 - [x] Determine odd top ranks and the bottom ranks at $n=3q+1$ in four rows.
 - [x] Realize all those classes and prove wedge decompositions through twenty columns.
 - [x] Determine all ranks one degree below the top in four rows.
-- [ ] Use the return maps to produce sphere counts in all deficits.
+- [x] Use the return maps to produce sphere counts in all deficits.
+- [ ] Determine the leading terms of all four-row ranks at a fixed distance from the top.
 - [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [ ] Extend the lower bound to general products of paths.

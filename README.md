@@ -162,6 +162,16 @@ open. A separate [Steenrod square computation](research/proofs/four-row-sq2.md)
 gives another proof at thirteen columns. A wedge theorem for all
 four-row lengths remains open here.
 
+### Attaching a graph to the four-row strip
+
+**[PROVED, computer-assisted]** Join the last column to any disjoint
+graph $H$ by arbitrary edges. The [return theorem](research/proofs/four-row-returns.md)
+gives a family of simultaneous wedge summands. For example, ten
+columns guarantee eight copies of $\Sigma^{15} M(H)$ and 339
+copies of $\Sigma^{14} M(H)$. The [number of guaranteed factors](research/proofs/four-row-growth.md)
+grows exponentially, with factor about 2.285 per column. If $H$
+has no edges, each indicated $k$-fold suspension is $S^{k-1}$.
+
 ## How much survives adding edges?
 
 **[PROVED, internal review]** In any product of paths on $N$ vertices with

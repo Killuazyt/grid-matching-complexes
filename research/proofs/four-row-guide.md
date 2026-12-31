@@ -14,6 +14,7 @@ arguments from finite hypotheses checked by short programs.
 | Does top homology split geometrically? | [Explicit geometric splitting](four-row-splitting.md) supplies even lengths. [All top spheres](four-row-top-spheres.md) uses the odd ranks, the [short-strip proof](four-row-short.md), and selected subcomplexes in the [pair certificate](four-row-pairs.md). |
 | What is the rank one degree below the top at even length? | [Even second highest groups](four-row-even-second.md) uses the geometric pair theorem and the two upper weight tables. It also proves that these spheres split off and excludes torsion one further degree down. |
 | What about odd lengths one degree below the top? | [Odd second highest groups](four-row-odd-second.md) uses the five-end calculation and the upper truncation of the odd top-rank proof. Together the two second-highest series give torsion-freeness in the highest three degrees at every length. |
+| What survives arbitrary attachments? | [Geometric returns](four-row-returns.md) splits off many full-label spheres simultaneously. [Growth](four-row-growth.md) counts the resulting factors in total and near the top. |
 | What is known at the bottom? | For $n=3q+1$, [bottom rank](four-row-bottom.md) uses the support bounds. [Block spheres](four-row-bottom-spheres.md) gives explicit maps for all but at most two classes. [Full bottom projection](four-row-bottom-lift.md) realizes all classes using the bottom transfer and the geometric preliminaries of the top splitting. |
 | What are the finite integral ranks? | [Pair calculation](four-row-pairs.md) proves freeness and gives [all multiplicities through length twenty](../../experiments/results/four-row-pair-ranks.csv). It uses §1 of the bottom-rank proof. [One-sided ranks through thirteen](../../experiments/results/four-row-ranks.csv) provide a separate check. |
 | What is the finite homotopy type? | [Geometric pair calculation](four-row-geometric-pairs.md) proves the wedge decompositions through length twenty by the pair certificate, the support bound and §§1–2 of the top splitting. The sole exception to its short-width test, at length nineteen, uses the full bottom projection. |
@@ -49,6 +50,7 @@ python3 experiments/verification/check_four_row_bottom_lift.py
 python3 experiments/verification/check_four_row_geometric_pairs.py
 python3 experiments/verification/check_four_row_even_second.py
 python3 experiments/verification/check_four_row_odd_second.py
+python3 experiments/verification/check_four_row_returns.py
 ~~~
 
 Two optional longer cross-checks use a one-sided transfer on the
