@@ -24,7 +24,9 @@ characterizes exact equality in the matching number bound for all
 uniform hypergraphs. For graphs this gives a path and square
 description with diagonals allowed. Both proposed higher-uniformity
 implications for [whole-part links](research/proofs/ryser-links.md)
-fail. See [the four questions in Haxell, Narins and Szabó](docs/line-graphs.md).
+fail. For odd matching number the [rounded bound](research/proofs/odd-certificate.md)
+has a separate criterion using only paths, squares and a smaller
+matching. See [the four questions in Haxell, Narins and Szabó](docs/line-graphs.md).
 
 **How large can torsion get in one graph?** At every sufficiently
 large even order $N$, a [single Hamiltonian cubic planar bipartite

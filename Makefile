@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-pentagon check-hosts check-lines check-cubic check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -13,6 +13,14 @@ check:
 check-hosts:
 	$(PYTHON) experiments/verification/check_hamiltonian.py
 	$(PYTHON) experiments/verification/check_strip_hosts.py
+
+tmp/second/ten: experiments/verification/second_ten.cpp
+	mkdir -p tmp/second
+	$(CXX) -std=c++17 -O3 $< -o $@
+
+check-odd: tmp/second/ten
+	$(PYTHON) experiments/verification/check_odd.py
+	$(PYTHON) experiments/verification/check_second_ten.py tmp/second/ten
 
 check-lines:
 	$(PYTHON) experiments/verification/check_line_graphs.py

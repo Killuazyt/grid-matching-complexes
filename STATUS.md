@@ -52,6 +52,8 @@
 | [PROVED, internal review] | Links in rectangular grids realize suspended matching complexes of planar graphs. Thickness three permits arbitrary graphs. | [Box construction](research/proofs/box-links.md) |
 | [PROVED, internal review] | Barmak's two classes of homotopy types differ. Full disconnected classification and connected separation for simple matching graphs | [Proof](research/proofs/claw-free.md), using the finite fundamental group test only for the smallest connected examples |
 | [PROVED, internal review] | Iterated suspensions for claw-free graphs, uniform matchings and distance packings | [Barycentric slice](research/proofs/suspension.md) |
+| [PROVED, internal review] | Odd matching number $2k+1$, structural test for connectivity $k-1$. The fundamental group step at $k=1$ uses a finite test outside the bipartite case. | [Certificate](research/proofs/odd-certificate.md), [presentation](research/proofs/odd-presentation.md) |
+| [PROVED, computer-assisted] | For every graph of matching number $2k+1$, the torsion in degree $k$ has exponent dividing three | [Split injection](research/proofs/odd-structure.md), [ten-vertex calculation](research/proofs/second-ten.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

@@ -45,12 +45,11 @@
    For changes to the manuscript rerun `make paper` and inspect the
    typeset pages. No external submission or outreach is authorized.
 
-8. For [the odd matching question](../docs/line-graphs.md), the
-   relative faces of minimum size have one singleton defect or one
-   pair of overlapping blocks. Track single replacements and signed
-   three-term relations. Test on the 5 by 5 chessboard over several
-   primes. Use [the fundamental group theorem](../research/proofs/first-homotopy.md)
-   when the first relative cells are loops.
+8. Determine the ranks and elementary three-torsion multiplicities
+   in the [odd bottom groups](../research/proofs/odd-structure.md).
+   The [certificate](../research/proofs/odd-certificate.md) decides
+   nonvanishing without these ranks. Seek a direct counting rule and
+   a computer-free proof of the exponent in the ten-vertex case.
 
 9. Improve the [suspension thresholds](../research/proofs/suspension.md)
    in the absence of a degree bound. Investigate connected

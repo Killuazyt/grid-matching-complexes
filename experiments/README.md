@@ -381,3 +381,16 @@ matching boundaries on all graphs on four labelled vertices with
 one or two edges replaced, and checks the small bands and the
 array tilings in dimensions two and three. The checks are
 supplementary to the [written proofs](../research/proofs/simultaneous.md).
+
+## Equality in the matching-number bound
+
+`make check-lines` compares the exact-equality test and its basis
+to full face matrices for 1,800 examples and checks three affine
+planes. `make check-odd` runs [the certificate comparison](verification/check_odd.py)
+for all 14,313 odd maximum matching choices across the seven-vertex
+orbit representatives and 177 further tests on graphs of matching
+number three, five or seven. It then runs the actual finite input
+to the [integer exponent proof](../research/proofs/second-ten.md).
+The ten-point test covers all simple graphs with a perfect matching
+by a family with repetitions. Run `make check-first` separately
+for the seven-point classifications.

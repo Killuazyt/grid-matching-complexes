@@ -40,8 +40,13 @@ are distinct.
    HNS. It fails to admit the proposed lift. For the other direction
    the punctured affine plane gives a strict inequality that persists
    after removing the divisibility obstacle.
-4. Odd matching number concerns equality in the **rounded** bound.
-   The exact equality theorem alone does not decide it.
+4. [Odd matching number](../research/proofs/odd-certificate.md) concerns
+   equality in the **rounded** bound. The certificate uses disjoint
+   paths and squares and a matching avoiding the specified maximum
+   matching as an edge set. Its proof requires the
+   [signed presentation](../research/proofs/odd-presentation.md) and
+   [integral splitting argument](../research/proofs/odd-structure.md).
+   A square with diagonals may occur in a nonbipartite graph.
 
 ## Priority check
 

@@ -307,3 +307,12 @@ For connected spaces the current comparison is with **simple**
 matching graphs only. The [slice lemma](../research/proofs/suspension.md)
 gives an actual iterated suspension model. In particular $\nu\ge4$
 gives a suspension, sharp at the 3 by 4 chessboard.
+
+[PROVED] The [last question of HNS §5](../research/proofs/odd-certificate.md)
+is now handled by a separate certificate with a smaller matching,
+squares, an edge or one small subgraph. The [local relations](../research/proofs/odd-presentation.md)
+also give integral homology. The [split injection](../research/proofs/odd-structure.md)
+reduces the exponent to seven and ten vertices. The exponent and
+the nonbipartite fundamental group step at matching number three
+use computer assistance. `make check-odd` verifies the ten-vertex
+calculation and tests the certificate on full matrices.
