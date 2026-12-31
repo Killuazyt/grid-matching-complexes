@@ -197,3 +197,15 @@ Its conclusion needs a single choice of rankings that works after
 incidence graph. This is stronger than a random preference result
 on a complete board for a single deletion set. The search did
 not locate an earlier quantitative bound of this form.
+
+A subsequent [deterministic argument](../research/proofs/annihilator-lex.md)
+eliminates one initial segment at a time and improves the double
+logarithm to $O((p/d)^2)$ with minimum capacity $d$. It also gives
+an effective algorithm for the least annihilator in the original
+uniform setting. A renewed search of the arXiv text index and
+the web on 31 December 2026 combined the title, author combination,
+Question 8.1, torsion, uniform and effective bounds, capacity
+and bounded degree complexes. It returned the categorical minor
+paper, work on special graph classes and generalized chessboard
+complexes. No independent proof of these bounds was located.
+The literature check is incomplete.

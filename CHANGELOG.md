@@ -197,3 +197,7 @@
 * Collected the equality, suspension, multiplicity and obstruction
   theorems into a manuscript. Cross-checked both forms of the odd
   certificate against the full mod-three matrices.
+
+* Obtained a quadratic double logarithm in the ratio of homological
+  size to minimum capacity. Gave a finite exact algorithm and sharp
+  orders for planar multigraphs and simple planar graphs.

@@ -417,3 +417,12 @@ the entire computer-free equality argument and separate computer-assisted
 torsion results. The key split injection is Proposition 4.3. The
 small fundamental group classification is needed only for the
 stronger classification and exact torsion counts. Use `make paper-connectivity`.
+
+[PROVED, internal review] The [ordered elimination](../research/proofs/annihilator-lex.md)
+supersedes the asymptotic bound from the rankings proof. For
+$p=i+1$ and minimum capacity $d$, the base-two double logarithm
+is at most $600(p/d)^2$. At uniform capacity the least integer
+itself is computable by bounded graph enumeration. The
+[matching planar lower bounds](../research/proofs/capacity-realization.md)
+use a suspension on the original matching complex. Recheck with
+`make check-capacity`. The older ranking lemma remains valid.

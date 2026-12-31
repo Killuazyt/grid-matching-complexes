@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
+.PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -44,6 +44,9 @@ check-cores: tmp/second/nine tmp/second/ten
 check-odd: tmp/second/ten
 	$(PYTHON) experiments/verification/check_odd.py
 	$(PYTHON) experiments/verification/check_second_ten.py tmp/second/ten
+
+check-capacity:
+	$(PYTHON) experiments/verification/check_capacity_lex.py
 
 check-lines:
 	$(PYTHON) experiments/verification/check_line_graphs.py

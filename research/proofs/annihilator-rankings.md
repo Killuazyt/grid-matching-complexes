@@ -12,6 +12,11 @@ $$
 $$
 In particular the fixed-capacity estimate is $O(p^2/d+p\log(p+1))$ for $d\ge\sqrt{\log(p+1)}$. We use natural logarithms unless a base is indicated. The proof supplies a finite family of tests for a common annihilator.
 
+The [deterministic argument](annihilator-lex.md) now gives a
+stronger annihilator bound by using a different map for each
+initial segment. The simultaneous ranking lemma below remains
+a separate result.
+
 ## 1. Ranked representatives
 
 Use a bipartite incidence graph on $r\le8p/d$ rows and $N$ nonempty columns. Its rows may include isolated vertices. Allow distinct parallel copies, but count distinct neighbours throughout this section. Set

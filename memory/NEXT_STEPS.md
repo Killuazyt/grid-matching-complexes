@@ -41,8 +41,10 @@
    including nonvanishing and the sign distribution.
 6. Quantify the [pentagon construction](../research/proofs/universality.md).
    The [logarithmic upper bound](../research/proofs/logarithmic-torsion.md)
-   is sharp in order for almost all primes. Reduce the gap in the
-   [general annihilator](../research/proofs/annihilator-upper.md).
+   is sharp in order for almost all primes. Close the remaining linear versus quadratic gap for the
+   [general annihilator](../research/proofs/annihilator-lex.md).
+   Both [planar orders](../research/proofs/capacity-realization.md)
+   are already sharp up to constants.
    Extend the [planar reduction](../research/proofs/planar-reduction.md)
    to test the first appearance of planar two-torsion. See the
    [minimality theorem](../research/proofs/planar-census.md). For [grid links](../research/proofs/box-links.md)

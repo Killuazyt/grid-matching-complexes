@@ -430,3 +430,15 @@ and the test modulo nine see [the proof](../research/proofs/second-cores.md).
 The second script compares the [rank formula](../research/proofs/odd-rank.md)
 with full integer boundary calculations for 1,544 choices of a maximum
 matching, including repeated edges, disjoint joins and connected graphs.
+
+## Varying capacities
+
+`make check-capacity` runs a standard-library Python check. It builds
+7,317 individual Hall maps on 90 incidence graphs with minimum
+capacity one, two or three. All earlier faces are tested in each
+initial segment. Cases include full columns, deficient sets of
+several rows, loops, repeated edges and unequal capacities. It
+also compares the saturated-leaf decomposition with full boundary
+ranks on 300 further inputs over each of two fields, and checks the
+padding spheres through capacity five. These are supplementary
+tests of [the general argument](../research/proofs/annihilator-lex.md).

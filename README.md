@@ -240,12 +240,18 @@ squares and graphs on seven or ten vertices.
 is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices
 as an upper bound on the least integer. The proof specifies actual
 annihilators by finite products. It uses no computer calculation.
-A [sharper bound](research/proofs/annihilator-rankings.md) uses
-rankings of neighbours at each row. Uniformly in all capacities,
+[Eliminating one face at a time](research/proofs/annihilator-lex.md)
+improves the general bound to
 $$
- \log_2\log_2\max(2,b_i) \le 2^{28}p^2\log_2(p+1).
+ \log_2\log_2\max(2,b_i)\le600p^2 .
 $$
-The proof allows the reducing maps to have overlapping supports.
+In fact for all vertex capacities at least $d$ the bound is
+$600(p/d)^2$. A second finite test computes the **least** annihilator
+itself using actual graphs of bounded order. For constant capacity
+$d$ the [planar orders of growth](research/proofs/capacity-realization.md)
+for this double logarithm are $\Theta(p/d)$ for multigraphs and
+$\Theta(p/d^2)$ for simple graphs as the respective ratios grow.
+Use `make check-capacity` for supplemental tests.
 
 **[PROVED, internal review]** For the least planar annihilator,
 $\log\log b_i^{\rm pl}=\Theta(i)$. For every finite nontrivial abelian
