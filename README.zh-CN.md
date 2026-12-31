@@ -71,6 +71,12 @@ $S^3\cup_3 e^4$ 的楔和。把立方体同一颜色的四个角各截成三角�
 [四个例子的完整同伦型和证明](research/proofs/planar-torsion.md)可用
 `make check-planar` 从头复核。
 
+## 三正则图
+
+[六个三正则、三连通图的完整同伦型](research/proofs/cubic-torsion.md)中，
+16 顶点的一个二分图恰好给出 $S^4\cup_3 e^5$。48 顶点的一个二分图在第 15 维
+含 $\mathbb Z/27$ 直和因子。运行 `make check-cubic` 可作两种整数消元复核。
+
 ## 四行网格
 
 [证明索引、依赖关系及验证命令](research/proofs/four-row-guide.md)

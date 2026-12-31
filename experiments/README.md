@@ -336,3 +336,11 @@ Run `python3 experiments/verification/check_planar.py` under Python
 `make check-planar` with GCC or Clang and C++17 to check a separate
 vertex-by-vertex reduction as well. The programs check the graphs and
 their sphere embeddings before computing homology. See [the proof](../research/proofs/planar-torsion.md).
+
+### Cubic graphs
+
+Use `make check-cubic` with the same software as for the planar check.
+The [six words](../research/proofs/cubic-torsion.md) replace the need
+for a graph collection. The integral edge sweep also works alone with
+`python3 experiments/verification/check_cubic.py`. The complete run
+took about one minute with Python 3.12 and Clang on the review machine.

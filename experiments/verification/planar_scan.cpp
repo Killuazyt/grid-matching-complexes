@@ -44,7 +44,7 @@ I sub(I a, I b, I c) {
 // The row and column generators are all distinct across sizes.
 void reduce(Chain &x) {
   int N = x.size();
-  if (N > 100000)
+  if (N > 300000)
     throw runtime_error("size");
 
   vector<int> ord(N), p(N), s(N), u(N), ct(N), mark(N, -1), t;
@@ -215,7 +215,7 @@ Chain graph(const Graph &a, const vector<int> &p) {
 }
 Graph read6(string g) {
   int n = g[0] - 63;
-  test(n > 0 && n <= 40);
+  test(n > 0 && n <= 62);
   test(int(g.size()) == 1 + (n * (n - 1) / 2 + 5) / 6);
   for (unsigned char b : g)
     test(b >= 63 && b <= 126);

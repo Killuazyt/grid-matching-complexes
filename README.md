@@ -126,6 +126,14 @@ also include two 4-connected, 4-regular planar graphs, one with
 two-torsion and one with three-torsion. Run `make check-planar`
 for two different algorithms.
 
+## Cubic examples
+
+A [three-letter deletion word](research/proofs/cubic-torsion.md)
+on a four-row strip gives a 16-vertex 3-connected cubic bipartite
+graph with $M(G)\simeq S^4\cup_3 e^5$. Another such graph, on 48
+vertices, has $\mathbb Z/27$ as a direct summand in degree 15.
+The table gives six full homotopy types. Run `make check-cubic`.
+
 ## Four rows
 
 [Proofs, dependencies and verification commands](research/proofs/four-row-guide.md)

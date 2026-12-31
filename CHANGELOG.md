@@ -125,3 +125,7 @@
 * Proved that the icosahedron has three-torsion and a cube with
   alternate truncations has two-torsion. Computed four planar
   homotopy types using independent matching-chain algorithms.
+
+* Obtained six full homotopy types of cubic graphs by deleting
+  matchings from four-row closures. These include a single Moore
+  space and a 3-connected bipartite example with order 27.

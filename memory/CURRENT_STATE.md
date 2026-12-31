@@ -244,3 +244,9 @@ existence proofs. To redo the census, pipe `plantri -pc1m2g n` to
 substituting the number at both occurrences. Compare counts and
 resolve every nonzero residual matrix separately. Version 5.8,
 order eleven split into 48 classes using `i/48` for `i=0,…,47`.
+
+After 760eeae the [cubic examples](../research/proofs/cubic-torsion.md)
+reach order 27 on 48 vertices. The six words in `check_cubic.py` give
+all the input data. Use `make check-cubic`. No saved pivots are needed.
+The planar census is separate and continues. A local construction to
+transfer independence complexes to matching complexes is under review.

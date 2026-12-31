@@ -40,6 +40,7 @@
 | [PROVED, computer-assisted] | $\widetilde H_4(M(K_{14});\mathbb Z)$ has exponent 15 and equals $(\mathbb Z/3)^{2157}\oplus(\mathbb Z/5)^{233}$ | [Integral filling](research/proofs/complete-fourteen.md), [rank checks](research/lemmas/complete-ranks.md) |
 | [PROVED, computer-assisted] | Bottom homology of complete graphs at all $n\ge12$, including exact quadratic and quartic ranks | [Proof](research/proofs/complete-bottom.md), [skew-cycle relations](research/lemmas/skew-cycles.md), [source comparison](docs/complete-graphs.md) |
 | [PROVED, internal review] | Full mod-three submodule structure in those groups | [Specht modules and direct proof of simplicity](research/proofs/complete-modules.md), [review](research/reviews/complete-graphs.md) |
+| [PROVED, computer-assisted] | Six 3-connected cubic graphs with Moore summands of orders 3, 6, 12, 24, 27 and 36 | [Deletion words and homotopy types](research/proofs/cubic-torsion.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
