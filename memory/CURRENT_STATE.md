@@ -121,3 +121,14 @@ combines the results through c1be4fb. It gives a single fixed point
 argument for open and periodic cases. Its final finite input links
 are pinned to that revision, which contains both verifiers.
 Use `make paper-depth` to rebuild.
+
+After 85c83ad the [odd top series](../research/proofs/four-row-odd.md)
+completes the four-row top ranks. At $n=3q+1$ the [bottom group](../research/proofs/four-row-bottom.md)
+is free of rank $1,6,2q^2+2q+3$ for $q=0,1,\ge2$ respectively.
+The [review](../research/reviews/four-endpoints.md) reproduces the
+identities on 61 and 59 states, using new pivot choices. A failed
+map at a selected label in another order is a reason to keep the
+chain checks. Run `make check-four` to verify the main arithmetic.
+The [explicit bottom spheres](../research/proofs/four-row-bottom-spheres.md)
+require only local pairings and the support estimate. No jobs need
+to be resumed.

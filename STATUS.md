@@ -15,6 +15,7 @@
 | [PROVED, internal review] | The same sharp depth, connectivity and skeleton results for cylinders and tori | [Fixed point proof](research/proofs/periodic-depth.md) |
 | [PROVED, computer-assisted] | Products of paths with a cross-section of order at most eleven have the same depth formula. The boundary inequality (1) also covers modified first layers. | [Layer proof](research/proofs/strip-depth.md), [verifier](experiments/verification/check_depth.cpp) |
 | [PROVED, computer-assisted] | Four rows, exact homotopical depth and support, even top rank $F_{m+1}$ | [Link estimate](research/proofs/four-row-support.md), [Fibonacci basis](research/proofs/four-row-top.md), [verification](research/reviews/four-checks.md) |
+| [PROVED, computer-assisted] | Four rows, all top ranks, torsion-free top two groups and bottom rank at $n=3q+1$ | [Odd lengths](research/proofs/four-row-odd.md), [bottom](research/proofs/four-row-bottom.md), [explicit spheres](research/proofs/four-row-bottom-spheres.md), [independent check](research/reviews/four-endpoints.md) |
 | [PROVED] | Geometric pattern summands in four rows, also after graph attachments | [Splitting](research/proofs/four-row-splitting.md) |
 | [PARTIAL] | Four-row wedge decomposition through length 12 | [Proof](research/proofs/four-row-short.md), [integral ranks through 13](experiments/results/four-row-ranks.csv) |
 | [PROVED, internal review] | Sphere classes survive all edge additions on the same grid vertices, including the even four-row top group modulo three | [Detection theorem](research/proofs/detection.md) |

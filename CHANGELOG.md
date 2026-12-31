@@ -65,3 +65,8 @@
 
 * Added a ten-page manuscript on depth, with the block construction,
   the nonvanishing argument and the higher-dimensional layer certificate.
+
+* Determined all odd top ranks in four rows and the quadratic bottom
+  rank at lengths one modulo three. Added two independent transfers
+  and explicit sphere maps representing all but at most two of
+  these bottom classes.

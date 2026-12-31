@@ -14,6 +14,9 @@ check-four:
 	$(PYTHON) experiments/verification/check_four_row_support.py
 	$(PYTHON) experiments/verification/check_four_row_cycles.py
 	$(PYTHON) experiments/verification/check_four_row_top.py
+	$(PYTHON) experiments/verification/check_four_row_bottom.py
+	$(PYTHON) experiments/verification/check_four_row_odd.py
+	$(PYTHON) experiments/verification/check_four_row_bottom_spheres.py
 
 check-grids:
 	$(PYTHON) experiments/verification/check_rectangle_depth.py

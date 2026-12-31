@@ -10,8 +10,9 @@
    and [their modules](../research/proofs/complete-modules.md) into a
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
    Test the flow model one degree higher and on grid inclusions.
-3. Four rows. Study the odd top rank and the other end of the
-   support. The next obstruction to a wedge proof is realizing
+3. Four rows. Realize the remaining bottom classes at lengths one
+   modulo three, and all top classes at odd lengths. A further
+   obstruction to a wedge proof is realizing
    generators in three or more consecutive degrees. Keep estimates for every link
    separate from results on the empty face.
 4. Classify the one-sided boundary modifications. Determine which

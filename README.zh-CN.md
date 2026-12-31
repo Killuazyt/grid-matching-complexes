@@ -70,6 +70,16 @@ $\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成�
 给出了 [Jonsson 2005 年猜想 2.6](docs/rectangular-literature.md) 的四行情形。
 当 $n=2m$，最高维的秩是斐波那契数 $F_{m+1}$，其中 $F_1=F_2=1$。
 [几何分裂](research/proofs/four-row-splitting.md)把这些类实现为球面楔和分量。
+当 $n=2m+1$ 时，[最高维的秩](research/proofs/four-row-odd.md)是
+
+$$
+[z^m]\frac{1+7z+21z^2+64z^3+60z^4+11z^5-2z^6}{(1-z^2)(1-z-z^2)^2}.
+$$
+
+当 $n=3q+1$ 且 $q\ge2$ 时，[最低维的秩](research/proofs/four-row-bottom.md)为
+$2q^2+2q+3$。用[显式分块](research/proofs/four-row-bottom-spheres.md)可直接分裂出其中的
+$2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](research/reviews/four-endpoints.md)。
+
 [前十二列的完整同伦型](research/proofs/four-row-short.md)已经确定，任意长度的余项仍需研究。
 
 ## 加边后仍然存在的同调类

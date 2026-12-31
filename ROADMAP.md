@@ -13,7 +13,8 @@
 - [x] Determine what persists after the last column is joined to any graph.
 - [ ] Investigate modified boundaries and periodic ends.
 - [x] Determine support, depth and the even top rank for four rows.
-- [ ] Determine the odd top ranks and the remaining endpoint ranks for four rows.
+- [x] Determine odd top ranks and the bottom ranks at $n=3q+1$ in four rows.
+- [ ] Determine the remaining endpoint ranks and geometric splittings for four rows.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [ ] Extend the lower bound to general products of paths.
 

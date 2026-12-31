@@ -153,3 +153,15 @@ ordinary matching complexes of cylindrical and toroidal grids,
 Cartesian products of cycles, and their connectivity did not identify
 an earlier general depth result. This is a separate extension. The
 cycles lie outside the stated class of grids in Jonsson's question.
+
+## Four-row follow-up on 31 December 2026
+
+Another web and full-text search on four-row strips, both orders
+of factors, ordinary grid homology, Betti ranks and Fibonacci
+multiplicities found no counterpart of the [odd top rank](../research/proofs/four-row-odd.md)
+or [bottom rank on one progression](../research/proofs/four-row-bottom.md)
+in the sources checked. We rechecked the [published definition of
+Matsushita's family](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v26i3p1/pdf/#page=1)
+and the two-coordinate adjacency in [Gupta et al.](https://arxiv.org/abs/2403.15298).
+The latter product is also the one in the [OP-00885 listing](https://clopen.solutions/OP-00885/).
+These searches leave priority open.

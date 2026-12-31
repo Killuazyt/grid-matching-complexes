@@ -105,8 +105,10 @@ python3 experiments/verification/check_four_row_table.py --through 13 > four-che
 cmp four-check.csv experiments/results/four-row-ranks.csv
 ~~~
 
-The first command checks the local support, link, cycle and even
-top-rank certificates. See [the audit note](../research/reviews/four-checks.md)
+The first command checks the local support, links, cycle pairings,
+top ranks, bottom ranks in lengths one modulo three and block spheres.
+The [independent rank transfers](../research/reviews/four-endpoints.md)
+read weights from the Markdown proofs. See [the audit note](../research/reviews/four-checks.md)
 for the underlying commands and the independent full-face checker
 using Python 3.10+. The long table is optional. Choose a fresh output
 name. A run under CPython 3.12.14 used about 790 MiB peak memory and

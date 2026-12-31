@@ -129,7 +129,18 @@ second depth proof in this width.
 For $n=2m$, the [top rank](research/proofs/four-row-top.md) is
 $F_{m+1}$, where $F_1=F_2=1$. These classes give actual
 [sphere summands](research/proofs/four-row-splitting.md).
-We have [wedge decompositions through twelve columns](research/proofs/four-row-short.md).
+
+At $n=2m+1$, the [rank in dimension $3m$](research/proofs/four-row-odd.md) is
+
+$$
+[z^m]\frac{1+7z+21z^2+64z^3+60z^4+11z^5-2z^6}{(1-z^2)(1-z-z^2)^2}.
+$$
+
+At $n=3q+1$ with $q\ge2$, the [bottom group](research/proofs/four-row-bottom.md)
+is free of rank $2q^2+2q+3$. A [block construction](research/proofs/four-row-bottom-spheres.md)
+splits off all but two of these spheres explicitly.
+Two [independent transfers](research/reviews/four-endpoints.md) agree on
+both formulas. We have [wedge decompositions through twelve columns](research/proofs/four-row-short.md).
 The homotopy type of the remainder for general lengths is open here.
 
 ## How much survives adding edges?
