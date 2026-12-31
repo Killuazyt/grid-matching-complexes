@@ -55,3 +55,8 @@ referee script has its own optional dependency, listed in the audit.
   the least common annihilators in degrees one and two and the
   onset of torsion at large capacity. See the
   [35-page PDF](../output/pdf/torsion-bounds.pdf).
+
+* [Homotopy summands in matching complexes of planar and regular graphs](universality)
+  gives the eight-vertex construction, size and girth estimates,
+  and the separate proof of planar minimality. See the
+  [39-page PDF](../output/pdf/planar-and-regular-matching-complexes.pdf).

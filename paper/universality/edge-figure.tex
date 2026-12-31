@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.05cm,
+ dot/.style={circle,fill=ink,inner sep=0pt,minimum size=4.2pt},
+ port/.style={circle,draw=teal,fill=teal!12,inner sep=2pt},
+ font=\small, line width=.7pt]
+  \node[port] (u0) at (0,0) {$u$};
+  \node[port] (v0) at (1.9,0) {$v$};
+  \draw[ink] (u0)--(v0);
+  \draw[-{Stealth[length=2.2mm]},slate] (2.55,0)--(3.8,0);
+  \node[port] (u) at (4.5,0) {$u$};
+  \node[dot,label=below:$a$] (a) at (5.9,0) {};
+  \node[dot,label=below:$b$] (b) at (7.3,0) {};
+  \node[dot,label=below:$c$] (c) at (8.7,0) {};
+  \node[port] (v) at (10.1,0) {$v$};
+  \node[dot,label=above:$d$] (d) at (7.3,1.23) {};
+  \node[dot,label=above:$e$] (e) at (8.7,1.23) {};
+  \node[dot,label=above:$f$] (f) at (10.1,1.23) {};
+  \draw[ink] (u)--(a)--(b)--(c)--(v) (b)--(d);
+  \draw[teal,very thick] (d)--(e)--(c);
+  \draw[clay,very thick] (e)--(f);
+\end{tikzpicture}
+\caption{One local replacement. Collapsing the star of $ef$ produces
+one term for $ed$ and one for $ec$. These correspond to retaining
+and deleting the original edge, with equal suspension shifts.}
+\label{fig:edge}
+\end{figure}

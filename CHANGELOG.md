@@ -209,3 +209,7 @@
 * Added the torsion manuscript, a sharp first-size theorem at large
   uniform capacity, all groups for complete graphs minus a matching
   at capacity $n-3$ and the full equality classification for $d\ge3$.
+
+* Collected the universality, size, girth and planar minimality
+  theorems in one manuscript, with four diagrams and a further
+  review of the splitting and regular completion.

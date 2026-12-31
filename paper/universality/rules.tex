@@ -1,0 +1,81 @@
+\section[Suspension rules]{Suspension rules and planar drawings}\label{rules}
+A \emph{port} in a graph piece will be a specified vertex
+where an external edge may attach. We first recall some operations
+on the independence graph and then give the corresponding rules
+for a graph whose edges are matched.
+
+\subsection{Replacing all edges between two sets}
+Suppose disjoint vertex sets $P,Q$
+of a graph $J$ have all possible edges between the two sets.
+Delete just those edges. Add a path $p,r,q$ of three new vertices,
+joining $p$ to all of $P$ and $q$ to all of $Q$. The new independence
+complex is homotopy equivalent to $\Sigma I(J)$. Indeed the closed
+star of $r$ and the union of the closed stars of $p,q$ are
+contractible and cover the complex. The latter two stars meet in
+the star of the independent pair $p,q$. The intersection of the two
+parts of the cover consists of old-vertex independent sets avoiding
+$P$ or avoiding $Q$, precisely $I(J)$. The gluing is a homotopy pushout
+of subcomplexes, giving the suspension. This is a case of Barmak's
+graph suspension over a subgraph \cite[Proposition~7.2]{Barmak}.
+
+Taking both sets singletons proves the length-four subdivision
+identity for independence complexes. Taking $P=\{v\}$ and $Q$ any
+part of the neighbours replaces $v$ by a path of four vertices,
+splitting its old neighbours between the ends. This is the Lozin
+operation \cite[Proposition~3.4]{BC}. At a plane vertex of degree at least four, split off two
+consecutive edges. The excess $\sum_v(\deg(v)-3)_+$ drops by one,
+and the drawing stays planar.
+
+\subsection{Removing crossings}
+Let $K$ be a finite simplicial complex with a vertex. Start from the graph
+of incomparable nonempty faces of $K$. Its independence complex
+is the barycentric subdivision. Draw it with transverse double
+crossings only. By the length-four operation isolate every crossing
+on a private pair of segments with distinct endpoints. For a crossing
+of edges $w_0w_1,z_0z_1$ delete both and insert a centre $v$ with
+four independent neighbours $t_{ij}$. Join $t_{ij}$ also to
+$w_i,z_j$ for $i,j\in\{0,1\}$. The four quadrants give a plane
+replacement. The star of $v$ and the union of the stars of its
+neighbours are contractible and cover the new independence complex.
+Indeed every intersection among the four stars is itself a star.
+The intersection of the two parts consists of old faces omitting
+at least one $w_i$ and at least one $z_j$, exactly the old
+independence complex. Each crossing thus costs one suspension.
+This is the Skwarski theorem in Barmak's form \cite[Theorem~7.3]{Barmak}.
+
+\subsection{Splitting a vertex of a graph whose edges are matched}
+Let $v$ be a vertex of a finite simple graph $G$, and partition its incident edges into two parts. Replace $v$ by a four-vertex path $a,b,c,d$ and reattach each edge in the first part to $a$ and each in the second to $d$. Denote the resulting graph by $G^*$. Then
+\begin{equation}\label{b:1}
+ M(G^*)\simeq \Sigma M(G).
+\end{equation}
+
+Call the reattached edges external. Let $Z$ consist of the faces of $M(G^*)$ that use at most one external edge. Renaming external edges after their originals gives an inclusion $Z\hookrightarrow M(G)*M(P_4)$. Both complexes contain the same subcomplex $M(G-v)*M(P_4)$. To build the left side from it, for each old edge $vu$ attach a cone whose base is
+\[
+ M(G-\{v,u\})*M(P_4-\{p\}),
+\]
+where $p$ is the assigned endpoint $a$ or $d$. To build the right side replace $M(P_4-\{p\})$ by $M(P_4)$. The inclusion of these factors is a homotopy equivalence. The target consists of one isolated point and one interval, and the source has the isolated point and a single endpoint of that interval. The maps on cone bases and cones are therefore homotopy equivalences. Successive CW gluing proves that $Z\hookrightarrow M(G)*M(P_4)$ is a homotopy equivalence.
+
+A matching can use at most two external edges. For each compatible pair $T$ of them, attach the closed star $\Delta(T)*\operatorname{lk}(T)$ to $Z$. The attaching intersection with the part built so far is $\partial\Delta(T)*\operatorname{lk}(T)$, since different pairs cannot occur in the same matching. The link has the cone point $bc$, as both $a,d$ are occupied. Thus both the star and its attaching intersection are contractible. None of these attachments changes the homotopy type. Since $M(P_4)\simeq S^0$, this proves \eqref{b:1}.
+
+If $\deg(v)\ge4$, choose two incident edges for the first part and all others for the second. The new degrees are $3,2,2,\deg(v)-1$. In a plane drawing take two consecutive edges at $v$ to preserve planarity. After exactly
+\[
+ e(G)=\sum_{v\in V(G)}\max(0,\deg(v)-3)
+\]
+steps one obtains a subcubic graph $J$ with $M(J)\simeq\Sigma^{e(G)}M(G)$. Every step adds three vertices and shifts reduced homology up by one degree. Thus $3k-|V|$ for a homology class in degree $k-1$ is unchanged. The maximum matching size can increase by two, for instance if the two edges of $P_3$ are assigned to different ends. Ordinary replacement of a single edge by a path of length four follows from \eqref{b:1} by taking one part to consist only of that edge.
+
+Equivalently, replacing one edge of $G$ by a path of
+length four replaces its vertex in the line graph by the four-vertex
+path just described, with the two endpoint groups of neighbours.
+Since $M(G)=I(\operatorname{Line}(G))$, it suspends $M(G)$ once.
+This does not subdivide the simplices of the matching complex.
+
+\subsection{A leaf rule}
+For a leaf edge $f'$ of a graph, collapse its contractible closed star in the matching complex. Every competing edge $g$ at its nonleaf endpoint contributes the suspension of its link. Indeed no two competitors coexist, so the cones meet one another only inside the collapsed star, and each cone meets that star along its entire base. This is a homotopy wedge decomposition. In particular a hanging path of length three suspends the original matching complex once. A competing edge in this case is the middle edge of the added path, and deleting its two ends leaves the old graph and one isolated vertex.
+
+Thus $M(P_3)\simeq M(P_4)\simeq S^0$ and
+$M(P_\ell)\simeq\Sigma M(P_{\ell-3})$ for $\ell\ge4$.
+The first suspension of the complex containing only the empty face
+is interpreted as a two-point space. It follows by induction that
+$M(P_{3a+2})$ is contractible and $M(P_{3a})\simeq S^{a-1}$ for
+$a\ge1$. Adding the closing edge to $P_{3a+2}$ cones off the
+link $M(P_{3a})$, whence $M(C_{3a+2})\simeq S^a$.

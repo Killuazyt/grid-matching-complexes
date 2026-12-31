@@ -7,6 +7,7 @@ case "$1" in
     cylinders) output=three-row-strips-and-cylinders ;;
     connectivity) output=line-graph-connectivity ;;
     torsion) output=torsion-bounds ;;
+    universality) output=planar-and-regular-matching-complexes ;;
     *) echo "Unknown draft" >&2; exit 2 ;;
 esac
 mkdir -p ../tmp/pdfs ../output/pdf

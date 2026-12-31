@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
+.PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -224,6 +224,9 @@ paper-connectivity:
 
 paper-torsion:
 	./paper/build-draft.sh torsion
+
+paper-universality:
+	./paper/build-draft.sh universality
 
 paper-cylinders:
 	./paper/build-draft.sh cylinders

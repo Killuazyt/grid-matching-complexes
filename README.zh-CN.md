@@ -115,6 +115,8 @@ $d+3$ 个顶点，且 $p\ge\lfloor d(d+2)/2\rfloor$。
 
 ## 用平面图实现任意有限复形的悬挂
 
+[39 页英文论文](output/pdf/planar-and-regular-matching-complexes.pdf) · [源码](paper/universality) · [独立复核记录](research/reviews/pentagon-girth.md)
+
 **[PROVED，内部复核]** 对任意非空有限单纯复形 $K$，存在最大度不超过三、
 围长任意大的平面二分图 $G$，使 $M(G)\simeq \Sigma^s |K|\vee W$。
 悬挂次数 $s$ 取决于输入。因而任意有限阿贝尔群都能作为某一维整数同调的

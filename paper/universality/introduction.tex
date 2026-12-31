@@ -1,0 +1,99 @@
+\begingroup
+\leftskip=.65em\rightskip=.65em\small
+\noindent\textbf{Abstract.}
+Every finite simplicial complex with a vertex occurs, after suspension,
+as a homotopy wedge summand in an ordinary matching complex of a
+planar bipartite graph of maximum degree three. We give a decomposition
+over three local choices per input vertex. A single bounded-width
+planar graph on $O(t)$ vertices then carries Moore summands for every
+abelian group of order at most $2^t$ in each of $t+1$ consecutive
+degrees. The order of a single torsion element can grow doubly
+exponentially. The construction extends to Hamiltonian cubic bipartite
+polyhedra of every sufficiently large even order. For every fixed
+$r\ge3$ we also prescribe suspensions in Hamiltonian $r$-regular,
+$r$-connected bipartite graphs with logarithmic girth. A separate
+computer-assisted proof identifies the icosahedron as the unique
+smallest simple planar graph with torsion in its matching complex.
+\par\endgroup
+
+\section[The results]{The results and their scope}
+For a finite simple graph $G$, the vertices of $M(G)$ are its edges.
+Faces are all sets of pairwise disjoint edges, including the empty
+set. We study ordinary homotopy types and reduced integral homology.
+Write $I(G)$ for the complex of independent vertex sets. Thus
+$M(G)$ is an independence complex with a severe restriction on its
+defining graph, which must be a line graph.
+
+For independence complexes, barycentric subdivision already allows
+arbitrary finite homotopy types. The planarization and degree
+reduction theorems of Skwarski and Barmak \cite{Skw,Barmak} give
+suspended realizations on small-degree planar graphs. These
+operations need not output line graphs. We use a pentagon, two
+triangles and a leaf to transfer the independent-set conditions
+to disjoint-edge conditions. A simultaneous retraction of several
+local subspaces and a splitting of their quotients give the full
+formula, Theorem~\ref{psplit}. Its principal consequence is
+\[
+ \forall K\quad \exists G,s,W\qquad
+               M(G)\simeq\Sigma^s|K|\vee W ,
+\]
+where $K$ ranges over finite simplicial complexes with at least one
+vertex, and $G$ can be planar, bipartite, of maximum degree three
+and of arbitrarily large girth (Theorem~\ref{universal}). For instance
+a suspended complex projective plane supplies a nonzero Steenrod
+operation.
+
+\paragraph{Quantitative consequences.}
+For a nonzero finite abelian group $A$ use $M(A,d)$ for a wedge of
+cyclic Moore spaces with reduced homology $A$ in degree $d$.
+We produce such a summand on $O(\log|A|)$ graph vertices, with
+a square-grid drawing of a subdivision of bounded width. The
+construction starts from a layered flag triangulation of Jin, Xiao,
+Li and Lei \cite{binary}. We then place all groups up to a given
+order in the \emph{same} matching complex by an edge replacement.
+This also gives a single link in the matching complex of a
+fixed-width rectangle with a torsion element of doubly exponential
+order in the length. The link inclusion itself is null.
+
+\paragraph{Stronger graph conditions.}
+Two independent constructions give the following results.
+\begin{itemize}
+\item In the plane we prescribe a suspension summand and its
+multiplicity at an exact order in the class of Hamiltonian,
+three-connected, cubic bipartite graphs, even requiring every
+three-edge cut to isolate a vertex. We exhibit the Hamilton cycle
+as part of the construction.
+\item For fixed $r\ge3$ and every sufficiently large even $N$,
+we prescribe summands in Hamiltonian $r$-regular $r$-connected
+bipartite graphs of order $N$ with girth at least
+$\log_{r-1}N-O_r(1)$. Here we drop planarity.
+\end{itemize}
+For example, in every integral degree $d$ within $t$ of $N/3$
+one graph of the indicated order has at least $2^t$ Moore summands
+for each nontrivial finite abelian group of order at most $2^t$.
+In the first class $t$ can be a positive constant times $N$
+rounded down, in the second a positive constant times $N/\log N$
+rounded down. The quantifiers allow the graph to change with $N$.
+Fixed-degree bounds on the torsion exponent such as those of
+Ai, Ramos and Shi \cite{ARS} thus remain applicable.
+
+\paragraph{Minimum order.}
+The last part is logically independent of these size upper bounds.
+A planar counterexample to the sphere-wedge conjecture of
+Bayer, Jeli\'c Milutinovi\'c and Vega \cite{BJV} was already given by
+Xu \cite{Xu}. We prove a minimum-order result, including uniqueness,
+and compute small regular examples. This part depends on a finite
+exhaustive calculation. The preceding constructions have direct
+proofs, with the small local configurations listed in the text.
+Checks and limitations are collected at the end.
+
+\paragraph{Conventions.}
+Graphs are simple unless specified. Order counts vertices, and
+$P_n,C_n$ denote a path and cycle on $n$ vertices. A subcubic
+graph has maximum degree at most three. Joins use the augmented
+simplicial convention. The complex consisting of the empty face
+is the join identity and its first suspension is $S^0$.
+Geometric realizations are implicit. The size of a face is its
+cardinality, one more than its dimension. A homotopy summand is a
+wedge summand up to homotopy. All unqualified logarithms are base
+two except where a natural logarithm is specified.

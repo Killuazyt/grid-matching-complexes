@@ -1,0 +1,43 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ dot/.style={circle,fill=ink,minimum size=4pt,inner sep=0pt},
+ port/.style={circle,fill=teal!14,draw=teal,inner sep=2pt,font=\small},
+ el/.style={font=\small,text=clay,inner sep=2pt},line width=.7pt,draw=ink]
+ \node[dot,label=left:$0$] (x0) at (0,1.15) {};
+ \node[dot,label=right:$1$] (x1) at (1.18,.33) {};
+ \node[dot,label=below:$2$] (x2) at (.73,-1.02) {};
+ \node[dot,label=below:$3$] (x3) at (-.73,-1.02) {};
+ \node[dot,label=left:$4$] (x4) at (-1.18,.33) {};
+ \node[port] (x5) at (0,2.12) {5};
+ \node[port] (x6) at (2.06,-.78) {6};
+ \node[port] (x7) at (-2.06,-.78) {7};
+ \draw (x0) --node[el,below left]{$a$} (x1)
+ --node[el,left]{$b$} (x2) --node[el,above]{$c$} (x3)
+ --node[el,right]{$d$} (x4) --node[el,below right]{$e$} (x0);
+ \draw[teal] (x0) -- node[el,right]{$f$}(x5)
+ (x1) --node[el,right]{$g$} (x6) --node[el,below]{$h$} (x2)
+ (x3) --node[el,below]{$i$} (x7) --node[el,left]{$j$} (x4);
+ \begin{scope}[shift={(5,.45)}]
+ \foreach \p/\letter in {90/a,18/c,-54/e,-126/b,162/d}
+   {\node[dot,label=\p:$\letter$] (\letter) at (\p:1.04) {};}
+ \draw[teal] (a)--(c)--(e)--(b)--(d)--cycle;
+ \end{scope}
+ \begin{scope}[shift={(9,.45)}]
+ \node[dot,label=above:$h$] (h) at (-.92,.62) {};
+ \node[dot,label=above:$i$] (i) at (.92,.62) {};
+ \draw[teal] (h)--(i);
+ \node[dot,label=below:$g$] (g) at (-.92,-.55) {};
+ \node[dot,label=below:$f$] (f) at (0,-.55) {};
+ \node[dot,label=below:$j$] (j) at (.92,-.55) {};
+ \draw[teal] (g)--(f)--(j);
+ \end{scope}
+ \node[font=\small\sffamily,text=slate] at (0,-1.84) {Graph $F$};
+ \node[font=\small\sffamily,text=slate] at (5,-1.84) {Circle $E$};
+ \node[font=\small\sffamily,text=slate] at (9,-1.84) {Trees $S$ and $L$};
+\end{tikzpicture}
+\caption{The three ports of $F$ are circled. The centre panel gives the
+matching complex remaining when all ports are deleted. At right, edges encode
+the three relations among loops after collapsing that circle.}
+\label{fig:pentagon}
+\end{figure}

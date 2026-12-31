@@ -272,6 +272,8 @@ bipartite graphs of bounded pathwidth with ordinary matchings.
 
 ## From a pentagon to arbitrary finite complexes
 
+[39-page paper on planar and regular graphs](output/pdf/planar-and-regular-matching-complexes.pdf) · [Source and scope](paper/universality) · [Internal review](research/reviews/pentagon-girth.md)
+
 **[PROVED, internal review]** For every nonempty finite simplicial
 complex $K$ there is a planar bipartite graph $G$ of maximum degree at
 most three with $M(G)\simeq \Sigma^s |K|\vee W$. Its girth can be

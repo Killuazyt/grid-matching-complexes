@@ -285,7 +285,7 @@ $S^{n+e(\alpha)-1}$. By (4) and the gluing property, the
 $\alpha$-summand is therefore
 $\Sigma^{n+e(\alpha)} I(\widehat D_\alpha)$.
 
-For completeness the removal of $p,r,q$ works for arbitrary
+For completeness the removal of $p,r,q$ works for arbitrary disjoint
 endpoint sets $A,B$. Denote the graph on all other vertices by
 $D$ and put $J=I(D)$, $J_A=I(D-A)$ and analogously for
 $J_B,J_{A\cup B}$. The independence complex with the three

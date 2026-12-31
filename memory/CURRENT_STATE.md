@@ -436,3 +436,11 @@ $d\ge10$. The [classification at equality](../research/proofs/capacity-threshold
 covers $d\ge3$, even with unbounded graph order. The degree
 is $P(d)-1$. Part III gives the separate [PROVED, computer-assisted]
 proofs of $b_1=b_2=3$. Run `make paper-torsion` and `make check-capacity`.
+
+The [planar and regular graph paper](../paper/universality) assembles
+the full three-label splitting, quantitative realizations,
+Hamiltonian constructions and the separate minimum-order result.
+The [additional review](../research/reviews/pentagon-girth.md)
+covers the naturality of the maps and the regular completion.
+The final bipartite replacement requires disjoint endpoint sets.
+The graph construction always has this property.

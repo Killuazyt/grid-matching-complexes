@@ -1,0 +1,43 @@
+\section[Universality]{Suspending an arbitrary finite complex}\label{transfer}
+
+\begin{theorem}\label{universal}
+Let $K$ be a finite simplicial complex
+with at least one vertex. There is a simple planar bipartite graph
+$G$ of maximum degree at most three, an integer $s\ge0$ and a finite
+CW complex $W$ such that
+\begin{equation}\label{u:1}
+ \boxed{\quad M(G)\simeq\Sigma^s |K|\ \vee\ W.\quad}
+\end{equation}
+The girth may be taken arbitrarily large. The number of suspensions
+may be increased by any nonnegative integer.
+\end{theorem}
+The complementary terms come from the other labellings of $H$ in
+Theorem~\ref{psplit}. Their own independence complexes can be complicated.
+
+\begin{proof}
+Construct a planar subcubic graph $H$ as in Section~\ref{rules} from
+the graph of incomparable nonempty faces. Each of the edge operations
+suspends its independence complex once. An extra disjoint edge of $H$
+can ensure at least two vertices and also suspends once. By
+Theorem~\ref{psplit} the replacement graph on $8n+2m$ vertices has
+$\Sigma^{2n+m}I(H)$ as a wedge summand, where $n,m$ are the
+numbers of vertices and edges of $H$.
+Finally replace each edge of the replacement graph by a path of
+length $6a+4$ for a common $a\ge0$. Each replacement is obtained
+by $2a+1$ applications of the matching subdivision identity.
+All old vertices may receive the same colour, all new paths have
+even length, and every cycle is lengthened by the same factor.
+This gives \eqref{u:1}. A disjoint three-vertex path adds one suspension
+to a matching complex and creates no cycle.
+\end{proof}
+
+In particular \emph{every finite abelian group} occurs as a direct
+summand of a single integral homology group of a planar matching
+complex. Take a finite simplicial model of a wedge of Moore spaces
+in the same degree. This works for powers of two as well as odd
+orders. There is also no decomposition into spheres and Moore spaces
+in general. For instance take $K$ triangulating $\mathbb{CP}^2$.
+The nonzero $\operatorname{Sq}^2$ from the degree-two class to its
+square survives suspension and restriction to a wedge summand.
+On a wedge of spheres and ordinary cyclic Moore spaces this operation
+vanishes, by naturality and the two consecutive cell dimensions.

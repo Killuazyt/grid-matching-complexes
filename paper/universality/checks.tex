@@ -1,0 +1,54 @@
+\section[Checks and scope]{Reproduction and further questions}
+All commands below are issued at the root of the
+\href{\repo}{project repository}, with assertions enabled.
+The scripts for the constructions use standard-library Python.
+The commands for the census are in Section~\ref{ccs:4}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.60\linewidth}@{}}
+\toprule
+Target & Supplementary checks\\
+\midrule
+\texttt{make check-pentagon} &
+The cochain, links, eight deletions, 17 full splitting tests and
+the layered models for 42 orders.\\[2pt]
+\texttt{make check-hosts} &
+The 26-vertex graph, wall configurations, 50 capped walls and
+180 splices, 432 decorated four-vertex graphs, short ladders and
+82 arrays in dimensions two and three.\\[2pt]
+\texttt{make check-high-girth} &
+Four graphs of orders 24,000 through 330,000, as in
+Section~\ref{gs:8}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each test of Theorem~\ref{psplit}, the program constructs the
+graphs $D_\alpha$, enumerates independent sets and compares the
+shifted sum of Betti tables with a separate integral calculation on
+the matching side. For example one choice of ports on a triangle gives
+ranks one and 69 in dimensions eight and nine. The all-$E$ term is
+always two nine-spheres. These are checks of the indexing. The
+homotopy assertion rests on the simultaneous maps and splitting
+in Section~\ref{pentagon}. Similarly the layered test checks clique
+and width conditions, the edge replacements before planarization
+and the numerical bounds. It does not expand a graph of the size
+allowed by the explicit constants.
+
+The suspensions and complementary summands are material to the
+statements. Can their cost be reduced? In particular we do not
+know whether the $N/\log N$ in the inner exponent at logarithmic
+girth can be replaced by a constant times $N$. We also do not know
+the minimum order of a simple planar graph with two-torsion, beyond
+the interval from 13 to 16 given by Sections~\ref{minimal}--\ref{census}.
+The link results leave open questions on the full matching complex
+of a rectangle. None of the constructions gives every homotopy type
+without suspension.
+
+The companion torsion manuscript uses the construction through
+Section~\ref{ss:4} for its lower bounds. The only input here in
+the reverse direction is the upper estimate of its Theorem~2.1,
+which is independent of any realization. The source and comparison
+notes in the repository document the searches. They do not establish
+priority, and the work has not undergone external peer review.
