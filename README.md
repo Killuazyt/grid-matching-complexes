@@ -146,6 +146,10 @@ both formulas. A [stable projection](research/proofs/four-row-bottom-lift.md)
 accounts for the last two as well. At every length the
 [whole top group](research/proofs/four-row-top-spheres.md) splits off as spheres.
 
+For $n=3q$ the [bottom group](research/proofs/four-row-lower.md)
+is free of rank $9,82,376,1123,\ldots$ at $q=1,2,3,4,\ldots$.
+From $q=5$ on the rank is a polynomial of degree six.
+
 The [even](research/proofs/four-row-even-second.md) and
 [odd](research/proofs/four-row-odd-second.md) series one degree below
 the top give the next rank at every length. The highest three
@@ -208,10 +212,15 @@ vertex of the last column a fresh leaf. The [exact answer](research/proofs/four-
 in the top degree agrees with the guaranteed count for all $n$.
 The first five odd-length losses are $1,9,35,99,186$.
 
-Twisting the seam gives a different phenomenon. Add the four edges
-$(i,n)(5-i,1)$ to the open strip. At $n=4,7$ the [bottom groups](research/proofs/four-row-closures.md)
-in dimensions $4,8$ respectively are both $\mathbb Z/3$.
-These twisted examples cannot be wedges of spheres.
+### Torsion after closing the strip
+
+**[PROVED, computer-assisted]** For $n=3q+1$ with $q\ge1$, add the
+four edges $(i,n)(5-i,1)$. Then $\pi_{4q}=\widetilde H_{4q}=\mathbb Z/3$
+is the [first nonzero group](research/proofs/four-row-cyclic-bottom.md).
+The straight closure instead gives $\mathbb Z^2$. The theorem covers
+all 24 permutations. In every case with torsion the [Moore space](research/proofs/four-row-moore.md)
+$S^{4q}\cup_{3}e^{4q+1}$ splits off as a wedge summand. Its order-three
+class survives arbitrary further edges on these vertices. Run `make check-four-lower`.
 
 **[PROVED, computer-assisted]** For either seam, straight or twisted,
 the [trace formula](research/proofs/four-row-trace.md) gives the exact

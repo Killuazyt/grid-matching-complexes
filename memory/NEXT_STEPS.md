@@ -13,7 +13,10 @@
 3. Four rows. Extend the pair method to longer lengths. Look for
    a computable range of positive slopes in the [growing-deficit estimates](../research/proofs/four-row-moving-pole.md).
    Test for additional sphere factors past the square-root transition.
-   Check bottom three-torsion at all twisted lengths $3q+1$.
+   Resolve the open bottom ranks at $3q+2$ and decide whether the
+   two free bottom classes in the straight closure at $3q+1$
+   split off. The [width-three check](../research/proofs/four-row-moore.md)
+   only lifts the cube maps away from two.
    At length 24 all groups
    are free. Find sphere representatives in dimension 33 by studying
    maps at a cut. Unrestricted simultaneous reversal of all pivots

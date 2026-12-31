@@ -219,3 +219,11 @@ is still only of order $d(d-1)/N^2$ in the sublinear range.
 [Thresholds](../research/proofs/four-row-thresholds.md) separates
 a conditional law from the unconditional field comparison.
 Use `make check-four-scaling` after the prerequisites. No restart required.
+
+After d63a7cf, use `make check-four-lower`. The [open calculation](../research/proofs/four-row-lower.md)
+gives a sextic at $3q$. The [53-state calculation](../research/proofs/four-row-cyclic-bottom.md)
+at $3q+1$ gives all permutation seams. Only two states can contribute
+in the bottom degree. The [Moore theorem](../research/proofs/four-row-moore.md)
+uses actual maps with an $R=\mathbb Z[1/2]$ cellular chain comparison.
+The final splitting and persistence in homology are integral.
+No job needs to be resumed.

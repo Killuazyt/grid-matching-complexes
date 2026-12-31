@@ -83,6 +83,8 @@ $2q^2+2q+3$。用[显式分块](research/proofs/four-row-bottom-spheres.md)可�
 $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](research/reviews/four-endpoints.md)。
 
 [稳定投影](research/proofs/four-row-bottom-lift.md)补齐了余下的最低维球面。
+当 $n=3q$ 时，[最低维同调](research/proofs/four-row-lower.md)是自由群，
+前四个秩为 $9,82,376,1123$。从 $q=5$ 起，秩恰好等于一个六次多项式。
 [最高维球面分裂](research/proofs/four-row-top-spheres.md)则对每个长度成立。
 再低一维的秩也有[偶数列](research/proofs/four-row-even-second.md)和[奇数列](research/proofs/four-row-odd-second.md)两条生成函数。
 最高的三个维度都没有挠元。次高维的球面对所有列数都能全部分裂出来。
@@ -126,9 +128,14 @@ $m^{2j+\epsilon}\varphi^m$ 增长，$\varphi$ 为黄金比。
 最高维[幸存的秩](research/proofs/four-row-boundary.md)恰好等于上述保证保留的分量数。
 前五个奇数列的最高维损失依次为 $1,9,35,99,186$。
 
-另把首末两列倒序相连，添加四条边 $(i,n)(5-i,1)$，所有顶点保持独立。
-这时 $n=4,7$ 的[最低非零整数同调](research/proofs/four-row-closures.md)
-分别在第 4 和第 8 维，两者都是 $\mathbb Z/3$，所以这两个半扭网格的匹配复形都不可能是球面楔和。
+### 接缝产生的挠元
+
+**[PROVED，计算机辅助]** 当 $n=3q+1$ 且 $q\ge1$ 时，加四条边 $(i,n)(5-i,1)$。
+此时[首个非零同伦群和约化整数同调群](research/proofs/four-row-cyclic-bottom.md)
+都在 $4q$ 维，均为 $\mathbb Z/3$。直连则为 $\mathbb Z^2$。证明覆盖全部 24 种行置换。
+只要该维有挠元，就能从空间中分裂出一个 [Moore 空间](research/proofs/four-row-moore.md)
+$S^{4q}\cup_3 e^{4q+1}$ 作为楔和分量。即使再任意加边，这个三阶同调类仍生成直和项。
+用 `make check-four-lower` 可以复核。
 
 **[PROVED，计算机辅助]** 对直连和倒序相连两种接缝，固定亏量 $d\ge1$ 后，
 [迹公式](research/proofs/four-row-trace.md)给出的既约分母都是

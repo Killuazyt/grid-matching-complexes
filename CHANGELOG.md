@@ -113,3 +113,8 @@
   threshold for the explicit sphere families and the asymptotic losses
   for leaves and closing edges. Added a conditional law for each
   primary summand separately.
+
+* Found the eventual sextic for open four-row strips of length
+  divisible by three. Computed all permutation seam bottom groups
+  at length one modulo three. Lifted the order-three summand to
+  a Moore space and found a generator surviving all edge additions.

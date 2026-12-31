@@ -20,6 +20,7 @@ arguments from finite hypotheses checked by short programs.
 | Which top classes are certain to survive? | [The leaf test](four-row-boundary.md) gives the maximum kernel, using the disc starts and geometric returns. |
 | What happens if the strip closes up? | [Integral calculations](four-row-closures.md) exhibit three-torsion in two twisted closures. The [trace formula](four-row-trace.md) determines eventual rank recurrences for both types of seam. |
 | What is known at the bottom? | For $n=3q+1$, [bottom rank](four-row-bottom.md) uses the support bounds. [Block spheres](four-row-bottom-spheres.md) gives explicit maps for all but at most two classes. [Full bottom projection](four-row-bottom-lift.md) realizes all classes using the bottom transfer and the geometric preliminaries of the top splitting. |
+| Other bottom groups | [Lengths divisible by three](four-row-lower.md) gives the eventual sextic. [Closed strips at length one modulo three](four-row-cyclic-bottom.md) handles all permutations. The [Moore projection](four-row-moore.md) uses a separate width and terminal check. |
 | How far do the two-layer splittings go? | [Extended ranks and consequences](four-row-extended.md) gives free homology through 25, and shows lengths 21, 22, 23 and 25 are wedges. Use `make check-four-extended-compare` for both seam presentations. |
 | Can the deficit increase with length? | [Moving pole and saddle](four-row-moving-pole.md) proves a change in the proportion of explicit spheres. [Sharp losses](four-row-seam-loss.md) computes the actual kernel asymptotics. [Thresholds](four-row-thresholds.md) treats the dependence on characteristic. See [the review](../reviews/four-moving.md). |
 | What are the finite integral ranks? | [Pair calculation](four-row-pairs.md) proves freeness and gives [all multiplicities through length twenty](../../experiments/results/four-row-pair-ranks.csv). It uses §1 of the bottom-rank proof. [One-sided ranks through thirteen](../../experiments/results/four-row-ranks.csv) provide a separate check. |
@@ -68,6 +69,9 @@ python3 experiments/verification/check_four_row_trace.py
 python3 research/reviews/four_trace.py .
 python3 experiments/verification/check_four_row_scaling.py
 python3 experiments/verification/check_four_row_seam.py
+python3 experiments/verification/check_four_row_lower.py
+python3 experiments/verification/check_four_row_cyclic_bottom.py
+python3 experiments/verification/check_four_row_moore.py
 ~~~
 
 Two optional longer cross-checks use a one-sided transfer on the

@@ -309,3 +309,15 @@ determine exact pole orders. The [review script](../research/reviews/four_unifor
 checks the periodic positions, overlap counts and leading coefficients
 independently. [Measurements](../research/reviews/four-uniform.md)
 use one CPU core. No large table from a previous computation is needed.
+
+### Bottom transfers in four rows
+
+Use `make check-four-lower`. The certificate for the open strip
+uses 188 integral states. For the permutation seams the program checks
+53 states with both ends marked, both maps in every change of bases,
+and all 24 possible terminal permutations. For the topological statement
+a further check uses the dual quotients and records a bound across
+**all** states at each stage. The optional command
+`python3 research/reviews/four_moore.py` checks the tables by constructing
+the physical degrees explicitly. It uses SymPy 1.14.0 with Python 3.12.14
+and needs assertions enabled. The primary checks use the standard library.
