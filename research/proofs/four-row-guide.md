@@ -14,6 +14,7 @@ arguments from finite hypotheses checked by short programs.
 | Does top homology split geometrically? | [Explicit geometric splitting](four-row-splitting.md) supplies even lengths. [All top spheres](four-row-top-spheres.md) uses the odd ranks, the [short-strip proof](four-row-short.md), and selected subcomplexes in the [pair certificate](four-row-pairs.md). |
 | What is the rank one degree below the top at even length? | [Even second highest groups](four-row-even-second.md) uses the geometric pair theorem and the two upper weight tables. It also proves that these spheres split off and excludes torsion one further degree down. |
 | What about odd lengths one degree below the top? | [Odd second highest groups](four-row-odd-second.md) uses the five-end calculation and the upper truncation of the odd top-rank proof. Together the two second-highest series give torsion-freeness in the highest three degrees at every length. [Odd spheres](four-row-odd-second-spheres.md) proves splitting by [the product test](../lemmas/product-obstructions.md). |
+| Are there recurrences at every fixed distance from the top? | [Double-ended blocks](four-row-uniform.md) give rationality and a uniform torsion annihilator. [Exact denominators](four-row-denominator.md) gives a shortest eventual recurrence. [Propagation](four-row-torsion-propagation.md) is conditional on finding torsion. See [the internal review](../reviews/four-uniform.md). |
 | How large are the ranks close to the top? | The [two-term expansion](four-row-asymptotic.md) applies at every fixed distance over all fields. The [inclusion corollary](four-row-attachments.md) bounds how many classes can be lost by joining edges. |
 | What survives arbitrary attachments? | [Geometric returns](four-row-returns.md) splits off many full-label spheres simultaneously. [Growth](four-row-growth.md) counts the resulting factors in total and near the top. |
 | What is known at the bottom? | For $n=3q+1$, [bottom rank](four-row-bottom.md) uses the support bounds. [Block spheres](four-row-bottom-spheres.md) gives explicit maps for all but at most two classes. [Full bottom projection](four-row-bottom-lift.md) realizes all classes using the bottom transfer and the geometric preliminaries of the top splitting. |
@@ -55,6 +56,9 @@ python3 experiments/verification/check_four_row_odd_second.py
 python3 experiments/verification/check_four_row_odd_second_spheres.py
 python3 experiments/verification/check_four_row_returns.py
 python3 experiments/verification/check_four_row_asymptotic.py
+python3 experiments/verification/check_four_row_uniform.py
+python3 experiments/verification/check_four_row_denominator.py
+python3 research/reviews/four_uniform_extra.py .
 ~~~
 
 Two optional longer cross-checks use a one-sided transfer on the

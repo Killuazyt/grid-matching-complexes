@@ -167,6 +167,22 @@ open. A separate [Steenrod square computation](research/proofs/four-row-sq2.md)
 gives another proof at thirteen columns. A wedge theorem for all
 four-row lengths remains open here.
 
+### Recurrences near the top
+
+**[PROVED, computer-assisted]** Set $d=3n-2k$ for homology in
+dimension $k-1$. For fixed $d\ge1$, take $n=2m+(d\bmod 2)$. The
+[reduced denominator](research/proofs/four-row-denominator.md) of the
+rank series in $m$ over any field is exactly
+$$
+ (1-z-z^2)^{d+1}(1-z)^{2d-1}(1+z)^d .
+$$
+Thus the shortest eventual linear recurrence over the rationals has
+order $5d+1$. At each fixed $d$ there is a [common annihilator](research/proofs/four-row-uniform.md)
+for integral torsion over all lengths. If a given primary cyclic
+summand ever occurs, [it must recur](research/proofs/four-row-torsion-propagation.md)
+in every larger deficit at all sufficiently long lengths of the
+appropriate parity. Existence of any such summand remains open.
+
 ### Attaching a graph to the four-row strip
 
 **[PROVED, computer-assisted]** Join the last column to any disjoint

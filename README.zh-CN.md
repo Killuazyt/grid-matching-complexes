@@ -97,6 +97,18 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 [Steenrod 平方](research/proofs/four-row-sq2.md)，得到另一条证明。
 四行任意长度的完整同伦型仍需研究。
 
+**[PROVED，计算机辅助]** 在第 $k-1$ 维定义亏量 $d=3n-2k$。
+固定 $d\ge1$，令 $n=2m+(d\bmod 2)$。任意域上的贝蒂数关于 $m$ 的
+[生成函数的既约分母](research/proofs/four-row-denominator.md)恰为
+$$
+ (1-z-z^2)^{d+1}(1-z)^{2d-1}(1+z)^d .
+$$
+因此有理数上的最短最终常系数递推阶数为 $5d+1$。
+固定亏量后，所有列数上的整数同调挠群都被[同一个正整数消去](research/proofs/four-row-uniform.md)。
+某个给定阶的素数幂循环直和因子一旦出现，就会在每个更大亏量和对应奇偶性的
+一切充分大列数上[持续出现](research/proofs/four-row-torsion-propagation.md)。
+四行网格是否存在挠元仍待解决。
+
 **[PROVED，计算机辅助]** 末列通过任意边连接一个不相交的图 $H$，仍能分裂出
 [一族悬挂分量](research/proofs/four-row-returns.md)。例如，10 列保证有
 8 份 $\Sigma^{15}M(H)$ 和 339 份 $\Sigma^{14}M(H)$。

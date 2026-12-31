@@ -96,3 +96,7 @@
 * Extended the four-row rank table to length 25 with checked
   integer arithmetic. Combined the top and bottom splittings
   to classify lengths 21, 22, 23 and 25.
+
+* Proved rationality at every fixed four-row deficit. Determined the
+  reduced rank denominator and bounded the orders of possible primary
+  cyclic summands. Proved propagation conditional on first occurrence.

@@ -189,3 +189,11 @@ now give the wedge theorem through 23 and at 25. The two seam
 constructions agree on 25,816 integral pair results. The single
 missing dimension at length 24 is 33. Use `make check-four-extended-compare`
 to verify both presentations from scratch. No job needs to be resumed.
+
+After 18b914a, [double-ended blocks](../research/proofs/four-row-uniform.md)
+and a [phase lift](../research/proofs/four-row-denominator.md) prove
+the exact four-row denominator at every fixed deficit. Use
+`make check-four-uniform`. The [review](../research/reviews/four-uniform.md)
+records the correction of the projection sign. The [primary multiplicity
+theorem](../research/proofs/four-row-torsion-propagation.md) is conditional.
+No example with torsion is known here. No job needs to be resumed.

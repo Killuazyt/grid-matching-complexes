@@ -296,3 +296,16 @@ tmp/depth/second experiments/certificates/depth-*.txt
 
 It checks the same fifteen tables in 6,772,308 grouped cases.
 See the [review](../research/reviews/depth.md) for the reduction.
+
+### Uniform four-row recurrence
+
+Run `make check-four-uniform` with Python 3.9+ from the repository
+root. The [first verifier](verification/check_four_row_uniform.py)
+uses the integral pair bases to certify the double-ended splittings,
+the 298-state bound and the three removals in each 61-column period.
+The [second](verification/check_four_row_denominator.py) checks
+the 192 short gaps, costs and small polynomial identities used to
+determine exact pole orders. The [review script](../research/reviews/four_uniform_extra.py)
+checks the periodic positions, overlap counts and leading coefficients
+independently. [Measurements](../research/reviews/four-uniform.md)
+use one CPU core. No large table from a previous computation is needed.

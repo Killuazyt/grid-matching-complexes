@@ -11,11 +11,11 @@
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
    Test the flow model one degree higher and on grid inclusions.
 3. Four rows. Extend the pair method to longer lengths. Look for
-   families of returns in place of successively longer lists of
-   signed matrices. Use the [two transfer graphs](../research/proofs/four-row-asymptotic.md)
-   to test rationality at all fixed deficits. A repeated two-ended
-   block with strict loss on its remainder would suffice. Check
-   the changes in phase at block boundaries. At length 24 all groups
+   a range of growing deficits using the [phase lift](../research/proofs/four-row-denominator.md).
+   Bound the length of a nonzero term in its complementary series
+   linearly in the deficit. Compare the displaced pole with that of
+   the [explicit spheres](../research/proofs/four-row-growth.md).
+   At length 24 all groups
    are free. Find sphere representatives in dimension 33 by studying
    maps at a cut. Unrestricted simultaneous reversal of all pivots
    does not preserve the sufficient obstruction test.
