@@ -11,7 +11,9 @@ of $(n-1)$-spheres? This is [Chauhan, Sharma and Shukla, Conjecture 4.1
 A wedge of $16$-spheres has nonnegative reduced Euler characteristic.
 A [six-state calculation](research/proofs/euler.md) gives a short proof
 that can be checked by hand. The answer leaves room for a wedge with
-spheres in several dimensions.
+spheres in several dimensions. The [Lean 4 formalization](formalization/lean)
+checks the signed face enumeration and the six-state recurrence from
+the endpoint constraints.
 
 ## The exact threshold is 10
 

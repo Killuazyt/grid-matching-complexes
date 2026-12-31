@@ -24,3 +24,7 @@ arguments for arbitrary length, including a geometric realization lemma.
 The signed specialization is exact and all 1,215 nonzero ranks through
 150 agree. The final topological argument uses the simple connectivity
 paragraph of the propagation note. It has no dependence on the computed pair.
+
+[FORMALIZED] The [Lean file](../formalization/lean) checks the Euler
+enumeration from the grid constraints, using only Lean 4.37.1 and Std.
+It is independent of the 150-column computation. See the scope note there.

@@ -8,6 +8,6 @@
    Investigate geometric splittings of the auxiliary graphs independently.
 3. Compare shifts of both ends of a block and record which sphere
    summands survive in arbitrary larger graphs.
-4. Finish the sign-distribution analysis and a formal arithmetic check.
+4. Extend the formal signed count to recurrence consequences and study the sign distribution.
    Distinguish checking a recurrence from formalizing the topology.
 5. Prepare a manuscript and recheck primary sources and later work.

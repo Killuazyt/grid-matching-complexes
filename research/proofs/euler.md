@@ -98,3 +98,8 @@ vertex $v$, a matching either misses $v$ or pairs it with one neighbor $w$.
 Thus $Z_G(t)=Z_{G-v}(t)+t\sum_{w\sim v} Z_{G-\{v,w\}}(t)$.
 [The independent verifier](../../experiments/verification/deletion.py)
 computes all coefficients using this identity and no column masks.
+
+[FORMALIZED] The [Lean proof](../../formalization/lean) verifies the signed
+enumeration from endpoint choices, including the empty matching, exact
+integer reduction to six states and the first negative sign. It uses the
+same coordinate order as the hand calculation.

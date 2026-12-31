@@ -14,3 +14,5 @@
 * Recorded a candidate for the full integral series and homotopy type.
   The proof uses three infinite families of chain complexes and a
   sublevel-by-sublevel application of the relative Hurewicz theorem.
+* Checked the signed enumeration from the endpoint conditions in Lean
+  4.37.1, including the compression and first negative sign.
