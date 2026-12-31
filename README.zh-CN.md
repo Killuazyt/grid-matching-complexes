@@ -279,3 +279,16 @@ python3 experiments/verification/check_graded_series.py
 **[REFUTED]** [第三问的两个方向都有反例](research/proofs/ryser-links.md)。
 其中一个构造在删去任意一部后都会严格超过下界，且匹配数仍能被一致度整除。
 奇数匹配数的上取整版本需要另行研究。
+
+## 单张图中的双指数挠元
+
+**[PROVED，内部复核]** 对每个充分大的偶数 $N$，存在一张恰有 $N$ 个顶点
+的平面三正则二部图，三连通、有哈密顿圈、没有非平凡的三边割，而且路宽有
+统一常数上界。存在绝对常数 $c>0$，在 $|d-N/3|\le cN$ 的每个整数维数里，
+同一张图都能同时实现所有阶不超过 $2^{cN}$ 的有限阿贝尔群的 Moore 空间楔和。
+取互素的素数幂合并，得到双指数阶的单个挠元。见[同时实现定理](research/proofs/simultaneous.md)
+与[精确顶点数构造](research/proofs/hamiltonian.md)。
+
+[矩形网格的单个单形链接](research/proofs/box-links.md)也能容纳这种双指数阶挠元，
+甚至可以固定宽度。非空单形的链接包含到整复形的映射经过可缩的闭星，
+所以这种构造不能直接推出整张网格的同调有挠。

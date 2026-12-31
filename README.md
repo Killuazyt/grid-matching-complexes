@@ -26,6 +26,16 @@ description with diagonals allowed. Both proposed higher-uniformity
 implications for [whole-part links](research/proofs/ryser-links.md)
 fail. See [the four questions in Haxell, Narins and Szabó](docs/line-graphs.md).
 
+**How large can torsion get in one graph?** At every sufficiently
+large even order $N$, a [single Hamiltonian cubic planar bipartite
+graph](research/proofs/simultaneous.md#5-hamiltonian-cubic-planar-graphs-at-every-large-even-order)
+has, in every degree in a linear interval around $N/3$, a torsion
+element of order at least $2^{2^{cN}}$ for an absolute $c>0$.
+These graphs have bounded pathwidth, are 3-connected and have no
+nontrivial 3-edge cuts. A [link in a fixed-width rectangular grid](research/proofs/box-links.md)
+can likewise have double exponential torsion order. This leaves
+the homology of the whole grid undecided in general.
+
 ## A short counterexample
 
 **[REFUTED]** At $n=17$ the reduced Euler characteristic is $-320$.

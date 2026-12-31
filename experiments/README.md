@@ -367,3 +367,17 @@ The same target also runs a separate word calculation. It covers
 all seven-vertex labelled graphs by their permutation orbits and
 compares the resulting two-complexes with the torus, cube relation
 and free cases. See [the proof](../research/proofs/first-homotopy.md).
+
+## Geometry of the realizations
+
+`make check-hosts` uses Python 3.9+ with assertions enabled.
+[The piece and wall checks](verification/check_hamiltonian.py)
+cover the interlacement graph, four spanning paths, the local
+boundary configurations and the end identifications. An interval
+scan tests small cuts on 50 capped cylinders and 180 spliced
+graphs in the presence of a specified Hamilton cycle. The
+[second script](verification/check_strip_hosts.py) applies integral
+matching boundaries on all graphs on four labelled vertices with
+one or two edges replaced, and checks the small bands and the
+array tilings in dimensions two and three. The checks are
+supplementary to the [written proofs](../research/proofs/simultaneous.md).

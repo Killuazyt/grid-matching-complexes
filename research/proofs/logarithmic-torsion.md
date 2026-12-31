@@ -211,10 +211,10 @@ to zero. Theorem 1 gives the opposite bound for every prime.
 Finally an ordinary matching of size $i+1$ needs $2i+2$ vertices.
 $\square$
 
-These are separate realizations for different groups and orders.
-They do not assert that one small graph realizes every group of
-bounded order, or that every summand of its matching complex is
-a Moore space.
+The construction in this note gives separate realizations for
+different groups. The [simultaneous theorem](simultaneous.md)
+places all of them up to a specified order in a single graph.
+Other summands need not be Moore spaces.
 
 ## Reproduction
 

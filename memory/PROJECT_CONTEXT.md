@@ -45,3 +45,13 @@ the shift is $2n+m$. To recover the other summands use the
 [three labels](../research/proofs/pentagon-splitting.md).
 Preserve the distinction between the degree bound on a graph and
 the degree capacity in a complex $M_d(G)$.
+
+Several distinct realizations are useful. The
+[universal strip](../research/proofs/simultaneous.md) has many
+homotopy wedge summands in a *single* ordinary matching complex.
+[Box links](../research/proofs/box-links.md) give an equivalence
+of a simplicial link with a suspension, with no claim that the
+class survives in the full complex. The
+[line graph criterion](../research/proofs/line-graph-equality.md)
+applies to an arbitrary subgraph of a line graph. The base matching
+must still consist of geometrically disjoint hyperedges.

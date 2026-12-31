@@ -48,6 +48,8 @@
 | [PROVED, computer-assisted] | Fundamental groups of all degree-bounded matching complexes, sphere and Moore decompositions up to matching number four with the five torus cases at three | [Homotopy proof](research/proofs/first-homotopy.md) |
 | [PROVED, internal review] | Exact equality in the line graph connectivity bound, including arbitrary graphs and uniform hypergraphs | [Classification, integral basis and splitting](research/proofs/line-graph-equality.md), [sources](docs/line-graphs.md) |
 | [REFUTED] | Both higher-uniformity directions between equality and being a whole-part link of a Ryser-extremal hypergraph | [Two counterexamples](research/proofs/ryser-links.md) |
+| [PROVED, internal review] | Simultaneous Moore spaces for every group of exponential size in a single Hamiltonian cubic planar bipartite graph of each large even order. Double exponential torsion order in one degree. | [Construction](research/proofs/simultaneous.md), [cyclic 4-edge-connectivity and exact order](research/proofs/hamiltonian.md) |
+| [PROVED, internal review] | Links in rectangular grids realize suspended matching complexes of planar graphs. Thickness three permits arbitrary graphs. | [Box construction](research/proofs/box-links.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

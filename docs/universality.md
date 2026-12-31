@@ -115,3 +115,23 @@ suspended Moore summand in the matching complex of a small planar
 graph and allow the dimension to grow. [Andrew Newman, *Small
 simplicial complexes with prescribed torsion in homology*](https://arxiv.org/abs/1707.09271v2),
 Section 3, describes the earlier doubling telescope idea.
+
+## Simultaneous realization, geometry and width
+
+The [simultaneous result](../research/proofs/simultaneous.md)
+uses a six-vertex replacement on **each** edge of a wall. To compare
+the claim with the literature, look for one bounded-width graph on
+$O(t)$ vertices with exponentially many different cyclic orders at
+one time, followed by the cyclic group of order
+$\operatorname{lcm}(1,\ldots,2^t)$. Separate examples for each
+prime have different quantifiers. Likewise, a link in the ordinary
+matching complex of a rectangle differs from its full matching
+complex and from a complex built only from perfect matchings.
+
+A further search on 2026-12-31 combined matching complexes, line
+graphs, torsion, exponent, bounded width, cubic bipartite planar
+graphs, Barnette graphs, Hamilton cycles, regular graphs, girth,
+grid links and suspension by vertex splitting. No result with these
+simultaneous conclusions was located. The constructed graphs have
+explicit Hamilton cycles. There is no assertion here about
+Hamiltonicity of arbitrary cubic bipartite polyhedra.

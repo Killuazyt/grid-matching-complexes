@@ -292,3 +292,11 @@ both have negative answers. [Source version and checks](../docs/line-graphs.md).
 Do not conflate equality with the case of an odd matching number.
 The component formula has no computer dependency. `make check-lines`
 also checks the exceptional directions over the field of order four.
+
+[PROVED, internal review] The [wall replacement](../research/proofs/simultaneous.md)
+realizes all edge subsets at once. Combining it with the logarithmic
+drawing and [exact-order host](../research/proofs/hamiltonian.md)
+gives a single Hamiltonian cubic bipartite planar graph of each
+large even order with double exponential torsion in a whole interval
+of degrees. There is a [separate grid link realization](../research/proofs/box-links.md).
+Use `make check-hosts` for the auxiliary finite checks.
