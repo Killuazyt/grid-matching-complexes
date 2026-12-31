@@ -405,3 +405,9 @@ test has losses 1, 2, 2 at lengths 2, 4, 6 and zero from eight on.
 This leaves the single-end, intersection and permutation seam
 claims unchanged. See [the short proof](../research/proofs/four-row-seam-loss.md#the-short-even-exceptions).
 The extra verifier now runs with `make check-four-seams`.
+
+[PROVED, internal review] The [transposition proof](../research/proofs/complete-cuts.md)
+replaces both finite mod-three rank inputs for the complete-graph
+formulas and the filling for the 14-point exponent bound. Keep
+Karasuma's Lemmas 2.1–2.2 and Proposition 6.8(c) explicit in the
+source comparison. The 5-rank 233 is prior work.

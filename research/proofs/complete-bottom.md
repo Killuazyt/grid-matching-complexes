@@ -4,8 +4,10 @@
 $M_V=M(K_V)$, $\nu_n=\lceil(n-4)/3\rceil$, and $F=\mathbb F_3$.
 The matching complex $M_V$ has no reduced homology below $\nu_n$.
 We calculate the bottom group for every $n\ge12$. The proof identifies
-its mod-three representation by elementary spaces of flows. Only
-two finite field dimensions enter the argument for arbitrary $n$.
+its mod-three representation by elementary spaces of flows. The
+[common-kernel proof](complete-cuts.md) below needs no finite rank
+inputs for the mod-three dimensions. We retain the original proof
+using the two finite dimensions as an independent check.
 
 ## Result
 
@@ -25,8 +27,8 @@ $$
 The integral group is $(\mathbb Z/3)^{b_n}$, with the additional summand
 $(\mathbb Z/5)^{233}$ at $n=14$. The elementary 3-group property away
 from 14 and the middle line of (1) are prior results. The 14-point
-integral structure follows from the separate
-[exponent certificate](complete-fourteen.md).
+integral structure follows from the [transposition proof](complete-cuts.md)
+and the known 5-rank, or the separate [exponent certificate](complete-fourteen.md).
 
 | $n$ | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -86,7 +88,7 @@ matters. We use the following facts.
    and generation. Indeed a transposition exchanging the outer vertices
    of the first triple acts by $-1$ on the one-dimensional space, hence
    every transposition does. See the [sign argument](grid-area.md).
-3. We use the two dimensions $b_{12}=56$ and $b_{14}=2157$,
+3. For the alternative finite-base proof only, we use the dimensions $b_{12}=56$ and $b_{14}=2157$,
    reproduced in the [character calculation](../lemmas/complete-ranks.md).
    They also follow from the published finite results there.
 4. [Shareshian and Wachs, Theorem 1.6](https://arxiv.org/pdf/math/0409054#page=4)
@@ -106,6 +108,20 @@ Throughout, fix an ordering of $V$ to write determinants as scalars.
 Each unspecialized map below is natural for bijections, with the
 determinant factor in the target. No assertion requires a splitting
 of a representation into irreducible summands in characteristic three.
+
+## Direct route without the two rank inputs
+
+The [transposition-sum argument](complete-cuts.md) proves that
+over $F$ the cuts $\rho_e$ are jointly injective in the bottom
+degree at $n=3s\ge12$, and in **every** degree for $n\equiv2\bmod3$.
+Thus (2) below is injective since each $\delta$ in (2) is an
+isomorphism. For (4), first cut from $3r+5$ vertices to $3(r+1)$
+and then to $3r+1$. The first and second cuts are both jointly
+injective, and the remaining sign coordinates are isomorphisms.
+This proves injectivity of (4) directly. Read the two image
+calculations below to obtain the isomorphisms and (1). In this
+route the arguments beginning with local comparison on twelve
+vertices and with lifting from fourteen vertices can be omitted.
 
 ## One edge, $n=3s\ge12$
 

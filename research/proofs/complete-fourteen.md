@@ -9,6 +9,8 @@ $$
 $$
 
 The essential additional assertion is that **15 annihilates the group**.
+A second [proof by transposition sums](complete-cuts.md) now
+gives this annihilation without a finite calculation.
 An integral chain certificate verifies this by an exact equality on
 labelled simplices. Its verification needs no matrix rank computation.
 

@@ -186,3 +186,7 @@
 
 * Corrected the simultaneous two-end leaf statement at zero deficit.
   The short exceptions have lengths two, four and six.
+
+* Removed the finite base ranks from the bottom formulas in
+  characteristic three. Proved the 14-point exponent bound also
+  from transposition identities on five and nine points.

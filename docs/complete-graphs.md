@@ -130,3 +130,24 @@ concerns the complete hypergraph. We found no explicit display of both
 rank polynomials or proof of the full 14-point exponent in the sources
 examined. This is a limited search result. In particular it cannot
 separate priority for a formula from priority for results implying it.
+
+## Update on the second proof
+
+The [subsequent cut calculation](../research/proofs/complete-cuts.md)
+uses the chain homotopy of Karasuma's Lemma 2.2 and the argument
+of his Proposition 6.8(c) in the one-cut bottom case. In particular
+the cut method has a direct predecessor. Squaring and summing the
+transposition operators gives injectivity over characteristic
+three at $n\equiv2\bmod3$ in **every** degree. The new route
+to the bottom mod-three formulas uses this together with the
+image calculations and does not require the general fork-generation
+theorem or either finite base dimension. For fourteen vertices the
+five-point identity and the cross terms at a partition into five
+and nine give annihilation by 15 without a matrix calculation.
+The published 5-rank still suffices to specify the group.
+
+A further search on 31 December 2026 UTC used transposition sums,
+Jucys, Karasuma, common cuts, the 14-point exponent, matching
+complexes, Zenodo and torsion. No new priority conclusion follows.
+The explicit filling, its independent rank checks and the first
+finite-base argument remain available.

@@ -460,7 +460,7 @@ dimension $(m-1)(n-1)-1$. There may be other homology classes in the kernel.
 
 ## Complete graphs
 
-**[PROVED, computer-assisted]** For $n\ge12$ the
+**[PROVED, internal review]** For $n\ge12$ the
 [bottom homology](research/proofs/complete-bottom.md) of $M(K_n)$
 in dimension $\lceil(n-4)/3\rceil$ has mod-three dimension
 
@@ -477,7 +477,10 @@ is the sign twist of $S^{(n-2,1,1)}\oplus S^{(n-4,2,1,1)}$, a sum
 of simple Specht modules. For $n\equiv0$ the module is indecomposable
 with exactly five submodules. The [literature comparison](docs/complete-graphs.md)
 explains the substantial overlap with Karasuma's December 2026
-preprints and the role of the two finite cases in our proof.
+preprints and the role of the two finite cases in the first proof.
+A [second proof](research/proofs/complete-cuts.md) uses sums of
+transpositions and requires no numerical rank inputs for these
+mod-three formulas.
 
 ### The exceptional integral group
 
@@ -492,7 +495,8 @@ $$
 [Jonsson](https://arxiv.org/pdf/1203.5658v2#page=5) obtained the two
 prime ranks. [Karasuma](https://doi.org/10.5281/zenodo.25632758)
 identified the 5-primary part. An explicit chain bounding 15 times an integral orbit
-generator settles the exponent. Check the
+generator and a [direct proof](research/proofs/complete-cuts.md#4-the-exponent-at-fourteen)
+using the five-point identity both give the exponent bound. Check the
 [certificate](experiments/results/k14-filling.csv) directly with
 `python3 experiments/verification/check_k14_filling.py`. The proof
 needs no assumption about which other primes might occur.
