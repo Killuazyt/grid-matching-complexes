@@ -8,7 +8,7 @@ grading $h_k(G;R)=\widetilde H_{k-1}(M(G);R)$, with $h_0$ equal to $R$
 for an edgeless graph and zero otherwise.
 
 There is a common direct summand of the **diagram** on all the edge
-sets $A$, over $\mathbb Z$ and over every field. In size $k$ it is
+sets $A$, over every commutative coefficient ring $R$ with unit. In size $k$ it is
 the constant diagram with value
 $$
  \bigoplus_{d\ge0}

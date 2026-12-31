@@ -149,8 +149,10 @@ accounts for the last two as well. At every length the
 The [even](research/proofs/four-row-even-second.md) and
 [odd](research/proofs/four-row-odd-second.md) series one degree below
 the top give the next rank at every length. The highest three
-integral groups are torsion-free. For even lengths, the second
-highest group also splits off as spheres.
+integral groups are torsion-free. The second highest group splits
+off as spheres for both parities. The [odd case](research/proofs/four-row-odd-second-spheres.md)
+uses a [cellular product test](research/lemmas/product-obstructions.md)
+for fourteen remaining pairs.
 
 **[PROVED, computer-assisted]** We have
 [wedge decompositions through twenty columns](research/proofs/four-row-geometric-pairs.md).

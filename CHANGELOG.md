@@ -88,3 +88,7 @@
 * Computed two asymptotic terms in every fixed four-row deficit.
   Proved a uniform bound on the kernel after adding joining edges
   and checked both transfer graphs by independent constructions.
+
+* Proved the geometric splitting one degree below the four-row
+  top at odd lengths. Tested the obstruction criterion on the
+  fourteen wider cases in two different tensor orders.

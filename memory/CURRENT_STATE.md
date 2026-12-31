@@ -175,3 +175,11 @@ uses a single labelled equivalence before any joining edges and a
 fixed order of cone steps. The projection onto the common diagram
 summand bounds even the sum of the kernels. No long-running process
 needs to be resumed.
+
+After e74df3b the [odd splitting](../research/proofs/four-row-odd-second-spheres.md)
+finishes the top two four-row sphere layers for all lengths. For
+the 14 wider cases use [the product lemma](../research/lemmas/product-obstructions.md).
+Both tensor orders work. Reversing each internal basis as well can
+fail the path test. See [the audit](../research/reviews/four-product.md).
+Use `make check-four-product`. These checks start from the public
+basis certificate and require no saved process.

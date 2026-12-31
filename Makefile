@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-square check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-square check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -37,6 +37,10 @@ check-four-second:
 	$(PYTHON) experiments/verification/check_four_row_odd_second.py
 	$(PYTHON) experiments/verification/check_four_row_returns.py
 	$(PYTHON) experiments/verification/check_four_row_asymptotic.py
+
+check-four-product:
+	$(PYTHON) experiments/verification/check_four_row_odd_second_spheres.py
+	$(PYTHON) research/reviews/four_product_order.py
 
 check-four-square:
 	$(PYTHON) experiments/verification/check_four_row_sq2.py

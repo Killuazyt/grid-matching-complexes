@@ -162,6 +162,13 @@ entered after a loss. A [second implementation](../research/reviews/four_asympto
 uses SymPy to check the component determinants and the second coefficients.
 Run it separately as described in [the audit](../research/reviews/four-asymptotic.md).
 
+To check the [odd sphere proof](../research/proofs/four-row-odd-second-spheres.md)
+run `make check-four-product`. This includes the twenty-column
+basis certificate, the disc counts and the two orders of the fourteen
+disjoint-label product tests. The main program took 69.5 seconds
+and approximately 210 MiB with Python 3.9.6. Also see the
+[extra binary tests and controls](../research/reviews/four-product.md).
+
 ## Five covers for area-zero graph flows
 
 Run `make check-grids`. The [script](verification/check_grid_area.py)

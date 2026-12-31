@@ -85,7 +85,9 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 [稳定投影](research/proofs/four-row-bottom-lift.md)补齐了余下的最低维球面。
 [最高维球面分裂](research/proofs/four-row-top-spheres.md)则对每个长度成立。
 再低一维的秩也有[偶数列](research/proofs/four-row-even-second.md)和[奇数列](research/proofs/four-row-odd-second.md)两条生成函数。
-最高的三个维度都没有挠元。偶数列时，次高维的球面也能全部分裂出来。
+最高的三个维度都没有挠元。次高维的球面对所有列数都能全部分裂出来。
+[奇数列的证明](research/proofs/four-row-odd-second-spheres.md)用一个
+[胞腔乘积判据](research/lemmas/product-obstructions.md)处理最后 14 个例外情形。
 
 **[PROVED，计算机辅助]** 已证明[前二十列全部是球面楔和](research/proofs/four-row-geometric-pairs.md)。
 例如，20 列在第 26 至 29 维的[球面重数](experiments/results/four-row-pair-ranks.csv)依次是

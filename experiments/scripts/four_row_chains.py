@@ -9,11 +9,12 @@ from heapq import heappop, heappush
 from edge_cones import Cell, attach, check, ranks
 
 
-def eliminate(cells, keep, on_pivot=None):
+def eliminate(cells, keep, on_pivot=None, *, on_signed_pivot=None):
     """Erase inactive bits and contract integral units in equal labels.
 
     The optional observer reads a pivot before substitution. Its arguments
     are the row, source, remaining boundary of the source and incident sources.
+    The signed observer also receives the unit as its third argument.
     """
     alive = bytearray([1])*len(cells)
     for g in cells:
@@ -70,6 +71,8 @@ def eliminate(cells, keep, on_pivot=None):
             sign = pivot.pop(i)
             if on_pivot is not None:
                 on_pivot(i, j, pivot, rows[i])
+            if on_signed_pivot is not None:
+                on_signed_pivot(i, j, sign, pivot, rows[i])
             for row in pivot:
                 rows[row].remove(j)
             for other in rows.pop(i):

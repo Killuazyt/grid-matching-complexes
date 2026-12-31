@@ -15,7 +15,7 @@
 - [x] Determine support, depth and the even top rank for four rows.
 - [x] Determine odd top ranks and the bottom ranks at $n=3q+1$ in four rows.
 - [x] Realize all those classes and prove wedge decompositions through twenty columns.
-- [x] Determine all ranks one degree below the top in four rows.
+- [x] Determine all ranks one degree below the top in four rows and split off these spheres.
 - [x] Use the return maps to produce sphere counts in all deficits.
 - [x] Determine the leading terms of all four-row ranks at a fixed distance from the top.
 - [ ] Decide rationality at each fixed distance and bound possible torsion.

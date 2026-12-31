@@ -15,7 +15,9 @@
    signed matrices. Use the [two transfer graphs](../research/proofs/four-row-asymptotic.md)
    to test rationality at all fixed deficits. A repeated two-ended
    block with strict loss on its remainder would suffice. Check
-   the changes in phase at block boundaries.
+   the changes in phase at block boundaries. With the top two layers
+   split for all lengths, try to check freeness of the lower layers
+   at lengths 21, 22 and 23 by a two-sided truncation.
    The obstruction to a geometric realization is a gap of two
    or more from the lowest homology of a target sublevel.
 4. Classify the one-sided boundary modifications. Determine which
