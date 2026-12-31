@@ -233,3 +233,14 @@ has two Moore summands of order nine in dimension 11. The others
 are 27 Moore spaces of order three, three 11-spheres and 3,764
 12-spheres. Run `make check-four-nine` for the integral proof and
 the separate mod-27 cross-check. No long calculation is pending.
+
+After 72c537d see [the planar table](../research/proofs/planar-torsion.md).
+The graphs have degree five, three, four and four, and their
+matching complexes have a single Moore summand each. Use
+`make check-planar`, with no generation of graphs. A separate
+small-order census is in progress. It is unnecessary for the four
+existence proofs. To redo the census, pipe `plantri -pc1m2g n` to
+`tmp/plane/scan census n` for each integer n from four to eleven,
+substituting the number at both occurrences. Compare counts and
+resolve every nonzero residual matrix separately. Version 5.8,
+order eleven split into 48 classes using `i/48` for `i=0,…,47`.

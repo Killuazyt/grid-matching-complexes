@@ -26,6 +26,8 @@
 - [x] Determine the bottom groups for permutation seams in four rows at $n=3q+1$ and split off their Moore spaces.
 - [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
+- [x] Find planar examples with torsion and compute their full homotopy types.
+- [ ] Determine the smallest order of a planar graph with homological torsion.
 - [ ] Extend the lower bound to general products of paths.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).

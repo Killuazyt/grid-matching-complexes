@@ -327,3 +327,12 @@ and needs assertions enabled. The primary checks use the standard library.
 Run `make check-four-nine`. Python 3.9+ suffices for the full integral
 proof. The additional modular cross-check uses C++17 and a different
 pair of cuts. See [the proof and table](../research/proofs/four-row-nine.md).
+
+### Planar examples
+
+The [rotation systems](certificates/plane-graphs.json) are sufficient.
+Run `python3 experiments/verification/check_planar.py` under Python
+3.9+ for the face-poset calculation in two opposite orders. Run
+`make check-planar` with GCC or Clang and C++17 to check a separate
+vertex-by-vertex reduction as well. The programs check the graphs and
+their sphere embeddings before computing homology. See [the proof](../research/proofs/planar-torsion.md).

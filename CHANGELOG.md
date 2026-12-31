@@ -121,3 +121,7 @@
 
 * Found the complete wedge decomposition for the four-row nine-column
   half twist. Three presentations give the same order-nine factors.
+
+* Proved that the icosahedron has three-torsion and a cube with
+  alternate truncations has two-torsion. Computed four planar
+  homotopy types using independent matching-chain algorithms.

@@ -31,7 +31,10 @@
    mask implementation.
 5. Extend the formal signed count to recurrence consequences,
    including nonvanishing and the sign distribution.
-6. Preserve the short proof of the counterexample and the longer
+6. Test minimality of [the planar examples](../research/proofs/planar-torsion.md)
+   by a full census. Check whether nonzero torsion in subgraphs
+   can appear in links of ordinary grids.
+7. Preserve the short proof of the counterexample and the longer
    classification as logically separate arguments. Test any further
    simplification against the [two mathematical audits](../research/reviews).
    For changes to the manuscript rerun `make paper` and inspect the

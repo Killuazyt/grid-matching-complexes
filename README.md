@@ -115,6 +115,17 @@ $2\times2\times2\times n$ for all $n$. It also bounds all links
 with deletions and leaves on the first layer. Run `make check-depth`
 with a C++17 compiler to check the weights.
 
+## Torsion in planar graphs
+
+**[PROVED, computer-assisted]** The ordinary matching complex of
+the icosahedron is a wedge of 64 three-spheres and a Moore space
+$S^3\cup_3 e^4$. Cutting off four alternate corners of a cube gives
+a cubic planar graph with $\mathbb Z/2$ in degree four alongside
+three free generators. The [full homotopy types](research/proofs/planar-torsion.md)
+also include two 4-connected, 4-regular planar graphs, one with
+two-torsion and one with three-torsion. Run `make check-planar`
+for two different algorithms.
+
 ## Four rows
 
 [Proofs, dependencies and verification commands](research/proofs/four-row-guide.md)

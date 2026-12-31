@@ -62,6 +62,15 @@ $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
 $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个链环的下界。
 可用 C++17 编译器运行 `make check-depth` 复核。
 
+## 平面图中的挠元
+
+**[PROVED，计算机辅助]** 正二十面体图的匹配复形是 64 个三维球面和
+$S^3\cup_3 e^4$ 的楔和。把立方体同一颜色的四个角各截成三角形，
+所得平面三正则图的匹配复形在第四维有 $\mathbb Z^3\oplus\mathbb Z/2$。
+另有两个四点连通、四正则的平面图，分别出现二阶和三阶挠元。
+[四个例子的完整同伦型和证明](research/proofs/planar-torsion.md)可用
+`make check-planar` 从头复核。
+
 ## 四行网格
 
 [证明索引、依赖关系及验证命令](research/proofs/four-row-guide.md)
