@@ -144,3 +144,8 @@
 
 * Classified fundamental groups, including the five torus and forty
   Moore cases, by a second orbit scan and a geometric splitting.
+
+* Determined the second common torsion annihilator and the
+  homotopy types at matching number five in terms of homology.
+  Lifted the odd first-degree reduction to a wedge decomposition
+  and proved detection of every torsion element on a small graph.

@@ -149,7 +149,7 @@ $2\times2\times2\times n$ for all $n$. It also bounds all links
 with deletions and leaves on the first layer. Run `make check-depth`
 with a C++17 compiler to check the weights.
 
-## The least common annihilator of first torsion
+## Common annihilators in homology
 
 [Ai, Ramos and Shi, Question 8.1 (December 2026)](https://arxiv.org/pdf/2611.27657v2#page=25)
 ask for the least integer $b_1$ killing all first-homology torsion in
@@ -170,6 +170,15 @@ $\mathbb Z/3 * F_r$ and $\mathbb Z^2 * F_r$ with $F_r$ free.
 The exceptional simple graphs are precisely 40 Moore cases and
 five torus cases on seven vertices. A separate computation works
 with the attaching words of the triangles.
+
+**[PROVED, computer-assisted]** The [next answer](research/proofs/second-torsion.md)
+is $b_2=3$ as well. All second homology groups for $d\ge2$
+are free. For ordinary matchings, second torsion requires matching
+number four or five. At matching number five there is a
+[full wedge description](research/proofs/second-homotopy.md).
+At every matching number $2k+1\ge5$ the entire first possible
+homology [splits off geometrically](research/proofs/odd-splitting.md)
+as $k$-spheres and Moore spaces of order three.
 
 **[PROVED, internal review]** For $p=i+1$ the
 [explicit general bound](research/proofs/annihilator-upper.md)

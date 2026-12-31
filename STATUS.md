@@ -54,6 +54,8 @@
 | [PROVED, internal review] | Iterated suspensions for claw-free graphs, uniform matchings and distance packings | [Barycentric slice](research/proofs/suspension.md) |
 | [PROVED, internal review] | Odd matching number $2k+1$, structural test for connectivity $k-1$. The fundamental group step at $k=1$ uses a finite test outside the bipartite case. | [Certificate](research/proofs/odd-certificate.md), [presentation](research/proofs/odd-presentation.md) |
 | [PROVED, computer-assisted] | For every graph of matching number $2k+1$, the torsion in degree $k$ has exponent dividing three | [Split injection](research/proofs/odd-structure.md), [ten-vertex calculation](research/proofs/second-ten.md) |
+| [PROVED, computer-assisted] | $b_2=3$ over all graphs and capacities, no second torsion at capacity at least two | [Dependencies and proof](research/proofs/second-torsion.md), [extra verification under review](research/proofs/second-five.md) |
+| [PROVED, computer-assisted] | Homotopy type up to matching number five, and all first allowed spheres and Moore spaces split off at every larger matching number | [Dimension four](research/proofs/second-homotopy.md), [geometric splitting](research/proofs/odd-splitting.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

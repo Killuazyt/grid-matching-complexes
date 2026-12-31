@@ -56,3 +56,9 @@
    independence complexes of claw-free graphs which cannot arise
    even from multigraph matchings. The parallel-copy torus example
    separates only the simple connected classes.
+
+10. Decide which cyclic orders can occur for $H_3$ at matching
+    number five. Use [the four-dimensional splitting](../research/proofs/second-homotopy.md)
+    to separate this from questions about the Hopf invariant.
+    Seek a smaller test of the [second-degree bound](../research/proofs/second-torsion.md)
+    on nine vertices and a structural description for planar graphs.

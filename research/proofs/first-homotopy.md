@@ -40,7 +40,8 @@ exceptional cases below the matching complex is connected.
 Here $F_r$ denotes a free group of rank $r\ge0$. A wedge with no
 summands denotes a point and the complex having no vertices has no
 components to classify. No restriction on $a$ in the $\mu=4$ case
-is needed for the fundamental group assertion.
+is needed for the fundamental group assertion. The separate
+[second-degree theorem](second-torsion.md) forces $a=3$ there.
 
 In particular $H_1(M_d(G);\mathbb Z)$ has torsion precisely in the
 first ordinary matching case, with a single cyclic summand of order

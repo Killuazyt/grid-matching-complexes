@@ -151,3 +151,17 @@ on 31 December covered suspension, desuspension, cup products,
 co-H-spaces, matching complexes and claw-free independence complexes.
 It located the earlier connectivity bounds but no prior version of
 the general suspension thresholds. Priority remains uncertain.
+
+## Second homology
+
+[Wachs and Shareshian, Theorem 1.7(i)](https://arxiv.org/pdf/math/0409054#page=5)
+includes the five-by-five chessboard with second homology of order
+three. The adjacent table lists the complete graph on nine vertices
+with eight cyclic factors of order three. Neither example is new.
+The [second-degree result](../research/proofs/second-torsion.md)
+is the common upper bound, including all incomplete graphs, repeated
+edges, loops and arbitrary uniform capacities. A 31 December search
+of arXiv full text and web indexes combining bounded degree complexes,
+matching complexes, second integral homology, torsion exponent,
+matching number, Moore spaces and Ai–Ramos–Shi located no earlier
+such bound. This does not settle priority.

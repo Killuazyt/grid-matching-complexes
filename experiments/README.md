@@ -394,3 +394,15 @@ to the [integer exponent proof](../research/proofs/second-ten.md).
 The ten-point test covers all simple graphs with a perfect matching
 by a family with repetitions. Run `make check-first` separately
 for the seven-point classifications.
+
+## Uniform bounds for second homology
+
+`make check-second` verifies the inputs at seven, nine and ten
+vertices, on four-row bipartite boards and at capacity two.
+The [proof](../research/proofs/second-torsion.md) explains how they
+suffice at every capacity and graph order. The nine-point program
+sends every undecided instance back to an independent Python Smith
+calculation. `make check-second-full` additionally generates
+1,840,565,839 cases in a [second verification](../research/proofs/second-five.md)
+for matching number five. This separate calculation takes several
+minutes. The theorem uses the shorter odd-matching argument.

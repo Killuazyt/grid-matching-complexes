@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -17,6 +17,22 @@ check-hosts:
 tmp/second/ten: experiments/verification/second_ten.cpp
 	mkdir -p tmp/second
 	$(CXX) -std=c++17 -O3 $< -o $@
+
+tmp/second/nine: experiments/verification/second_nine.cpp
+	mkdir -p tmp/second
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+tmp/second/five: experiments/verification/second_five.cpp
+	mkdir -p tmp/second
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+check-second: check-first tmp/second/nine tmp/second/ten
+	$(PYTHON) experiments/verification/check_second_capacity.py
+	$(PYTHON) experiments/verification/check_second_small.py tmp/second/nine
+	$(PYTHON) experiments/verification/check_second_ten.py tmp/second/ten
+
+check-second-full: check-second tmp/second/five
+	$(PYTHON) experiments/verification/check_second_five.py tmp/second/five
 
 check-odd: tmp/second/ten
 	$(PYTHON) experiments/verification/check_odd.py

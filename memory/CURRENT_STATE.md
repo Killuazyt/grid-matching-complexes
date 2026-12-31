@@ -316,3 +316,12 @@ reduces the exponent to seven and ten vertices. The exponent and
 the nonbipartite fundamental group step at matching number three
 use computer assistance. `make check-odd` verifies the ten-vertex
 calculation and tests the certificate on full matrices.
+
+[PROVED, computer-assisted] [The second-degree bound](../research/proofs/second-torsion.md)
+is $b_2=3$ including loops and repeated edges. Use `make check-second`.
+The unrestricted matching number five case follows from the odd
+reduction. A slower independent test in `make check-second-full`
+is still marked [PROOF-CANDIDATE]. The [geometric splitting](../research/proofs/odd-splitting.md)
+realizes every first allowed class at odd matching number at least
+five on a wedge of spheres and Moore spaces. Every first allowed
+torsion element survives one of the small graph projections.
