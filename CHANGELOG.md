@@ -75,3 +75,8 @@
   one modulo three. Proved the wedge classification through twenty,
   compared two integral gluing algorithms on all 10,585 pairs and
   computed the second Steenrod square separately at thirteen.
+
+* Proved the two rational rank series one degree below the four-row
+  top. Established torsion-freeness in the highest three degrees
+  and spherical splitting of the second highest even group. Added
+  an independent gluing check on 11,262 matrices and a joint identity.

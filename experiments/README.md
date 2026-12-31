@@ -139,6 +139,22 @@ and about 472 MiB in a CPython 3.12.14 run. The quick control is
 See [the geometric review](../research/reviews/four-geometry.md)
 for the two additional standard-library checks using Python 3.10+.
 
+### Four-row second highest groups
+
+Run `make check-four-second` after the pair checks. Both verifiers use
+the same basis data. The odd computation additionally closes a
+331-state transfer and checks each of the 72 output columns for
+periodicity. For the profile and cofactor cross-checks use
+
+~~~sh
+python3 research/reviews/four_even.py
+python3 research/reviews/four_second.py
+~~~
+
+The latter includes the main odd verifier and a full-union matrix
+comparison. It took about 43 seconds and 141 MiB in a CPython
+3.12.14 run. See [the review](../research/reviews/four-second.md).
+
 ## Five covers for area-zero graph flows
 
 Run `make check-grids`. The [script](verification/check_grid_area.py)

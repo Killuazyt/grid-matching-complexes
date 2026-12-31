@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-square check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-square check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -31,6 +31,10 @@ check-four-compare:
 	$(PYTHON) experiments/verification/check_four_row_pairs.py --pairs > tmp/four/cone.csv
 	$(PYTHON) research/reviews/four_pairs.py --pairs > tmp/four/quotient.csv
 	cmp tmp/four/cone.csv tmp/four/quotient.csv
+
+check-four-second:
+	$(PYTHON) experiments/verification/check_four_row_even_second.py
+	$(PYTHON) experiments/verification/check_four_row_odd_second.py
 
 check-four-square:
 	$(PYTHON) experiments/verification/check_four_row_sq2.py

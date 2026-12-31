@@ -64,6 +64,8 @@ $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个�
 
 ## 四行网格
 
+[证明索引、依赖关系及验证命令](research/proofs/four-row-guide.md)
+
 **[PROVED，计算机辅助]** 四行 $n$ 列网格的非零约化同调维数恰为
 $\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成立。
 [每个面的链环连通性估计](research/proofs/four-row-support.md)也确定了同伦深度，
@@ -82,6 +84,8 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 
 [稳定投影](research/proofs/four-row-bottom-lift.md)补齐了余下的最低维球面。
 [最高维球面分裂](research/proofs/four-row-top-spheres.md)则对每个长度成立。
+再低一维的秩也有[偶数列](research/proofs/four-row-even-second.md)和[奇数列](research/proofs/four-row-odd-second.md)两条生成函数。
+最高的三个维度都没有挠元。偶数列时，次高维的球面也能全部分裂出来。
 
 **[PROVED，计算机辅助]** 已证明[前二十列全部是球面楔和](research/proofs/four-row-geometric-pairs.md)。
 例如，20 列在第 26 至 29 维的[球面重数](experiments/results/four-row-pair-ranks.csv)依次是

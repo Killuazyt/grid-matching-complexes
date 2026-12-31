@@ -145,3 +145,14 @@ is especially convenient for low-degree obstructions.
 At thirteen columns [the square test](../research/proofs/four-row-sq2.md)
 is a further check independent of two-sided gluing. No computation
 needs to stay running.
+
+After 3527167 the [even](../research/proofs/four-row-even-second.md)
+and [odd](../research/proofs/four-row-odd-second.md) calculations
+determine the second highest ranks on four rows. The deficit of
+size $k$ on an ordinary length $n$ is $3n-2k$. Even deficit two
+is spherical. Both number formulas hold over every field, giving
+torsion-freeness in the highest three degrees at all lengths.
+The [joint test](../research/reviews/four-second.md) compares
+11,262 terminal matrices and uses polynomial cross multiplication.
+The [four-row guide](../research/proofs/four-row-guide.md) organizes
+the dependencies. The checks need no saved in-memory state.

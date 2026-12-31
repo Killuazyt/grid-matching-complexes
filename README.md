@@ -117,6 +117,8 @@ with a C++17 compiler to check the weights.
 
 ## Four rows
 
+[Proofs, dependencies and verification commands](research/proofs/four-row-guide.md)
+
 **[PROVED, computer-assisted]** For $P_4\square P_n$ the nonzero
 reduced homology degrees over the integers and every field are exactly
 
@@ -143,6 +145,12 @@ Two [independent transfers](research/reviews/four-endpoints.md) agree on
 both formulas. A [stable projection](research/proofs/four-row-bottom-lift.md)
 accounts for the last two as well. At every length the
 [whole top group](research/proofs/four-row-top-spheres.md) splits off as spheres.
+
+The [even](research/proofs/four-row-even-second.md) and
+[odd](research/proofs/four-row-odd-second.md) series one degree below
+the top give the next rank at every length. The highest three
+integral groups are torsion-free. For even lengths, the second
+highest group also splits off as spheres.
 
 **[PROVED, computer-assisted]** We have
 [wedge decompositions through twenty columns](research/proofs/four-row-geometric-pairs.md).
