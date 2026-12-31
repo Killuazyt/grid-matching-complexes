@@ -64,7 +64,8 @@ their findings, including requests for checks outside their remit.
 [earlier SCOPE solution](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13) was located and
 [its matrices replayed](../../../docs/three-row-literature.md). This
 changes attribution of the counterexample. The reports evaluate proof
-validity independently of that discovery.
+validity independently of that discovery. The [integer replay](integer-replay.md)
+later extended those precise two orders to signed coefficients.
 
 ## Corrections requested on the frozen text
 

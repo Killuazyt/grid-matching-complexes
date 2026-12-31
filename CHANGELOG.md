@@ -243,3 +243,6 @@
 * Identified the explicit October SCOPE solution at ten columns and
   reproduced both of its mod-two matrices byte for byte. Credited the
   earlier solution and threshold in the project summary.
+
+* Reconstructed both earlier SCOPE Morse reductions over the integers,
+  including a 28-row unit minor. Added `make check-three-prior`.

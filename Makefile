@@ -284,3 +284,11 @@ check-three-reviews:
 	$(PYTHON) -B $(REVIEW_PATH)/refutation/finite_certificate.py
 	$(PYTHON) -B $(REVIEW_PATH)/refutation/second_order.py
 	$(PYTHON) -B $(REVIEW_PATH)/refutation/arithmetic.py
+
+tmp/three/prior: experiments/verification/check_three_prior.cpp
+	mkdir -p tmp/three
+	$(CXX) -std=c++17 -O2 -Wall -Wextra -pedantic $< -o $@
+
+.PHONY: check-three-prior
+check-three-prior: tmp/three/prior
+	$(PYTHON) -B experiments/verification/check_three_prior.py $<

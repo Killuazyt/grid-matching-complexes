@@ -22,6 +22,12 @@ Its peak memory in a local run was about 100 MB. Each check can be
 restarted from the beginning in seconds. A failed pivot search never
 licenses reading off homology from a nonzero boundary matrix.
 
+Run `make check-three-reviews` for the seven [referee checks](../research/reviews/three-row-ade4516).
+The [integer replay](../research/reviews/three-row-ade4516/integer-replay.md) of SCOPE's two orders
+also requires a C++17 compiler. Run `make check-three-prior` to
+generate the integer boundaries from the grid and compare their
+reductions to the two published binary digests.
+
 Regenerate the data intentionally with
 
 ~~~sh

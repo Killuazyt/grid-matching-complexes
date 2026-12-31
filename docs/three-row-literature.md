@@ -94,6 +94,9 @@ integral groups. In particular the universal coefficient sequence
 allows contributions from 2-torsion in degree nine to degree ten.
 Odd torsion is invisible. The [independent checks](../research/reviews/three-row-ade4516)
 and the classification address the integral questions.
+The [direct signed version of the October calculation](../research/reviews/three-row-ade4516/integer-replay.md)
+also proves the integral statement with the original toggle orders.
+This strengthens the finite calculation by a standard signed refinement.
 
 ## Two precedents for the sign test
 
