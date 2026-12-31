@@ -43,3 +43,10 @@
    simplification against the [two mathematical audits](../research/reviews).
    For changes to the manuscript rerun `make paper` and inspect the
    typeset pages. No external submission or outreach is authorized.
+
+8. For [the odd matching question](../docs/line-graphs.md), the
+   relative faces of minimum size have one singleton defect or one
+   pair of overlapping blocks. Track single replacements and signed
+   three-term relations. Test on the 5 by 5 chessboard over several
+   primes. Use [the fundamental group theorem](../research/proofs/first-homotopy.md)
+   when the first relative cells are loops.

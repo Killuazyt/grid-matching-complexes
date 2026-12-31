@@ -19,6 +19,13 @@ planar matching complex as a homotopy wedge summand. It gives arbitrary
 finite torsion and nontrivial Steenrod squares. The proof is independent
 of the strip calculations.
 
+**Line graphs.** A [component criterion](research/proofs/line-graph-equality.md)
+characterizes exact equality in the matching number bound for all
+uniform hypergraphs. For graphs this gives a path and square
+description with diagonals allowed. Both proposed higher-uniformity
+implications for [whole-part links](research/proofs/ryser-links.md)
+fail. See [the four questions in Haxell, Narins and Szabó](docs/line-graphs.md).
+
 ## A short counterexample
 
 **[REFUTED]** At $n=17$ the reduced Euler characteristic is $-320$.

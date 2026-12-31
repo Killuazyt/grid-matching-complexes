@@ -284,3 +284,11 @@ The argument at matching number four suggests a general criterion
 for equality in the connectivity bound, now being investigated.
 The small planar searches have finished and need no further runtime.
 Verification of the resulting table is in preparation.
+
+[PROVED, internal review] The [line graph equality criterion](../research/proofs/line-graph-equality.md)
+for $rp$ disjoint edges gives a free bottom group and a geometric
+splitting. The [Ryser link questions](../research/proofs/ryser-links.md)
+both have negative answers. [Source version and checks](../docs/line-graphs.md).
+Do not conflate equality with the case of an odd matching number.
+The component formula has no computer dependency. `make check-lines`
+also checks the exceptional directions over the field of order four.
