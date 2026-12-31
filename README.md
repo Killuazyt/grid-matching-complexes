@@ -292,6 +292,10 @@ The [census](research/proofs/planar-census.md) proves minimality.
 On at most twelve vertices the **only** simple planar graph with
 any torsion is the icosahedron. The minimal orders in the
 3-connected cubic and quartic planar classes are 16 and 18.
+At order 21 exactly 96 of 171,159 quartic polyhedra give torsion.
+The [four examples with cyclic torsion of orders four, five and seven](research/proofs/planar-census.md#four-homotopy-types-on-21-vertices)
+have full homotopy types and independent checks on all faces.
+Run `make check-quartic`.
 
 ## Cubic examples
 

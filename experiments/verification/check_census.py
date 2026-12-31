@@ -26,8 +26,8 @@ FAMILIES = {
     "minimum3": ("-pc1m3g", 12, 12),
     "ears": ("-pc1m3g", 5, 11),
     "polyhedra": ("-pg", 12, 12),
-    "cubic": ("-dg", 4, 13),
-    "quartic": ("-gqd", 8, 20),
+    "cubic": ("-dg", 4, 15),
+    "quartic": ("-gqd", 8, 24),
 }
 BATCHES = {
     ("minimum2", 11): 48,
@@ -36,6 +36,10 @@ BATCHES = {
     ("ears", 10): 18,
     ("ears", 11): 36,
     ("polyhedra", 12): 16,
+    ("cubic", 14): 5,
+    ("cubic", 15): 16,
+    ("quartic", 23): 5,
+    ("quartic", 24): 16,
 }
 
 

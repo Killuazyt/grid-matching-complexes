@@ -201,3 +201,7 @@
 * Obtained a quadratic double logarithm in the ratio of homological
   size to minimum capacity. Gave a finite exact algorithm and sharp
   orders for planar multigraphs and simple planar graphs.
+
+* Completed the cubic polyhedron census through order 26 and the
+  quartic one through 22. Isolated and independently checked the
+  four smallest quartic examples with orders four, five and seven.

@@ -442,3 +442,15 @@ also compares the saturated-leaf decomposition with full boundary
 ranks on 300 further inputs over each of two fields, and checks the
 padding spheres through capacity five. These are supplementary
 tests of [the general argument](../research/proofs/annihilator-lex.md).
+
+## Quartic polyhedra
+
+`make check-quartic` uses the standard library and the C++17 scanner
+on the [four rotation systems](certificates/quartic-21.json). It
+tests two ordering choices on all matching faces, three vertex orders
+for insertion, all relevant vertex cuts, facial walks and the
+distribution of connectivity on the positive entries in the
+[census](results/planar-census.json). A local run with Python 3.12
+took about 14 seconds and 372 MB peak resident memory. No generator
+is needed for this check. The [reproduction guide](../research/proofs/planar-census.md#4-reproduction)
+describes the full generator runs and checkpointing.

@@ -353,10 +353,12 @@ proves the icosahedron uniquely smallest at 12 vertices in the
 simple planar class. At 16 the cubic polyhedral minimum is unique.
 At 18 two graphs attain the quartic polyhedral minimum.
 Run `make check-census PLANTRI=/path/to/plantri` using version 5.8.
-The manifest covers 206 jobs with an exact test of every residual
-differential. The regular censuses are being extended, with
-completed shards reusable via `--resume`. The repository contains
-only the completed ranges.
+The extended manifest covers 250 jobs, 117,172,278 inputs counting
+repetitions and 615 distinct residual graphs. The cubic range ends
+at 26 vertices and the quartic at 22. All jobs have finished.
+[New orders 4, 5 and 7](../research/proofs/planar-census.md#four-homotopy-types-on-21-vertices)
+occur at quartic order 21. Use `make check-quartic` for all matching
+faces of the four examples. No census process is required.
 
 The [three-row sequel](../paper/cylinders) covers all 41 endpoint
 choices and the cylinder. [PROVED, computer-assisted] The endpoint

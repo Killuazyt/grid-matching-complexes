@@ -37,7 +37,7 @@ def graph6(n, edges):
     )
 
 
-def check_graph(rec, n, k, facial):
+def check_graph(rec, n, k, facial, connectivity=None):
     rotation = rec["rotation"]
     require(len(rotation) == n, "order")
     for i, row in enumerate(rotation):
@@ -61,7 +61,7 @@ def check_graph(rec, n, k, facial):
     require(
         lengths == facial and n - len(edges) + sum(lengths.values()) == 2, "surface"
     )
-    for t in range(k):
+    for t in range(k if connectivity is None else connectivity):
         for delete in combinations(range(n), t):
             left = set(range(n)) - set(delete)
             q = [left.pop()]

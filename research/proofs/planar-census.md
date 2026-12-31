@@ -155,6 +155,70 @@ from the four-graph proof. At cubic order 22 eight differentials
 remain. Five give $\mathbb Z/2$, two give $(\mathbb Z/2)^2$, all
 in dimension six, and the eighth gives free homology.
 
+### Extension to 26 cubic and 22 quartic vertices
+
+| Class and order | Tested | Nonzero residual differential | Torsion |
+|---|---:|---:|---:|
+| Cubic 24 | 339,722 | 2 | 2 |
+| Cubic 26 | 2,406,841 | 1 | 0 |
+| Quartic 19 | 14,554 | 0 | 0 |
+| Quartic 20 | 49,957 | 0 | 0 |
+| Quartic 21 | 171,159 | 588 | 96 |
+| Quartic 22 | 598,102 | 12 | 0 |
+
+Both positive cubic graphs of order 24 have one copy of
+$\mathbb Z/2$ in degree seven. Among quartic polyhedra the first
+occurrences of a summand of order four, five or seven are all
+at order 21. The following is the full torsion distribution at
+that order. Every nontrivial factor occurs in degree six.
+The connectivity column refers to vertex connectivity of the graph.
+
+| Group | Connectivity 3 | Connectivity 4 |
+|---|---:|---:|
+| $\mathbb Z/2$ | 0 | 45 |
+| $(\mathbb Z/2)^2$ | 5 | 0 |
+| $\mathbb Z/3$ | 27 | 15 |
+| $\mathbb Z/4$ | 0 | 2 |
+| $\mathbb Z/5$ | 0 | 1 |
+| $\mathbb Z/7$ | 1 | 0 |
+
+For these counts the positive cases are tested for all vertex
+cuts of size up to three, with four an upper bound by regularity.
+The input family is simple 3-connected planar graphs of degree
+four. We make no assertion of minimality for these orders of
+torsion over general planar graphs.
+
+### Four homotopy types on 21 vertices
+
+[PROVED, computer-assisted] Each graph below has
+$$
+  M(G)\simeq\bigvee^b S^6\vee(S^6\cup_a D^7)\vee\bigvee^c S^7.
+$$
+
+| Graph | $a$ | $b$ | $c$ | Faces including the empty face |
+|---|---:|---:|---:|---:|
+| $Q_4$ | 4 | 109 | 97 | 1,024,012 |
+| $Q'_4$ | 4 | 114 | 136 | 1,023,262 |
+| $Q_5$ | 5 | 103 | 180 | 1,032,949 |
+| $Q_7$ | 7 | 108 | 98 | 1,018,366 |
+
+Run `make check-quartic`. The [rotation lists](../../experiments/certificates/quartic-21.json)
+and the [all-face verifier](../../experiments/verification/check_quartic21.py)
+use the same planarity and matching argument as
+[the smaller examples](planar-torsion.md). The numbers of triangular,
+quadrilateral and pentagonal faces of the graph embeddings are
+$(10,11,2)$ for both order-four factors, $(9,13,1)$ for order
+five and $(11,9,3)$ for order seven. Cuts of the indicated sizes
+are included and all smaller deletions tested. Each graph satisfies
+$21-\alpha(G)\ge9$. For both increasing and decreasing edge orders
+the integral check on all matching faces uses unit substitutions
+and then Smith reduction. Specifically, a column containing a unit
+can solve for its pivot row. Substitute in all other columns and
+discard that row and column. This removes one unit Smith factor.
+The remaining integer checks agree with the separate vertex-insertion
+calculation in all three orders. The two consecutive degrees give
+the stated wedge by [Hurewicz and Whitehead](planar-torsion.md#from-homology-to-the-spaces).
+
 ## 4. Reproduction
 
 The [manifest](../../experiments/results/planar-census.json) includes
@@ -179,7 +243,9 @@ The default census tests a small sample, compares the decoration
 stream with independent Python combinations through $m=7$ and
 recomputes every stored residual graph in three vertex orders.
 The minimality run processes 107,142,120 inputs. The full run adds
-the regular and polyhedral families. Allow hours for the long
+the regular and polyhedral families, for a total of 117,172,278 inputs
+in 250 jobs. The 616 residual records represent 615 distinct graph6
+strings, as the icosahedron occurs twice. Allow hours for the long
 runs. The generator's residue classes partition the large lists.
 The Make target uses `--resume`, comparing each completed job with
 the manifest before accepting its checkpoint in `tmp/plane/census`.
