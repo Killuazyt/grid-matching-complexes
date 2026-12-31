@@ -100,3 +100,7 @@
 * Proved rationality at every fixed four-row deficit. Determined the
   reduced rank denominator and bounded the orders of possible primary
   cyclic summands. Proved propagation conditional on first occurrence.
+
+* Identified the maximal kernel for additions at a boundary. Computed
+  the exact top loss for all four-row lengths. Found three-torsion
+  in two twisted closures by two different integer calculations.

@@ -203,6 +203,16 @@ In the disjoint union with $H$, [adding joining edges](research/proofs/four-row-
 kills at most an $O_j(1/n)$ fraction of the homology $j$ degrees
 below the top of the disjoint union, even when $H$ varies with $n$.
 
+**[PROVED, computer-assisted]** To test the worst loss, give each
+vertex of the last column a fresh leaf. The [exact answer](research/proofs/four-row-boundary.md)
+in the top degree agrees with the guaranteed count for all $n$.
+The first five odd-length losses are $1,9,35,99,186$.
+
+Twisting the seam gives a different phenomenon. Add the four edges
+$(i,n)(5-i,1)$ to the open strip. At $n=4,7$ the [bottom groups](research/proofs/four-row-closures.md)
+in dimensions $4,8$ respectively are both $\mathbb Z/3$.
+These twisted examples cannot be wedges of spheres.
+
 ## How much survives adding edges?
 
 **[PROVED, internal review]** In any product of paths on $N$ vertices with

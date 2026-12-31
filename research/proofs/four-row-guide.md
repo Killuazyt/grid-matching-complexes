@@ -17,6 +17,8 @@ arguments from finite hypotheses checked by short programs.
 | Are there recurrences at every fixed distance from the top? | [Double-ended blocks](four-row-uniform.md) give rationality and a uniform torsion annihilator. [Exact denominators](four-row-denominator.md) gives a shortest eventual recurrence. [Propagation](four-row-torsion-propagation.md) is conditional on finding torsion. See [the internal review](../reviews/four-uniform.md). |
 | How large are the ranks close to the top? | The [two-term expansion](four-row-asymptotic.md) applies at every fixed distance over all fields. The [inclusion corollary](four-row-attachments.md) bounds how many classes can be lost by joining edges. |
 | What survives arbitrary attachments? | [Geometric returns](four-row-returns.md) splits off many full-label spheres simultaneously. [Growth](four-row-growth.md) counts the resulting factors in total and near the top. |
+| Which top classes are certain to survive? | [The leaf test](four-row-boundary.md) gives the maximum kernel, using the disc starts and geometric returns. |
+| What happens if the strip closes up? | [Integral calculations](four-row-closures.md) exhibit three-torsion in two twisted closures. |
 | What is known at the bottom? | For $n=3q+1$, [bottom rank](four-row-bottom.md) uses the support bounds. [Block spheres](four-row-bottom-spheres.md) gives explicit maps for all but at most two classes. [Full bottom projection](four-row-bottom-lift.md) realizes all classes using the bottom transfer and the geometric preliminaries of the top splitting. |
 | How far do the two-layer splittings go? | [Extended ranks and consequences](four-row-extended.md) gives free homology through 25, and shows lengths 21, 22, 23 and 25 are wedges. Use `make check-four-extended-compare` for both seam presentations. |
 | What are the finite integral ranks? | [Pair calculation](four-row-pairs.md) proves freeness and gives [all multiplicities through length twenty](../../experiments/results/four-row-pair-ranks.csv). It uses §1 of the bottom-rank proof. [One-sided ranks through thirteen](../../experiments/results/four-row-ranks.csv) provide a separate check. |
@@ -59,6 +61,8 @@ python3 experiments/verification/check_four_row_asymptotic.py
 python3 experiments/verification/check_four_row_uniform.py
 python3 experiments/verification/check_four_row_denominator.py
 python3 research/reviews/four_uniform_extra.py .
+python3 experiments/verification/check_four_row_boundary.py
+python3 experiments/verification/check_four_row_closures.py
 ~~~
 
 Two optional longer cross-checks use a one-sided transfer on the

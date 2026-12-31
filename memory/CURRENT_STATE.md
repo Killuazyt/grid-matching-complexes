@@ -197,3 +197,9 @@ the exact four-row denominator at every fixed deficit. Use
 records the correction of the projection sign. The [primary multiplicity
 theorem](../research/proofs/four-row-torsion-propagation.md) is conditional.
 No example with torsion is known here. No job needs to be resumed.
+
+After 05fb844, [the leaf test](../research/proofs/four-row-boundary.md)
+is sharp at every size and gives explicit top losses in four rows.
+The [closed-strip table](../research/proofs/four-row-closures.md)
+contains three-torsion for the reversed seam at lengths 4 and 7.
+Run `make check-four-boundary`. No calculation needs to be resumed.
