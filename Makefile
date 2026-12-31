@@ -1,4 +1,6 @@
 PYTHON ?= python3
+DRAFT_TARGETS := paper paper-depth paper-cylinders paper-four paper-paths \
+                 paper-connectivity paper-torsion paper-universality paper-complete
 
 .PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-seams-review check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-four paper-paths check-paths paper-complete check-boundary check-boundary-review paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
@@ -264,3 +266,9 @@ check-boundary-review:
 
 paper-cylinders:
 	./paper/build-draft.sh cylinders
+
+.PHONY: papers check-papers
+papers: $(DRAFT_TARGETS)
+
+check-papers:
+	sh paper/check-builds.sh

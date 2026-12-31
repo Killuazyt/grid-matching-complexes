@@ -13,6 +13,34 @@ There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
 dimensions. The classification has passed two stages
 of internal review. The second also covers the attachment theorem. See the [scope of the second audit](research/reviews/manuscript-review.md).
 
+### Reading guide
+
+For a short check start with the [sign test](research/proofs/euler.md).
+To see why the **first** failure occurs seven columns earlier, read the
+first manuscript. Its homotopy classification is independent of the
+finite homology experiments. The [sign distribution proof](research/proofs/sign-runs.md)
+was written after that manuscript.
+
+| Manuscript | Pages | Proof and reproduction guide |
+|---|---:|---|
+| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 19 | [Source and guide](paper/README.md) |
+| [Depth of rectangles, cylinders and tori](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [Source and guide](paper/depth/README.md) |
+| [Three-row strips with two boundaries and cylinders](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [Source and guide](paper/cylinders/README.md) |
+| [Four-row strips with closing edges](output/pdf/four-row-closures.pdf) | 57 | [Source and guide](paper/four/README.md) |
+| [Sphere retracts from planar path partitions](output/pdf/planar-path-spheres.pdf) | 21 | [Source and guide](paper/paths/README.md) |
+| [Equality in the line graph connectivity bound](output/pdf/line-graph-connectivity.pdf) | 24 | [Source and guide](paper/connectivity/README.md) |
+| [Common annihilators and the first degree with torsion](output/pdf/torsion-bounds.pdf) | 35 | [Source and guide](paper/torsion/README.md) |
+| [Universality and smallest planar examples](output/pdf/planar-and-regular-matching-complexes.pdf) | 39 | [Source and guide](paper/universality/README.md) |
+| [Odd-primary groups of complete graphs and chessboards](output/pdf/odd-primary-homology.pdf) | 52 | [Source and guide](paper/complete/README.md) |
+
+All nine are AI-assisted research drafts. [Status](STATUS.md) identifies
+computer-assisted steps, limitations and open cases. No external human
+peer review or priority claim is implied. Run `make check-papers` to
+rebuild the committed drafts from a clean archive and compare their bytes.
+See the [experiments](experiments/README.md) for mathematical checks.
+
+### Related results
+
 **Further result.** An [eight-vertex construction](research/proofs/universality.md)
 puts an iterated suspension of *any* finite simplicial complex inside a
 planar matching complex as a homotopy wedge summand. It gives arbitrary

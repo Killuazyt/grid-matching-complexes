@@ -9,6 +9,27 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **结论**　猜想恰在 $1\le n\le9$ 成立。所有长度的同伦型、各维球面个数的公式和证明，见[英文论文和源码](paper)。论文的主证明不依赖有限样本的外推。
 
+### 九篇研究稿
+
+只想核对反例，可以先看[六状态手算](research/proofs/euler.md)。
+要了解为何第 10 列就已失败，请读第一篇。各稿均由 AI 辅助完成，
+尚未经外部同行评议。[研究状态](STATUS.md)逐项标出证明范围和计算机辅助步骤。
+可用 `make check-papers` 从当前提交的干净副本重建九篇文稿并逐字节比对。
+
+| 研究方向 | 页数 | 证明与复现 |
+|---|---:|---|
+| [三行网格的完整分类与外接图](output/pdf/three-row-matching-complexes.pdf) | 19 | [源码与说明](paper/README.md) |
+| [矩形、圆柱和环面的深度](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [源码与说明](paper/depth/README.md) |
+| [三行条带的两端条件与圆柱](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [源码与说明](paper/cylinders/README.md) |
+| [四行条带的闭合与扭结](output/pdf/four-row-closures.pdf) | 57 | [源码与说明](paper/four/README.md) |
+| [平面图路径分割与球面收缩核](output/pdf/planar-path-spheres.pdf) | 21 | [源码与说明](paper/paths/README.md) |
+| [线图连通性界的等号条件](output/pdf/line-graph-connectivity.pdf) | 24 | [源码与说明](paper/connectivity/README.md) |
+| [扭结的公共零化子与首次出现的维数](output/pdf/torsion-bounds.pdf) | 35 | [源码与说明](paper/torsion/README.md) |
+| [平面图与正则图的普适构造及最小实例](output/pdf/planar-and-regular-matching-complexes.pdf) | 39 | [源码与说明](paper/universality/README.md) |
+| [完全图与棋盘复形的奇素主群](output/pdf/odd-primary-homology.pdf) | 52 | [源码与说明](paper/complete/README.md) |
+
+### 三行网格的证明
+
 **[REFUTED] 猜想有反例。** 当 $n=17$ 时，约化欧拉示性数为 $-320$，
 而任意多个 16 维球面的有限楔和的约化欧拉示性数都非负。
 [六状态递推](research/proofs/euler.md)可以手工核对。它没有排除
