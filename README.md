@@ -156,6 +156,9 @@ lower bound without computation. This settles the rectangular case of
 The full conjecture also includes products of more than two paths.
 
 The same formula holds for [cylinders and tori](research/proofs/periodic-depth.md).
+An [integral retraction](research/proofs/planar-path-retracts.md#9-a-common-bottom-wedge-summand-for-rectangles-and-cylinders)
+gives an actual bottom sphere wedge summand for every rectangle
+with both sides nontrivial and for either cylindrical closure.
 A monotone choice of directions handles cyclic dependencies in the
 block partition. Either or both paths may be replaced by cycles.
 
@@ -377,7 +380,7 @@ The first five odd-length losses are $1,9,35,99,186$.
 **[PROVED, computer-assisted]** For $n=3q+1$ with $q\ge1$, add the
 four edges $(i,n)(5-i,1)$. Then $\pi_{4q}=\widetilde H_{4q}=\mathbb Z/3$
 is the [first nonzero group](research/proofs/four-row-cyclic-bottom.md).
-The straight closure instead gives $\mathbb Z^2$. The theorem covers
+The straight closure gives $\mathbb Z^2$, with [both spheres splitting off](research/proofs/four-row-straight-integral.md). The theorem covers
 all 24 permutations. In every case with torsion the [Moore space](research/proofs/four-row-moore.md)
 $S^{4q}\cup_{3}e^{4q+1}$ splits off as a wedge summand. Its order-three
 class survives arbitrary further edges on these vertices. Run `make check-four-lower`.

@@ -368,3 +368,12 @@ summands. The full wedge classification is proved through 20. Use
 `make check-cylinders-long`. The 20-column run checks 86,093 unit
 pivots and the remaining 460 by 39,664 matrix of rank 46.
 The 77-page draft is built with `make paper-cylinders`.
+
+[PROVED, internal review] The [ordered sweep](../research/proofs/planar-path-retracts.md)
+gives a sphere retract for every indicated partition of a planar
+graph into triples. Both rectangles and cylinders have an actual
+bottom sphere wedge summand. [PROVED, computer-assisted] At
+$4\times(3q+1)$ the [straight cylinder](../research/proofs/four-row-straight-integral.md)
+has **both** bottom generators as integral sphere summands. The
+retraction argument itself uses no finite tables. The [review](../research/reviews/planar-sweep.md)
+explains compatibility at the six-cycle.

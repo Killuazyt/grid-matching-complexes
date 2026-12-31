@@ -169,3 +169,7 @@
   Gave a geometric cylinder presentation, integral support, sphere
   estimates and the full classification through circumference twenty.
   Added the companion paper and the corrected length-four audit.
+
+* Built integral planar sphere retractions with a diagram of spectra.
+  Obtained a common lowest sphere for rectangles and either cylinder
+  and both bottom spheres on the straight four-row closure.

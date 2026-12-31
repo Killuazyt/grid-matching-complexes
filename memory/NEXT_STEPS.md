@@ -18,10 +18,10 @@
 3. Four rows. Extend the pair method to longer lengths. Look for
    a computable range of positive slopes in the [growing-deficit estimates](../research/proofs/four-row-moving-pole.md).
    Test for additional sphere factors past the square-root transition.
-   Resolve the open bottom ranks at $3q+2$ and decide whether the
-   two free bottom classes in the straight closure at $3q+1$
-   split off. The [width-three check](../research/proofs/four-row-moore.md)
-   only lifts the cube maps away from two.
+   Resolve the open bottom ranks at $3q+2$ and extend the
+   [straight-cylinder retraction](../research/proofs/four-row-straight-integral.md)
+   to larger planar products. Investigate sphere retractions
+   on tori, whose drawings need not admit the planar sweep.
    For reversed seams, explain the order-nine classes at length
    nine by a smaller presentation and test their propagation.
    At length 24 all groups

@@ -187,6 +187,11 @@ It fingerprints all three binaries and the driver. Calling the
 Python driver without `--resume` forces regeneration. No external
 enumerator or copy of its output stream is bundled.
 
+An [optional independent check](../reviews/planar-integers.md)
+compares all 9,432 inputs of orders three through eight with signed
+matrices on all faces. With python-flint 0.9.0 and assertions enabled,
+run `python3 research/reviews/scan_independent.py "$PLANTRI" tmp/plane/scan`.
+
 The dependence on generation, the unit cancellation implementation
 and the finite records is explicit. This is an internally checked
 computer-assisted proof. The four individual examples remain
