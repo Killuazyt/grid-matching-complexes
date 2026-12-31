@@ -3,7 +3,7 @@
 - [x] Check at least five candidate directions and review the strongest three.
 - [x] Reconcile the old and new statements about ordinary matchings.
 - [x] Test the exact conjecture with two enumerations and write a direct proof.
-- [ ] Determine whether sign obstructions recur with bounded gaps.
+- [x] Determine the [sharp sign window and nonvanishing](research/proofs/sign-runs.md).
 - [x] Locate and certify the first higher homology class.
 - [x] Seek a uniform mechanism for its propagation.
 - [x] Prove the support interval over every field and the exact top rank at multiples of ten.
@@ -11,7 +11,8 @@
 - [x] Complete the geometric classification audit.
 - [x] Prepare and check a manuscript, with reproducible computational evidence.
 - [x] Determine what persists after the last column is joined to any graph.
-- [ ] Investigate modified boundaries and periodic ends.
+- [x] Classify two modified boundaries in three rows and determine homology support for long cylinders.
+- [ ] Decide if three-row cylinders of every circumference are wedges of spheres.
 - [x] Determine support, depth and the even top rank for four rows.
 - [x] Determine odd top ranks and the bottom ranks at $n=3q+1$ in four rows.
 - [x] Realize all those classes and prove wedge decompositions through twenty columns.
@@ -27,7 +28,10 @@
 - [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [x] Find planar examples with torsion and compute their full homotopy types.
-- [ ] Determine the smallest order of a planar graph with homological torsion.
+- [x] Determine the smallest order of a planar graph with homological torsion.
+- [x] Determine first odd-primary groups on the two boundary families in Karasuma’s question (6).
+- [ ] Determine the groups one step beyond the chessboard threshold.
+- [ ] Decide the unrestricted wedge question for open rectangles.
 - [ ] Extend the lower bound to general products of paths.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).

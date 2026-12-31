@@ -484,3 +484,10 @@ tableau and integral checks from the uniform arguments. The
 section with every possible spare column on the boards through five
 rows and five columns. It also tests the partition formulas and
 computes ranks by two exact methods for sample prime boundaries.
+
+### Sign distribution
+
+`python3 experiments/verification/check_sign_runs.py` checks the
+[sign window proof](../research/proofs/sign-runs.md) with eight masks,
+integer recurrences and rational complex disks. No numerical root finder
+is needed. This command is included in `make check`.

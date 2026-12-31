@@ -475,3 +475,8 @@ the splitting of the suspended link, with one torus exception.
 Run `make check-complete check-boundary check-boundary-review`
 and `make paper-complete`. No computed dimensions are premises
 of the uniform proofs.
+
+[PROVED, internal review] The [Euler follow-up](../research/proofs/sign-runs.md)
+settles nonvanishing, the sharp 22-term window, the lengths of all
+sign runs and the sign densities. Use `make check` for the new rational
+certificates. Lean still covers the original count and sign test only.

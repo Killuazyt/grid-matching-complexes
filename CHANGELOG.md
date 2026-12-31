@@ -228,3 +228,7 @@
   Karasuma's question (6), with a line of complete graphs and
   a general chessboard theorem. Added exponential multiplicity
   bounds, a chain section and two geometric link splittings.
+
+* Proved nonvanishing of the Euler characteristic in three rows and
+  determined the sharp sign window, sign densities and run frequencies.
+  Added exact rational verification to `make check`.

@@ -49,8 +49,11 @@
    strips, determine which inclusions are *simultaneously*
    coordinate maps and whether both endpoints can vary at once.
    The one-fixed-end degree-matrix result is complete.
-5. Extend the formal signed count to recurrence consequences,
-   including nonvanishing and the sign distribution.
+5. Formalize [the nonvanishing argument](../research/proofs/sign-runs.md)
+   in Lean, starting with the transfer polynomial and the mod 18 table.
+   Work from the shifted sequence $b_k=a_{k-1}$ to avoid negative indices.
+   The sign distribution and sharp window have written proofs.
+   Investigate similar nonvanishing and sign phenomena on cylinders.
 6. Quantify the [pentagon construction](../research/proofs/universality.md).
    The [logarithmic upper bound](../research/proofs/logarithmic-torsion.md)
    is sharp in order for almost all primes. Close the remaining linear versus quadratic gap for the

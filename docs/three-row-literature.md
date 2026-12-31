@@ -291,3 +291,13 @@ $P_3\square C_n$ the present [second paper](../paper/cylinders)
 takes every matching. The search did not locate a prior version
 of its support or boundary-map theorems. Coverage of repositories,
 citations and unpublished work remains incomplete.
+
+## Sign distribution follow-up, 31 December 2026 UTC
+
+We also searched the initial integers $1,1,2,5,9,16,31,55,94$,
+the three-row grid Euler characteristic, nonvanishing, sign and
+matching polynomial at one, including negative monomer–dimer activity
+terminology. These queries did not identify a previous sharp window or
+the same valuation statement. The [new calculation](../research/proofs/sign-runs.md)
+starts from the six-state count. It is a corollary of that recurrence
+using standard analysis and elementary arithmetic. Priority is uncertain.

@@ -68,6 +68,14 @@ spheres in several dimensions. The [Lean 4 formalization](formalization/lean)
 checks the signed face enumeration and the six-state recurrence from
 the endpoint constraints.
 
+**How often does this certificate work?** The [normalized Euler
+characteristic](research/proofs/sign-runs.md) never vanishes. Each
+sign occurs with density one half, even within each fixed arithmetic
+progression. From length 17 onward every run of a single sign lasts
+20 or 21 terms. The negative sign therefore certifies a counterexample
+in every window of 22 lengths. This extension uses an integer lifting
+argument and bounds on six complex roots. Its scope goes beyond the Lean file.
+
 ## The exact threshold is 10
 
 **[PROVED, computer-assisted]** The prediction holds for $1\le n\le9$

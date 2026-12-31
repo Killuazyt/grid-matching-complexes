@@ -4,6 +4,7 @@
 |---|---|---|
 | [REFUTED] | Conjecture 4.1 on one sphere dimension | [Hand calculation at length 17](research/proofs/euler.md) |
 | [FORMALIZED] | Signed face sum and transfer, with the first negative normalized Euler characteristic at 17 | [Lean 4](formalization/lean) and [hand check](research/proofs/euler.md) |
+| [PROVED, internal review] | The normalized Euler characteristic never vanishes. The sharp window for both signs is 22, with density one half for each sign on every arithmetic progression. | [Proof](research/proofs/sign-runs.md), [exact bounds](experiments/verification/check_sign_runs.py) |
 | [PROVED, computer-assisted] | At length 10 the two nonzero reduced groups are $\mathbb Z^{273}$ in dimension 9 and $\mathbb Z^2$ in dimension 10 | [Labelled chains](research/lemmas/strip-chains.md) and [independent Morse check](research/lemmas/morse-check.md) |
 | [PROVED, computer-assisted] | The prediction holds exactly for $1\le n\le9$. Each ten columns carry two shifted copies of the remaining strip as wedge summands. | [Propagation proof](research/proofs/propagation.md) with finite input |
 | [PROVED, computer-assisted] | Over the integers or any field, all and only degrees $n-1$ through $n-1+\lfloor n/10\rfloor$ occur. At $n=10q$ the highest rank is $2^q$. | [Support](research/proofs/support.md) and [top rank](research/proofs/top-rank.md) |
