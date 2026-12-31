@@ -15,7 +15,10 @@ this correction in every reuse. The question of priority for the
 all-length classification is distinct. The [expanded search](../docs/three-row-audit)
 found no earlier valid all-length theorem. It includes the sources,
 two independent computations, the public query ledger and the
-content-based screen of two archive snapshots.
+content-based screen of two archive snapshots. The [public event evidence](../docs/three-row-audit/public-events.md)
+places the exact SCOPE results on the public main branch by 12 October
+(sign) and 25 October (explicit solution with both matrices). Distinguish
+these upper bounds from the dates on the records themselves.
 
 The [short geometric proof](../research/proofs/ten-column-witness.md)
 exhibits two ten-spheres by joining cycles and paths. Removing marked

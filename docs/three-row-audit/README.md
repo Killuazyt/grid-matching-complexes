@@ -19,6 +19,11 @@ Its orbit space has a different value. The ordinary generating function
 for the signed count follows already from
 [Read, 1982, pp. 55–56](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=62).
 
+[Two archived public GitHub events](public-events.md) show that
+the exact sign data were public by 12 October and the explicit
+disproof with both matrices by 25 October. The respective record
+dates are 11 October and 18 October.
+
 ### What is left for the manuscript to contribute?
 
 | Conclusion | Evidence and limitations |

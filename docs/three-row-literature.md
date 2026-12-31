@@ -51,6 +51,9 @@ The result files on the two services have the same Git blob
 record. A repository date is distinct from an externally certified
 publication timestamp. This is public computational work, with no
 human peer review inferred from its status flags.
+[Public event evidence](three-row-audit/public-events.md) independently
+locates the exact result and matrices on the public main branch by
+25 October 2026. The sign computation appears there by 12 October.
 
 The earlier result states explicitly that nonzero homology in degree
 ten contradicts the conjecture. This is sufficient over any one field.

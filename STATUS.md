@@ -3,7 +3,8 @@
 The [new independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
 [SCOPE had already refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
 See the [replay and prior work](docs/three-row-literature.md) and
-[three source reviews](docs/three-row-audit).
+[three source reviews](docs/three-row-audit). The [public event archive](docs/three-row-audit/public-events.md)
+anchors both earlier results to October independently of commit dates.
 The project makes no priority claim for the disproof or the threshold.
 The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
 A [second round](research/reviews/three-row-736c636) checked the revised

@@ -263,3 +263,6 @@
 
 * Added two further AI reports on the 22-page candidate, a reversible
   source comparison and five independent verification programs.
+
+* Identified two public pushes in GH Archive independently of commit
+  dates and verified the earlier disproof and both certificate digests.

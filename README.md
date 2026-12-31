@@ -24,7 +24,8 @@ already contains the sign obstruction at 17. The results to compare
 separately here are the integral groups, the homotopy classification
 for **every** length and the attachment theorem. See
 [the earlier certificates and our replay](docs/three-row-literature.md)
-and [the detailed priority audit](docs/three-row-audit).
+and [the detailed priority audit](docs/three-row-audit), including
+[two archived public events](docs/three-row-audit/public-events.md).
 
 ### Reading guide
 
