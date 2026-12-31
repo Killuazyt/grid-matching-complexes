@@ -118,3 +118,6 @@
   divisible by three. Computed all permutation seam bottom groups
   at length one modulo three. Lifted the order-three summand to
   a Moore space and found a generator surviving all edge additions.
+
+* Found the complete wedge decomposition for the four-row nine-column
+  half twist. Three presentations give the same order-nine factors.

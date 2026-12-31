@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-extended check-four-extended-compare check-four-square check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -53,6 +53,14 @@ check-four-lower:
 	$(PYTHON) experiments/verification/check_four_row_lower.py
 	$(PYTHON) experiments/verification/check_four_row_cyclic_bottom.py
 	$(PYTHON) experiments/verification/check_four_row_moore.py
+
+tmp/four/mod27: research/reviews/four_mod27.cpp
+	mkdir -p tmp/four
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+check-four-nine: tmp/four/mod27
+	$(PYTHON) experiments/verification/check_four_row_nine.py
+	$(PYTHON) research/reviews/four_mod27.py $<
 
 check-four-uniform:
 	$(PYTHON) experiments/verification/check_four_row_uniform.py

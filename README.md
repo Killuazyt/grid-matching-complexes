@@ -222,6 +222,15 @@ all 24 permutations. In every case with torsion the [Moore space](research/proof
 $S^{4q}\cup_{3}e^{4q+1}$ splits off as a wedge summand. Its order-three
 class survives arbitrary further edges on these vertices. Run `make check-four-lower`.
 
+**[PROVED, computer-assisted]** At nine columns with row reversal the
+[homotopy type](research/proofs/four-row-nine.md) is
+$$
+ \bigvee^{3}S^{11}\vee\bigvee^{3764}S^{12}
+ \vee\bigvee^{27}M(3,11)\vee\bigvee^2M(9,11),
+$$
+where $M(a,d)=S^d\cup_a e^{d+1}$. Two integral calculations
+and one over $\mathbb Z/27$ detect both order-nine summands.
+
 **[PROVED, computer-assisted]** For either seam, straight or twisted,
 the [trace formula](research/proofs/four-row-trace.md) gives the exact
 denominator $(1-z-z^2)^{d+1}(1-z^2)^{2d+1}$ at fixed deficit $d\ge1$.

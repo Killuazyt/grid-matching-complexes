@@ -227,3 +227,9 @@ in the bottom degree. The [Moore theorem](../research/proofs/four-row-moore.md)
 uses actual maps with an $R=\mathbb Z[1/2]$ cellular chain comparison.
 The final splitting and persistence in homology are integral.
 No job needs to be resumed.
+
+After bd86092, [length nine with row reversal](../research/proofs/four-row-nine.md)
+has two Moore summands of order nine in dimension 11. The others
+are 27 Moore spaces of order three, three 11-spheres and 3,764
+12-spheres. Run `make check-four-nine` for the integral proof and
+the separate mod-27 cross-check. No long calculation is pending.

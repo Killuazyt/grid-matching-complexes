@@ -17,6 +17,8 @@
    two free bottom classes in the straight closure at $3q+1$
    split off. The [width-three check](../research/proofs/four-row-moore.md)
    only lifts the cube maps away from two.
+   For reversed seams, explain the order-nine classes at length
+   nine by a smaller presentation and test their propagation.
    At length 24 all groups
    are free. Find sphere representatives in dimension 33 by studying
    maps at a cut. Unrestricted simultaneous reversal of all pivots

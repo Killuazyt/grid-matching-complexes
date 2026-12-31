@@ -137,6 +137,13 @@ $m^{2j+\epsilon}\varphi^m$ 增长，$\varphi$ 为黄金比。
 $S^{4q}\cup_3 e^{4q+1}$ 作为楔和分量。即使再任意加边，这个三阶同调类仍生成直和项。
 用 `make check-four-lower` 可以复核。
 
+**[PROVED，计算机辅助]** 九列半扭网格的[完整同伦型](research/proofs/four-row-nine.md)为
+$$
+ \bigvee^{3}S^{11}\vee\bigvee^{3764}S^{12}
+ \vee\bigvee^{27}M(3,11)\vee\bigvee^2M(9,11),
+$$
+其中 $M(a,d)=S^d\cup_a e^{d+1}$。两种整数算法和模 $27$ 的第三种算法都检出了两个九阶直和项。
+
 **[PROVED，计算机辅助]** 对直连和倒序相连两种接缝，固定亏量 $d\ge1$ 后，
 [迹公式](research/proofs/four-row-trace.md)给出的既约分母都是
 $(1-z-z^2)^{d+1}(1-z^2)^{2d+1}$。最短最终递推阶数为 $6d+4$。

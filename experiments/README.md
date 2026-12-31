@@ -321,3 +321,9 @@ a further check uses the dual quotients and records a bound across
 `python3 research/reviews/four_moore.py` checks the tables by constructing
 the physical degrees explicitly. It uses SymPy 1.14.0 with Python 3.12.14
 and needs assertions enabled. The primary checks use the standard library.
+
+### Order nine on a four-row half twist
+
+Run `make check-four-nine`. Python 3.9+ suffices for the full integral
+proof. The additional modular cross-check uses C++17 and a different
+pair of cuts. See [the proof and table](../research/proofs/four-row-nine.md).
