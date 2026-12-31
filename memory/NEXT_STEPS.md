@@ -40,8 +40,9 @@
    The [logarithmic upper bound](../research/proofs/logarithmic-torsion.md)
    is sharp in order for almost all primes. Reduce the gap in the
    [general annihilator](../research/proofs/annihilator-upper.md).
-   Test minimality of [the planar examples](../research/proofs/planar-torsion.md)
-   by a full census. For [grid links](../research/proofs/box-links.md)
+   Extend the [planar reduction](../research/proofs/planar-reduction.md)
+   to test the first appearance of planar two-torsion. See the
+   [minimality theorem](../research/proofs/planar-census.md). For [grid links](../research/proofs/box-links.md)
    minimize the width admitting arbitrary torsion. Direct inclusion
    in the full matching complex kills every reduced class.
 7. Preserve the short proof of the counterexample and the longer

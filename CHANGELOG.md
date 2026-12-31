@@ -160,3 +160,7 @@
 * Listed all simple and multigraph obstructions for second torsion
   and all minimal examples at fixed odd matching number. Obtained
   a nonnegative count for the elementary three-torsion multiplicity.
+
+* Proved planar minimality by degree-two reductions and an integer
+  census. Included the unique smallest cubic and both smallest
+  quartic examples among 3-connected planar graphs.

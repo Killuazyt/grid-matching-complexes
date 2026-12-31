@@ -347,3 +347,13 @@ restriction changes the list to 228 at each $k\ge2$. A
 [simultaneous wedge decomposition](../research/proofs/odd-rank.md)
 gives the precise multiplicity as a nonnegative sum. Run
 `make check-cores`. The free rank remains a separate question.
+
+[PROVED, computer-assisted] The [planar census](../research/proofs/planar-census.md)
+proves the icosahedron uniquely smallest at 12 vertices in the
+simple planar class. At 16 the cubic polyhedral minimum is unique.
+At 18 two graphs attain the quartic polyhedral minimum.
+Run `make check-census PLANTRI=/path/to/plantri` using version 5.8.
+The manifest covers 206 jobs with an exact test of every residual
+differential. The regular censuses are being extended, with
+completed shards reusable via `--resume`. The repository contains
+only the completed ranges.

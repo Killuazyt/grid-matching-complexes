@@ -244,6 +244,11 @@ also include two 4-connected, 4-regular planar graphs, one with
 two-torsion and one with three-torsion. Run `make check-planar`
 for two different algorithms.
 
+The [census](research/proofs/planar-census.md) proves minimality.
+On at most twelve vertices the **only** simple planar graph with
+any torsion is the icosahedron. The minimal orders in the
+3-connected cubic and quartic planar classes are 16 and 18.
+
 ## Cubic examples
 
 A [three-letter deletion word](research/proofs/cubic-torsion.md)

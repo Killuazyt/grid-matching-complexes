@@ -105,6 +105,8 @@ $S^3\cup_3 e^4$ 的楔和。把立方体同一颜色的四个角各截成三角�
 [四个例子的完整同伦型和证明](research/proofs/planar-torsion.md)可用
 `make check-planar` 从头复核。
 
+[平面图穷举与约化证明](research/proofs/planar-census.md)表明，至多 12 个顶点的简单平面图中，只有正二十面体图的匹配复形有整数同调挠元。对三连通的三正则和四正则简单平面图，最小顶点数分别为 16 和 18。
+
 ## 三正则图
 
 [六个三正则、三连通图的完整同伦型](research/proofs/cubic-torsion.md)中，

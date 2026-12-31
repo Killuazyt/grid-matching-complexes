@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -127,6 +127,15 @@ tmp/plane/scan: experiments/verification/planar_scan.cpp
 
 check-planar: tmp/plane/scan
 	$(PYTHON) experiments/verification/check_planar.py $<
+
+tmp/plane/add_ears: experiments/verification/add_ears.cpp
+	mkdir -p tmp/plane
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+CENSUS_SUITE ?= quick
+check-census: tmp/plane/scan tmp/plane/add_ears
+	@test -n "$(PLANTRI)" || { echo 'Set PLANTRI to the plantri 5.8 executable.'; exit 2; }
+	$(PYTHON) experiments/verification/check_census.py "$(PLANTRI)" --suite $(CENSUS_SUITE) --resume
 
 check-first:
 	$(PYTHON) experiments/verification/check_first_torsion.py

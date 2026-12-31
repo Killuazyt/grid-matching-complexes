@@ -60,6 +60,7 @@
 | [PROVED, computer-assisted] | Depth of all $2\times(3a+2)\times n$ boxes, including certain closures, and further three- and four-dimensional periodic products | [Two-layer transfer](research/proofs/two-layer.md), [eight](research/proofs/closed.md) and [ten](research/proofs/c5-closed.md) vertices |
 | [PROVED, computer-assisted] | The 235 simple minimal graphs for second torsion. In every odd first degree at matching number at least five there are 228 minimal graphs. | [Table and proof](research/proofs/second-cores.md), [odd obstructions](research/proofs/odd-obstructions.md) |
 | [PROVED, computer-assisted] | A nonnegative formula for the multiplicity of odd first-allowed torsion | [Simultaneous splittings](research/proofs/odd-rank.md) |
+| [PROVED, computer-assisted] | Unique smallest simple planar graph with any torsion, also sharp orders for cubic and quartic polyhedra | [Reduction](research/proofs/planar-reduction.md), [census](research/proofs/planar-census.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
