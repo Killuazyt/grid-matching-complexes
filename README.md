@@ -101,6 +101,10 @@ lower bound without computation. This settles the rectangular case of
 [Jonsson's 2005 Conjecture 2.6](docs/rectangular-literature.md).
 The full conjecture also includes products of more than two paths.
 
+The same formula holds for [cylinders and tori](research/proofs/periodic-depth.md).
+A monotone choice of directions handles cyclic dependencies in the
+block partition. Either or both paths may be replaced by cycles.
+
 ## Four rows
 
 **[PROVED, computer-assisted]** For $P_4\square P_n$ the nonzero

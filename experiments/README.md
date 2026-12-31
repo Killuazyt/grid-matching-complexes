@@ -177,3 +177,8 @@ resulting terminal partitions. It also tests 500 seeded branches
 with both dimensions between 9 and 43. On Python 3.9.6 and 3.12.14
 these included 87 marked interfaces between mixed blocks.
 Only the proof, independent of the test, addresses every input.
+
+The same target runs the [periodic test](verification/check_periodic_depth.py)
+for the two-factor theorem. Expect 31,961 small terminal cases and
+800 samples of larger tori. The test enumerates only compatible
+subsets of the first questions, including at one-cell strips.

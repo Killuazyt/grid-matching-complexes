@@ -55,3 +55,6 @@
   through that degree for all rectangular grids by a block decision
   tree. Tested the partition on 68,450 small branches and 500 larger
   samples. The proof works without those tests.
+
+* Extended the depth theorem and the vertex-decomposable skeleton
+  to all products of two paths or cycles by a monotone iteration.

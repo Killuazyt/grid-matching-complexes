@@ -146,3 +146,10 @@ on the last list treats [perfect matchings](https://arxiv.org/abs/2611.18058).
 The [OpenAlex title search](https://api.openalex.org/works?filter=display_name.search:%22grid%22,display_name.search:%22matching%20complex%22)
 returned four works, omitting even the archived supplement. In particular
 these indices cannot establish priority.
+
+The [periodic extension](../research/proofs/periodic-depth.md) treats
+products of two paths or cycles. Web and literature searches for
+ordinary matching complexes of cylindrical and toroidal grids,
+Cartesian products of cycles, and their connectivity did not identify
+an earlier general depth result. This is a separate extension. The
+cycles lie outside the stated class of grids in Jonsson's question.

@@ -103,3 +103,8 @@ The [audit](../experiments/verification/check_rectangle_depth.py) covers
 larger sizes. The proof of sharpness uses the earlier detection result
 when both sides are nontrivial and a maximal matching on a path otherwise.
 No external review has been obtained. No running job is needed.
+
+After 09c9b06 a [fixed point argument](../research/proofs/periodic-depth.md)
+extends the depth formula to all products of two paths or cycles.
+The four mixed configurations and the single-cell strip case have
+passed internal review. The test is part of `make check-grids`.

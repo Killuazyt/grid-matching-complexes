@@ -51,6 +51,9 @@ $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
 这给出了 [Jonsson 2005 年猜想 2.6](docs/rectangular-literature.md) 的全部矩形情形。
 原猜想还包含任意多个路径的笛卡尔积。
 
+把一个或两个方向接成环，得到的[圆柱和环面网格](research/proofs/periodic-depth.md)
+也满足同一公式。证明用单调迭代来选取各块的方向。
+
 ## 四行网格
 
 **[PROVED，计算机辅助]** 四行 $n$ 列网格的非零约化同调维数恰为

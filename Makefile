@@ -17,6 +17,7 @@ check-four:
 
 check-grids:
 	$(PYTHON) experiments/verification/check_rectangle_depth.py
+	$(PYTHON) experiments/verification/check_periodic_depth.py
 	$(PYTHON) experiments/verification/check_grid_area.py
 
 check-complete:
