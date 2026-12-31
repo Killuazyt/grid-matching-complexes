@@ -45,6 +45,7 @@
 | [PROVED, computer-assisted] | Ai–Ramos–Shi Question 8.1, $b_1=3$ and exact first torsion criterion for all capacities | [Proof](research/proofs/first-torsion.md), [two finite checks](experiments/verification/check_first_torsion.py) |
 | [PROVED, internal review] | Explicit upper bounds on $b_i$ for all graphs and all capacities, with a sharper planar bound | [Hall reductions](research/proofs/annihilator-upper.md) |
 | [PROVED, internal review] | Double exponential growth of the least planar annihilator and logarithmic size for prescribed Moore factors | [Quantitative theorem](research/proofs/logarithmic-torsion.md), [layer check](experiments/verification/check_layered.py) |
+| [PROVED, computer-assisted] | Fundamental groups of all degree-bounded matching complexes, sphere and Moore decompositions up to matching number four with the five torus cases at three | [Homotopy proof](research/proofs/first-homotopy.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

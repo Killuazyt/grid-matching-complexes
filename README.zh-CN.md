@@ -74,6 +74,10 @@ $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个�
 此时挠子群恰为 $\mathbb Z/3$。运行 `make check-first` 可复核。
 [任意维度的显式上界](research/proofs/annihilator-upper.md)有独立的纯数学证明。
 
+[基本群分类](research/proofs/first-homotopy.md)进一步表明，除了自由群，
+仅可能出现 $\mathbb Z/3 * F_r$ 或 $\mathbb Z^2 * F_r$，其中 $F_r$ 为自由群。
+非自由情形来自 40 个七顶点 Moore 空间例和 5 个七顶点环面例。
+
 对平面图的最小统一零化整数，已证 $\log\log b_i^{\rm pl}=\Theta(i)$。
 实现非平凡有限阿贝尔群 $A$ 的 Moore 楔和因子只需
 [$O(\log |A|)$ 个顶点](research/proofs/logarithmic-torsion.md)。

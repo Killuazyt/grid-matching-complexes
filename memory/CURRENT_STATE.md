@@ -277,3 +277,10 @@ strip width. This supplies the lower bound for the planar annihilator.
 Run `make check-pentagon` for the optional sample checks.
 The separate cylinder integral check now reaches 20. Its proof and
 scripts are in preparation.
+
+After 9275566 the [fundamental groups](../research/proofs/first-homotopy.md)
+are classified. Use `make check-first` to include the word calculation.
+The argument at matching number four suggests a general criterion
+for equality in the connectivity bound, now being investigated.
+The small planar searches have finished and need no further runtime.
+Verification of the resulting table is in preparation.

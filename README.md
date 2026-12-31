@@ -136,6 +136,13 @@ vertices containing $K_{3,3}$ with the seventh vertex joined to two
 vertices on each side. These conditions are sufficient too. Run
 `make check-first` to verify the small cases in two ways.
 
+The [fundamental group classification](research/proofs/first-homotopy.md)
+gives more. Besides free groups, the only possibilities are
+$\mathbb Z/3 * F_r$ and $\mathbb Z^2 * F_r$ with $F_r$ free.
+The exceptional simple graphs are precisely 40 Moore cases and
+five torus cases on seven vertices. A separate computation works
+with the attaching words of the triangles.
+
 **[PROVED, internal review]** For $p=i+1$ the
 [explicit general bound](research/proofs/annihilator-upper.md)
 is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices

@@ -141,3 +141,6 @@
 * Proved the planar annihilator has double exponential order on
   the logarithmic scale by constructing Moore summands with graph
   size logarithmic in the group order.
+
+* Classified fundamental groups, including the five torus and forty
+  Moore cases, by a second orbit scan and a geometric splitting.

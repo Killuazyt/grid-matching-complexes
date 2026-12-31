@@ -362,3 +362,8 @@ checks the orbit sizes and tests the subgraph criterion. It takes
 about two seconds in the standard library on the review machine.
 The proof for arbitrary order and the other capacities is in
 [the first-degree classification](../research/proofs/first-torsion.md).
+
+The same target also runs a separate word calculation. It covers
+all seven-vertex labelled graphs by their permutation orbits and
+compares the resulting two-complexes with the torus, cube relation
+and free cases. See [the proof](../research/proofs/first-homotopy.md).

@@ -95,6 +95,7 @@ check-planar: tmp/plane/scan
 
 check-first:
 	$(PYTHON) experiments/verification/check_first_torsion.py
+	$(PYTHON) experiments/verification/check_first_homotopy.py
 
 check-pentagon:
 	$(PYTHON) experiments/verification/check_pentagon.py
