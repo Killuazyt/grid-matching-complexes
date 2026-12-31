@@ -1,0 +1,105 @@
+\section{Splitting off the link of an ordinary edge}
+\label{sec:ordinary:geometric}
+
+\begin{theorem}\label{thm:ordinary:geometric}
+Let $a,b$ be two new vertices and $n\ge2$. The inclusion of
+$X=M_n$ into $Y=M(K_{n+2}-ab)$ is nullhomotopic. Consequently
+\[
+                   M_{n+2}\simeq Y\vee\Sigma M_n ,
+\]
+with the cofiber projection onto the suspended link up to homotopy.
+\end{theorem}
+
+\begin{proof}
+Use the patching argument of Theorem~\ref{thm:chess:geometric}.
+Replace one old point $c$ by $b$, giving a copy $X'$ of $X$
+on the set $V$ of $n$ points so obtained. Its initial inclusion
+in $Y$ lies in the star of $ac$. For each \emph{ordered} pair
+$i,v\in V$ with $i\ne v$, change just the matching vertex $iv$
+to $ic$. This is simplicial since $c$ is absent from $V$.
+Using one fixed contraction of the initial inclusion to $ac$,
+form $h_{iv}$ supported on the open star of $iv$ as before.
+The two orders of an edge have different changes.
+
+Holding either index fixed gives pairwise disjoint open stars.
+For fixed $v$ the simultaneous change $f_v$ replaces $v$ by $c$.
+For fixed $i$ the simultaneous change $g_i$ sends every edge
+at $i$ to $ic$. Patching and adding in the double suspension gives
+\[
+   \sum_{v\in V}[\Sigma^2 f_v]
+   =\sum_{\substack{i,v\in V\\i\ne v}}[\Sigma^2 h_{iv}]
+   =\sum_{i\in V}[\Sigma^2 g_i].
+\]
+Each $g_i$ lands in the star of $ic$, and for $v\ne b$ the map
+$f_v$ lands in the star of $av$. Hence $\Sigma^2 f_b$ is null.
+This is the double suspension of the inclusion in question.
+In particular the cofiber sequence injects the reduced integral
+homology of $Y$ into that of $M_{n+2}$.
+
+For $n\ge6$ there are four disjoint edges avoiding $ab$.
+The four-star argument of Theorem~\ref{thm:chess:geometric}
+gives a free fundamental group for $Y$. Its abelianization is zero
+by the injection and the vanishing below $\nu_{n+2}$.
+By Hurewicz, $Y$ is $s$-connected for
+$s=\nu_{n+2}-1=\lfloor n/3\rfloor-1$. The source has homotopy
+dimension at most
+\[
+                \left\lfloor\frac{n-1}{2}\right\rfloor-1\le 2s .
+\]
+Indeed for even $n$ collapse each perfect matching simplex along
+a codimension-one face, which has a unique completion. The
+inequality follows by writing $n=3q+r$ with $q\ge2$ and $0\le r\le2$.
+Freudenthal gives injectivity under both successive suspensions,
+as in the board case.
+
+\para{Five old points}
+Here $X$ is a connected graph. It suffices to show that
+$\pi_1(Y)$ is abelian, since the map on first homology vanishes.
+Label the old points $0,\ldots,4$. The vertices $A_i=ai$ and
+$B_i=bi$ span the connected graph with edges $A_iB_j$ for $i\ne j$.
+It surjects on $\pi_1(Y)$. Indeed each old matching vertex $lm$
+cones off the hexagon on the three remaining labels. Each edge
+between two old matching vertices lies in a triangle with $A_i$
+for the remaining label $i$, so these edges add no generators.
+
+Contract the spanning tree of edges $A_0B_j,A_jB_0$ for
+$1\le j\le4$ together with $A_1B_2$. Write $x_{ij}$ for the
+oriented edge $A_iB_j$ in this presentation. The hexagon on
+$0,i,j$ gives $x_{ij}=x_{ji}$ for distinct nonzero $i,j$.
+Whenever $i,j,k,l,m$ are all distinct, the two paths
+\[
+                A_i B_j A_k B_i,\qquad A_i B_l A_m B_i
+\]
+are homotopic relative to their endpoints. The first deforms
+through the cone vertex $lm$ and the second through $jk$.
+The resulting two-edge paths are homotopic by the two triangles
+on the common edge between $lm$ and $jk$.
+
+At $i=0$ this gives
+\[
+ x_{12}=x_{34}=1,\qquad x_{13}=x_{24}=P,\qquad x_{14}=x_{23}=Q.
+\]
+At $i=1$ compare $(j,k)=(0,2)$ with $(l,m)=(3,4)$.
+This gives $1=PQ$. Thus the group is cyclic, as required.
+In fact it is $\Z/3$ since the homology injection is an isomorphism
+in degree one by connectedness of $X$ and Bouc's theorem gives
+$\HH_1(M_7;\Z)=\Z/3$ \cite{Bouc,SW}.
+
+Finally $M_2$ is a point, and $M_3,M_4$ have discrete homotopy
+type. For $n=3,4$ the target is connected. At $n=3$ it is the
+Petersen graph with one vertex removed, and at $n=4$ the closed
+stars of a matching of size three form a connected cover of the
+vertices. This proves nullity in all cases. Coning off $X$ in $Y$
+gives the asserted splitting.
+\end{proof}
+
+\begin{remark}
+The double suspension conclusion holds if the original graph
+is arbitrary except that $a,b,c$ are adjacent to every other
+vertex. Indeed make the changes for ordered pairs corresponding
+to existing edges in $V$. Every replacement edge $ic$ is present,
+and the contractions of the column changes use $av$ for $v\ne b$.
+For a graph $L$, writing $K_j*L$ for graph join, we therefore
+obtain $\Sigma^3 M(K_1*L)$ as a homotopy wedge summand of
+$\Sigma^2 M(K_3*L)$ whenever $L$ has a vertex.
+\end{remark}

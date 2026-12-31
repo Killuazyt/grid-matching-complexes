@@ -1,0 +1,3114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,
+            headheight=14pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{microtype,fancyhdr,enumitem,titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183144}
+\definecolor{teal}{HTML}{006865}
+\definecolor{mist}{HTML}{DCEEEA}
+\definecolor{slate}{HTML}{475F6D}
+\definecolor{clay}{HTML}{9F4427}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Odd-primary homology of matching and chessboard complexes},
+ pdfsubject={Bottom groups, signed projections and simple modules},
+ pdfauthor={Grid Matching Complexes Project},
+ pdfkeywords={matching complex, chessboard complex, torsion, Specht module, Jucys-Murphy element}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Matching and chessboard complexes}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\enspace / \enspace 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\fancyfoot[L]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{teal}}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .6ex minus .2ex}{.8ex}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.65em}
+\setlist{leftmargin=1.65em,itemsep=.24em,topsep=.37em,parsep=0pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.65em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\CC}{\widetilde C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\br}[1]{\overline{#1}}
+\newcommand{\repo}{https://github.com/Killuazyt/grid-matching-complexes}
+\newcommand{\thedate}{31 December 2026}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\gr}{\mathfrak S}
+\newcommand{\fvec}[1]{\langle #1\rangle}
+\newcommand{\archive}{\repo/tree/0eb6792d0584ba2d91a6fd65192c5e479556fb66}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\paperarxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\para}[1]{\paragraph{#1.}}
+\newcommand{\ptitle}[1]{\medskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\meet}[2]{\langle #1,#2\rangle}
+\newcommand{\vtx}[1]{\mathbf e_{#1}}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{teal}COMBINATORIAL TOPOLOGY}
+\hfill{\small\sffamily\color{slate}Research draft\quad \thedate}
+\par\vspace{6pt}
+\hrule height .6pt
+\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}Odd-primary homology of matching\\and chessboard complexes\par}
+\vspace{6pt}
+\noindent{\large\color{slate}Bottom groups, signed projections and simple modules\par}
+\vspace{11pt}
+\noindent{\small\href{\repo}{Grid Matching Complexes Project}\quad
+\textit{AI-assisted manuscript, without external peer review}\par}
+\vspace{13pt}
+
+\noindent\textbf{Abstract.}
+For the matching complex of a complete graph on $n\ge 12$ vertices,
+we determine the bottom reduced integral homology with the action of the
+symmetric group. The $3$-ranks are polynomials of degrees $2,0,4$ on
+the three residue classes of $n$ modulo three. After a sign twist the
+two nonconstant families are spaces of edge flows and of skew arrays
+on pairs of edges. We describe the five submodules in the first case
+and split the second into two simple Specht modules. On fourteen
+vertices an identity of transposition sums proves that the exponent
+divides $15$. A count of tableau residues gives the exceptional
+$5$-rank $233$, recovers the simple module identified by Karasuma
+and explains a Fibonacci pattern observed by Jonsson. These proofs
+use no computed boundary ranks. For every odd prime $p$ we also
+prove joint injectivity of edge cuts in all degrees when $n$ is a
+quadratic nonresidue modulo $p$. We determine the full $p$-primary groups
+in two families studied by Karasuma. For $p=2r-1\ge5$ prime, the
+ordinary family comprises every point $n=ph-r(r-1)$ with
+$h\ge r+1$ unused vertices. For a chessboard with $x,y\ge2$
+unused rows and columns and $p\le x+y-1$ we determine the
+first matching size with $p$-torsion. The group there has
+elementary abelian primary part with one or two simple summands.
+A split integral cut gives persistence at every greater size,
+with exponential lower bounds on multiplicity. We also split off
+a suspended link up to homotopy, with one small exception.
+
+\section{The bottom group}\label{sec:main}
+
+For a finite set $V$ of size $n$, let $M_V$ be the simplicial complex
+whose faces are matchings in the complete graph on $V$. Write $M_n$
+when the labels are understood. The symmetric group $\gr_V$ acts by
+relabelling. The first possible degree of nonzero reduced homology is
+\[
+  \nu_n=\left\lceil\frac{n-4}{3}\right\rceil
+       =\left\lfloor\frac{n-2}{3}\right\rfloor .
+\]
+The vanishing below this degree follows from the connectivity bound
+of Bj\"orner, Lov\'asz, Vre\'cica and \v Zivaljevi\'c and from work
+of Bouc \cite{BLVZ,Bouc,SW}. The first group is nonzero in the range
+considered here. We ask how many generators it needs, how permutations
+act on it, and which orders actually occur on fourteen vertices.
+
+\begin{theorem}\label{thm:groups}
+For $n\ge12$, put $b_n=\dim_{\F_3}\HH_{\nu_n}(M_n;\F_3)$. Then
+\begin{equation}\label{eq:ranks}
+ b_n=
+ \begin{cases}
+ \binom{n-1}{2}+1 & n\equiv0\pmod 3,\\
+ 1 & n\equiv1\pmod 3,\\
+ 3\binom n4-(n-3)\binom n2+2\binom{n-1}2-1 & n\equiv2\pmod 3.
+ \end{cases}
+\end{equation}
+The group $\HH_{\nu_n}(M_n;\Z)$ is $(\Z/3)^{b_n}$ with one additional
+summand $(\Z/5)^{233}$ when $n=14$.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$n$&12&13&14&15&16&17&18&19&20\\
+\midrule
+$\nu_n$&3&3&4&4&4&5&5&5&6\\
+$b_n$&56&1&2\,157&92&1&5\,475&137&1&11\,646\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Use the convention that $S^\lambda$ is the Specht module spanned by
+column polytabloids in the row permutation module. When the quotient
+of $S^\lambda$ by the radical of its tabloid form is nonzero, write
+$D^\lambda$ for that quotient. All the simple modules below are
+absolutely simple. For a field $F$ of characteristic three let
+\[
+  B(V)=\sgn_V\otimes_F\HH_{\nu_n}(M_V;F),\qquad
+  A=\ker\big(F^V\xrightarrow{\ \sum\ }F\big).
+\]
+
+\begin{theorem}\label{thm:modules}
+For $n\ge12$ the following descriptions hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $3\mid n$, put $U=A/F\one$ for the all-ones vector $\one$.
+Then $B(V)$ is indecomposable with exactly five submodules. Its unique
+minimal nonzero submodule $E$ is isomorphic to $U$, and
+$B(V)/E\cong\bigwedge^2 U\oplus F$ with both summands simple.
+\item If $n\equiv1\pmod3$, then $B(V)$ is the trivial line.
+\item If $n\equiv2\pmod3$, then
+\[
+ B(V)\ \cong\ S^{(n-2,1,1)}\oplus S^{(n-4,2,1,1)}.
+\]
+Both summands are simple.
+\item The $5$-primary part of $\HH_4(M_{14};\Z)$, with its
+\emph{original} action, is isomorphic over $\F_5$ to
+$D^{(6,4,4)}\cong\sgn\otimes D^{(7,7)}$.
+\end{enumerate}
+\end{theorem}
+
+The universal coefficient theorem identifies bottom homology over a
+prime field with the reduction of integral homology, since the next
+lower group vanishes. Thus the stated modules, with the sign twist
+undone in characteristic three, determine the integral action as well.
+
+The next result concerns a line of groups, many of them above
+bottom degree. Write $G[p^\infty]$ for the subgroup of elements
+of $p$-power order. A matching with $t$ edges on $n$ vertices
+leaves $h=n-2t$ vertices unused.
+
+\begin{theorem}\label{thm:uniform}
+Let $p=2r-1\ge5$ be prime and $h\ge r+1$. Put
+\[
+        n_h=ph-r(r-1),\qquad t_h=(n_h-h)/2 .
+\]
+For $B\in\{r,r-1\}$ write $h=kB+b$ with $1\le b\le B$ and put
+\[
+ \sigma_B(h)=((h+k(p-B))^b,(h+(k-1)(p-B))^{B-b}).
+\]
+Omit zero multiplicities. Set $\lambda_h=\sigma_r(h)$ and
+$\mu_h=\sigma_{r-1}(h)$. With its original action, the full
+$p$-primary group is elementary abelian and absolutely simple,
+\[
+ \HH_{t_h-1}(M_{n_h};\Z)[p^\infty]
+ \ \cong\ \HH_{t_h-1}(M_{n_h};\F_p)
+ \ \cong\ D^{\lambda_h}\ \cong\ \sgn\otimes D^{\mu_h}.
+\]
+The first isomorphism is induced by coefficient reduction.
+\end{theorem}
+
+At $h=r+1$ the parameters are
+\[
+ N=r^2+2r-1,\qquad d=r(r+1)/2-2,\qquad
+ \lambda_{r+1}=(2r,(r+1)^{r-1}).
+\]
+For example $\HH_8(M_{23};\Z)[7^\infty]\cong(\Z/7)^{3\,456\,026}$.
+Corollary~\ref{cor:affine} gives the rank at every $h$.
+For $p=3$ the corresponding line has $n_h=3h-2$ in bottom degree.
+For $h\ge3$ the answer is the sign line by Bouc's theorem and
+Lemma~\ref{lem:delta}, with the same computation at seven points.
+
+There is a parallel result for chessboard complexes, which are
+matching complexes of complete bipartite graphs. In
+Theorem~\ref{thm:chess} we determine the full $p$-primary group in
+degree $xy-2$ on the $(xy+x-1)\times(xy+y-1)$ board for every
+$x,y\ge2$ with $x+y-1=p$ prime. Its simple factors on the two
+sides have labels $(2x-1,x^{y-1})$ and $(2y-1,y^{x-1})$.
+
+More generally fix $x,y\ge2$ and an odd prime $p\le x+y-1$.
+Let $t$ vary and write $M_{m,n}=M(K_{m,n})$.
+The solution for this family is
+\begin{equation}\label{eq:chess:intro}
+ \HH_{t-1}(M_{t+x,t+y};\Z)[p]\ne0
+ \quad\Longleftrightarrow\quad
+ t\ge\min_{\substack{a+b=p-1\\a,b\ge1}} (bx+ay-ab).
+\end{equation}
+Here $G[p]$ is the subgroup killed by $p$. Each minimizing
+pair gives one absolutely simple summand at equality. This
+determines the whole primary group there, including the
+exponent. Above the threshold the number of cyclic factors
+of order exactly $p$ grows at least exponentially. For a
+proof starting from signed projections see
+Sections~\ref{sec:chess}--\ref{sec:chess:support}.
+In the separate range $t<xy$ there is no free part and
+\eqref{eq:chess:intro} accounts for all odd primes that occur.
+Section~\ref{sec:chess:geometric} gives a homotopy argument
+for the persistence, including a punctured torus exception.
+For ordinary complete graphs, Theorem~\ref{thm:ordinary:geometric}
+gives $M_{n+2}\simeq M(K_{n+2}-e)\vee\Sigma M_n$ at every
+$n\ge2$ and every chosen edge $e$. This realizes the homological
+two-point splitting of \cite[Lemma~2.3]{KarCuts}.
+
+\subsection{Previous results and the scope of the proof}
+
+Bouc proved cyclicity of order three for $n\equiv1\pmod3$ and $n\ge7$
+\cite{Bouc,SW,JExact}. Shareshian and Wachs proved that the bottom
+group is elementary abelian of exponent three in our range away from
+$n=14$ \cite[Theorem~1.6]{SW}. We use their integral generating
+lemmas. The quantitative question is discussed in \cite[\S10]{SW}.
+For $n=2k+1+3r$ in degree $k-1+r$, Jonsson obtained polynomial
+upper bounds of degree $3k$ in $r$ \cite[Theorems~5.14--5.15]{JExact}.
+The two nonconstant cases of \eqref{eq:ranks} have $k=1,2$.
+
+Jonsson proved that the exponent on fourteen points is a multiple of
+$15$ \cite[Theorem~1.2]{JFive}. His computations give the two prime
+ranks at fourteen, as well as $b_{15}=92$
+\cite[Theorems~1 and~4]{JMore}. The qualifications in that paper's
+Table~1 and the paragraph after Theorem~4 concern the difference
+between prime ranks and the integral groups. Our proof of the reverse
+divisibility of the exponent uses a five-point calculation on cycles.
+
+Two deposits by Karasuma, both dated 25 December 2026, overlap
+substantially with these arguments. We cite their deposited versions
+and use the numbering of the linked preprints throughout.
+\begin{itemize}
+\item In \cite{KarCuts} the operations called cuts and forks are
+the projections and three-point cycles used here. We reproduce the
+elementary homotopies in Lemmas~2.1 and~2.2 of that work. Our
+one-cut argument for $3\mid n$ specializes its Proposition~6.8.
+That proposition together with its Theorem~6.2 already implies
+joint injectivity of the integral cuts in the two stable ranges
+$n=3s\ge12$ and $n=3r+5\ge17$. Indeed the required fork generation
+is at levels $(2,s-3)$ and $(3,r-2)$ respectively in its notation.
+Its Corollary~8.4 and Lemma~8.8 give the spanning statements about
+triangle pairs and pentagons in characteristic three. Its
+Theorem~10.10 treats symbol spaces in greater generality.
+Here we compute the full images, dimensions, splittings and submodules
+in bottom degree by direct arguments. The quadratic identity below
+also applies at fourteen and in every degree for $n\equiv2\pmod3$.
+\item Karasuma \cite[Corollary~3.3(2)]{KarOdd} gives the elementary
+$5$-group and the label $D^{(6,4,4)}$. His proof combines the known
+$5$-rank with a projective-cover calculation. Our alternative proof
+decomposes the chains by tableau residues and computes the rank
+within that argument. It shares the use of the Laplacian and of
+self-duality with \cite[\S3]{KarOdd}.
+\item At the initial point $(N,d)$ of Theorem~\ref{thm:uniform},
+Jonsson proved existence of an element of order $p$ for $p=7,11,13$
+\cite[Theorem~3]{JMore}. Karasuma proves existence for all odd
+primes in \cite[Corollary~E]{KarCuts} and \cite[Theorem~B]{KarOdd}.
+The latter theorem identifies one simple factor with multiplicity
+one. Remark~3.4 there gives its dimension for $p=3,5,7,11$.
+His Theorem~C similarly detects a simple factor for the chessboards.
+Theorems~\ref{thm:uniform} and~\ref{thm:chess} exclude all other
+factors, answering both parts of \cite[\S7, question~(6)]{KarOdd}.
+Our initial multiplicity calculations share the Laplacian argument
+and several ordinary shapes with \cite[\S\S3--4]{KarOdd}.
+\item For the full line $n_h=ph-r(r-1)$, Karasuma
+\cite[\S5]{KarCuts} already proves existence of $p$-torsion.
+His Lemma~4.4 also gives the strict vanishing preceding our
+boundary calculation. Our argument gives the integral exponent,
+the full module and its rank all along the line.
+\end{itemize}
+We have not checked the formal proof files associated with the
+deposits. None of the conclusions below requires accepting an
+unverified assertion from those files. We make no priority claim for
+the rank formulas or the exponent bound. A search can miss related
+work, including the same conclusions implicit in other formulations.
+
+\para{Outline}
+Sections~\ref{sec:cuts}--\ref{sec:exp} prove injectivity of the cuts
+needed here and the integral exponent bound. Sections~\ref{sec:flows}--%
+\ref{sec:modules} compute their images and the modules in
+characteristic three. Sections~\ref{sec:residues}--\ref{sec:five}
+give the calculation in characteristic five, including the signed
+pair multiplicities. Section~\ref{sec:general} extends a cut criterion
+to arbitrary odd primes. Sections~\ref{sec:signed}--%
+\ref{sec:propagation} prove Theorem~\ref{thm:uniform} and give a
+formula for its rank. The remaining sections treat chessboards and geometric splittings.
+Two appendices give independent checks by
+local relations, finite-field ranks and a labelled integer filling.
+
+\section{Cuts and their common kernel}\label{sec:cuts}
+
+\subsection{Chains, products and generators}
+
+An edge $ab$ of the complete graph is unordered. We write $C_t(V)$
+for augmented simplicial chains on $M_V$ in \emph{size} $t$, with
+coefficients specified as needed. An ordered list $[e_1,\ldots,e_t]$
+orients a simplex of dimension $t-1$. Its boundary deletes $e_i$
+with coefficient $(-1)^{i-1}$, including the map to the empty list
+at $t=1$. Concatenation on disjoint sets of labels defines a join
+product $*$, with
+\[
+ \partial(x*y)=\partial x*y+(-1)^t x*\partial y
+ \quad (x\in C_t).
+\]
+For an edge $e$, the cut $\rho_e$ moves $e$ to the front with its
+orientation sign and deletes it, giving zero on matchings that omit
+$e$. The target is on $V\setminus e$. Direct deletion gives
+$\rho_e\partial=-\partial\rho_e$ and
+$\rho_e\rho_f=-\rho_f\rho_e$ for disjoint $e,f$. We use the same
+notation for the induced maps on reduced homology.
+
+On three points write $\gamma(a,b,c)=ab-bc$. For an ordered list
+$R$ of disjoint ordered triples write $\gamma_R$ for the product of
+these cycles. For an oriented pentagon $P$ in the graph, let $e_i$
+be its five successive sides, with indices modulo five, and put
+\begin{equation}\label{eq:pentagon}
+  p(P)=\sum_{i=0}^{4}[e_i,e_{i+2}].
+\end{equation}
+This is a cycle since the boundary telescopes.
+
+\begin{lemma}[Integral generators]\label{lem:generators}
+In bottom degree on $3s$ or $3s+1$ points, the classes of $\gamma_R$
+with $s$ factors generate. On $3r+5$ points the classes of
+$p(P)*\gamma_R$ with $r$ factors in $R$ generate. The statements also
+hold over any field.
+\end{lemma}
+
+\begin{proof}
+The first assertion is \cite[Lemma~2.5]{SW}. For the second, their
+Lemma~4.1 supplies a join of an arbitrary class on five points in
+degree one and a bottom class on $3r$ points, over all partitions.
+It remains to check the five-point factor integrally.
+
+The complex $M_5$ is the Petersen graph. For a fixed graph pentagon
+the five sides form an outer cycle in $M_5$, the diagonals an inner
+cycle, and each side has one spoke to its disjoint diagonal. Each
+inner edge belongs to a five-cycle consisting of that edge, two spokes
+and the two-edge path between their outer endpoints. Indeed, if the
+points are labelled cyclically, the partner of side $e_i$ is the
+diagonal $\{i+2,i+4\}$. Adjacent inner vertices have indices
+differing by one, and outer edges change the index by two.
+Subtracting multiples of the five indicated cycles eliminates all
+inner edges. The remaining graph is the outer cycle with five leaves.
+
+Every five-cycle in $M_5$ occurs in \eqref{eq:pentagon} up to sign.
+A graph vertex can occur at most twice among its five matching-complex
+vertices, since its occurrences are nonconsecutive. There are ten
+occurrences, so each graph vertex occurs twice. A simple $2$-regular
+graph on five vertices is a pentagon. Its matching complex has just
+one cycle up to orientation. This finishes the integral assertion.
+Vanishing below $\nu_n$ and universal coefficients give the field
+version.
+\end{proof}
+
+\begin{lemma}[Sign coordinate]\label{lem:delta}
+Let $F$ have characteristic three and let $|W|=3s+1$ with $s\ge2$.
+There is a natural isomorphism
+\[
+ \delta_W\colon\HH_{s-1}(M_W;F)\longrightarrow
+ \Det(W)=\bigwedge^{|W|}F^W,\qquad
+ [\gamma_R]\longmapsto \bigwedge R\wedge d ,
+\]
+where the list of vertices of $R$ is read in order and $d$ is the
+unused point. A vertex in an exterior product denotes its coordinate
+basis vector.
+\end{lemma}
+
+\begin{proof}
+The group is a line by Bouc's theorem
+\cite[Theorem~1.3(ii)]{SW}. The products form a single generating
+orbit, hence each is nonzero. Interchanging the outer vertices of
+the first triple negates its cycle. The transpositions are conjugate,
+so the action on the line is sign. This proves consistency and
+naturality of the displayed normalization. The same transposition
+argument gives the sign action on the integral cyclic group of order
+three.
+\end{proof}
+
+\subsection{Avoiding a point}
+
+Fix the size and coefficient ring. Let $Q(V)$ be the common kernel
+of the cuts on homology. For $i\in S\subseteq V$ put
+\[
+ J_i^S=\sum_{j\in S\setminus\{i\}}(i\,j)\in\Z[\gr_S].
+\]
+We recall two elementary facts from \cite[Lemmas~2.1--2.2]{KarCuts}
+and give the chain arguments to fix signs.
+
+\begin{lemma}\label{lem:avoid}
+The cuts at a point $i$ all vanish on a class if and only if it has
+a representative avoiding $i$. A cycle on $U$ that bounds after
+adjoining $i\notin U$ is homologous on $U$ to a sum of cycles each
+missing some point of $U$. In all sizes,
+\begin{equation}\label{eq:starzero}
+                  J_i^V Q(V)=0\qquad(i\in V).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write a cycle as $z=z_0+\sum_{j\ne i}ij*z_j$, with $z_0$ avoiding $i$.
+If $z_j=\partial w_j$ on $V-\{i,j\}$, then
+$z+\partial\sum_j ij*w_j=z_0+\sum_jw_j$ avoids $i$. The converse
+follows by cutting such a representative. For the second assertion
+write the filling as $c_0+\sum_jij*c_j$. Since its boundary avoids
+$i$, the $c_j$ are cycles missing $j$ on $U$, and the boundary is
+$\partial c_0+\sum_jc_j$.
+
+For a matching $m$ on $V-\{i\}$ define
+$T_i(m)=\sum_v iv*m$, summing over points of $V-\{i\}$ unused by $m$.
+With values on $V$ one has
+\[
+             \partial T_i+T_i\partial=J_i^V .
+\]
+Each originally unused $v$ contributes $m=(i\,v)m$, with the
+terms deleting old edges cancelling. Deleting an old edge $xy$
+also makes $x,y$ available. The two new terms replace $xy$ by
+$ix,iy$ in its old position, giving $(i\,y)m,(i\,x)m$. This covers
+the case where every point except $i$ is used and $T_i(m)=0$.
+Apply the identity to a cycle avoiding $i$. Such a representative
+may be chosen separately for each $i$.
+\end{proof}
+
+\begin{proposition}\label{prop:square}
+If $n\equiv2\pmod3$, the family of all cuts is jointly injective in
+every degree over a field of characteristic three. Over the integers
+its common kernel has no $3$-primary torsion.
+\end{proposition}
+
+\begin{proof}
+In the group ring one has
+\begin{equation}\label{eq:quadratic}
+ \sum_{i\in V}(J_i^V)^2=n(n-1)\,1+3K_3,
+ \qquad K_3=\sum_{\tau\text{ a three-cycle on }V}\tau .
+\end{equation}
+The equal transpositions give the scalar term. Each oriented
+three-cycle has one ordered factorization into two transpositions
+for each of the three choices of their common point. On $Q(V)$ the
+left side vanishes by \eqref{eq:starzero}. The scalar $n(n-1)$
+is a unit in characteristic three. The same argument rules out a
+nonzero integral element of order three.
+\end{proof}
+
+\subsection{An injection for multiples of three}
+
+\begin{proposition}\label{prop:single}
+For $n=3s\ge12$ the family of all cuts is jointly injective in size
+$s$ over $\Z$ and over any field of characteristic three. The integral
+group in this size is killed by three.
+\end{proposition}
+
+\begin{proof}
+We specialize the argument of \cite[Proposition~6.8]{KarCuts}.
+Let $z\in Q(V)$ and fix $a\ne b$. Choose a representative $u$
+avoiding $b$ and write $u=u_0+\sum_{i\ne a,b}ai*u_i$ with
+$u_i=\rho_{ai}u$. Since $\partial u_0=-\sum_i u_i$,
+\begin{equation}\label{eq:fork}
+        u-\sum_{i\ne a,b}(ai-ab)*u_i=\partial(ab*u_0).
+\end{equation}
+The cycle $u_i$ on $U=V-\{a,b,i\}$ bounds after adjoining $b$,
+since the cut at $ai$ vanishes. By Lemma~\ref{lem:avoid} its class is
+a sum of classes from $U-\{m\}$ for varying $m\in U$.
+
+Each of these classes has size $s-1$ on $3(s-3)+5$ points, in
+bottom degree. Lemma~\ref{lem:generators} gives a pentagon times
+$s-3\ge1$ triple factors. One such factor, the difference $ai-ab$
+and the spare point $m$ give a class on seven points in degree one.
+It is killed by three and acted on by sign, by Bouc's theorem and
+Lemma~\ref{lem:delta}. Thus \eqref{eq:fork} gives $3z=0$ and
+$(a\,b)z=-z$. As the pair was arbitrary,
+$0=J_a^Vz=-(n-1)z$. This proves $z=0$ since $3\nmid n-1$.
+
+All the integral cuts land in bottom homology on $3s-2$ points,
+a cyclic group of order three. Injectivity gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:double}
+For $n=3r+5\ge14$ the double cuts $\rho_f\rho_e$ on bottom homology
+are jointly injective over any field of characteristic three.
+For $n\ge17$ the integral bottom group is killed by three.
+\end{corollary}
+
+\begin{proof}
+The first family of cuts is jointly injective over the field by
+Proposition~\ref{prop:square}, and the second by
+Proposition~\ref{prop:single} on $3(r+1)$ points. In the integral
+assertion the $3r$-point factor in Lemma~\ref{lem:generators}
+has $3r\ge12$ and is killed by three.
+\end{proof}
+
+\section{The exponent on fourteen vertices}\label{sec:exp}
+
+A join in the common kernel can inherit a short annihilating
+polynomial from one of its factors.
+
+\begin{lemma}\label{lem:two-stars}
+Let $V=A_0\sqcup B_0$. Suppose $y=x*u\in Q(V)$ with $x$ a homology
+class on $A_0$ and $u\in Q(B_0)$. Then
+\[
+       (J_a^{A_0})^2y=|B_0|y \qquad(a\in A_0).
+\]
+\end{lemma}
+
+\begin{proof}
+For $i\in B_0$ set $C_i=J_i^V-J_i^{B_0}=\sum_{b\in A_0}(b\,i)$.
+Both terms kill $y$, by \eqref{eq:starzero} on the product and
+on the second factor. Fix $a\in A_0$. Using
+$(a\,i)(b\,i)=(a\,b)(a\,i)$ when $a\ne b$, we obtain
+\[
+ 0=\sum_{i\in B_0}(a\,i)C_i y
+   =|B_0|y+J_a^{A_0}\sum_{i\in B_0}(a\,i)y
+   =|B_0|y-(J_a^{A_0})^2y .
+\]
+The last equality applies $J_a^V y=0$ before the left factor acts.
+\end{proof}
+
+\begin{lemma}\label{lem:fivepoint}
+For $|A_0|=5$ and $a\in A_0$, the operator $(J_a^{A_0})^2$ acts as
+$4$ on $\HH_1(M_{A_0};\Z)$.
+\end{lemma}
+
+\begin{proof}
+For an integral cycle $z$, let $z(e,f)$ denote its coefficient in
+orientation $[e,f]$. Denote the four points other than $a$ by
+$i,j,k,l$ in any order. Put $c_{ij}=z(ai,kl)$, so $j$ is the
+spare point. The cycle equations at $ai$ and $kl$ give
+\[
+ \sum_{j\ne i}c_{ij}=0,\qquad z(ij,kl)=-c_{ij}-c_{ji}.
+\]
+Thus the $c_{ij}$ determine $z$ and
+$c_{ij}+c_{ji}=-(c_{kl}+c_{lk})$. By the row equations the column
+sums $s_j=\sum_{i\ne j}c_{ij}$ obey
+\[
+ s_i+s_j=c_{ij}+c_{ji}-c_{kl}-c_{lk}=2(c_{ij}+c_{ji}).
+\]
+The four transpositions in $J_a^{A_0}$ give coefficients
+\[
+ c'_{ij}=c_{ij}+z(ij,kl)-c_{lj}-c_{kj}=c_{ij}-c_{ji}-s_j .
+\]
+Consequently $s'_j=-2s_j$ and
+$c''_{ij}=2(c_{ij}-c_{ji})+s_i+s_j=4c_{ij}$.
+\end{proof}
+
+\begin{proposition}\label{prop:exponent}
+Multiplication by $15$ vanishes on $\HH_4(M_{14};\Z)$.
+\end{proposition}
+
+\begin{proof}
+Take $|A_0|=5$, $|B_0|=9$ and integral classes $x,u$ in degrees
+one and two on the respective matching complexes. Every cut of
+$y=x*(3u)$ vanishes by Proposition~\ref{prop:single} at twelve
+points. Every cut of $3u$ vanishes by Bouc's theorem on seven points.
+The last two lemmas give $9y=4y$. Thus $15(x*u)=0$ and such
+products generate by Lemma~\ref{lem:generators}.
+\end{proof}
+
+Since the integral group is finitely generated and $15$ is square-free,
+its two prime ranks now determine it. Jonsson's ranks suffice for
+this purpose. We compute both ranks below without taking either as
+an input.
+
+\section{Flow coordinates in characteristic three}\label{sec:flows}
+
+Hereafter in Sections~\ref{sec:flows} and \ref{sec:modules} the field
+$F$ has characteristic three, except where a more general hypothesis
+is stated. A graph flow is a function $g(a,b)=-g(b,a)$ on ordered
+pairs, zero on the diagonal. Its divergence is
+$\divg g(a)=\sum_b g(a,b)$. Denote by $[a,b]$ the unit flow on
+the directed edge from $a$ to $b$. Write $Z(V)$ for the space of
+circulations, the flows of divergence zero. It has dimension
+$\binom{n-1}2$ and is spanned by
+\[
+ T_{abc}=[a,b]+[b,c]+[c,a].
+\]
+These triangles have the orientation and tetrahedron relations, by
+exactness of the chain complex of a simplex. We use $ab$ for an
+\emph{unordered} graph edge in a matching and $(a,b)$ for a
+\emph{directed} edge in a flow. For scalar computations fix an
+orientation of $V$, identifying $\Det(V)$ with $F$.
+
+\subsection{One marked edge}
+
+Suppose $n=3s\ge12$. Let $W_1(V)$ be the flows of constant
+divergence. Define
+\begin{equation}\label{eq:one}
+ \theta(z)(a,b)=(-1)^{s-1}a\wedge b\wedge
+       \delta_{V-\{a,b\}}(\rho_{ab}z).
+\end{equation}
+The determinant supplies the change of sign on reversing the
+directed edge.
+
+\begin{proposition}\label{prop:one}
+The map $\theta$ is a natural isomorphism
+$\HH_{s-1}(M_V;F)\cong\Det(V)\otimes W_1(V)$.
+\end{proposition}
+
+\begin{proof}
+Normalize a product $\gamma_R$ by multiplying by the sign of its
+vertex list in the fixed orientation, writing $g_R$ for the result.
+Swapping triples changes both the vertex sign and the simplex sign,
+so $g_R$ is independent of their order. We claim
+\begin{equation}\label{eq:triple}
+             \theta(g_R)=
+      \sum_{(a,b,c)\in R}\big([a,b]-[b,c]\big).
+\end{equation}
+For a triple with $i$ predecessors, selecting $ab$ gives $(-1)^i$.
+Moving the two vertices to the front is even. Moving the spare
+point $c$ to the end gives $(-1)^{s-1-i}$ since each remaining
+triple has three vertices. The prefactor in \eqref{eq:one} cancels
+these signs. Selecting $bc$ uses an even cyclic permutation of the
+three points and the negative coefficient.
+
+The divergence on each triple is $(1,-2,1)=(1,1,1)$. The difference
+between this product and the one with $(a,b,c)$ rotated to
+$(b,c,a)$ maps to $T_{abc}$. The generators in
+Lemma~\ref{lem:generators} therefore map into $W_1(V)$ and span it.
+Injectivity follows from Proposition~\ref{prop:single} and
+Lemma~\ref{lem:delta}. All the maps before choosing an orientation
+commute with relabelling.
+\end{proof}
+
+The divergence map on $W_1$ has kernel $Z$ and image $F$. This gives
+the first line of \eqref{eq:ranks}. Lemma~\ref{lem:delta} gives the
+second.
+
+\subsection{Skew arrays}
+
+Let $W_2(V)$ consist of arrays $d(e,f)$ on directed edges with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Reversing either edge or exchanging the two edges negates
+the value. Edges with a common point give zero.
+\item For fixed $e$, the row $d(e,-)$ has a common divergence
+$\mu_d(e)$ at every point outside $e$.
+\end{enumerate}
+The flow $\mu_d$ belongs to $Z(V)$. Indeed, put
+$b_v=\divg\mu_d(v)$ and sum $d((v,u),(w,x))$ over $u,x$ with
+$v\ne w$, interpreting loops as zero. Summing in the two orders gives
+\[
+              b_v-\mu_d(v,w)=-b_w-\mu_d(v,w).
+\]
+Thus $b_v=-b_w$ for all distinct $v,w$, forcing every $b_v$ to be
+zero. Write $D(V)=\ker\mu$ for the skew $2$-cycles, in the
+terminology of \cite{NTH}. Put
+$(P\wedge Q)(e,f)=P(e)Q(f)-Q(e)P(f)$ for flows with disjoint
+vertex supports.
+
+\begin{proposition}\label{prop:skew}
+Over any field of characteristic different from two, $D(V)$ on
+$n\ge5$ vertices is spanned by $T_{abc}\wedge T_{def}$ on disjoint
+triples. Its dimension is
+\begin{equation}\label{eq:skew}
+         z_n=3\binom n4-(n-3)\binom n2+\binom{n-1}2-1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+When $n=5$ each row is a multiple of the triangle on its complement.
+In the coordinates of a chosen order we may write
+\[
+ d((a,b),(c,d'))=w_{\{a,b\}}\,\sgn(a,b,c,d',e).
+\]
+Swapping the two pairs preserves the sign of the five-letter list.
+Hence weights on disjoint edges are negatives of one another.
+Their disjointness graph is the Petersen graph, connected and
+containing a five-cycle. It follows that every weight is zero.
+
+For $n\ge6$ remove $v$ and put $U=V-\{v\}$. The rows at $v$ give
+\begin{equation}\label{eq:rows}
+       P_x=d((v,x),-)\in Z(U-\{x\}),\qquad
+       \sum_{x\in U}P_x=0 .
+\end{equation}
+The column divergence gives the last equality. The kernel of this
+restriction is $D(U)$ extended by zero.
+
+Write $L_j(U)$ for ordinary oriented $j$-simplex chains on $U$.
+For any family in \eqref{eq:rows} choose
+$p_x\in L_2(U-\{x\})$ with $\partial p_x=P_x$.
+Then $\sum p_x$ is a cycle, hence a sum of tetrahedron boundaries.
+Each tetrahedron misses some $x$ because $|U|\ge5$. Subtract each
+boundary from the corresponding $p_x$ to arrange $\sum p_x=0$
+as formal chains. For each fixed triangle, its coefficients sum to
+zero across the indices avoiding it. Write these coefficients as a
+sum of differences of index vectors. Each difference placing $+T$
+at $x$ and $-T$ at $y$ lifts to $T_{vxy}\wedge T$.
+This proves surjectivity in \eqref{eq:rows} and generation by induction.
+
+The sum map from $\bigoplus_{x\in U}Z(U-\{x\})$ onto $Z(U)$ is
+surjective since each triangle misses some index. Thus
+\[
+ z_5=0,\qquad
+ z_n-z_{n-1}=(n-1)\binom{n-3}2-\binom{n-2}2 .
+\]
+Substitution gives \eqref{eq:skew}.
+\end{proof}
+
+\subsection{Two marked edges}
+
+Suppose $n=3r+5\ge14$ and write $H(V)=\HH_{r+1}(M_V;F)$.
+For $e=(u,v)$, $f=(a,b)$ disjoint put
+\begin{align}
+ \lambda(z)(e,f)&=-u\wedge v\wedge a\wedge b\wedge
+  \delta_{V-\{u,v,a,b\}}(\rho_f\rho_e z),\label{eq:two}\\
+ \eta(z)(e)&=u\wedge\delta_{V-\{u\}}\big((j_v)_*\rho_e z\big).
+ \label{eq:eta}
+\end{align}
+Here $\rho_e$ uses the underlying unordered edge and $j_v$ restores
+$v$ by inclusion. Set $\lambda$ equal to zero on intersecting pairs.
+
+\begin{lemma}\label{lem:row}
+The map $\lambda$ takes values in $\Det(V)\otimes W_2(V)$ and
+$\mu_{\lambda(z)}=\eta(z)$, with the determinant retained.
+\end{lemma}
+
+\begin{proof}
+The cuts anticommute and exchanging two blocks of two vertices is
+even, so $\lambda$ has all the required signs. Expand $\rho_e z$
+as a linear combination of triple products on the remaining
+$3(r+1)$ points using Lemma~\ref{lem:generators}.
+For a chosen $w\notin e$, put the triple containing $w$ first,
+retaining the sign of the reordering in the coefficient.
+For a term $\gamma(a,b,c)*\gamma_R$ the determinant in $\eta$ has
+list $(u,a,b,c,R,v)$. Selecting $ab$ gives list $(u,v,a,b,R,c)$
+in $\lambda$. The relative sign is $(-1)^{3(r+1)+3r}=-1$, cancelled
+by the initial minus sign of \eqref{eq:two}. For $bc$ the coefficient
+is negated. Thus the row contributed by this product is its $\eta$
+coefficient times the sum of the triple flows in \eqref{eq:triple}.
+Each such sum has divergence one at $w$.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+There is a natural isomorphism
+$\lambda\colon H(V)\longrightarrow\Det(V)\otimes W_2(V)$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:delta} and Corollary~\ref{cor:double} prove injectivity.
+We show surjectivity first onto the row divergences and then onto
+their kernel. Use the chosen vertex orientation to suppress $\Det(V)$.
+
+\para{Row divergences}
+Let $P$ denote both a directed pentagon and its unit graph circulation.
+Then $\eta(p(P)*\gamma_R)$ is a nonzero scalar multiple of $P$.
+For an edge of the pentagon, cutting \eqref{eq:pentagon} leaves,
+up to sign, the difference of two incident edges on the remaining
+three points. The determinant in \eqref{eq:eta} is nonzero.
+Cutting a background triple leaves its third point unused. This
+point together with the point restored by $j_v$ gives a disjoint
+edge coning off the projected cycle. Thus $\eta$ is supported on $P$
+and is a circulation by Lemma~\ref{lem:row}. Normalize the product
+by the unique scalar giving a class $Y(P;R)$ with
+$\eta(Y(P;R))=P$. Reordering whole triples leaves this normalized
+class unchanged.
+
+Oriented pentagons span $Z$ even on five points. On distinct
+$i,j,k,l,s$ the difference of the pentagons $(i,j,k,l,s)$ and
+$(i,k,j,l,s)$ equals $T_{ijk}+T_{jkl}$. For a linear functional
+vanishing on pentagons, the evaluations on $T_{ijk}$ for fixed
+$j,k$ and any two different choices of $i$ sum to zero. With at
+least three choices and two invertible, all evaluations vanish.
+
+\para{The kernel of row divergence}
+Take a triple $(a,b,c)$ disjoint from $P$ and a list $R$ on the
+remaining points. Set
+\begin{equation}\label{eq:rotate}
+ L(P,abc;R)=Y(P;(a,b,c),R)-Y(P;(b,c,a),R).
+\end{equation}
+Then
+\begin{equation}\label{eq:wedge}
+              \lambda(L(P,abc;R))=P\wedge T_{abc}.
+\end{equation}
+For a row on the pentagon this is the calculation of
+Lemma~\ref{lem:row}. The rotation changes just one triple flow,
+by $T_{abc}$, with the coefficient $P(e)$ unchanged. For a pair
+of edges outside the pentagon either a required edge is absent
+or two distinct triples have been hit. In the latter case their
+two unused points give a coning edge. Skew symmetry supplies all
+remaining entries.
+
+Express the first triangle of any disjoint triangle pair as a sum
+of pentagons on its three points and two more points avoiding the
+other triangle. By Proposition~\ref{prop:skew} and \eqref{eq:wedge}
+the image contains all of $D(V)$. Together with surjectivity onto
+$Z(V)$ this proves the assertion.
+\end{proof}
+
+Adding $\dim Z(V)$ to \eqref{eq:skew} gives the third line of
+\eqref{eq:ranks}. In particular $b_{14}=2157$. Apart from the
+multiplicity at five, this proves Theorem~\ref{thm:groups}.
+
+\section{The modules in characteristic three}\label{sec:modules}
+
+After twisting by sign we may work directly with $W_1,W_2$.
+We give elementary proofs of the submodule assertions, since an
+equality of dimensions or of composition factors would leave the
+extensions undetermined.
+
+\subsection{Edge flows and gradients}
+
+Represent $[a,b]$ by $\vtx a\wedge\vtx b$ in $\bigwedge^2 F^V$.
+Pair flows by summing products on one orientation of each edge.
+Let $Y$ be the gradients $g(a,b)=u_a-u_b$. Then
+\[
+        Z=\bigwedge^2 A,\qquad Z^\perp=Y.
+\]
+Indeed $T_{abc}$ corresponds to
+$(\vtx a-\vtx c)\wedge(\vtx b-\vtx c)$, and vanishing of the
+pairing with every triangle gives $g(a,b)=g(a,o)-g(b,o)$ for a
+fixed $o$.
+
+\begin{lemma}\label{lem:edge-alt}
+Any submodule of the edge space containing a nongradient contains $Z$.
+If $3\nmid n$, then $Z$ is simple.
+\end{lemma}
+
+\begin{proof}
+The alternating sum over permutations of $a,b,c$ gives
+\begin{equation}\label{eq:edge-alt}
+ \sum_{\sigma\in\gr_{\{a,b,c\}}}\sgn(\sigma)\,\sigma g
+            =2\meet{g}{T_{abc}}\,T_{abc}.
+\end{equation}
+Edges using fewer than two of the points cancel by swapping unused
+points. Each edge on the triangle contributes twice, since reversing
+it changes both signs. Thus a nonzero pairing yields every triangle
+by relabelling. The divergence of the gradient of $u$ at $a$ is
+$n u_a-\sum_i u_i$. For $3\nmid n$ a gradient in $Z$ must be zero.
+\end{proof}
+
+Suppose $3\mid n$. Every gradient has constant divergence and some
+have divergence one, so $W_1=Z+Y$. Their intersection
+$E=Z\cap Y$ consists of gradients from $A$. In exterior coordinates
+$Y=\one\wedge F^V$, $E=\one\wedge A$. It follows that
+\[
+      E\cong U,\qquad Z/E\cong\bigwedge^2 U,\qquad Y/E\cong F.
+\]
+Every nonzero submodule of $Y$ contains $E$. From a nonconstant
+potential subtract its translate by a transposition of two unequal
+entries. This gives the gradient of a nonzero multiple of
+$\vtx a-\vtx b$, whose translates span $E$. By
+Lemma~\ref{lem:edge-alt}, a submodule of $W_1$ either lies in $Y$
+or contains $Z$. The first possibilities are $0,E,Y$ and the
+second are $Z,W_1$ since both $Y/E$ and $W_1/Z$ are lines.
+In particular $E$ and $Z/E$ are simple and the unique minimal
+nonzero submodule forces indecomposability. This proves
+Theorem~\ref{thm:modules}(a). Part~(b) is Lemma~\ref{lem:delta}.
+
+\subsection{A section of row divergence}
+
+For the rest of this section suppose $n\equiv2\pmod3$.
+Define the equivariant map $s$ on circulations by
+\begin{equation}\label{eq:section}
+ s(g)(uv,ab)=-g(u,a)+g(u,b)+g(v,a)-g(v,b)
+\end{equation}
+for disjoint edges, writing $uv$ for a directed edge \emph{in an
+array argument}. Set intersecting entries to zero. The formula has
+the required signs. At $w$ outside $uv$, the row divergence is
+\[
+ -(n-2)\big(g(u,w)-g(v,w)\big)-2g(u,v)=g(u,v),
+\]
+since $\sum_{x\ne u,v}g(u,x)=-g(u,v)$. Thus $\mu s=\id$,
+and $W_2=D(V)\oplus s(Z)$ as $\gr_V$-modules.
+
+\subsection{Simplicity of the skew cycles}
+
+For an ordered four-set $I$ and a disjoint ordered pair $J=(b_1,b_2)$,
+define $p_{I,J}$ by
+\begin{equation}\label{eq:column}
+ p_{I,J}(xy,zb_i)=(-1)^i\,\sgn_I(x,y,z,w),\qquad
+     \{x,y,z,w\}=I .
+\end{equation}
+Here the sign is relative to the specified order of $I$. Extend by
+the reversal and exchange signs and set the remaining entries to
+zero. For a first edge inside $I$, the row sums cancel over the
+choices of $i$ or the two choices of the third point of $I$. For a
+first edge between $I$ and $J$ the row is a signed triangle. Thus
+$p_{I,J}\in D(V)$.
+
+Pair arrays by summing the products over \emph{unordered} pairs of
+disjoint edges, choosing orientations and an order once in each
+term. The product is independent of these choices.
+
+\begin{lemma}\label{lem:pairing}
+If $d\in D(V)$ pairs to zero with every $p_{I,J}$, then $d=0$.
+Consequently the $p_{I,J}$ span $D(V)$.
+\end{lemma}
+
+\begin{proof}
+For $b\in V$ put, on triples in $V-\{b\}$,
+\[
+ h_b(x,y,z)=d(xy,zb)+d(yz,xb)+d(zx,yb).
+\]
+This is alternating. Summing over $z$ gives zero, by row divergence
+at $b$ in the first term and column divergence at $y,x$ in the
+other two. Thus $\partial h_b=0$ on the full simplex on $V-\{b\}$,
+identifying chains with cochains in the oriented simplex basis.
+Let $\partial^*$ be simplicial coboundary.
+
+Orthogonality to $p_{I,(b_1,b_2)}$ says that
+$(\partial^*h_{b_1})(I)=(\partial^*h_{b_2})(I)$.
+Indeed, group the pairing by the unused vertex $w$ of $I$. The
+three choices of pure edge on the other three points give exactly
+the terms of $h_{b_i}$. Moving $w$ to the last place supplies the
+boundary sign up to a common minus sign.
+
+Now sum $(\partial^* h_b)(I)$ over all $b$ outside $I$.
+For a fixed triple the sum of $h_b$ over all $b$ off that triple
+is zero by row divergence. Hence excluding the fourth point of $I$
+leaves the negative of its term. In the alternating sum the four
+omitted terms cancel. For each partition of $I$ into two edges,
+interchanging the edges preserves the vertex permutation sign and
+negates the array entry. Each order occurs twice, with its two
+contributions equal. We obtain $(n-4)(\partial^* h_b)(I)=0$.
+Since $3\nmid n-4$, this proves $\partial^*h_b=0$.
+
+On the full simplex the identity
+$\partial\partial^*+\partial^*\partial=(n-1)\id$
+holds in this degree. Insertion and deletion at different points
+cancel, and each point contributes once to the diagonal. Since
+$3\nmid n-1$ we get $h_b=0$. Finally,
+\[
+        h_b(x,y,z)-h_z(x,y,b)=2d(xy,zb),
+\]
+so $d=0$. Pairing with the span of the $p_{I,J}$ now injects
+$D(V)$ into the dual of that span. The span is already contained
+in $D(V)$, proving equality without presupposing nondegeneracy.
+\end{proof}
+
+\begin{proposition}\label{prop:simple}
+The module $D(V)$ is simple.
+\end{proposition}
+
+\begin{proof}
+For any $d\in D(V)$ one has
+\[
+ \sum_{\sigma\in\gr_I\times\gr_J}\sgn(\sigma)\,\sigma d
+                =2\meet d{p_{I,J}}\,p_{I,J}.
+\]
+Positions using fewer than three points of $I$ or no point of $J$
+cancel by a transposition of unused points. The remaining unsigned
+positions form one orbit. Each stabilizer has order two, generated
+by reversing the pure edge inside $I$. Its permutation sign cancels
+the reversal sign. Since \eqref{eq:column} alternates under both
+groups, the identity follows at each position. By
+Lemma~\ref{lem:pairing} each nonzero submodule contains some
+$p_{I,J}$, and hence all of them.
+\end{proof}
+
+\subsection{The Specht labels}
+
+A row tabloid records the sets of entries in the rows of a tableau.
+The signed sum of a tabloid under permutations within the columns
+is its polytabloid. The Specht module is their span in the permutation
+module on row tabloids.
+
+For shape $(n-2,1,1)$ put the coefficient $g(c,d)$ at the tabloid
+whose last rows are $c,d$. This equivariant injection carries each
+triangle to a polytabloid with that first column, up to sign.
+Hence $Z\cong S^{(n-2,1,1)}$.
+
+For shape $(n-4,2,1,1)$ put the coefficient
+\[
+                     d(ac,be)+d(bc,ae)
+\]
+at the tabloid whose last three rows are
+$\{a,b\},\{c\},\{e\}$. The expression is symmetric in $a,b$ and
+defines an equivariant map. Its value on $p_{I,J}$ is twice the
+polytabloid with first column $I$ and second column $J$.
+Indeed the last three rows must use three points of $I$ and one of
+$J$. If both second-row entries are in $I$, exchanging them fixes
+the tabloid and negates the coefficient. In the remaining case all
+the tabloids occur under the column group with trivial stabilizer.
+For $I=(x,a,c,e)$ and $J=(y,b)$ the two terms are both $+1$.
+Alternation supplies all other signs.
+
+The image is the Specht module by Lemma~\ref{lem:pairing}, and
+the map is injective by Proposition~\ref{prop:simple}. Together
+with \eqref{eq:section} and Lemma~\ref{lem:edge-alt} this proves
+Theorem~\ref{thm:modules}(c). Every argument in this section
+works over an arbitrary extension field of $\F_3$.
+
+\section{Tableau residues at fourteen}\label{sec:residues}
+
+We give a second calculation of the known $5$-rank and module at
+fourteen. The largest table of intermediate pairs of partitions
+in the counting argument has fourteen entries. Only two maps
+between free modules of ranks at most two require a divisibility
+argument. We use ordinary symmetric-group representations and
+work over the local ring $R=\Z_{(5)}$ to retain information on
+the differentials.
+
+\subsection{Necessary conditions on a word}
+
+Label the points $1,\ldots,14$ and write $k=\F_5$,
+$H=\HH_4(M_{14};k)$. All its cuts land in
+$\HH_3(M_{12};k)=0$ by Proposition~\ref{prop:single} and universal
+coefficients. Thus $J_i^V H=0$ for every $i$. Furthermore $H$ is a
+subquotient of \emph{both} $C_5$ and $C_6$ over $k$. Indeed, if
+$T=\HH_4(M_{14};\Z)$, then $T[5]\to T/5T\cong H$ is an isomorphism
+by Proposition~\ref{prop:exponent}. The coefficient sequence gives
+a surjection $\HH_5(M_{14};k)\to T[5]$. All maps are equivariant.
+
+Use the commuting Jucys--Murphy elements
+\[
+ X_j=\sum_{i<j}(i\,j),\qquad
+ \Omega=\sum_j X_j=\sum_{i<j}(i\,j).
+\]
+The $X_j$ are differences of consecutive central transposition sums.
+In an ordinary irreducible of shape $\alpha$ their joint eigenvalues
+are indexed by standard tableaux of that shape. The eigenvalue of
+$X_j$ is the content $c-r$ of the box containing $j$ in row $r$,
+column $c$ \cite[\S\S5--6]{VO}. Equivalently this follows by ordinary
+branching and the content sum formula for $\Omega$.
+Reducing the ordered list of contents modulo five gives a word $w$
+in the alphabet $\{0,1,2,3,4\}$.
+
+\begin{lemma}\label{lem:lattice}
+Over $R$ the chain complex is an orthogonal direct sum of subcomplexes
+$C_\bullet(w)$, one for each residue word. In size $t$ its rank is the
+number of ordinary standard tableaux with that word in $C_t(\Q)$,
+counting multiplicities. After reduction each summand is the
+simultaneous generalized eigenspace for $X_j$ with residues $w_j$.
+The standard chain pairing restricts to a perfect pairing on each
+$C_t(w)$ over $R$.
+\end{lemma}
+
+\begin{proof}
+For each $X_j$ take the product of the distinct linear factors
+$x-a$ for its integer eigenvalues across all chain groups. This
+annihilates $X_j$ over $\Q$, hence over $R$. Group the factors by
+residue. Products for different residues are relatively prime over
+$R$ since eigenvalues in different groups differ by units. The
+Chinese remainder projections are polynomials over $R$ in $X_j$.
+They commute with one another and with the boundary, and are
+self-adjoint since transpositions are self-adjoint. Their products
+give the asserted decomposition. Each summand is free over $R$ and
+the orthogonal decomposition of a unimodular form has unimodular
+summands. The generalized eigenvalue statement follows by reducing
+the polynomials modulo five.
+\end{proof}
+
+Write $H(w)$ for the corresponding summand in homology. On $H$,
+$2\Omega=\sum J_i^V$ vanishes. In addition,
+$\sum X_j^2=\binom{14}2\,1+K_3$, because each three-cycle occurs
+just once with its largest point as the common point. Comparing
+with \eqref{eq:quadratic} gives
+\begin{equation}\label{eq:contentfilter}
+ H(w)\ne0\quad\Longrightarrow\quad
+          \sum_j w_j=0,\qquad \sum_j w_j^2=2 \quad\text{in }k.
+\end{equation}
+Here $3\sum X_j^2-\binom{14}2\,1=\sum_i (J_i^V)^2$.
+On a simultaneous generalized eigenspace the scalar part of each
+annihilating polynomial must vanish.
+
+Let $w^\vee=(-w_{14},\ldots,-w_1)$ in $k^{14}$. The permutation
+reversing the labels conjugates $X_j$ to
+$J_{15-j}^V-X_{15-j}$, which acts on $H$ as $-X_{15-j}$.
+Thus $H(w)$ and $H(w^\vee)$ have equal dimensions.
+
+\begin{lemma}\label{lem:swaps}
+Interchanging adjacent letters whose difference is $\pm2$ modulo
+five preserves $\dim H(w)$. If the swapped word is absent and
+$\dim H(w)=1$, the adjacent transposition acts on that line by
+$(w_{i+1}-w_i)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+For $s_i=(i\,\,i+1)$ put $D_i=X_{i+1}-X_i$ and $U_i=s_iD_i-1$.
+The identities $s_iX_i=X_{i+1}s_i-1$ and
+$s_iX_{i+1}=X_i s_i+1$ show that $U_i$ interchanges the two
+operators and commutes with all other $X_j$. Moreover
+$U_i^2=1-D_i^2$, invertible on the generalized eigenspace when the
+difference is $\pm2$. If the swapped space is zero then $U_i$
+kills the original space, so $s_iD_i=1$ there. On a line this gives
+the stated scalar.
+\end{proof}
+
+\subsection{Ordinary shapes and four candidate classes}
+
+The ordinary multiplicity of shape $\alpha$ in size $t$ is the
+number of partitions $\beta\vdash 2t$ such that
+\[
+ \beta_j=\beta'_j+1\quad(j\le\beta_j),\qquad
+ \alpha_j\ge\beta_j\ge\alpha_{j+1}\quad(j\ge1),
+\]
+with missing parts zero. The first condition is Littlewood's rule
+for the signed matching module on $2t$ points. The second adds a
+horizontal strip by Pieri's rule \cite[Propositions~3.1--3.3]{DW}.
+Write $c(\alpha)$ for the sum of all contents.
+Table~\ref{tab:shapes} lists the shapes for $3\le t\le7$ passing
+\eqref{eq:contentfilter}, with all multiplicities one. For example,
+in size six the possible $\beta$ before the filter are
+$(7,1^5),(6,3,1^3),(5,4,2,1),(4,4,4)$. They give the four
+size-six rows in the table.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+$\alpha$ & Sizes $t$ & $c(\alpha)$ & $u$ & $v$ & $w$ & $w^\vee$\\
+\midrule
+$(11,3)$      &3   &55&0&0&0&0\\
+$(8,3,3)$     &3,4 &25&0&0&0&0\\
+$(7,4,3)$     &4,5 &20&1&0&0&1\\
+$(7,3,3,1)$   &4,5 &15&0&0&0&1\\
+$(7,2,1^5)$   &6   &0 &0&0&0&0\\
+$(6,4,4)$     &5,6 &15&0&1&0&1\\
+$(6,3,3,1,1)$ &5,6 &5 &1&1&1&2\\
+$(6,3,2,1^3)$ &6   &0 &0&0&1&1\\
+\bottomrule
+\end{tabular}
+\caption{Shapes passing the two content tests. The last four columns
+count standard tableaux of a given shape with the representative
+word in \eqref{eq:words}. No shape in size seven passes.}
+\label{tab:shapes}
+\end{table}
+
+Call two words equivalent when they are related by the adjacent swaps
+of Lemma~\ref{lem:swaps} with difference $\pm2$. This fixes the
+order of each pair of occurrences whose residues are equal or
+neighbours modulo five. Conversely, the five subwords on the
+alphabets $\{j,j+1\}$ specify the equivalence class. Indeed the
+fixed orders give a partial order on the occurrences, and its linear
+extensions are connected by adjacent swaps of incomparable elements.
+The number of ordinary tableaux of each shape is constant on a
+class. Consecutive entries with residue difference $\pm2$ lie in
+incomparable boxes, since comparable consecutive boxes would have
+to be neighbours in a row or column. Their exchange is a bijection.
+
+Consider the following representatives.
+\begin{equation}\label{eq:words}
+\begin{array}{ll}
+ u=\word{01240132401340}, & v=\word{01403214032140},\\
+ w=\word{01430212401340}, & w^\vee=\word{01240134302140}.
+\end{array}
+\end{equation}
+The projections onto four of the neighbouring residue pairs coincide,
+\[
+\begin{array}{c|cccc}
+\text{Pair}&\{0,1\}&\{1,2\}&\{3,4\}&\{4,0\}\\ \hline
+\text{Subword}&\word{0101010}&\word{12121}&\word{43434}&\word{0404040}.
+\end{array}
+\]
+On $\{2,3\}$ the respective subwords are
+$\word{2323}$, $\word{3232}$, $\word{3223}$ and $\word{2332}$.
+The classes are therefore disjoint. Duality $x\mapsto x^\vee$ fixes
+the first two classes and exchanges the last two.
+
+\begin{proposition}\label{prop:fourwords}
+Every word in $H$ lies in one of the four classes in
+\eqref{eq:words}. Their sizes are $233,233,208,208$ in that order.
+\end{proposition}
+
+\begin{proof}
+We give the count in detail. Let $m(x)$ count tableaux with word $x$
+in the four size-six shapes
+\[
+ \cT=\{(7,2,1^5),(6,4,4),(6,3,3,1,1),(6,3,2,1^3)\}.
+\]
+The last columns in Table~\ref{tab:shapes} are found by successively
+removing a corner of the last required residue, starting with the
+full shape. In symbols, for a word $x$ followed by the letter $r$,
+\[
+ m_\alpha(xr)=
+    \sum_{\substack{b\text{ a removable box of }\alpha\\
+                    \mathrm{content}(b)\equiv r\ (5)}}
+                    m_{\alpha-b}(x),\qquad m_\varnothing(\varnothing)=1 .
+\]
+Thus $m$ on the four classes is $1,2,2,4$, respectively.
+
+\para{Class sizes}
+In the partial order on the occurrences count linear extensions of
+each order ideal $I$ by $N(\varnothing)=1$ and
+$N(I)=\sum_{a\in\max I}N(I-\{a\})$.
+Equivalently, at each step choose any letter that heads both
+of its two subwords, and delete that occurrence in both. Since equal letters are ordered, distinct extensions give
+distinct words. Table~\ref{tab:ideals} records the counts, sorted
+within each size, for the ideals of each representative.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}crr@{\hspace{3em}}crr@{}}
+\toprule
+$|I|$&$u,v$&$w,w^\vee$&$|I|$&$u,v$&$w,w^\vee$\\
+\midrule
+0&1&1& 8&13, 21&8, 21\\
+1&1&1& 9&21, 34&21, 29\\
+2&1, 1&1, 1&10&34, 55&29, 50\\
+3&1, 2&1, 2&11&55, 89&50, 79\\
+4&2, 3&2, 3&12&89, 144&79, 129\\
+5&3, 5&3, 5&13&233&208\\
+6&5, 8&5, 8&14&233&208\\
+7&8, 13&8, 13&&&\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of extensions of the individual order ideals.
+A pair in a cell means there are two ideals of that size.}
+\label{tab:ideals}
+\end{table}
+
+\para{Exhaustion}
+A word $x$ of $H$ requires both $m(x)>0$ and $m(x^\vee)>0$
+because $H$ is a subquotient of $C_6$ and is closed under reversal
+with negation. To count ordered pairs of tableaux with these words,
+start with $(\varnothing,\beta)$, $\beta\in\cT$, once each.
+At each step add a box to the first partition and remove a box from
+the second, requiring opposite residues. Keep the first partition
+inside at least one shape of $\cT$. Sum the previous counts on
+arriving at a pair. After seven steps write the counts as $N_{ab}$.
+In the order of partitions $22111,2221,322,331,43,52$ of seven,
+where digits are row lengths, the matrix is
+\begin{equation}\label{eq:midpoint}
+ (N_{ab})=
+ \begin{pmatrix}
+ 0&0&0&16&16&0\\
+ 0&0&26&0&0&26\\
+ 0&8&34&0&0&26\\
+ 13&0&0&29&16&0\\
+ 13&0&0&13&0&0\\
+ 0&8&8&0&0&0
+ \end{pmatrix}.
+\end{equation}
+All unlisted pairs have count zero. The numbers of occupied pairs
+from steps zero through seven are $4,5,12,11,11,11,11,14$, and
+the sums of their counts are $4,6,15,24,44,66,126,252$.
+
+Reversing a path and exchanging its two partitions gives the
+completion count $N_{ba}$ from the midpoint $(a,b)$. Therefore
+\[
+ \sum_x m(x)m(x^\vee)=\sum_{a,b}N_{ab}N_{ba}=4493.
+\]
+Our four disjoint classes already contribute
+$233\cdot1^2+233\cdot2^2+2\cdot208\cdot2\cdot4=4493$.
+Every summand is nonnegative, proving exhaustion.
+\end{proof}
+
+\subsection{Which class survives}
+
+We use the identity of Dong and Wachs \cite[Lemma~3.5]{DW} on the
+labelled chains with their standard form,
+\begin{equation}\label{eq:lap}
+ \Delta_t=d_{t+1}d_{t+1}^*+d_t^*d_t=\Omega\big|_{C_t},
+             \qquad d_t=\partial\big|_{C_t}.
+\end{equation}
+Indeed the diagonal coefficient counts $t$ transpositions within
+edges and $\binom{14-2t}2$ between unused points. Off the diagonal,
+deletion and insertion of disjoint edges cancel. Replacing an endpoint
+by an unused point gives the corresponding transposition. The
+transpositions between two used edges cancel in pairs since the
+two orders of the resulting edges are opposite. This proves the
+identity over $\Z$. By Lemma~\ref{lem:lattice}, adjoints can be
+restricted to each word over $R$.
+
+\begin{proposition}\label{prop:233}
+The space $H$ has dimension $233$. It is absolutely simple.
+Its words constitute the class of $v$ with multiplicity one each.
+\end{proposition}
+
+\begin{proof}
+For $w$ in \eqref{eq:words}, Table~\ref{tab:shapes} gives
+$\rank_R C_5(w)=1$. Suppose $H(w)$ is nonzero, hence a line.
+In its consecutive substring $\word{212}$, swapping either adjacent
+pair produces equal consecutive letters. No candidate word has such
+a pair, as seen on the fixed alternating subwords containing those
+letters. By Lemma~\ref{lem:swaps} the two adjacent transpositions
+on this line would act by $-1,+1$, contradicting the braid relation.
+This eliminates both $w$ and $w^\vee$ and their classes.
+
+For $u$, the ranks of the summands in sizes three through seven are
+$0,1,2,1,0$. On $C_4(u)$ the Laplacian is $20$, from $(7,4,3)$.
+On $C_6(u)$ it is $5$, from $(6,3,3,1,1)$. Both $d_5$ and $d_6$
+remain nonzero modulo five. Indeed, if one were divisible by five,
+so would its adjoint be by perfectness, and the corresponding
+end Laplacian in \eqref{eq:lap} would be divisible by $25$.
+The two ranks over $k$ are therefore one, leaving no homology
+in size five.
+
+For $v$, the only nonzero groups in sizes four through seven are
+$C_5(v)$ and $C_6(v)$, of rank two each. On $C_5(v)$ the two
+ordinary eigenvalues of $\Omega$ are $15$ and $5$, from $(6,4,4)$
+and $(6,3,3,1,1)$. Let $A_6$ be the matrix of $d_6$ in arbitrary
+$R$-bases. The determinant of the adjoint differs from
+$\det A_6$ by a unit since both Gram matrices are unimodular.
+By \eqref{eq:lap},
+\[
+       2\ord_5(\det A_6)=\ord_5(15\cdot5)=2 .
+\]
+The reduction has rank one, giving $\dim_k H(v)=1$.
+
+Lemma~\ref{lem:swaps} propagates these dimensions across the classes.
+For simplicity, the projections of Lemma~\ref{lem:lattice} are
+polynomials in permutations, so every nonzero submodule contains a
+whole word line. The invertible intertwiners of
+Lemma~\ref{lem:swaps} then give all $233$ lines. This proof is
+unchanged after extending the field.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:groups}, in particular
+\[
+ \HH_4(M_{14};\Z)
+      \cong(\Z/3)^{2157}\oplus(\Z/5)^{233}.
+\]
+
+\section{The action at five and the Fibonacci multiplicities}\label{sec:five}
+
+\subsection{Identification of the simple module}
+
+We give the short Specht-module argument, including the needed
+relations. For a tableau $t$ let $C(t)$ be its column group,
+$\{t\}$ its row tabloid and $e_t$ its polytabloid. For a set $I$
+of entries write $a_I=\sum_{\sigma\in\gr_I}\sgn(\sigma)\sigma$.
+
+\begin{lemma}\label{lem:garnir}
+In characteristic $p>2$, for a shape with all column heights
+less than $p$, a map $e_t\mapsto x$ to a module extends equivariantly from
+$S^\lambda$ if the following conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $C(t)$ acts by sign on $x$.
+ \item For two consecutive columns with the left one of height $h$,
+ $a_I x=0$ whenever $I$ consists of $h+1$ entries from their union.
+\end{enumerate}
+In this range $S^\lambda$ has unique simple quotient $D^\lambda$.
+\end{lemma}
+
+\begin{proof}
+The column signs and the indicated Garnir relations hold on
+polytabloids. In every tabloid of $e_t$, the chosen $h+1$ entries
+occupy at most $h$ rows, so two in one row cancel in the alternating
+sum. These relations suffice. First sort each column. At a row
+inversion in two consecutive columns take the entries weakly below
+the left entry in its column and weakly above the right entry in its
+column. There are $h+1$ entries in all, and each selected left entry
+exceeds each selected right entry. In the alternating relation group
+the terms by cosets of the two internal permutation groups. The
+factorials of the two subset sizes are units. The identity coset
+gives the original symbol, and every other coset after sorting
+columns has lexicographically smaller column reading. Thus the
+standard tableaux span the presented module. Their polytabloids
+are independent by triangularity. In the sorted row reading of a
+standard tableau, any nonidentity column permutation makes the
+first changed row lexicographically larger. Hence the presented
+module is the Specht module.
+
+For completeness, the alternating sum over $C(t)$ sends any tabloid
+to zero or to $\pm e_t$. If a column of $t$ occurs twice in a row of
+that tabloid, the sum vanishes. Otherwise the first row uses every
+column once, and successively each row uses every column still
+available once. The tabloid is then a unique column translate of
+$\{t\}$. Consequently the operator sends a vector $y$ to
+$\meet y{e_t}\,e_t$ in the tabloid pairing. Every proper submodule
+of $S^\lambda$ lies in its radical, which is proper since
+$\meet{e_t}{e_t}=|C(t)|$ is a unit. This proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:five-label}
+The original module $H$ is $D^{(6,4,4)}$ and its sign twist is
+$D^{(7,7)}$.
+\end{proposition}
+
+\begin{proof}
+For $(6,4,4)$ fill the tableau in order down successive columns.
+Its word $\word{04310421032140}$ is in the class of $v$, as one
+checks on the five two-letter subwords. Let $x$ span that line of
+$H$. Adjacent entries in each of the first four columns have
+difference $-1$, and their interchange changes one of the fixed
+subwords. Thus the column group acts by sign by
+Lemma~\ref{lem:swaps}. The last two entries, in singleton columns,
+have difference $+1$, so their transposition fixes $x$.
+
+There is no nonzero vector in $H$ alternating on the first four
+letters. Such a vector would have initial $X_j$ eigenvalues
+$-(j-1)$, giving the prefix $\word{0432}$. This is impossible since
+the subword on $\{1,2\}$ starts with $1$. Therefore every four-point
+alternator is zero by conjugation. With the last two columns already
+checked, Lemma~\ref{lem:garnir} gives a nonzero map
+$S^{(6,4,4)}\to H$, proving the first claim by simplicity.
+
+Twisting by sign negates the residues, turning the class of $v$
+into the class of $u$. The column reading of $(7,7)$ gives
+$\word{04102132430410}$ in the latter class. Each column pair
+acts by sign on its line. Now the prefix $\word{043}$ is excluded
+by the subword $\word{2323}$ on $\{2,3\}$. Thus every three-point
+alternator vanishes, giving the second claim by the same lemma.
+\end{proof}
+
+This proves Theorem~\ref{thm:modules}(d). The argument recovers
+the module identified in \cite[Corollary~3.3 and Remark~3.4]{KarOdd}
+from a count of ordinary tableaux.
+
+\subsection{Seven pairs}
+
+Jonsson observed the Fibonacci numbers in the signed pair
+multiplicities for this group \cite[\S9.1 and Table~14]{JMore}.
+The word description gives a direct explanation.
+
+\begin{corollary}\label{cor:fibonacci}
+Restrict $H$ to the group generated by seven disjoint transpositions.
+A specified character with $j$ negative signs has multiplicity
+\[
+        f_j=\left(\begin{pmatrix}0&1\\1&1\end{pmatrix}^{\!j}
+                     \right)_{11},\qquad
+        (f_0,\ldots,f_7)=(1,0,1,1,2,3,5,8).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the sign twist with word class $u$. Its words are the content
+residues of two-row tableaux described by walks of length $14$,
+starting and ending at zero, with steps $\pm1$ and heights in
+$\{0,1,2,3\}$. An up step adds a box to the first row, a down step
+to the second. With current row lengths $a,b$ the two residues are
+$a,b-1$. These are distinct in the allowed height range, so the
+word recovers the walk. Exchanging a legal peak and valley at
+starting height $1$ or $2$ swaps adjacent residues with difference
+$\pm2$. Lowering peaks of height at least two connects all walks to
+the alternating walk, whose word is the column reading of $(7,7)$.
+Finally the two-step counting matrix on even heights $0,2$ is
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.
+Its seventh power has upper left entry $233$, so these walks exhaust
+the class of $u$.
+
+Take the seven pairs consecutively and fix all the even heights.
+For a pair going from $0$ to $0$ the steps are up then down, with
+residue difference $-1$, so the sign twist acts by $-1$.
+A change between $0$ and $2$ uses two steps in the same direction
+and gives $+1$. For $2$ to $2$ there are two walks. The corresponding
+lines are interchanged by the invertible intertwiner of
+Lemma~\ref{lem:swaps}. The transposition itself is an involution
+with a nonzero off-diagonal coefficient, hence has one eigenline
+of each sign there.
+
+These multiplicities multiply across pairs. Indeed the commuting
+intertwiners of the variable pairs produce a basis from any one
+line by applying arbitrary subsets of them. Each pair acts on its
+two choices independently because the other intertwiners commute
+with its transposition. Undoing the sign twist gives two transfer
+matrices on heights $0,2$,
+\[
+             M_+=I,\qquad M_-=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+Taking the entry from height zero to zero in their product proves
+the formula.
+\end{proof}
+
+\section{A cut criterion for odd primes}\label{sec:general}
+
+The scalar in \eqref{eq:quadratic} detects the unique nonzero
+quadratic nonresidue modulo three. There is an analogue for every
+odd prime.
+
+\begin{theorem}\label{thm:nonresidue}
+Let $p$ be an odd prime and suppose $n$ is a quadratic nonresidue
+modulo $p$. In every degree on $M_n$ the family of edge cuts is
+jointly injective over a field of characteristic $p$. Its common
+kernel over $\Z$ has no $p$-primary torsion.
+\end{theorem}
+
+\begin{proof}
+We prove the group-ring assertion needed for any $\gr_n$-module
+on which all $J_i^V$ vanish. For a list $\lambda$ of positive
+integers, let $m=|\lambda|$ be their sum and $\ell$ their number.
+Fix a permutation of $m$ labels of cycle lengths $\lambda$,
+including the specified fixed points. Sum its images over all
+injections of the labels into $V$, leaving other points fixed.
+Denote this element by $K[\lambda]$. It is zero for $m>n$.
+
+On the module in question $K[\lambda]$ acts by an integer
+polynomial $P_\lambda(n)$. For lists of ones this is
+$n(n-1)\cdots(n-m+1)$. If one part is $a+1\ge2$, the recurrence is
+\begin{equation}\label{eq:cycles}
+ P_{a+1,\nu}=
+ -\sum_{b=1}^{a-1}P_{b,a-b,\nu}
+ -\sum_{c\in\nu}c\,P_{a+c,\nu\setminus c},
+\end{equation}
+where the second sum counts parts with multiplicities. To see it,
+start with a permutation of type $(a,\nu)$ and mark one label
+on the $a$-cycle. For each injection, right multiply its image by
+$J_i^V$ at the image $i$ of that label. The result acts as zero.
+A partner outside the injection extends the marked cycle by one,
+giving precisely $K[a+1,\nu]$ after summation. A partner in the
+same cycle splits it, once for each distance $b$. A partner on
+another cycle of length $c$ joins the cycles in $c$ ways.
+This proves \eqref{eq:cycles} by induction on $m$.
+
+The degree of $P_\lambda$ is at most $(m+\ell)/2$.
+When $m+\ell$ is even, its coefficient in that degree is zero
+if any part is even. For all parts odd, $\lambda_j=2h_j+1$, the
+coefficient is
+\[
+     \prod_j (-1)^{h_j}\mathrm{Cat}_{h_j},\qquad
+     \mathrm{Cat}_h=\frac1{h+1}\binom{2h}h .
+\]
+Indeed the second sum in \eqref{eq:cycles} has strictly smaller
+degree bound. In the first sum only splittings into two odd parts
+can contribute at the top, giving exactly the Catalan recursion.
+This includes the initial list of ones.
+
+Let $p=2h+1$. The polynomial $P_{(p)}$ has degree $h+1$ and leading
+coefficient $c=(-1)^h\mathrm{Cat}_h$ prime to $p$.
+We determine it modulo $p$ by evaluating at squares. On the ordinary
+Specht module of square shape $(d^d)$, the element $X_{d^2}$
+acts by zero because the last corner has content zero. All
+$J_i^V$ are conjugate to this element for $n=d^2$. Thus
+$K[(p)]$ acts by $P_{(p)}(d^2)$. But each $p$-cycle occurs $p$
+times in this ordered sum. Acting on the integral Specht lattice
+shows that $p$ divides $P_{(p)}(d^2)$, for every positive $d$.
+Hence $P_{(p)}$ vanishes modulo $p$ at the $h+1$ distinct squares,
+including zero. Its degree and leading coefficient give
+\[
+             P_{(p)}(x)\equiv c\big(x^{h+1}-x\big)\pmod p .
+\]
+Now $K[(p)]$ acts as zero on a module in characteristic $p$.
+For a nonsquare $n$ its scalar is a unit, forcing the module to
+vanish. Apply this to $Q(V)$ by Lemma~\ref{lem:avoid}, and to the
+subgroup of its integral version killed by $p$.
+\end{proof}
+
+For $n=d^2\ge|\lambda|$ the polynomials in the proof evaluate to
+normalized ordinary rectangular characters, as studied in \cite{Stanley}.
+The theorem is a necessary condition on a common kernel. It does
+not assert that every square residue produces one, nor does it
+exclude torsion detected by a cut.
+
+\section{Signed blocks and a sharp bound}\label{sec:signed}
+
+We turn to Theorem~\ref{thm:uniform}. In the ordinary matching
+problem let $p=2r-1$ be prime with $r\ge3$, and write $h=n-2t$ for
+the number of unused points of a matching of size $t$.
+We may extend the prime field to its algebraic closure when testing
+the simple factors of a module.
+
+\subsection{Projecting the chains}
+
+Partition the labels into $P$ positive blocks and $Q$ negative blocks,
+all of size less than $p$. Use the one-dimensional character $\chi$
+of the product of their symmetric groups which is trivial on each
+positive block and sign on each negative block. The projector
+onto this character is exact since the subgroup has order prime
+to $p$. Signed projections are a main tool of \cite{JMore}.
+The following bound uses paired blocks of opposite signs.
+
+\begin{lemma}\label{lem:blocks}
+If $h>\max(P,Q)$, the $\chi$-projection of
+$\HH_{t-1}(M_n;\F_p)$ vanishes.
+\end{lemma}
+
+\begin{proof}
+Use the quotient obtained by imposing $gc=\chi(g)c$, identified
+with the projection by averaging. A basis is given by the matching
+orbits on which the stabilizer character agrees with the sign of
+the permutation of the matching edges. Record an orbit by its
+multigraph on the blocks, retaining loops. The permitted multigraphs
+are characterized by the following conditions.
+\begin{itemize}
+\item A negative block has no loop and at most one unused point.
+\item A positive block has at most one loop.
+\item Between blocks of the same sign there is at most one edge.
+Between blocks of opposite signs repeated edges are allowed.
+\end{itemize}
+Indeed the stabilizer is generated by unused-point permutations,
+loop flips and exchanges of parallel edges. A loop exchange has
+character $+1$ and exchanges two matching edges. For a parallel
+nonloop pair the endpoint swaps have character the product of the
+block signs. Deleting any copy of a repeated edge gives the same
+signed result as deleting any other copy, since a stabilizer element
+interchanges them. Thus an allowed deletion has coefficient, up
+to sign, the multiplicity, which is a unit.
+
+The span of orbits with some positive block containing a loop or
+having at least two unused points is a subcomplex. Filter it by
+the number of nonloop edges. With those edges fixed, each positive
+block having at least two points left can either have or omit its
+loop. At least one such block is available. Each piece is therefore
+a cube with unit arrows and anticommuting faces. It is acyclic,
+as one sees by splitting off one direction to express it as the cone
+of an isomorphism. This proves acyclicity of the subcomplex.
+
+In the quotient there are no loops and each block has at most one
+unused point. Choose $\min(P,Q)$ disjoint pairs, each consisting of
+one positive and one negative block. Filter by the number of edges outside
+the specified pairs. With these edges fixed, for a pair with $u,v$
+points left the multiplicity $b$ of the edge must satisfy
+$u-b,v-b\in\{0,1\}$. If $u=v>0$ there are two possibilities with
+a unit arrow between them. Such a graded piece is again acyclic.
+Otherwise a feasible pair has at most one unused point altogether.
+Each unpaired block also has at most one. This leaves
+$h\le P+Q-\min(P,Q)=\max(P,Q)$ on every remaining graded piece.
+\end{proof}
+
+\subsection{Detecting a character}
+
+We use the standard classification of simple modules in characteristic
+$p$ by $p$-regular partitions \cite{James}. These are the partitions
+in which no part occurs $p$ or more times. For such a partition
+$\alpha$, the quotient $D^\alpha$ by the radical of the tabloid form
+is nonzero. Every polytabloid generates $S^\alpha$ under relabelling,
+so it has nonzero image in $D^\alpha$.
+
+\begin{lemma}\label{lem:pieces}
+Let $\alpha$ have height less than $p$. Choose an initial segment
+of its columns and take each as one negative block. Divide the
+remaining columns into consecutive groups. For each group $U$ of
+columns, read as a new partition by translating to the left, suppose
+the sum of its height and width is at most $p$. Take each row of
+each $U$ as a positive block. Then the resulting character occurs
+in $D^\alpha$.
+\end{lemma}
+
+\begin{proof}
+Use a tableau $T$ of shape $\alpha$ and let $a_U$ be the sum of
+the row permutations of $U$. The vector $(\prod_U a_U)e_T$
+has the desired symmetries. Its pairing with $e_T$ factors into
+the squared norm for the initial columns and the pairings
+$\meet{a_U e_U}{e_U}$. Indeed the column permutations used in
+both polytabloid expansions act within the pieces, and equality of
+row tabloids is tested separately on the disjoint label sets.
+The first factor is a product of column factorials, all units.
+
+For each remaining piece the pairing is the product $H_U$ of
+its hook lengths. To see this over the rationals, write $a$ for
+the row sum, $b$ for the signed column sum. Identify the row tabloids
+with the distinct group-ring translates of $a$. The tabloid pairing
+is the coefficient pairing divided by the row-group order. The
+polytabloid is $ba$, so the required numerator is the coefficient
+of the identity in $ababa$. By the Young symmetrizer identity
+$(ba)^2=H_U ba$ \cite{James}, this equals $H_U$ times the
+coefficient of the identity in $aba$, which is the row-group
+order. The resulting integer identity reduces modulo $p$.
+All hooks have length less than $p$. Thus the proposed vector has
+nonzero image in $D^\alpha$.
+\end{proof}
+
+\subsection{Vanishing and two possible labels}
+
+For $h\ge1$ put
+\[
+ L(h)=
+ \begin{cases}
+ h^2& h\le r,\\
+ ph-r(r-1)& h\ge r+1.
+ \end{cases}
+\]
+Strict vanishing below $L(h)$ also follows from
+\cite[Lemma~4.4]{KarCuts} by taking $s=\min(h-1,r-1)$ there for
+$h\ge2$. We include a proof to treat equality. The first projection
+is related to the alternating part of \cite[Lemma~4.3]{KarCuts}.
+
+For $B\in\{r,r-1\}$ and $h\ge r+1$ write $h=kB+b$ with $1\le b\le B$.
+Define the shape
+\begin{equation}\label{eq:shapes-general}
+ A=h+(k-1)(p-B),\qquad
+ \sigma_B(h)=((A+p-B)^b,A^{B-b}).
+\end{equation}
+It has $A$ columns of height $B$ followed by $p-B$ of height $b$.
+Throughout, omit zero multiplicities and set
+$\lambda_h=\sigma_r(h)$ and $\mu_h=\sigma_{r-1}(h)$.
+
+\begin{proposition}\label{prop:boundary}
+For $h\ge1$ and $n<L(h)$ we have $\HH_{t-1}(M_n;\F_p)=0$.
+At $n=L(h)$ with $h\ge r+1$ the only possible composition factors
+have labels $\lambda_h,\mu_h$.
+\end{proposition}
+
+\begin{proof}
+Induct on $n$. The strict range at $h=1$ is empty. At $t=0$
+in the remaining range the complex has a vertex, so its reduced
+degree $-1$ group vanishes.
+
+\para{A bound on the height}
+Take a set $A_0$ of $a=\min(h,r+1)$ labels and project the chains
+onto the alternating character on $A_0$. This is exact since $a<p$.
+The surviving orbits have no edge internal to $A_0$ and at most one
+unused point in $A_0$. Filter by the number $i$ of edges meeting
+$A_0$, which is $a$ or $a-1$. For a fixed set of $i$ outside partners,
+order those partners and put the corresponding matching edges first.
+The choices of their inside endpoints form a free transitive orbit
+of the symmetric group on $A_0$. The associated graded complex for
+this set is the ordinary complex on the $n-a-i$ remaining points,
+shifted up by $i$. Deleting one of the remaining edges has just
+the shift sign.
+
+The new parameters are $n'=n-a-i$, $t'=t-i$, $h'=h-a+i$.
+A negative $t'$ gives no chain. For $i=a$ induction gives vanishing
+at the same $h$. For $i=a-1$ we have $h'=h-1$. If $h\le r$
+then $n'<(h-1)^2$. If $h\ge r+1$ then
+$n'\le L(h)-2r-1=L(h-1)-2$. Thus the alternating projection of
+homology vanishes in every case.
+
+Every simple factor $D^\alpha$ consequently has height at most
+$a-1$. Indeed the nonzero image of a polytabloid alternates
+on its first column.
+
+\para{The area estimate}
+If the width were less than $h$, taking all columns as negative
+blocks would exclude this factor by Lemmas~\ref{lem:blocks}
+and~\ref{lem:pieces}. So take the first $h-1$ columns as negative
+blocks and divide the rest greedily. At a starting column of height
+$c$ take the next $p-c$ columns including this one, or all that
+remain if fewer. The rows of each piece are positive blocks as in
+Lemma~\ref{lem:pieces}. The sum $P$ of the starting heights must be
+at least $h$, since $Q=h-1$.
+
+Let $B$ be the first starting height. The first $h$ columns have at
+least $hB$ boxes. Successive starts are at distance at least $p-B$,
+and all intervening columns up to and including the next start have
+at least the height of that next start. It follows that
+\begin{equation}\label{eq:area}
+ n\ \ge\ hB+(p-B)(P-B)\ \ge\ hp-pB+B^2.
+\end{equation}
+For $h\le r$ we have $B\le h-1\le r-1$. The right side is
+minimized at $B=h-1$ and is then $(h-1)^2+p\ge h^2$,
+a contradiction. For $h\ge r+1$ the minimum is
+$hp-r(r-1)=L(h)$, attained only at $B=r-1,r$.
+This proves strict vanishing.
+
+Equality requires $P=h$ and all columns through number $h$ to
+have height $B$. Every starting height except the last must be
+$B$ for equality in the distance bound. With $h=kB+b$ as in
+\eqref{eq:shapes-general}, there are $k$ starts of height $B$
+followed by a final start of height $b$, which may equal $B$.
+The first $h+(k-1)(p-B)$ columns therefore have height $B$,
+the next $p-B$ have height $b$, and there are no further columns.
+This is exactly $\sigma_B(h)$.
+\end{proof}
+
+For the rest of the ordinary matching argument set
+\[
+ n_h=L(h),\qquad t_h=(n_h-h)/2,\qquad
+ T_h=\HH_{t_h-1}(M_{n_h};\Z_{(p)}),\qquad
+ H_h=\HH_{t_h-1}(M_{n_h};\F_p)
+\]
+for $h\ge r+1$. These are the boundary points of
+\cite[\S5]{KarCuts}. Since $h^2-n_h=(h-r)(h-r+1)>0$,
+Bouc's formula \cite{Bouc,DW} gives zero rational homology in
+the indicated degree. Thus $T_h$ is finite. By
+Proposition~\ref{prop:boundary} the lower group over $\F_p$
+vanishes, since its unused count is $h+2$. The corresponding
+lower group over $\Z_{(p)}$ vanishes by finite generation.
+Consequently
+\begin{equation}\label{eq:th-reduction}
+                 H_h=T_h/pT_h.
+\end{equation}
+Every composition factor of $T_h$ occurs in $H_h$ since
+$p^jT_h/p^{j+1}T_h$ is a quotient of $H_h$ for every $j$.
+
+\section{The first point of the line}\label{sec:uniform}
+
+\begin{proposition}\label{prop:initial}
+At $h=r+1$ one has $T_h\cong H_h\cong D^{\lambda_h}$.
+\end{proposition}
+
+For $r=3$ this is Theorems~\ref{thm:groups} and~\ref{thm:modules}
+on fourteen points. In this section assume $r\ge4$.
+Specialize to $h=r+1$, $n=L(h)=N=r^2+2r-1$, so
+$t=(r(r+1)-2)/2$. Write $\lambda=\lambda_{r+1}$,
+$\mu=\mu_{r+1}$, and put
+\[
+       \beta=(2r,r^{r-1},1^{r-1}),\qquad
+       \gamma=(2r-1,r^{r-1},1^r).
+\]
+We distinguish the two labels by just one word for each.
+The five shapes in the first row of \eqref{eq:ends} below are
+also the five shapes of \cite[Lemma~3.1]{KarOdd}. There they
+arise from a weight-two decomposition matrix. We obtain them
+by counting ordinary tableaux.
+
+\subsection{Column words}
+
+Use Lemma~\ref{lem:lattice} over $R=\Z_{(p)}$ with the alphabet
+$\F_p$. For a shape $\alpha$ let $x_\alpha$ be its column-reading
+word. The image of the column-reading polytabloid in $D^\alpha$
+has this word. Indeed in $X_j=\sum_{\ell<j}(\ell\,j)$ the entries
+above $j$ in its column contribute $-1$ each. Each earlier column
+$A$ contributes $1$ in total. To see this, alternate over $A\cup\{j\}$.
+The result is zero since these entries occupy at most $|A|$ rows
+in every tabloid of the polytabloid expansion. Expand the alternator
+by cosets and cancel $|A|!$, which is a unit here.
+
+\begin{lemma}\label{lem:ends}
+Each of $x_\lambda,x_\mu$ occurs in exactly five ordinary standard
+tableaux, of the following shapes once each.
+\begin{equation}\label{eq:ends}
+\begin{array}{c|l}
+ x_\lambda&
+ \lambda,\ \beta,\ \gamma,\ (r^r,r-1,1^r),\ ((r-1)^{r+1},2^r)\\
+ x_\mu&
+ \mu,\ (2r+1,(r+1)^{r-2},r),\ \beta,\ \gamma,\ (r^{r+1},1^{r-1}).
+\end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a row of length $b$ with $u$ rows preceding it, a box can
+be added if the row is the first of that length, with residue $b-u$.
+Include the first empty row. The requested residue in column $j$
+and position $i$ of the reading is $j-i$. We list the growth paths.
+Here $[a,b]$ means to use rows $a,\ldots,b$ in succession.
+
+\para{The first word}
+The first $r-1$ columns take rows $[1,r]$ in each. For column $r$
+take $[1,r]$ or $[r+1,2r]$, giving $(r^r)$ or $((r-1)^r,1^r)$.
+In column $r+1$ take first row $1$ or $r+1$ respectively.
+From row $1$ continue with either $[2,r]$ or $[r+1,2r-1]$.
+From row $r+1$ continue with either $[1,r-1]$ or $[r+2,2r]$.
+The resulting diagrams in order are
+\[
+ ((r+1)^r),\quad(r+1,r^{r-1},1^{r-1}),\quad
+ (r^{r-1},r-1,2,1^{r-1}),\quad ((r-1)^r,2^r).
+\]
+For the first two diagrams extend row one for the last $r-1$
+letters, except that in the second case the final addition may
+instead start row $2r$. For the other two extend row $r+1$ from
+length $2$ to $r-1$, start row $2r+1$, and extend row $r$
+or $2r+1$ respectively.
+
+\para{The second word}
+The first $r$ columns take rows $[1,r-1]$ in each. Column $r+1$
+takes either $[1,r-1]$ or $[r,2r-2]$. After the next $k$
+two-entry columns, $1\le k\le r-1$, the possibilities are
+\[
+\begin{array}{ll}
+ ((r+1+k)^2,(r+1)^{r-3}),&
+ (r+1+k,(r+1)^{r-2},k),\\
+ (r+k,r^{r-2},k+1,1^{r-2}),&
+ (r^{r-1},(k+1)^2,1^{r-3}).
+\end{array}
+\]
+Indeed the added rows in the four cases are
+$(1,2),(1,r),(r,1),(r,r+1)$. At $k=1$ the second entry branches
+in each starting diagram. For $2\le k\le r-1$, the test $b-u$
+on the displayed shapes at index $k-1$ gives the same row pairs
+uniquely. At $k=r$ the first two cases continue, the third takes
+$(2r-1,1)$ or $(2r-1,2r)$, and the fourth takes $(2r-1,2r)$.
+
+For clarity, the full list of ties in the addable-row test is
+shown below. During a run down consecutive rows of equal original
+length, the next prescribed residue decreases by one. The competing
+rows to check are the heads of the other constant blocks, the head
+of the newly extended block and the first empty row. Substituting
+$b-u$ at these heads gives
+\[
+\begin{array}{c|c|l}
+  \text{Word}&(j,i)&\text{Two possible rows at a branching state}\\ \hline
+ x_\lambda&(r,1)&1,\ r+1\\
+ &(r+1,2)&2,\ r+1\quad\text{or}\quad 1,\ r+2\\
+ &(2r,1)&1,\ 2r\\ \hline
+ x_\mu&(r+1,1)&1,\ r\\
+ &(r+2,2)&2,\ r\quad\text{or}\quad 1,\ r+1\\
+ &(2r+1,2)&1,\ 2r .
+\end{array}
+\]
+The paths end at \eqref{eq:ends}.
+\end{proof}
+
+\subsection{The two differentials}
+
+\begin{proof}[Proof of Proposition~\ref{prop:initial} for $r\ge4$]
+Recall from Section~\ref{sec:residues} that the ordinary multiplicity
+of a shape $\alpha$ in size $j$ counts the diagrams $\nu\vdash2j$
+with $\nu_i=\nu'_i+1$ on the diagonal and
+$\alpha_i\ge\nu_i\ge\alpha_{i+1}$. These conditions imply
+$\ell(\alpha)\le\alpha_1$ and $\alpha_2\le\ell(\alpha)+1$.
+They exclude the last three shapes in the first list of
+\eqref{eq:ends}, and $\mu,\gamma$ and the last shape in the second.
+For the second shape in the second list, $\nu$ has at most $r$
+rows of length at most $r+1$, and its last row, if present, has
+length at most $r$. Thus it contributes nothing in size $t+1$
+or above.
+
+For $\lambda$ the possible $\nu$ are $((r+1)^{r-1},r-1)$ and
+$((r+1)^r)$, of sizes $2t$ and $2t+2$. Indeed $\nu_1=r+1$ and
+$\nu$ has $r$ rows with only the last length undetermined. The
+diagonal condition forces that length to be $r-1$ or $r+1$.
+For $\beta$ the second row has length $r$, so the second column has
+height $r-1$. Rows $2,\ldots,r-1$ have length $r$ and all further
+rows length one. The number of rows is $2r-2$ or $2r-1$, fixing the
+first row by the diagonal condition. This gives
+$(2r-1,r^{r-2},1^{r-1})$ and $(2r,r^{r-2},1^r)$, again of sizes
+$2t$ and $2t+2$. These last two shape calculations also occur in
+\cite[Lemma~3.2]{KarOdd}.
+
+Write $T=T_h$ and $H=H_h$. By \eqref{eq:th-reduction},
+$H=T/pT$ with $T$ finite. For any word $x$ the coefficient sequence gives
+\[
+ \dim H(x)=\dim T(x)[p]
+    \ \le\ \dim\ker\big(d_{t+1}(x)\bmod p\big).
+\]
+Indeed $T(x)/pT(x)$ and $T(x)[p]$ have equal dimension, and the
+latter is a quotient of $\HH_t(M_N;\F_p)(x)$.
+
+For $x_\mu$ the summand in size $t+1$ has rank one from $\beta$,
+and the next size vanishes. By \eqref{eq:lap},
+$d_{t+1}^*d_{t+1}=pI$ since the content sum of $\beta$ is $p$.
+The restricted chain pairings are unimodular. Hence $d_{t+1}$
+is nonzero modulo $p$, as otherwise the product would be divisible
+by $p^2$. This excludes $x_\mu$ and hence excludes $D^\mu$ from $H$.
+
+For $x_\lambda$ the only sizes are $t,t+1$, both of rank two, with
+one tableau of each shape $\lambda,\beta$. The content sums are
+$rp,p$. Hence $\det(d_{t+1}d_{t+1}^*)=rp^2$. The determinant of
+the adjoint agrees with that of the differential up to a unit, so
+the determinant of the differential has valuation one. Therefore
+$T(x_\lambda)\cong R/p$.
+
+Every composition factor of $T$ occurs in $H$, because
+$p^jT/p^{j+1}T$ is a quotient of $H$ for each $j$. The only
+possible label is therefore $\lambda$. Each copy contributes at least
+one to the length of $T(x_\lambda)$ by exactness of projection and
+the presence of the column word in $D^\lambda$. The computed length
+is one, proving $T\cong H\cong D^\lambda$.
+\end{proof}
+
+\section{The two representations}\label{sec:dimension}
+
+We give an explicit model in the setting of completely splittable
+representations \cite{Ruff}. We will need the action on paths for
+the passage from $h-1$ to $h$. We make no novelty claim for the
+representation-theoretic formulas.
+
+\subsection{Words as paths}
+
+Allow any odd prime $p$ in this subsection. For $1\le B\le p-1$,
+consider a partition $\alpha$ of height $B$
+whose longest and shortest rows differ by at most $p-B$.
+Use positive unit coordinate steps from $0$ to $\alpha$ subject to
+\begin{equation}\label{eq:alcove}
+          z_1\ge\cdots\ge z_B,\qquad z_1-z_B\le p-B.
+\end{equation}
+Label a step by the residue of the content of the box it adds.
+In coordinates $y_i=z_i-i$ the residues of the $y_i$ are distinct.
+A step moves one such residue to its immediate successor on the
+cycle, which must be vacant. Its letter is the destination. Thus
+the word determines the path.
+
+The paths are linear extensions of the row and column order on
+boxes, with the additional requirements that row $B$ reach length
+$a$ before row $1$ reaches length $a+p-B$, for $a\ge1$ when the
+latter box exists. Reading down successive columns gives a path.
+Two successive steps commute exactly when their directed unit edges
+on the cycle are disjoint, corresponding to adjacent letters whose
+difference lies outside $\{0,1,-1\}$. Indeed when the edges are
+disjoint both orders move the same two particles by one allowed
+step each. Connectivity of linear extensions now identifies the
+path words with the entire class of $x_\alpha$ under these swaps.
+
+For every residue $a$ the subword on $\{a,a+1\}$ records entries
+into and departures from position $a$. It alternates, beginning
+with $a+1$ if that site was initially occupied and $a$ otherwise.
+In particular a repeated letter has both neighbours between successive
+occurrences. Every three consecutive letters are distinct.
+
+\begin{lemma}\label{lem:alcove}
+For each $\alpha$ just described there is a basis of $D^\alpha$
+consisting of one vector $v_x$ per path word. With $b=x_{i+1}-x_i$
+the action is
+\begin{equation}\label{eq:seminormal}
+       s_i v_x=b^{-1}v_x+(1+b^{-1})v_{s_i x},
+\end{equation}
+omitting the second term if the swapped word is outside the class.
+The operators $X_j$ act by the scalars $x_j$ on $v_x$.
+\end{lemma}
+
+\begin{proof}
+Define the operators by \eqref{eq:seminormal}. The involution and
+distant commutation relations follow immediately. To check the braid,
+first allow all six orders of three consecutive residues.
+Direct expansion gives equality using
+$1/(ab)=(1/a+1/b)/(a+b)$ for the two successive differences $a,b$.
+A term leaving the permitted orders and later returning would have
+to reverse a prohibited swap. One direction of this pair of swaps
+has coefficient zero in \eqref{eq:seminormal}. Thus the braid holds
+on the permitted orders, giving a representation.
+
+The recursion $X_{i+1}=s_i X_i s_i+s_i$ gives the claimed eigenvalues
+by induction from $x_1=0$. The distinct word lines are connected
+by invertible intertwiners, so the module is absolutely simple.
+
+For the label take the column-reading line. Within each column
+the adjacent transpositions act by sign. If $B=p-1$, there is only
+one vacant residue, all steps are forced and the word is
+$0,-1,-2,\ldots$ modulo $p$. The action is sign. Every pair of
+successive columns has left height $p-1$ since the largest and
+smallest rows differ by at most one. The required alternators act
+by $p!=0$ in the field, verifying Lemma~\ref{lem:garnir}.
+
+Suppose now $B\le p-2$. In two successive columns
+of heights $c\ge d$ the letters are
+\[
+        a,a-1,\ldots,a-c+1,\qquad a+1,a,\ldots,a+2-d.
+\]
+Permuting the labels in these columns preserves the outside $X_j$
+eigenvalues. On the span of the resulting translates the first
+letter of this interval must be $a$. Indeed the fixed neighbouring
+subwords put the first $a$ before $a+1$ and the other first
+occurrences in descending order from $a$. The letter $a-c$ is absent
+from the entire interval since $c+1<p$. A vector alternating on the
+first $c+1$ positions of the interval would have successive
+eigenvalues $a,a-1,\ldots,a-c$ by the recursion for $X_j$.
+This is impossible. All $(c+1)$-point alternators within these
+columns therefore vanish on that span by conjugation.
+Lemma~\ref{lem:garnir} identifies the simple module with $D^\alpha$.
+\end{proof}
+
+\subsection{Twisting and counting}
+
+\begin{proposition}\label{prop:twist}
+For all $h\ge r+1$ one has
+$D^{\mu_h}\cong\sgn\otimes D^{\lambda_h}$.
+\end{proposition}
+
+\begin{proof}
+For $\sigma_B(h)$ the initially occupied residues are
+$-B,\ldots,-1$. At the end they are $0,\ldots,B-1$, as one sees
+by subtracting the row indices in \eqref{eq:shapes-general}.
+If $m_a$ counts occurrences of letter $a$, then $m_a-m_{a+1}$
+is the change in occupancy at $a$. Since $\sum m_a=n_h$, this gives
+$m_a=h-\operatorname{dist}(a,0)$ for either value of $B$,
+with cyclic distance. The alternating subwords described above
+therefore coincide for the two shapes after negating all residues
+in one. In detail, negation takes a subword on $\{a,a+1\}$ to
+one on $\{-a-1,-a\}$ and reverses the initial occupancy test.
+The subwords determine the class by the argument of
+Proposition~\ref{prop:fourwords}.
+
+The sign twist negates the $X_j$ eigenvalues, so its words are those
+of $\mu_h$. On a line for the column word of $\mu_h$, within-column
+transpositions now have sign, either by \eqref{eq:seminormal} or by
+Lemma~\ref{lem:swaps}. The argument with two columns at the end
+of Lemma~\ref{lem:alcove} uses only the subwords and the scalar
+$X_j$ actions. It therefore supplies the Garnir relations on this
+line as well.
+\end{proof}
+
+\begin{corollary}\label{cor:affine}
+With $\alpha=\lambda_h$ and $1/u!=0$ for a negative integer $u$,
+\begin{equation}\label{eq:affine}
+ \dim D^\alpha =
+ n_h!\sum_{\substack{\delta\in\Z^r\\\sum_i\delta_i=0}}
+ \det\left[\frac1{(\alpha_i-i+j+p\delta_i)!}\right]_{1\le i,j\le r}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Shift the coordinates of \eqref{eq:alcove} to $z_i+r-i$.
+The region is now $y_1>\cdots>y_r>y_1-p$.
+Start at $(r-i)_i$ and count unrestricted paths to all permutations
+of $(\alpha_i+r-i+p\delta_i)_i$ for $\sum\delta_i=0$, weighted by
+the permutation sign. The multinomial formula gives \eqref{eq:affine}.
+Cancel paths meeting a wall $y_i-y_j\in p\Z$ by reflecting the suffix
+from the first such meeting, breaking any ties in a fixed order.
+This exchanges two coordinates with opposite multiples of $p$ added,
+preserves the step set and reverses the sign. A path avoiding the
+walls stays in the original region. Its endpoint in this orbit must
+be the unshifted target $(\alpha_i+r-i)_i$. Indeed the residues
+specify the cyclic order, and changing the cut in that order
+changes the integer sum by a nonzero multiple of $p$ modulo $rp$.
+A common translation by $p$ changes it by $rp$. The sum therefore
+fixes the cut and translate.
+\end{proof}
+
+For $y_i=\alpha_i+r-i+p\delta_i\ge0$ the determinant equals
+$\prod_{i<j}(y_i-y_j)/\prod_i y_i!$. Indeed multiplying each row
+by $y_i!$ leaves descending factorials of degrees $r-j$.
+At the initial point $h=r+1$ only the first two coordinates of
+$\delta$ can be negative in a nonzero term, each at least $-1$.
+Thus only $O(r^2)$ determinants are needed there.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$&$n_{r+1}$&Degree $t_{r+1}-1$&$\dim D^{\lambda_{r+1}}$\\
+\midrule
+7&23&8&3\,456\,026\\
+11&47&19&853\,511\,132\,990\,535\,084\,780\\
+13&62&26&26\,621\,042\,116\,325\,052\,674\,142\,354\,409\,920\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{All points of the boundary}\label{sec:propagation}
+
+Passing from $h-1$ to $h$ adds $p$ vertices and $r-1$ matching
+edges. Karasuma \cite[Proposition~5.3 and \S5.4]{KarCuts} proves
+vanishing of the projection symmetric on $r$ labels and existence
+of $p$-torsion along this sequence. The argument below recovers
+both results from the path model and controls the full module
+and its exponent.
+
+\subsection{Two quotients from the boundary filtration}
+
+Fix $h\ge r+2$, and abbreviate $n=n_h$, $t=t_h$. Let $A_0$
+be a fixed set of $r$ labels, $V$ its complement, and $G=\gr_V$.
+Write $\mathsf A,\mathsf S$ for the alternating and symmetric
+projections on $A_0$. In the following formulas $\operatorname{Ind}$
+denotes induction to $G$ from the product of the two indicated
+symmetric groups.
+
+\begin{lemma}\label{lem:filtration}
+For either $K=\Z_{(p)}$ or $K=\F_p$, put
+$U_j=\HH_{t_j-1}(M_{n_j};K)$. There are $G$-equivariant surjections
+\begin{align}
+ \operatorname{Ind}\big(U_{h-1}\boxtimes\mathbf 1_{r-1}\big)
+    &\twoheadrightarrow\mathsf A U_h,\label{eq:alt}\\
+ \operatorname{Ind}\big(U_{h-1}\boxtimes\sgn_{r-1}\big)
+    &\twoheadrightarrow\mathsf S U_h.\label{eq:sym}
+\end{align}
+Here $\mathbf 1_j$ is the trivial module of $\gr_j$. The kernel of
+\eqref{eq:alt} is an image of
+$\operatorname{Ind}(W\boxtimes\mathbf 1_r)$ for a module $W$
+of $\gr_{n-2r}$.
+\end{lemma}
+
+\begin{proof}
+For $\mathsf S$ first quotient out the acyclic subcomplex of
+orbits with an internal edge in $A_0$ or with at least two unused
+points there, as in Lemma~\ref{lem:blocks}. For $\mathsf A$ these
+orbits already vanish. Filter as in Proposition~\ref{prop:boundary}
+by the number $i=r-1,r$ of edges from $A_0$ to $V$.
+For a fixed set $I\subset V$ of $i$ partners the graded complex is
+the ordinary complex on $V-I$, shifted by $i$.
+
+Permuting $I$ contributes the matching orientation sign. Restoring
+the corresponding order of the endpoints in $A_0$ contributes the
+same sign for $\mathsf A$ and no sign for $\mathsf S$.
+Thus $\gr_I$ acts trivially for $\mathsf A$ and by sign for
+$\mathsf S$. Taking all $I$ induces these modules to $G$.
+The layer $i=r-1$ is a subcomplex. It gives the sources in
+\eqref{eq:alt}--\eqref{eq:sym} because
+$n-2r+1=n_{h-1}$ and $t-r+1=t_{h-1}$. The quotient layer $i=r$
+has zero homology in size $t$ by Proposition~\ref{prop:boundary},
+since the remaining parameters are $n-2r$ and $h$ unused points.
+For local integral coefficients the same vanishing follows by
+finite generation. The long exact sequence gives the surjections,
+and its preceding term for $\mathsf A$ is as asserted with
+$W=\HH_{t-r}(M_{n-2r};K)$.
+\end{proof}
+
+\subsection{The induction step}
+
+Write $h=kr+b$ with $1\le b\le r$. Delete the first column of
+$\lambda_h$ to obtain $\tau$. It has height $r$ and satisfies
+the width-difference condition of Lemma~\ref{lem:alcove}.
+We record three consequences of that lemma.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathsf A D^{\lambda_h}$ contains $D^\tau$ on the remaining
+labels. Indeed take the first $r$ labels for $A_0$ and use the paths
+beginning with the whole first column. These first steps have
+successive differences $-1$. The remaining paths, after subtracting
+a full column, are precisely those for $\tau$, with all contents
+shifted by one. The rule \eqref{eq:seminormal} is unchanged by that
+shift. By Proposition~\ref{prop:twist},
+$\sgn_V\otimes\mathsf S D^{\mu_h}$ contains $D^\tau$ as well.
+\item $D^\tau$ has no nonzero vector invariant on any $r$ labels. For the
+first $r$ labels the required word prefix would be
+$0,1,\ldots,r-1$. But position $r-1$ is initially occupied in the
+particle description, so the subword on $\{r-1,r\}$ begins with $r$.
+Conjugation suffices for other choices of labels.
+\item On restriction to $\gr_{n_{h-1}}\times\gr_{r-1}$ the module
+$D^\tau$ contains $D^{\lambda_{h-1}}\boxtimes\mathbf 1_{r-1}$.
+Indeed $\lambda_{h-1}$ has $b-1$ rows of length $kp+b-1$
+and $r-b+1$ rows of length $kp+b-r$, including the rectangular
+case $b=1$. Adding $r-1$ boxes to row $b$ gives $\tau$. Every path to $\lambda_{h-1}$ can be followed by
+these additions. Their residues are $r,r+1,\ldots,p-1$, so the
+last $r-1$ labels act trivially on the span of the resulting paths
+by \eqref{eq:seminormal}.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+The initial point $h=r+1$ follows from
+Proposition~\ref{prop:initial} and the sign twist from
+Proposition~\ref{prop:twist}. Suppose the theorem holds for $h-1$.
+
+\para{Exclusion of the second factor}
+Twist \eqref{eq:sym} over the field by $\sgn_V$. Its source becomes
+$\operatorname{Ind}(D^{\mu_{h-1}}\boxtimes\mathbf 1_{r-1})$
+by induction. This is a quotient of the analogous induction from
+$S^{\mu_{h-1}}$, which is the reduction of a free lattice.
+Ordinarily, by Pieri's rule, all its shapes have width at least
+\[
+      (\mu_{h-1})_1=h-1+r\lfloor(h-2)/(r-1)\rfloor
+            > h-1+k(r-1)=\tau_1 .
+\]
+Indeed $h-2=kr+b-2\ge k(r-1)$.
+No such shape has the word $x_\tau$. Each column of that reading
+prescribes fewer than $p$ consecutive decreasing residues, so it
+can add at most one box to any row. Two successive additions to
+the same row would require an increase by one, hence a separation
+of at least $p-1$ positions. Thus the final width is at most
+$\tau_1$. The word projection is exact, as in
+Lemma~\ref{lem:lattice}. By (i), the presence of $D^{\mu_h}$
+in $H_h$ would force $x_\tau$ in the twisted quotient, a
+contradiction.
+
+\para{The multiplicity bound}
+The source of \eqref{eq:alt} over the field is a quotient of
+$\operatorname{Ind}(S^{\lambda_{h-1}}\boxtimes\mathbf 1_{r-1})$.
+In this latter module $x_\tau$ occurs once. To see this, any
+ordinary shape counted by Pieri which supports that word must add
+to $\lambda_{h-1}$ boxes with exactly the residues $r,\ldots,p-1$,
+by comparing the multisets of all contents with $\tau$. The only
+way is to extend row $b$. At the outset the other addable rows
+have residues among $b-1,r-1$. After starting row $b$ the next row,
+if newly available, has residue $r-1$. None of these residues can
+be used. Thus the only shape is $\tau$, with Pieri multiplicity one.
+In $\tau$ itself the column word is unique. Each full column
+must add one box per row, in order, and the shorter columns can
+then only fill the remaining rows of greater final length, also
+in order. Consequently (i) and exactness of projection bound the
+multiplicity of $D^{\lambda_h}$ in $H_h$ by one.
+
+\para{Existence and exponent}
+By (iii) and Frobenius reciprocity the source of \eqref{eq:alt}
+has a nonzero map to $D^\tau$ over the field. By (ii) there is
+no such map from $\operatorname{Ind}(W\boxtimes\mathbf 1_r)$.
+Thus the map factors through $\mathsf A H_h$, proving nonvanishing.
+Proposition~\ref{prop:boundary} and the two bounds give
+$H_h\cong D^{\lambda_h}$.
+
+Finally \eqref{eq:alt} over $\Z_{(p)}$ gives $p\mathsf A T_h=0$
+by the induction hypothesis. Every composition factor of $T_h$ is
+$D^{\lambda_h}$ by \eqref{eq:th-reduction}. If $pT_h$ were nonzero,
+(i) and exactness would give $\mathsf A(pT_h)\ne0$. This
+contradicts $p\mathsf A T_h=0$, and proves $T_h\cong H_h$.
+\end{proof}
+
+\section{Chessboard complexes}\label{sec:chess}
+
+Write $M_{m,n}$ for the matching complex of the complete bipartite
+graph on two labelled sets of sizes $m,n$. We regard the left
+points as rows and the right points as columns. A matching of
+size $t$ is a placement of $t$ rooks, at most one in each row
+and column. Its numbers of unused rows and columns are
+\[
+                  x=m-t,\qquad y=n-t .
+\]
+Here $p$ may be any odd prime.
+
+\begin{theorem}\label{thm:chess}
+Let $x,y\ge1$, $x+y\le p+1$ and $0\le t<xy$.
+Then $\HH_{t-1}(M_{m,n};\F_p)=0$ unless
+\begin{equation}\label{eq:chess:point}
+              x,y\ge2,\qquad x+y=p+1,\qquad t=xy-1 .
+\end{equation}
+In this exceptional case put
+\[
+ \alpha=(2x-1,x^{y-1}),\qquad \beta=(2y-1,y^{x-1}).
+\]
+With the original action of $\gr_m\times\gr_n$ we have
+\begin{equation}\label{eq:chess:group}
+ \HH_{t-1}(M_{m,n};\Z)[p^\infty]
+    \ \cong\ \HH_{t-1}(M_{m,n};\F_p)
+    \ \cong\ D^\alpha\boxtimes D^\beta .
+\end{equation}
+The first isomorphism is induced by coefficient reduction.
+In particular the primary group is elementary abelian and
+absolutely simple.
+\end{theorem}
+
+Here $\boxtimes$ denotes the external tensor product.
+In \eqref{eq:chess:point} the two side lengths are $xy+x-1$ and
+$xy+y-1$, and the homology degree is $xy-2$. Karasuma
+\cite[Theorem~C]{KarOdd} detects the indicated simple module
+with multiplicity one by applying the lifted projective-cover
+functor. Theorem~\ref{thm:chess} answers the chessboard part
+of question~(6) in \cite[Section~7]{KarOdd}. The main step
+is to exclude all other composition factors. We then give a
+two-word calculation of the multiplicity, using the Laplacian
+as in \cite[Section~4]{KarOdd}.
+
+\subsection{A vanishing test on one side}
+
+\begin{lemma}\label{lem:chess:rows}
+Consider a board with $P$ rows and $c$ columns. Allow at most
+$u_i$ rooks in row $i$ and at most one in each column.
+The augmented homology in size $k$ vanishes if
+\[
+                     k<\sum_i u_i,\qquad c-k\ge P .
+\]
+\end{lemma}
+
+\begin{proof}
+Start at column zero and treat the rows in order. At row $i$
+take as pivot the first column $j$ strictly after the preceding
+pivot which contains no rook of another row. It may contain a
+rook of row $i$. Put $j=\infty$ if no such column exists.
+Filter by increasing $j$. Deleting a rook can only decrease $j$
+or keep it fixed. We work in the successive graded pieces and
+quotients described below, so the earlier pivots are fixed and
+deletions in their rows are already zero.
+
+In a graded piece with finite $j$ take the span of placements
+either containing $(i,j)$ or having $j$ empty and room in
+row $i$. This is a subcomplex. It contracts by adjoining the
+rook $(i,j)$ first in the oriented list, with value zero if it
+is present. Indeed $j$ is beyond every earlier pivot, so
+toggling the rook preserves their choices and the present pivot.
+Other deletions preserve these choices on both sides of the
+toggle or on neither. This gives the cone identity.
+In the quotient row $i$ is saturated and $j$ is empty.
+Deleting a rook in this row now gives zero. Continue with the
+next row.
+
+When $j=\infty$ at row $i$, at most $i-1$ columns are empty.
+The previous pivots are empty and every intervening column and
+every column after the last pivot is occupied. A branch passing
+all $P$ rows has all of them saturated. Neither alternative
+leaves a chain in size $k$ under the given inequalities. The
+finite filtrations and contractions prove the claim.
+\end{proof}
+
+Partition the left points into $P$ positive and $Q$ negative
+blocks, each of size less than $p$. Use the signed projection
+of Section~\ref{sec:signed}, acting only on the left points.
+
+\begin{lemma}\label{lem:chess:signed}
+If $Q<x$ and $P\le y$, this projection of
+$\HH_{t-1}(M_{m,n};\F_p)$ is zero.
+\end{lemma}
+
+\begin{proof}
+In the character coinvariants the only stabilizers to consider
+are permutations of unused left points within blocks, since
+the right points keep their individual labels. Thus a negative
+block can have at most one unused point. Filter by the number
+$s$ of rooks in the negative blocks. Fix the set of right
+partners in each such block. In the associated graded complex
+the remaining placements are those of Lemma~\ref{lem:chess:rows}
+on the positive blocks, with capacities their block sizes and
+$c=n-s$ columns. Order the negative edges first and the rest by
+right endpoint. This gives the ordinary boundary up to the shift
+sign, since permutations in positive blocks act trivially.
+In size $k=t-s$ the positive blocks leave at least $x-Q>0$
+unused points and $c-k=y\ge P$. The lemma gives vanishing.
+\end{proof}
+
+\subsection{Restriction of the possible labels}
+
+We prove the vanishing and the restriction to the single label
+pair in \eqref{eq:chess:group} simultaneously by induction on $t$.
+At $t=0$ the graph has an edge. If $x=1$, use all $m=t+1$
+left points as positive singletons in Lemma~\ref{lem:chess:signed},
+since $y>t$. Transposition covers $y=1$. We may thus take
+$x,y\ge2$. We test simple factors over an algebraic closure.
+
+\para{The height bound}
+We claim that the left label $\rho$ of every simple factor has
+height at most $y$. First suppose $y+1<p$. Alternate on a set of
+$y+1$ left points, if there are that many. Filter by the number
+$i$ of edges meeting this set. A surviving orbit has $i=y$ or
+$y+1$. For each fixed set of $i$ right partners the graded piece
+is the ordinary chessboard complex on sides $m-y-1,n-i$,
+shifted by $i$, as in the proof of Proposition~\ref{prop:boundary}.
+At $i=y+1$ the deficits stay $x,y$ and the size decreases.
+At $i=y$ the deficits become $x-1,y$ and $t-y<(x-1)y$.
+Neither smaller board is exceptional. Negative sizes contribute
+nothing. Thus the alternating projection kills homology by
+induction. By exactness this excludes height at least $y+1$,
+since a nonzero column polytabloid in $D^\rho$ alternates on
+its first column.
+
+It remains to treat $y=p-1$, which forces $x=2$ and $m\le2p-1$.
+Suppose the first column has height $h\ge p$ and take $p-1$
+of its entries as one negative block. For $m\le2p-2$ take all
+remaining points as positive singletons. This contradicts
+Lemma~\ref{lem:chess:signed}. For $m=2p-1$ take any two of the
+remaining points as a positive block and the others as positive
+singletons. Again $P=p-1$, $Q=1$, so the lemma applies.
+Consequently on the alternating subspace for the negative block
+every transposition of the remaining points acts by $-1$, since
+its positive projector vanishes there. The polytabloid also
+changes sign under a transposition joining the negative block
+to a further entry of that same column. These permutations
+generate the whole symmetric group, so its line affords sign.
+
+This is impossible. Fill by columns. The column-content argument
+of Section~\ref{sec:uniform} applies also to tall columns by
+expanding the alternator and cancelling the column factorial
+over the integers \emph{before} reducing modulo $p$.
+There is a second column since a single column of height $h$
+would be $p$-singular. Its first entry gives $X_{h+1}$ eigenvalue
+$1$, whereas on sign the eigenvalue is $-h$. These are distinct
+for $p\le h\le2p-2$. This proves the height bound at the endpoint.
+By transposition the right label has height at most $x$.
+
+\para{The area bound}
+If the left label has fewer than $x$ columns, taking all of them
+negative contradicts Lemmas~\ref{lem:pieces} and~\ref{lem:chess:signed}.
+Otherwise take the first $x-1$ columns negative and let $A$ be
+the height of column $x$. Divide the rest into consecutive groups.
+At a starting column of height $a$ take $p-a$ columns including
+this one, or all that remain if fewer. The rows of each group
+are positive blocks by Lemma~\ref{lem:pieces}, which applies
+since the height is at most $y<p$. The sum $P$ of their starting
+heights must be at least $y+1$.
+
+The first $x$ columns have at least $xA$ boxes. Between successive
+starts there are at least $p-A$ further columns, counting the
+new start and excluding the old, each of height at least that
+of the new start. Thus
+\begin{align*}
+ xy+x-1 &\ge m\ge xA+(p-A)(y+1-A)\\
+        &=xy+x-1+(y-A)^2+(p+1-x-y)(y+1-A).
+\end{align*}
+Equality throughout forces $t=xy-1$, $x+y=p+1$, $A=y$ and
+$P=y+1$. There is one further start, of height one. Exactly
+$p-y=x-1$ columns of height one follow the first $x$ columns.
+This gives $\rho=\alpha$, and transposition forces the right
+label $\beta$. This completes the induction.
+
+\subsection{One pair of residue words}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:chess}]
+Assume \eqref{eq:chess:point}. Use Lemma~\ref{lem:lattice}
+over $R=\Z_{(p)}$ for the two commuting families of
+Jucys--Murphy elements, one for each side. The two sets of
+orthogonal projections commute. Their products give orthogonal
+free chain summands with perfect pairings. Projection onto the
+pair of column words of $\alpha,\beta$ is nonzero on the simple
+$D^\alpha\boxtimes D^\beta$ by the column-content argument.
+
+\para{The two paths on each side}
+The word of $\alpha$ occurs in exactly two ordinary standard
+tableaux, one each on
+\[
+             \alpha,\qquad \alpha_{\rm low}=((x-1)^{y+1},1^y).
+\]
+In column $j$ at position $i$ the required letter is $j-i$
+modulo $p$. A row of length $b$ with $s$ rows above it gives
+$b-s$, and only the first row of each length is available.
+The first $x-1$ columns are forced. In the rectangle the
+empty-row alternative $j-i\equiv-y$ occurs only at $(x,1)$,
+where we may choose row $1$ or $y+1$. Continuing down the
+chosen run is forced, giving $(x^y)$ or $((x-1)^y,1^y)$.
+Indeed on the lower route at $i>1$ the competing heads have
+residues $x-1$ and, when present, $1-y$. Neither equals $x-i$.
+
+The last $x-1$ letters are $x,x+1,\ldots,2x-2$ modulo $p$.
+From the rectangle they extend row one. From the other shape
+they extend row $y+1$ from length one to $x-1$ and then start
+row $2y+1$. The competing old heads have residue $x-1$, and
+the empty row on this route has residue $-2y\equiv2x-2$.
+This includes $x=2$, when the final step only starts a row.
+The right word gives $\beta,\beta_{\rm low}$ by interchanging
+$x$ and $y$.
+
+\para{The ordinary multiplicities}
+As in \cite{FH,KarOdd}, in size $k$ the ordinary multiplicity
+of a shape pair $\gamma,\zeta$ is the number of $\nu\vdash k$
+with $\gamma/\nu$ and $\zeta/\nu'$ horizontal strips. Indeed
+the stabilizer of a matching acts by sign on the diagonal
+$\gr_k$ permuting the pairs and trivially on the two unused
+sets. Inducing first to $\gr_k\times\gr_k$ pairs each ordinary
+shape with its conjugate, and Pieri's rule gives the two strips.
+The height $2y+1$ of $\alpha_{\rm low}$ would force
+$\nu'_1\ge2y$, impossible for a right shape of width at most
+$2y-1$. The other lower shape is excluded in the same way.
+For $\alpha,\beta$, the diagram $\nu$ fits in the $y$ by $x$
+rectangle. The horizontal-strip conditions force all its boxes
+except possibly the bottom right one. Thus the projected chain
+complex has rank one in each of the sizes $xy-1,xy$ and is
+zero elsewhere.
+
+\para{The differential}
+The chessboard Laplacian is the sum of the two transposition
+sums plus $\tfrac12(m+n-(m-n)^2)\id$ \cite{FH}.
+Indeed exchanging two used endpoints on each side gives
+cancelling oriented pairs. Swaps of a used and an unused point
+give the off-diagonal terms. The Laplacian diagonal on a
+$k$-matching is $(m-k)(n-k)+k$, whereas the transposition sums
+have diagonal $\binom{m-k}2+\binom{n-k}2$. Their difference is
+the stated scalar. In the content sums for $\alpha,\beta$
+the two rectangles cancel, and the remaining boxes contribute
+\[
+            \tfrac12\big((x-1)(3x-2)+(y-1)(3y-2)\big).
+\]
+Adding the scalar gives $(x+y-1)^2=p^2$.
+
+On the two rank-one terms the differential and its adjoint
+therefore have product $p^2$. Their valuations agree by the
+perfect pairings, so each has valuation one. The size-$t$
+homology of the projected complex is $R/p$, and after reduction
+it has dimension one. Each composition factor of the full
+mod-$p$ homology has the same label pair and contributes at
+least one dimension to this projection, which is exact on
+subquotients. Thus the homology is absolutely simple.
+
+Write $T$ for the integral primary group. Its reduction has
+nonzero image in this simple module by the projected calculation.
+The injection $T/pT\to\HH_{t-1}(M_{m,n};\F_p)$ given by
+universal coefficients is consequently onto. Every further
+nonzero layer $p^iT/p^{i+1}T$ would be a quotient of the same
+simple and would add at least one to the length of the projected
+homology over $R$. The length is one, proving
+\eqref{eq:chess:group}.
+\end{proof}
+
+\subsection{Ranks on the chessboard boundary}
+
+For $x+y=p+1$ let $\alpha(x,y)=(2x-1,x^{y-1})$ and put
+$m=xy+x-1$. With the negative-factorial convention of
+\eqref{eq:affine} set
+\[
+ f(x,y)=m!\sum_{\delta\in\{0\}\cup
+          \{\ee_j-\ee_1\,\mid\,2\le j\le y\}}
+ \det\left[\frac{1}{(\alpha(x,y)_i-i+j+p\delta_i)!}\right]_{1\le i,j\le y},
+\]
+where $\ee_j$ are the coordinate vectors.
+
+\begin{corollary}\label{cor:chess:rank}
+In \eqref{eq:chess:point} the rank of the elementary abelian
+group in \eqref{eq:chess:group} is $f(x,y)f(y,x)$. Moreover
+\[
+       \sgn\otimes D^{\alpha(x,y)}
+         \ \cong\ D^{\alpha(y+1,x-1)} .
+\]
+\end{corollary}
+
+\begin{proof}
+The difference between the longest and shortest rows of
+$\alpha(x,y)$ is $x-1=p-y$. Lemma~\ref{lem:alcove} and the
+reflection proof of \eqref{eq:affine} apply with $B=y$.
+The shifted coordinates at the endpoint are $p+x-1$ and
+$p+1-j$ for $2\le j\le y$. Therefore only $\delta_1$ may
+be negative, and it must be at least $-1$. The zero-sum
+condition gives exactly the displayed index set for $f$.
+Interchanging $x,y$ proves the rank formula.
+
+In the coordinates $z_i-i$ of Lemma~\ref{lem:alcove} replace
+the particles by the vacant sites reflected by $a\mapsto-a-1$.
+A step with letter $a$ becomes a step with letter $-a$.
+The new initial sites are $-(x-1),\ldots,-1$. The old final
+sites are $x-y-1,\ldots,x-2$ modulo $p$, so the new final sites
+are $y-x+1,\ldots,y-1$. These are just the final sites for
+$\alpha(y+1,x-1)$, a partition of the same size $m$.
+The endpoint in the alcove is determined by its residues
+and coordinate sum, as in \eqref{eq:affine}. This gives
+a bijection of the word sets by negation. As in
+Proposition~\ref{prop:twist}, the column signs and Garnir
+relations on the new column word give the claimed label.
+\end{proof}
+
+For example, at $p=5$ the ranks on the boards $9\times11$
+and $11\times11$ are $55$ and $3\,025$. At $p=7$ the boards
+$13\times17$, $17\times19$ and $19\times19$ give respectively
+$2\,380$, $322\,870\,800$ and $18\,403\,635\,600$.
+
+\input{chess-bound}
+\input{chess-diagonal-short}
+\input{chess-tie}
+\input{chess-outer}
+\input{chess-support}
+\input{chess-residues}
+\input{ordinary-first-step}
+\input{chess-geometric}
+\input{ordinary-geometric}
+
+\section{Scope and further questions}\label{sec:scope}
+
+The proofs determine the bottom group for every $n\ge12$.
+They leave the higher integral groups and the homotopy types of
+$M_n$ open in general. In particular, higher prime powers in other
+degrees are compatible with these results. For example the order-nine
+class reported in \cite{KarNine} lies in degree thirteen on $34$
+points, above $\nu_{34}=10$.
+
+A question suggested by Theorem~\ref{thm:nonresidue} is to
+characterize the degrees with a nonzero common cut kernel at square
+residues. Another is to determine the full $p$-primary group at
+$n=ph-r(r-1)+2$ with the same unused count $h$. A single cut
+now reaches the simple module of Theorem~\ref{thm:uniform}, so
+the possible kernel and its extension by the image must both be
+understood. For chessboards with $t\ge xy$ and $p\ge x+y$,
+we leave open the general question of $p$-torsion. Within
+\eqref{eq:chess:intro}, what are the exact multiplicities
+one step beyond the boundary, and when can $p^2$ occur?
+
+\appendix
+
+\section{An alternative proof by local relations}\label{app:local}
+
+This appendix gives a second route to injectivity of
+\eqref{eq:one} and \eqref{eq:two}. It uses the independently
+computable values $b_{12}=56$, $b_{14}=2157$ from
+Appendix~\ref{app:checks} in place of the arguments on $Q(V)$.
+The image computations in Section~\ref{sec:flows} use only
+Lemma~\ref{lem:generators}, Lemma~\ref{lem:delta} and graph
+linear algebra. They give the two isomorphisms on the base sets
+by dimension, before any comparison with larger sets.
+
+\subsection{The relations on triangle pairs}
+
+\begin{proposition}\label{prop:relations}
+Over a field of characteristic different from two, the disjoint
+triangle-pair symbols for $D(V)$ have, besides orientation and skew
+signs, the following generating relations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Wedge a tetrahedron boundary with a disjoint triangle, giving
+\[
+ (T_{bcd}-T_{acd}+T_{abd}-T_{abc})\wedge T_{efg}=0.
+\]
+\item On six ordered points sum over the ten unordered partitions
+into triples,
+\[
+       \sum \sgn(a,b,c,d,e,f)\,T_{abc}\wedge T_{def}=0 .
+\]
+Each term is independent of the choices of order within or between
+the triples.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the second relation the two contributions at any fixed disjoint
+edge pair cancel by exchanging the remaining points. On six points
+there are ten symbols up to signs, and $z_6=9$, giving the assertion
+at the base.
+
+For $n\ge7$ remove $v$ as in Proposition~\ref{prop:skew}. Separate
+the terms of a relation containing $v$ and write them formally as
+\[
+ \sum_{x<y\text{ in }U}T_{vxy}\wedge\partial p_{xy},
+ \qquad p_{xy}\in L_2(U-\{x,y\}),\quad p_{yx}=-p_{xy}.
+\]
+Here $\partial p_{xy}$ denotes the list of triangle symbols with
+the coefficients of $p_{xy}$. Vanishing of the rows out of $v$
+means that each $G_x=\sum_y p_{xy}$ is a $2$-cycle on $U-\{x\}$.
+Fill it by $H_x\in L_3(U-\{x\})$. Since $\sum_x G_x=0$,
+$\sum_xH_x$ is a $3$-cycle. Express it as a sum of boundaries of
+$4$-simplices. Each of these misses an index $x\in U$, since
+$|U|\ge6$. Subtract each boundary from the corresponding $H_x$,
+arranging $\sum_xH_x=0$.
+
+Split the coefficients of each tetrahedron into differences of
+indices avoiding it, as in Proposition~\ref{prop:skew}. This gives
+$H_x=\sum_y R_{xy}$ with $R_{xy}=-R_{yx}\in L_3(U-\{x,y\})$.
+Replace $p_{xy}$ by $p_{xy}-\partial R_{xy}$ using only relations
+of type (i). We now have $\sum_y p_{xy}=0$ as formal chains.
+
+For each fixed triple $A_0$ the remaining coefficients at $(x,y)$
+form a circulation on $U-A_0$. Decompose it into triangles. For
+each triangle use
+$T_{vxy}+T_{vyz}+T_{vzx}=T_{xyz}$ wedged with the symbol on $A_0$
+to remove $v$. What remains is a relation on $U$, so induction
+applies.
+\end{proof}
+
+\subsection{One edge}
+
+Choose a $12$-set $S$ and an ordered list $Q$ of triples covering
+its complement. Orient $S$ so that concatenation with $Q$ gives
+the chosen orientation of $V$. Joining a normalized local product
+with $\gamma_Q$ gives the normalized global product. By
+\eqref{eq:triple} its coordinates restricted to edges in $S$ are
+the local coordinates. Thus any relation between these restricted
+coordinates for products with \emph{the same outside product}
+holds in global homology. In fact injectivity at twelve first
+gives the local homology relation, which may then be joined with
+$\gamma_Q$.
+
+Lift $T_{abc}$ by the rotation difference of
+Proposition~\ref{prop:one}. Its choice of background is immaterial.
+Change the background one transposition of list entries at a time.
+The distinguished triple and the at most two affected triples occupy
+at most nine points. Pad by unchanged triples to twelve and apply
+the preceding comparison. Orientation and tetrahedron relations
+lift by completing the products in a common $12$-set containing
+the at most four required points, with a fixed outside list.
+This gives a section on $Z(V)$.
+
+Two normalized products are connected by transpositions of list
+entries. At each step their difference of flows is a circulation
+on at most six affected points, hence a sum of triangles there.
+Lift that equality inside twelve points with the common outside
+product. All normalized products therefore agree modulo the section
+of $Z(V)$. As they generate, the dimension is at most $\dim Z(V)+1$,
+which proves injectivity.
+
+\subsection{Two edges}
+
+Let $L\subset H(V)$ be the span of \eqref{eq:rotate}. At fourteen
+points the image argument and the base dimension give both
+injectivity of $\lambda$ and $\ker\eta=L$. For a $14$-set $S$
+and an ordered list $Q$ of $q$ outside triples, orient $S$ as
+before and use
+\[
+       J_Q\colon H(S)\longrightarrow H(V),\qquad
+                 J_Q(z)=(-1)^q z*\gamma_Q .
+\]
+Cuts on $S$ take place in the first factor. After cutting, expand
+in triple products with one spare point in the sign coordinate,
+also for the cut followed by restoring a vertex. Appending $Q$
+moves this spare point past $3q$ points in the determinant.
+The prefactor cancels that sign. Thus the restricted $\lambda$
+and $\eta$ coordinates of $J_Q(z)$ recover the local coordinates.
+In particular $J_Q$ takes normalized pentagon products to their
+global normalizations and carries local rotation differences into
+$L$.
+
+For expressions with one common outside product we have two tests.
+Zero restricted $\lambda$ implies zero in homology by the base
+isomorphism. Zero restricted $\eta$ implies membership in $L$ by
+the local kernel statement. Both tests use the homology calculation
+on $S$ before joining the fixed outside product.
+
+\para{The rotation span}
+Lift a disjoint triangle pair $T\wedge U$ by expressing $T$ as
+pentagons on its three points and two more points avoiding $U$.
+Replace $P\wedge U$ by the corresponding rotation difference with
+a fixed list of triples on the remaining $n-8$ points. The lift
+is well defined by the first test.
+\begin{itemize}
+\item For a change of pentagon expansion, use the eight points and
+two unchanged triples to make fourteen.
+\item One transposition of background entries affects at most two
+triples, still within fourteen points with the original eight.
+\item Replace one auxiliary point by exchanging it with a background
+entry. The old eight points and the affected triple occupy eleven.
+Add one unchanged triple. These replacements connect all choices.
+\item Orientations and exchange signs are tested using the same
+auxiliary points and remaining list on each side.
+\end{itemize}
+Each relation of Proposition~\ref{prop:relations} fits on at most
+seven points. Complete every term inside one $14$-set with the
+same product outside. The first test lifts the relation, defining
+a section $D(V)\to L$. Its image spans $L$. Indeed, decompose any
+pentagon in \eqref{eq:wedge} into triangles on its own points.
+For each triangle use the other two pentagon points as auxiliaries.
+The equality with the original rotation difference is tested
+inside fourteen points with unchanged background. Thus $\lambda$
+is injective on $L$.
+
+\para{The quotient by rotations}
+For fixed $P$ the class of $Y(P;R)$ in $H(V)/L$ is independent
+of $R$. A transposition of entries uses at most two triples and
+the pentagon, at most eleven points, and the second test applies
+after padding to fourteen. Lift a triangle to this quotient using
+pentagons on its points and two auxiliaries. Any two choices use
+at most seven points in total. Complete terms in one $14$-set
+with a fixed outside product and use the second test. It proves
+independence of the expansion and of the two auxiliary points.
+The orientation and tetrahedron relations lift by the same test,
+giving a section $Z(V)\to H(V)/L$. It spans by decomposing a
+pentagon on its own points and applying the test once more.
+Hence $\eta$ is injective on the quotient. Any class killed by
+$\lambda$ first lies in $L$ by Lemma~\ref{lem:row}, and then
+vanishes by injectivity on $L$.
+
+\section{Reproducible finite checks}\label{app:checks}
+
+The main proofs use the explicit counts in
+Section~\ref{sec:residues}. The recurrences there suffice to obtain
+all entries by hand. The accompanying
+\texttt{check\_complete\_residues.py} also verifies them by expanding
+the ordinary tableau recursion. It checks the matching counts by
+the hook formula, the midpoint matrix, the four extension counts,
+the $882$ candidate words and their multiplicities.
+The other checks below concern the alternative proof of
+Appendix~\ref{app:local} and a separate integral witness.
+
+\subsection{Three boundary-rank checks}
+
+Use a product of $m=n/2$ commuting swaps on labelled pairs of points.
+Over $\F_p$ for $p=3,5$, the chain complex splits by the characters
+of this group. Its character summand is equivalently obtained by
+imposing $gx=\chi(g)x$. Characters with $j$ negative signs give
+isomorphic blocks with multiplicity $\binom mj$. This is the signed
+Young subgroup method used in \cite{JMore}.
+
+Represent an orbit of size-$t$ matchings by a sorted word of $t$
+pairs $(a,b)$ of pair labels, $a\le b$, with every label occurring
+at most twice, counting a loop twice. Lift it by using the two points
+of a pair in incidence order. The stabilizer is generated by unused
+pair swaps, loop swaps, and simultaneous swaps at both ends of a
+double edge. The latter reverse the orientation of the matching,
+and the former preserve it. Thus a word survives if every negative
+label has a nonloop incidence and the two labels of each double
+edge have opposite signs. These conditions account for the entire
+stabilizer because an edge with a unique pair of distinct labels
+must be fixed individually.
+
+Delete letter $i$ starting at zero with sign $(-1)^i$. For each
+endpoint label used again later multiply by its character sign to
+restore the first-incidence convention. Discard incompatible words,
+combine equal rows and eliminate columns over the field, using the
+highest occupied row for each pivot. The unweighted homology
+dimensions, in order $j=0,\ldots,m$, are
+\[
+\begin{array}{ccl}
+ n&p&\text{Block dimensions}\\ \hline
+ 12&3&0,\ 0,\ 0,\ 0,\ 1,\ 5,\ 11\\
+ 14&3&0,\ 0,\ 0,\ 3,\ 15,\ 40,\ 81,\ 120\\
+ 14&5&1,\ 0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8 .
+\end{array}
+\]
+The last line also follows from Corollary~\ref{cor:fibonacci}.
+The script checks consecutive differentials over the integers and
+the weighted dimensions $n!/((n-2t)!\,2^t t!)$ in all three sizes.
+The totals are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr rrrr@{}}
+\toprule
+$n$&$t$&$p$&$\dim C_t$&$\rank d_t$&$\rank d_{t+1}$&
+$\dim\HH_{t-1}$\\
+\midrule
+12&4&3&51\,975&12\,440&39\,479&56\\
+14&5&3&945\,945&273\,183&670\,605&2\,157\\
+14&5&5&945\,945&273\,183&672\,529&233\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An independent calculation uses all labelled matchings. Pair
+available faces by toggling each edge in increasing order of its
+larger endpoint, then of its smaller endpoint. The implementation
+checks acyclicity of dependencies before eliminating a lower face
+$l$ paired to $u$ by the relation
+\[
+        l=-\sum_{f\ne l}[\partial u:l]\,[\partial u:f]\, f .
+\]
+This is the quotient by the contractible subcomplex generated by
+upper partners and their boundaries. The triangular lower-partner
+block has diagonal entries $\pm1$. At twelve and fourteen the only
+remaining differentials have dimensions $376\times12816$ and
+$12288\times150336$, with ranks $320$ and $10131$ modulo three.
+This checks the two base values independently of signed characters.
+
+\subsection{An integral filling}
+
+For compatibility with the stored table use labels $0,\ldots,13$.
+Set
+\[
+ \Gamma=p(0,1,2,3,4)*\gamma(5,6,7)*\gamma(8,9,10)*
+                    \gamma(11,12,13).
+\]
+Its orbit generates by Lemma~\ref{lem:generators}. The table
+\texttt{k14-filling.csv} gives an integral $X$ with
+$\partial X=15\Gamma$. Each row specifies a signed coefficient,
+an orbit size and six unordered edges in lexicographic order.
+The signed generators for expanding each row are listed below.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Permutation&Multiplier\\
+\midrule
+$(0\,1\,2\,3\,4)$&$+1$\\
+$(1\,4)(2\,3)$&$-1$\\
+$(5\,7)$,\quad $(8\,10)$,\quad $(11\,13)$ individually&$-1$\\
+$(5\,8)(6\,9)(7\,10)$&$-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiply also by the sign of sorting the six edges back into
+lexicographic order. Sorting endpoints inside an edge gives no
+sign. Use every reached matching once and check consistency at
+repeated visits and disjointness of different rows. The $1967$
+orbits comprise $1645$ of size $160$, $308$ of size $80$ and $14$
+of size $40$. Adding all six signed deletions for each of the
+$288400$ matchings encounters $559760$ size-five matchings.
+After summation the only $40$ nonzero coefficients are exactly
+the coefficients of $15\Gamma$. This check takes place in the
+full integral chain complex.
+
+\para{Reconstructing the table}
+The following deterministic procedure specifies the witness even
+without a copy of the data. The indicated permutations generate a
+group of order $10\cdot 2^3\cdot2=160$ and their multipliers give a
+character. In sizes five and six enumerate matchings recursively
+by leaving the least remaining label unmatched first if possible,
+then pairing it with each possible partner in increasing order.
+For each new orbit use the first encountered matching with sign
+$+1$ and propagate the signed permutations. Omit orbits with
+conflicting signs. The surviving signed orbit sums give $3580$
+rows and $4422$ columns in that enumeration order. The $40$ terms
+of $\Gamma$ form a single signed row up to an overall sign.
+
+For a column of orbit size $u$ sum signed deletions of its
+representative into each target orbit, multiplying by the sign of
+the target matching. For a row of orbit size $v$, multiply this
+sum by $u/v$. Double counting all signed incidences proves that
+this integer is the matrix entry in the orbit-sum basis.
+Solve the system with right side $\Gamma$ over $\Q$ as follows.
+At each stage, among nonzero entries $a_{ij}$ dividing every entry
+of their row, minimize lexicographically
+\[
+    \big((r_i-1)(s_j-1),\,|a_{ij}|,\,r_i,\,s_j,\,i,\,j\big)
+\]
+where $r_i,s_j$ are the current numbers of nonzero entries in row
+$i$ and column $j$. Solve row $i$ for variable $j$ and substitute
+in the remaining equations, retaining original indices. Matrix
+updates remain integral. The calculation has $2916$ pivots and
+zero final residual. Set free variables to zero and back-substitute.
+The least common denominator is $15$. Clearing denominators gives
+the displayed orbit counts, with coefficients between $-304$ and
+$262$. The character restriction concerns the search. Correctness
+of the integral identity follows solely by expansion and deletion.
+
+\subsection{Files and commands}
+
+The \href{\archive/experiments}{archived experiment files}
+are available in the project repository at revision
+\href{\archive}{\texttt{0eb6792d0584}}. Run the following commands
+from the repository root with Python~3.9 or later, assertions
+enabled, and a C++17 compiler for the separate direct check.
+The Python checks need only the standard library.
+\begingroup\small
+\begin{verbatim}
+python3 experiments/verification/check_complete_ranks.py
+python3 experiments/verification/check_flow_spaces.py
+python3 experiments/verification/check_k14_filling.py
+python3 experiments/scripts/find_k14_filling.py > recreated.csv
+cmp recreated.csv experiments/results/k14-filling.csv
+c++ -std=c++17 -O3 experiments/verification/check_complete_direct.cpp \
+    -o direct
+./direct 12
+./direct 14
+\end{verbatim}
+\endgroup
+The directory \texttt{experiments/results} contains both data
+files, \texttt{complete-ranks.csv} and \texttt{k14-filling.csv}.
+For the tableau counts and signed-block estimates run the following
+commands from the repository root.
+\begin{verbatim}
+python3 experiments/verification/check_complete_residues.py
+python3 experiments/verification/check_complete_uniform.py
+python3 experiments/verification/check_complete_seven.py
+python3 experiments/verification/check_chessboard.py
+\end{verbatim}
+The first script tests Section~\ref{sec:residues} by expanding
+ordinary tableaux. The second checks the estimates and the two
+words in Sections~\ref{sec:signed}--\ref{sec:chess} on sample
+primes, and compares the affine determinant with an order-ideal
+recursion. The third supports an alternative calculation at seven,
+using only the two moment tests and paired paths as at fourteen.
+It counts $57\,344$ paired paths on $21$ points and $63\,993\,314$
+on $23$. The fourth checks the integral section on small boards,
+the minimizing pairs and the resulting dimensions. It tests
+$15\,286$ matchings with a distinguished spare column and
+$15\,430$ parameter triples including $2\,634$ ties.
+None of these scripts is needed as a premise of the proofs.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BLVZ}
+A.~Bj\"orner, L.~Lov\'asz, S.~T.~Vre\'cica and R.~T.~\v Zivaljevi\'c.
+Chessboard complexes and matching complexes.
+\emph{J. London Math. Soc.} (2) \textbf{49} (1994), 25--39.
+\paperdoi{10.1112/jlms/49.1.25}.
+
+\bibitem{Bouc}
+S.~Bouc.
+Homologie de certains ensembles de $2$-sous-groupes des groupes
+sym\'etriques.
+\emph{J. Algebra} \textbf{150} (1992), 158--186.
+\paperdoi{10.1016/S0021-8693(05)80054-7}.
+
+\bibitem{DW}
+X.~Dong and M.~L.~Wachs.
+Combinatorial Laplacian of the matching complex.
+\emph{Electron. J. Combin.} \textbf{9} (2002), R17.
+\paperdoi{10.37236/1634}.
+
+\bibitem{FH}
+J.~Friedman and P.~Hanlon.
+On the Betti numbers of chessboard complexes.
+\emph{J. Algebraic Combin.} \textbf{8} (1998), 193--203.
+\paperdoi{10.1023/A:1008693929682}.
+
+\bibitem{James}
+G.~D.~James.
+\emph{The Representation Theory of the Symmetric Groups}.
+Lecture Notes in Mathematics \textbf{682}, Springer, 1978.
+\paperdoi{10.1007/BFb0067708}.
+
+\bibitem{JExact}
+J.~Jonsson.
+Exact sequences for the homology of the matching complex.
+\emph{J. Combin. Theory Ser. A} \textbf{115} (2008), 1504--1526.
+\paperdoi{10.1016/j.jcta.2008.03.001}.
+\paperarxiv{1203.5641v1}.
+
+\bibitem{JFive}
+J.~Jonsson.
+Five-torsion in the homology of the matching complex on 14 vertices.
+\emph{J. Algebraic Combin.} \textbf{29} (2009), 81--90.
+\paperdoi{10.1007/s10801-008-0123-6}.
+\paperarxiv{1203.5650v1}.
+
+\bibitem{JMore}
+J.~Jonsson.
+More torsion in the homology of the matching complex.
+\emph{Experiment. Math.} \textbf{19} (2010), 363--383.
+\paperdoi{10.1080/10586458.2010.10390629}.
+\paperarxiv{1203.5658v2}.
+
+\bibitem{KarCuts}
+R.~Karasuma.
+\emph{Torsion in the homology of the matching complex.
+Proofs of Jonsson's Conjectures 1.3 and 1.6--1.9}.
+Zenodo preprint, 25 December 2026.
+\paperdoi{10.5281/zenodo.25630166}.
+
+\bibitem{KarOdd}
+R.~Karasuma.
+\emph{Universal odd-primary torsion in matching complexes,
+linear-size chessboard complexes, and applications}.
+Zenodo preprint, 25 December 2026.
+\paperdoi{10.5281/zenodo.25632758}.
+
+\bibitem{KarNine}
+R.~Karasuma.
+\emph{An element of order nine in the thirteenth homology of the
+matching complex $M_{34}$. A Lean-verified proof}.
+Zenodo preprint, 21 December 2026.
+\paperdoi{10.5281/zenodo.25493288}.
+
+\bibitem{NTH}
+S.~Norin, R.~Thomas and H.~van der Holst.
+On $2$-cycles of graphs.
+\emph{J. Combin. Theory Ser. B} \textbf{162} (2023), 184--222.
+\paperdoi{10.1016/j.jctb.2023.06.003}.
+\paperarxiv{1711.04232v5}.
+
+\bibitem{LY}
+I.~Limonchenko and S.~Yu.
+\emph{Homotopy types and torsion in homology of generalized
+chessboard complexes}. Preprint, October 2026.
+\paperarxiv{2610.37827v1}.
+
+\bibitem{Ruff}
+O.~Ruff.
+Completely splittable representations of symmetric groups and affine
+Hecke algebras.
+\emph{J. Algebra} \textbf{305} (2006), 1197--1211.
+\paperdoi{10.1016/j.jalgebra.2006.05.023}.
+
+\bibitem{SW}
+J.~Shareshian and M.~L.~Wachs.
+Torsion in the matching complex and chessboard complex.
+\emph{Adv. Math.} \textbf{212} (2007), 525--570.
+\paperdoi{10.1016/j.aim.2006.10.014}.
+\paperarxiv{math/0409054v1}.
+
+\bibitem{Stanley}
+R.~P.~Stanley.
+Irreducible symmetric group characters of rectangular shape.
+\emph{S\'em. Lothar. Combin.} \textbf{50} (2003/04), B50d.
+\paperarxiv{math/0109093v2}.
+
+\bibitem{VO}
+A.~M.~Vershik and A.~Yu.~Okounkov.
+\emph{A new approach to the representation theory of the symmetric
+groups. II}. Revised version, 2005.
+\paperarxiv{math/0503040v3}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

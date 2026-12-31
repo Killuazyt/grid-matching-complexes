@@ -1,0 +1,219 @@
+\section{An integral section and the range of odd torsion}
+\label{sec:chess:support}
+
+We now give a separate argument for passing from a single
+board to arbitrarily large boards. The shift adds one point to
+each side and increases the homology degree by one. It keeps
+both unused counts fixed. It also preserves actual cyclic direct
+summands in degrees in which the group has a free part.
+
+\subsection{A split cut}
+
+\begin{lemma}\label{lem:chess:split}
+Let $L,R$ be sets of $m,n$ points with $n\ge1$. Add a row $u$
+and a column $v$. Cutting at $uv$ has an integral section on
+augmented chains, with the sign of the differential changed for
+the shift in degree. In particular
+\[
+ \HH_{t-1}(M_{m,n};\Z)\quad\text{is a direct summand of}\quad
+ \HH_t(M_{m+1,n+1};\Z).
+\]
+\end{lemma}
+
+\begin{proof}
+This adapts the two-point section of
+\cite[Lemma~2.3]{KarCuts} to the bipartite case.
+We write $ij$ for the rook in row $i$ and column $j$.
+Cutting deletes $uv$ if present, after moving it to the front
+with the orientation sign, and is zero otherwise.
+Choose $c\in R$, put $R'=(R-\{c\})\cup\{v\}$, and set
+$z'=(cv)z$ for an old chain $z$.
+For a matching $F$ on $L,R'$ let
+\[
+ T_c F=\sum_{i\in L\ \mathrm{unused}} ic*F .
+\]
+Here and below the new rook is placed first.
+On this board we have
+\begin{equation}\label{eq:chess:spare}
+ \partial T_c+T_c\partial
+         =\sum_{j\in R'}(cj)+(m-n)\id .
+\end{equation}
+Indeed on a matching of size $k$ there are $m-k$ identity
+terms. Deleting an old rook $ij$ frees row $i$ and gives
+the replacement of $ij$ by $ic$ in its old position.
+The two ordering signs cancel. All other deletions cancel
+in the homotopy formula. This accounts for the transpositions
+at used columns, leaving $n-k$ unused columns whose
+transpositions act as the identity. The difference gives
+the correction $m-n$.
+
+Define the section by
+\begin{equation}\label{eq:chess:section}
+ S_{v,c}z=
+       \sum_{j\in R'}uj*(cj)z'+(m-n)uc*z'-T_cz' .
+\end{equation}
+Each term is an allowed placement. Equation~\eqref{eq:chess:spare}
+gives $\partial S_{v,c}+S_{v,c}\partial=0$.
+Only the term $j=v$ uses $uv$. Its cut gives
+$(cv)z'=z$. The formula includes the empty matching.
+\end{proof}
+
+\subsection{Which primes occur}
+
+Write $d_p(x,y)$ for the sum, over the minimizers of
+\eqref{eq:chess:bound}, of
+\[
+    \dim D^{\mathcal B_{b+1}(x,y)}
+          \ \dim D^{\mathcal B_{a+1}(y,x)}
+\]
+when $x,y\ge2$ and $x+y\ge p+1$. Each dimension is given by
+the determinant sum in \eqref{eq:affine} with the corresponding
+height, partition and size. This follows from the same reflection
+proof and Lemma~\ref{lem:alcove}.
+
+\begin{theorem}\label{thm:chess:support}
+Let $p$ be an odd prime, $x,y\ge2$, $m=t+x$, $n=t+y$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $x+y\ge p+1$, the group
+$\HH_{t-1}(M_{m,n};\Z)$ contains $p$-torsion exactly when
+$t\ge T(x,y)$. Throughout that range it contains
+$(\Z/p)^{d_p(x,y)}$ as a direct summand.
+\item For $0\le t<xy$ the group is finite. Its odd prime
+divisors are exactly the odd primes $p\le x+y-1$ for which
+$t\ge T(x,y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $p\ge5$ the minimizer is unique on the outer ranges
+$|x-y|\ge p-3$, handled by Theorem~\ref{lem:chess:outer}.
+In the interior, a unique minimizer has $x-a=y-b$, giving
+Theorem~\ref{thm:chess:diagonal}. All ties are handled by
+Theorem~\ref{thm:chess:tie}. For $p=3$ we have the one
+sign pair from the proof of Theorem~\ref{thm:chess:bound}.
+At $t=T(x,y)$ this proves the asserted summand, and
+Lemma~\ref{lem:chess:split} propagates it. Strict vanishing
+follows from Theorem~\ref{thm:chess:bound} and the universal
+coefficient theorem. In the range of (ii), choosing any
+odd prime at least $x+y$ gives zero homology over that
+field, which excludes a free part. Applying the same argument
+prime by prime proves (ii).
+\end{proof}
+
+For example, at $x=2$, $y=p-1$, the first board is
+$(2p-1)\times(3p-4)$ from \cite[Theorem~C]{KarOdd}.
+The case $p=3$ of the persistence statement also follows from
+earlier work on chessboard torsion. In particular the square
+case is covered by \cite[Theorem~1.3 and Corollary~5.10]{LY}.
+Theorem~\ref{thm:chess:support} makes no exclusion of primes
+$p\ge x+y$ when $t\ge xy$.
+
+\subsection{Many independent summands}
+
+For a finitely generated abelian group $G$ let $e_p(G)$ count
+the cyclic factors of order exactly $p$ in its primary
+decomposition. It is the dimension of the image of $G[p]$
+in $G/pG$. In particular it is additive for direct sums.
+
+\begin{proposition}\label{prop:chess:growth}
+Under the hypotheses of Theorem~\ref{thm:chess:support}(i)
+put $t=T(x,y)+w$, $w\ge0$, and $G_w=\HH_{t-1}(M_{t+x,t+y};\Z)$.
+If $x-y\not\equiv\pm1\bmod p$, then
+\[
+                   e_p(G_w)\ \ge\ 2^w d_p(x,y).
+\]
+In every case $e_p(G_w)\ge 2^w$.
+\end{proposition}
+
+\begin{proof}
+Work over $\Z_{(p)}$ and put $D=m-n=x-y$.
+Take two distinguished columns $v,c$ on the enlarged board.
+Identify the boards omitting $v$ and $c$ by the transposition
+$(vc)$. Take the two sections in \eqref{eq:chess:section}
+with these two choices of omitted column and the other column
+as the spare one. Their composite with the two cuts in row
+$u$, under these identifications, is
+\[
+                       \begin{pmatrix}1&D\\D&1\end{pmatrix}.
+\]
+This follows by cutting the first and second terms in the
+section formula. If $D\not\equiv\pm1$, this is invertible,
+so two copies of the entire preceding local homology split
+off at each step.
+
+Otherwise transpose if necessary to make $D\equiv1\bmod p$.
+Let $V_w$ be the sign projection of the local group in
+degree $t-1$ on a fixed pair of columns. Up to isomorphism
+the pair does not matter. At $w=0$ this group has at least
+one cyclic factor of order $p$, since every right label at
+the boundary has at least two rows and its nonzero column
+polytabloid alternates on two points. We show that two copies
+of $V_w$ split off $V_{w+1}$.
+
+Fix three columns $J$ on the enlarged board. In the sum of
+the three cut targets keep only the part alternating on
+the two surviving columns of $J$ in each component. This
+is a direct summand $W$ isomorphic to three copies of $V_w$,
+permuted with the orientation signs of the two surviving
+columns. Define a map from the unprojected sum back to the
+enlarged homology as follows. On the component indexed by
+$c\in J$, the input $z'$ already omits $c$. Apply the
+right-hand side of \eqref{eq:chess:section} with the sum
+over all columns other than $c$. This is well-defined on
+homology by \eqref{eq:chess:spare}. It is equivariant for
+permutations of $J$.
+
+Cutting again gives $D$ on the diagonal and relabelling
+by $(cj)$ from the component omitting $c$ to that omitting
+$j$ for $j\ne c$. This preserves $W$. Identify each oriented
+surviving pair by requiring that the omitted point followed
+by this pair give the fixed orientation of $J$. The action
+on the three copies is now the permutation action twisted
+by sign, so every off-diagonal entry is $-1$.
+The matrix is $(D+1)I-\mathbf J$ where $\mathbf J$ has
+all entries one. Its determinant is $(D+1)^2(D-2)$, a unit
+also when $p=3$. The projection onto $W$ is equivariant,
+so the composite splits off $W$ equivariantly. Taking sign
+on any fixed transposition of $J$ gives two copies of $V_w$
+in $V_{w+1}$, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:chess:kfold}
+Let $p$ be odd and let $k\le n+1$ be a positive integer.
+Suppose that for each corner of each partition of $k$, its
+content plus $D=m-n$ is nonzero modulo $p$. Then $k$ copies
+of $\HH_{t-1}(M_{m,n};\Z_{(p)})$ split off the shifted local
+group on the $(m+1)\times(n+1)$ board. In particular at
+$D\equiv0$ one can take $k=3$ for $n\ge2$. For general $D$
+one can take any positive $k$ at most the cyclic distance
+of $D$ from zero, subject to $k\le n+1$.
+\end{proposition}
+
+\begin{proof}
+Use the map above on a set $J$ of $k$ columns, now retaining
+the whole sum of the cut targets. This sum is induced from
+the stabilizer of a chosen column, with all the old column
+actions on the other $k-1$ points. Label the chosen column
+$k$. The composite with the cuts is $D+X_k$ acting by right
+multiplication on the group-ring factor of
+\[
+ \Z_{(p)}[\gr_k]\otimes_{\Z_{(p)}[\gr_{k-1}]} V ,
+\]
+where $V$ is the old group. Indeed $X_k$ centralizes the
+subgroup, and on the identity component its $k-1$ terms are
+exactly the relabellings to the other components. Equivariance
+determines the rest. In the rational regular representation
+the eigenvalues of $X_k$ are the possible corner contents.
+The determinant of $D+X_k$ is therefore a local unit on the
+integral group ring. Its inverse still centralizes the subgroup
+and acts on the displayed tensor product. This proves the
+splitting. For $k=3$ the corner contents are $\pm1,\pm2$.
+For general $k$ their absolute values are at most $k-1$.
+\end{proof}
+
+In particular for every square boundary board in
+Theorem~\ref{thm:chess:support} the bound in
+Proposition~\ref{prop:chess:growth} improves to
+$3^w d_p(x,y)$. For example the group on the
+$(11+w)\times(11+w)$ board in degree $7+w$ contains
+$(\Z/5)^{3025\cdot 3^w}$ as a direct summand.

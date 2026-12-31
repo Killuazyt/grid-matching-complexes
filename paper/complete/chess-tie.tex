@@ -1,0 +1,65 @@
+\section{Chessboard diagonals with two minimizing pairs}
+\label{sec:chess:tie}
+
+Suppose $a+B=p$ with $a,B\ge2$. For $s\ge0$ set
+\[
+       x=a+1+s,\qquad y=B+1+s,\qquad
+       t=T(x,y)=aB+(p-1)(s+1).
+\]
+The two minimizers in \eqref{eq:chess:bound} are
+$(a,B-1)$ and $(a-1,B)$. Conversely these parameters cover
+every tie with $x+y\ge p+1$ and $x,y\ge2$. Indeed the quadratic
+has equal adjacent minima precisely when $x-a=y-B$ for such
+$a,B$, and then $x+y\ge p+1$ gives $x-a=y-B\ge1$.
+Write
+\[
+       L_j=\mathcal B_j(x,y),\qquad R_j=\mathcal B_j(y,x),
+\]
+using the subscript here for the height.
+
+\begin{theorem}\label{thm:chess:tie}
+The primary group is elementary abelian. Reduction gives
+\begin{align*}
+ \HH_{t-1}(M_{t+x,t+y};\Z)[p^\infty]
+  &\ \cong\ H(x,y)\\
+  &\ \cong\ (D^{L_B}\boxtimes D^{R_{a+1}})
+         \oplus (D^{L_{B+1}}\boxtimes D^{R_a}).
+\end{align*}
+\end{theorem}
+
+The two independent tests in Theorem~\ref{thm:chess:bound}
+initially leave four label pairs. The intermediate step on
+the preceding diagonals detects both displayed summands and
+excludes the pair with heights $B+1,a+1$. To exclude the
+remaining pair, of heights $B,a$, we use the following lemma.
+
+\input{chess-pivots}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chess:tie}]
+Apply Proposition~\ref{prop:chess:intermediate} with its
+parameters $(A,B,s)$ replaced by $(a+1,B,s+1)$.
+Its intermediate point is $(x,y)$. Hence $H(x,y)$ contains
+the first displayed simple as a submodule, and all right
+factors of the quotient have label $R_a$.
+
+Transpose the board and apply the same proposition with
+parameters $(B+1,a,s+1)$. Its intermediate point is $(y,x)$.
+Returning to the original action gives the second simple as
+a submodule, with all left factors of the quotient labelled
+$L_B$. In both applications the first parameter is at least
+three, as required in the intermediate step.
+
+These two simple submodules have zero intersection since
+their labels differ. The quotient by their sum is a quotient
+of each of the preceding two quotients. Its only possible
+composition factor is therefore $D^{L_B}\boxtimes D^{R_a}$.
+Lemma~\ref{lemma:pivots:cross} excludes this factor, proving
+the asserted direct sum.
+
+Finally the same two applications of
+Proposition~\ref{prop:chess:intermediate} give only $R_a$
+on the right and $L_B$ on the left of $pU(x,y)/p^2U(x,y)$.
+It is a quotient of $H(x,y)$ and hence zero by the field
+calculation. By finite generation over $\Z_{(p)}$ we have
+$pU(x,y)=0$, proving the integral assertion.
+\end{proof}

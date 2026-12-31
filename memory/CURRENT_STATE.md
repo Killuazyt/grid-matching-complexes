@@ -463,3 +463,15 @@ degree can exceed the bottom degree of an intermediate complex.
 See [alternating rows](../research/proofs/alternating-rows.md).
 Checks are `make check-paths`. The two extreme objects also have
 a separate proof without the ten intermediate checks.
+
+[PROVED, internal review] The [52-page manuscript](../paper/complete)
+covers both families in [Karasuma's question (6)](../docs/complete-graphs.md).
+The rank on 23 points at seven is 3,456,026. For boards with
+$t+x,t+y$ points, $x,y\ge2$, $p\le x+y-1$ an odd prime, §18.2
+gives the exact first size and persistence for all larger $t$.
+See [review](../research/reviews/chessboard.md) for the critical
+filtration on two minimizing pairs. Sections 19–20 realize
+the splitting of the suspended link, with one torus exception.
+Run `make check-complete check-boundary check-boundary-review`
+and `make paper-complete`. No computed dimensions are premises
+of the uniform proofs.

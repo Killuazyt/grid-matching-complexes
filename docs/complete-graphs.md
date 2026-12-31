@@ -151,3 +151,56 @@ Jucys, Karasuma, common cuts, the 14-point exponent, matching
 complexes, Zenodo and torsion. No new priority conclusion follows.
 The explicit filling, its independent rank checks and the first
 finite-base argument remain available.
+
+## Full boundary groups and prime support on boards
+
+**Source check on 31 December 2026 UTC.** In [Karasuma's second
+deposit, Theorems B and C, pp. 2–3](https://zenodo.org/records/25632758/files/odd_torsion_paper.pdf#page=2),
+a lifted projective-cover calculation detects a particular simple
+module with multiplicity one. His [§7, question (6), p. 17](https://zenodo.org/records/25632758/files/odd_torsion_paper.pdf#page=17)
+asks for the full primary groups. The complete-graph question starts
+at $r=4$, so the known calculation at fourteen has a different status.
+The notation here uses $x,y$ in place of the two board parameters and
+$t$ for the size of a matching. The homological degree is $t-1$.
+The group actions in our answer are the original actions.
+
+* For $p=2r-1$ and $n=ph-r(r-1)$,
+  [Karasuma's first deposit](https://doi.org/10.5281/zenodo.25630166),
+  Lemma 4.4 and §5, gives vanishing below the line and existence
+  on the line for $h\ge r+1$. The first point is $h=r+1$.
+  The [full calculation](../research/proofs/complete-uniform.md)
+  uses restrictions on the possible factors, an exponent argument
+  and the sign-twisted induction. For the case $p=7$ there is a
+  separate [finite check](../research/proofs/complete-seven.md).
+* At $x+y=p+1$, $t=xy-1$ we recover Karasuma's multiplicity
+  with a two-word calculation using the chessboard Laplacian.
+  The [initial proof](../research/proofs/chessboard-initial.md)
+  also excludes other factors. The [continuation](../paper/complete)
+  fixes arbitrary unused counts $x,y\ge2$ and determines first
+  occurrence and the full group at that occurrence for every odd
+  prime $p\le x+y-1$. At a tie there are two summands.
+* The [integral section](../paper/complete/chess-support.tex)
+  is adapted from Karasuma's ordinary two-point section, Lemma 2.3.
+  Its correction $m-n$ accounts for the two different unused
+  counts. The [geometric patching proof](../paper/complete/chess-geometric.tex)
+  uses disjoint open stars and a common contraction. The one
+  exceptional board is the torus on three rows and four columns.
+* The [older results of Shareshian and Wachs](https://arxiv.org/pdf/math/0409054v1#page=5)
+  already give the relevant boundary at three, as well as generators
+  at $n=2m-2$. Their [Table 1.2](https://arxiv.org/pdf/math/0409054v1#page=6)
+  gives rank ten at three on the six by six board in degree three.
+  [Limonchenko and Yu, 27 October 2026](https://arxiv.org/abs/2610.37827v1),
+  Theorem 1.3 and Corollary 5.10, give previous torsion
+  constructions and discuss the torsion-free range. Compare
+  [Joha, The Column Law and Torsion in Chessboard Complexes](https://www.preprints.org/manuscript/202610.0974).
+  Torsion at some prime and a formula for the first occurrence of
+  a specified prime are different questions.
+
+The follow-up searches used Karasuma, odd-primary groups, chessboard
+homology and torsion, restriction and induction, linear bounds, cuts,
+direct summands, suspended links, and homotopy splittings. General web
+search and the arXiv full-text search did not locate another explicit
+answer to both parts of question (6) or the same complete boundary
+description. The two deposits were very recent. Indexing can lag, and
+a result phrased in representation theory or commutative algebra can
+be missed. There is no claim that these searches establish priority.

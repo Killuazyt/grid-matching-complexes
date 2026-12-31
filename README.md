@@ -546,6 +546,33 @@ using the five-point identity both give the exponent bound. Check the
 `python3 experiments/verification/check_k14_filling.py`. The proof
 needs no assumption about which other primes might occur.
 
+The [52-page manuscript](paper/complete) gives the full bottom
+calculation without numerical rank inputs. It also determines the
+whole primary group on Karasuma's boundary for every odd prime
+$p=2r-1\ge5$ and $h\ge r+1$ unused points. For instance
+$\widetilde H_8(M(K_{23});\mathbb Z)[7^\infty]\cong(\mathbb Z/7)^{3456026}$.
+For every $n\ge2$ there is a homotopy equivalence
+$M(K_{n+2})\simeq M(K_{n+2}-e)\vee\Sigma M(K_n)$ for a chosen edge $e$.
+
+## Chessboard complexes
+
+**[PROVED, internal review]** For a board with $t+x$ rows and
+$t+y$ columns, use size $t$ of a matching and degree $t-1$.
+Let $x,y\ge2$. For every odd prime $p\le x+y-1$, the integral
+homology in this degree has $p$-torsion exactly when
+
+$$
+ t\ \ge\ \min_{\substack{a+b=p-1\\a,b\ge1}}(bx+ay-ab).
+$$
+
+At equality each minimizing pair gives one absolutely simple
+summand of an elementary abelian group. In the range $t<xy$ the
+group is finite and this test gives **all** its odd prime divisors.
+See [the result and example ranks](paper/complete), [the proof of
+persistence](paper/complete/chess-support.tex), [the review](research/reviews/chessboard.md)
+and [the comparison with Karasuma's question (6)](docs/complete-graphs.md).
+For larger primes in the range $t\ge xy$ we have no general exclusion.
+
 ## Reproduce the results
 
 ~~~sh

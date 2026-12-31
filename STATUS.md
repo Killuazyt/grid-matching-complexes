@@ -75,6 +75,10 @@
 | [PROVED, internal review] | Sharp first torsion size for simple graphs for odd $d\ge7$ and even $d\ge10$, equality classification for $d\ge3$ | [Threshold](research/proofs/capacity-threshold.md), [paper, Part II](output/pdf/torsion-bounds.pdf) |
 | [PROVED, internal review] | Simultaneous stable detection of all path partitions and at least $2^k$ spheres at exact depth $5k$ for alternating closures | [Paper](paper/paths), [extension](research/proofs/alternating-rows.md) |
 | [PROVED, computer-assisted] | Simultaneous wedge splitting over all subsets of closing edges in one direction | [Section 12](paper/paths/partial.tex), [ten checks](paper/paths/check_small_grids.py) |
+| [PROVED, internal review] | Numerical-input-free bottom groups at $n\ge12$ and the full primary group at $n=ph-r(r-1)$ for $p=2r-1\ge5$ prime and $h\ge r+1$ | [Paper](paper/complete), [joint cuts](research/proofs/complete-nonresidue.md), [all points](research/proofs/complete-uniform.md), [review](research/reviews/complete-uniform.md) |
+| [PROVED, internal review] | On $M_{t+x,t+y}$ with $x,y\ge2$, threshold and equality groups in degree $t-1$ for every odd prime $p\le x+y-1$ | [Initial case](research/proofs/chessboard-initial.md), [full range](paper/complete/chess-support.tex), [review](research/reviews/chessboard.md) |
+| [PROVED, internal review] | A suspended link splits off up to homotopy at any complete-graph edge for $n+2\ge4$, and at a board square on sides at least two except for the $3\times4$ torus and its transpose | [Board](paper/complete/chess-geometric.tex), [complete graph](paper/complete/ordinary-geometric.tex) |
+| [OPEN] | General exclusion of primes $p\ge x+y$ at $t\ge xy$ on boards | [Scope](paper/complete) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

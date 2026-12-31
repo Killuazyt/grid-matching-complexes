@@ -69,3 +69,7 @@ referee script has its own optional dependency, listed in the audit.
 The [planar retractions manuscript](paths) constructs a single
 stable map on all path partitions and a simultaneous splitting
 for partial straight closings. Use `make paper-paths check-paths`.
+
+For complete graphs and complete bipartite graphs see the
+[odd-primary manuscript](complete). Its last two mathematical
+sections give the geometric edge and square splittings.

@@ -55,3 +55,12 @@ class survives in the full complex. The
 [line graph criterion](../research/proofs/line-graph-equality.md)
 applies to an arbitrary subgraph of a line graph. The base matching
 must still consist of geometrically disjoint hyperedges.
+
+The [odd-primary manuscript](../paper/complete) uses $t$ for
+matching size and $t-1$ for homology degree. Keep $h=n-2t$ fixed
+when shifting ordinary complete graphs, or $x=m-t$, $y=n-t$ on
+boards. Distinguish the dimension mod $p$, the subgroup killed
+by $p$, and the image of that subgroup in the quotient mod $p$.
+The last counts cyclic factors of order exactly $p$.
+The first two groups can involve different universal-coefficient
+terms. The general support result on boards assumes $p\le x+y-1$.

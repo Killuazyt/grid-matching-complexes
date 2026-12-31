@@ -10,6 +10,7 @@ case "$1" in
     universality) output=planar-and-regular-matching-complexes ;;
     four) output=four-row-closures ;;
     paths) output=planar-path-spheres ;;
+    complete) output=odd-primary-homology ;;
     *) echo "Unknown draft" >&2; exit 2 ;;
 esac
 mkdir -p ../tmp/pdfs ../output/pdf

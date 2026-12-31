@@ -1,0 +1,218 @@
+\section{A bound for all boards}\label{sec:chess:bound}
+
+Continue to allow every odd prime $p$. With $x=m-t$, $y=n-t$,
+define for positive $x,y$
+\begin{equation}\label{eq:chess:bound}
+ T(x,y)=
+ \begin{cases}
+ xy,& x+y\le p,\\
+ \displaystyle\min_{\substack{a+b=p-1\\a,b\ge1}}
+                (bx+ay-ab), & x+y\ge p.
+ \end{cases}
+\end{equation}
+The minimum is over integers. The two rules agree on their overlap.
+In fact the expression being minimized is
+$xy-(x-a)(y-b)$. For $x+y\ge p$ the optimizing pair divides
+$x+y-p+1$ as evenly as possible between $x-a$ and $y-b$,
+subject to $a,b\ge1$. In particular $T$ is symmetric and
+nondecreasing in both arguments. At $x+y\ge p+1$, $x,y\ge2$,
+all minimizers satisfy $a+1\le x$, $b+1\le y$. At a step
+from $x-1$ to $x$ in this range the increase is at most $p-2$,
+by using the preceding optimizer. The same applies to $y$.
+Where neither endpoint constraint is active, the formula reads
+\[
+              T(x,y)=xy-\left\lfloor
+                       (x+y-p+1)^2/4\right\rfloor .
+\]
+For $p=3$ this gives $x+y-1$, the usual bottom bound
+in matching size, while on $x+y=p+1$, $x,y\ge2$, it gives $xy-1$.
+
+For $1\le B\le\min(y,p-1)$ define a partition by
+\begin{equation}\label{eq:chess:partition}
+ \begin{gathered}
+ y+1=kB+c,\qquad 1\le c\le B,\qquad w=x+(k-1)(p-B),\\
+                 \mathcal B_B(x,y)=((w+p-B)^c,w^{B-c}).
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:chess:bound}
+Let $x,y\ge1$. If $0\le t<T(x,y)$, then
+$\HH_{t-1}(M_{m,n};\F_p)=0$.
+Suppose $t=T(x,y)$, $x+y\ge p+1$ and $x,y\ge2$.
+For each composition factor of this homology the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Write $\Delta_x=T(x,y)-T(x-1,y)$. The left label
+has height at most $\Delta_x+1$.
+\item If $x-y\le p-3$, the left label is
+$\mathcal B_{b+1}(x,y)$ for an optimizing pair $(a,b)$
+in \eqref{eq:chess:bound}. If $y-x\ge p-3$, the entire
+left action is sign.
+\item The transposed statements apply to the right label, with
+$\Delta_y=T(x,y)-T(x,y-1)$ and $\mathcal B_{a+1}(y,x)$.
+\end{enumerate}
+The two optimization tests here are separate.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:chess} the strict assertion holds through
+$x+y=p+1$ for $x,y\ge2$. If $x=1$, then $T(1,y)\le y$ by the
+formula, and taking $m=t+1$ positive singletons in
+Lemma~\ref{lem:chess:signed} proves the assertion. The transpose
+handles $y=1$.
+
+\para{Alternating on the shorter side}
+For strict vanishing induct on $t$, with size zero immediate.
+We can take $2\le x\le y$ and $x+y>p+1$.
+Alternate on $p-1$ left points. As in Section~\ref{sec:chess}
+the two layers in size $t$ reduce to ordinary boards with
+\[
+  (x',y',t')=(x,y,t-p+1),\qquad (x-1,y,t-p+2).
+\]
+Both smaller sizes are strictly below their respective bounds,
+since $\Delta_x\le p-2$. Negative sizes give zero chains.
+Thus every left label has height at most $p-2$, by exactness
+and the alternating column of a polytabloid. If there are fewer
+than $p-1$ points this height bound already holds.
+
+\para{A one-sided area inequality}
+For a left label of height less than $p$, the argument of
+Section~\ref{sec:chess} with the first $x-1$ columns negative
+requires a column $x$ and gives, with $B$ its height and $P$ the
+sum of the greedy starting heights,
+\begin{align}
+  t+x &\ge xB+(p-B)(P-B),\qquad P\ge y+1, \notag\\
+  t &\ge (B-1)x+(p-B)y-(B-1)(p-B).
+                       \label{eq:chess:area}
+\end{align}
+For $B\ge2$ the last expression is a candidate in the minimum,
+with $b=B-1$. For $B=1$ it exceeds the candidate $b=1$ by
+$y-x+p-2$, positive whenever $x-y\le p-3$.
+Hence $t<T(x,y)$ is impossible. This completes strict vanishing.
+
+\para{At equality}
+If $\Delta_x\le p-3$, alternate on $\Delta_x+2$ left points
+when available. The two smaller sizes are $t-\Delta_x-2$
+and $t-\Delta_x-1$, now strictly below $T(x,y)$ and $T(x-1,y)$
+respectively. This proves (i) in this case. To see (ii) for any
+label of height less than $p$ when $x-y\le p-3$, equality in
+\eqref{eq:chess:area} requires a minimizing pair, $P=y+1$,
+and height $B$ throughout the first $x$ columns. Each interval
+from one start, excluded, to the next, included, must have
+length $p-B$ and constant height equal to its last height.
+All starts but the last thus have height $B$, and the last is
+the final column. Since $B\le y$, there is at least one such
+interval. Writing $y+1=kB+c$ as in \eqref{eq:chess:partition}
+gives exactly that shape.
+
+\para{Characteristic three}
+For $p=3$ and $x,y\ge2$, assume $x\le y$ by transposition.
+At $t=x+y-1$ we have $m+n=3t+1$ and $2m-n=3x-1\ge5$.
+The group in degree $t-1$ is integrally $\Z/3$ by
+\cite[Theorem~1.7(i)]{SW}. The preceding degree vanishes
+by the connectivity bound. The generators of \cite[Lemma~5.3]{SW}
+are products of $y$ differences on one row and two columns and
+$x-1$ differences on two rows and one column. A nonzero generator
+changes sign under a transposition on each side, giving sign
+on both sides. These are precisely the two height-two labels
+in \eqref{eq:chess:partition} since $p-2=1$. This proves all
+assertions at $p=3$.
+
+\para{The largest step}
+Let $p\ge5$. It remains to bound the height when $\Delta_x=p-2$.
+This requires $y-x\ge p-4$. Indeed at $(x-1,y)$ the value
+$b=p-2$ must be the unique minimizer. Comparing with $b=p-3$
+gives the inequality. We prove by induction on $x$ that
+the left action is sign for $y-x\ge p-3$. At $x=1$ the size
+is $y$ and $m=y+1$. Making any two left points one positive
+block and the rest positive singletons annihilates homology by
+Lemma~\ref{lem:chess:signed}, proving the claim. For $x\ge2$
+we may assume $x+y\ge p+1$ in this induction. When $y-x\ge p-3$ the step has size $p-2$. We also allow
+$y-x=p-4$ at the current step when $\Delta_x=p-2$.
+
+After alternating on $p-1$ left points, the first of the two
+layers above vanishes in size $t$. The other gives a surjection
+from a sum of copies of the preceding group for $(x-1,y)$,
+one per set of $p-2$ right partners. The remaining left
+points consequently act by sign. If a simple factor had
+first column of height at least $p$, place the alternating
+points in this column. Its polytabloid is alternating both
+on that column and on the complementary set to the chosen
+$p-1$ points. These two sets meet and cover all points.
+Their transpositions generate $\gr_m$, so this factor on
+the left must be sign. But sign has the label with $p-1$
+rows of lengths as equal as possible when $m\ge p-1$,
+by Lemma~\ref{lem:alcove}. This excludes height at least $p$.
+
+We have proved (i) and hence the shape assertion of (ii).
+For $y-x\ge p-3$ the unique minimizer has $b=p-2$.
+The shape in \eqref{eq:chess:partition} then gives sign.
+Every transposition acts on the whole module as $-1$
+because it is diagonalizable in odd characteristic and has
+no other eigenvalue. This completes the induction.
+Transposition proves (iii).
+\end{proof}
+
+In particular the theorem and finite generation imply vanishing
+over $\Z_{(p)}$ in the strict range. At equality, decreasing
+$t$ by one increases both $x$ and $y$. Hence the previous
+homology over $\Z_{(p)}$ vanishes, and reduction of the local
+integral group modulo $p$ is precisely the field homology.
+
+\subsection{Separating the possible word classes}
+
+The following observation avoids a multiplicity problem in
+ordinary induction. Even when several ordinary tableaux
+contribute, a single simple head will suffice in its applications.
+
+\begin{lemma}\label{lem:splittable:block}
+Let a finite-dimensional $\F_p\gr_N$-module have all composition
+factors isomorphic to $D^\rho$ for one label as in
+Lemma~\ref{lem:alcove}. Then the module is a direct sum of copies
+of that simple. The same semisimplicity conclusion holds for
+several such labels if words belonging to different labels are
+distinct and no single swap of adjacent positions takes a word
+of one to a word of another.
+\end{lemma}
+
+\begin{proof}
+Use the joint generalized eigenspaces for the $X_j$.
+On each such space $D_i=X_{i+1}-X_i$ is invertible because
+consecutive letters differ. As in Lemma~\ref{lem:swaps},
+$U_i=s_iD_i-1$ takes a space to that for the swapped word
+and $U_i^2=1-D_i^2$. Thus $s_i=(U_i+1)D_i^{-1}$
+takes each space into the sum of the original and swapped
+spaces. The separation hypothesis gives a direct sum of
+submodules, one for each label. We work in one of them.
+
+In fact each $X_j$ acts by its eigenvalue on every word space.
+Induct on $j$, starting from $X_1=0$. If the last two letters
+in positions $j-1,j$ differ by more than one cyclic step, then
+$U_{j-1}$ is invertible and intertwines $X_j$ with $X_{j-1}$
+on the swapped space. Otherwise the swapped word is absent,
+by alternation of the two-letter subword in the path model.
+Consequently $U_{j-1}=0$ on this space, so
+$D_{j-1}=s_{j-1}$ there. This involution is semisimple with
+a single eigenvalue since $p$ is odd. The induction follows.
+
+Now take any nonzero vector in the space for the column word
+$x_\rho$. Its column signs and the Garnir relations follow
+exactly as at the end of Lemma~\ref{lem:alcove}. Indeed the
+argument uses only the possible words, scalar actions of the
+$X_j$ and the transposition identities. In height $p-1$ there
+is just the sign word and all adjacent transpositions act by
+$-1$. Thus the vector generates an image of $S^\rho$.
+
+The word $x_\rho$ occurs only once in $S^\rho$. To see this,
+work with ordinary tableaux by the lattice projection of
+Lemma~\ref{lem:lattice}. Within a run for one column of height
+less than $p$, a row cannot be used twice since consecutive
+additions in the same row increase the residue by one.
+The full columns are forced, as each has to use every row.
+Inductively a shorter column of height $d$ can use only the
+first $d$ rows, since the final shape is fixed. Its order is
+forced as well. Every composition factor of the image contains
+this word, so the image is simple. The sum of the simple
+submodules obtained in this way contains the whole column-word
+space. The quotient must vanish by exactness of word projection,
+proving the lemma.
+\end{proof}

@@ -223,3 +223,8 @@
   over every partial closing in one direction of a rectangle.
   Determined the exact loss of depth for alternating rows of
   a four-column strip.
+
+* Determined the full primary groups in the two families of
+  Karasuma's question (6), with a line of complete graphs and
+  a general chessboard theorem. Added exponential multiplicity
+  bounds, a chain section and two geometric link splittings.

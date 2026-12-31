@@ -1,0 +1,62 @@
+\subsection{The first shift for complete graphs}
+\label{sec:complete:firstshift}
+
+The residue comparison has an analogue for complete graphs.
+For $p,h,n=n_h,t=t_h$ as in Theorem~\ref{thm:uniform}, we obtain
+\[
+        e_p\big(\HH_t(M_{n+2};\Z)\big)
+                 \ \ge\ (n+1)\dim D^{\lambda_h}.
+\]
+Indeed delete the last graph vertex, working over $\Z_{(p)}$.
+The relative chains use one edge through that point and induce
+from the stabilizer of its other endpoint. Thus the middle terms
+of the exact sequence are
+\[
+ \operatorname{Res}^{\gr_{n+2}}_{\gr_{n+1}}\HH_t(M_{n+2})
+       \ \longrightarrow\
+ \operatorname{Ind}^{\gr_{n+1}}_{\gr_n}\HH_{t-1}(M_n).
+\]
+Both neighbouring terms are homology groups of $M_{n+1}$.
+They are annihilated by the sum of transpositions by
+\eqref{eq:lap}. Consequently on counts of nonzero residue sum
+the displayed map is an isomorphism. So is the induced map
+on images of the subgroups killed by $p$ modulo $p$.
+
+Write $V=D^{\lambda_h}$ and abbreviate the residue-zero
+restriction and induction functors of
+Section~\ref{sec:chess:compare} to $E=E_0$, $F=F_0$.
+We show $FV=0$. The count $C$ of $V$ has
+$C_i=h-\operatorname{dist}(i,0)$ by Proposition~\ref{prop:twist}.
+Thus the coefficient $1-2C_0+C_1+C_{-1}$ of the branching
+commutator is $-1$. Moreover $E^2V=0$ since no path word in
+Lemma~\ref{lem:alcove} ends in two equal letters. Applying the
+commutator twice gives
+\[
+              [E^2FV]=[EFEV]-[EV]=[FE^2V]=0.
+\]
+Here the coefficient on $EV$ is $1$. Now $W=EFV$ has the
+original count and $EW=0$, so $[EFW]=-[W]$ forces $W=0$.
+By adjunction $FV=0$. Thus all the induction of $V$ is on
+counts of nonzero residue sum since $\sigma(C)=0$.
+This proves the estimate.
+
+There is also a threefold splitting at each subsequent step.
+For any $n\ge2$ choose a point $u$ in $K_{n+2}$ and three
+potential partners. For each such partner $c$ take the
+complex on the points other than $u,c$. The map on chains
+\[
+ z\ \longmapsto\
+   \sum_{j\ne u,c} uj*(cj)z-T_c z
+\]
+uses $T_c$ from Lemma~\ref{lem:avoid} on the set excluding
+$u$. This is the two-point section construction of
+\cite[Lemma~2.3]{KarCuts}. The homotopy identity gives the
+differential with the required minus sign. Its cut at $uc$
+is zero, and the cut at $uj$ is relabelling by $(cj)$.
+Proposition~\ref{prop:chess:kfold}'s group-ring calculation
+therefore applies with $D=0$ and $k=3$. Thus for every odd
+prime $p$ and all $w\ge0$ we have
+\[
+ e_p\big(\HH_{t+w-1}(M_{n+2w};\Z)\big)\ \ge\
+          3^w e_p\big(\HH_{t-1}(M_n;\Z)\big).
+\]

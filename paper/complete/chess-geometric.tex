@@ -1,0 +1,154 @@
+\section{Splitting off the link of a rook}
+\label{sec:chess:geometric}
+
+Let $a,b$ be a new row and a new column of an $m\times n$
+board, where $m,n\ge1$. Write $Y$ for the deletion of the vertex
+$ab$ in $M_{m+1,n+1}$. Its link in the full complex is
+$X=M_{m,n}$.
+
+\begin{theorem}\label{thm:chess:geometric}
+Except when $\{m,n\}=\{2,3\}$, the inclusion $X\to Y$ is
+nullhomotopic, so
+\[
+             M_{m+1,n+1}\simeq Y\vee\Sigma M_{m,n}.
+\]
+In the exceptional case the inclusion is essential and becomes
+nullhomotopic after one suspension. In every case there is
+a homotopy equivalence
+\[
+           \Sigma M_{m+1,n+1}\simeq
+                \Sigma Y\vee\Sigma^2 M_{m,n}.
+\]
+The projection onto the suspended link in these splittings is
+the cofiber projection, up to homotopy.
+\end{theorem}
+
+\begin{proof}
+The full complex is obtained from $Y$ by coning off $X$.
+We first prove nullity after two suspensions. This part of the
+argument uses no connectivity estimates. We use ordinary
+suspensions based at a pole, so an unbased homotopy gives a
+based homotopy after suspension.
+
+\para{Patching the vertex changes}
+Choose an old column $c$. Replace $c$ by $b$ in $X$ to
+obtain an isomorphic complex $X'$ on the old rows $L$ and
+columns $V$. Its inclusion $f_0:X'\to Y$ lands in the star
+of $ac$. Fix a homotopy from $f_0$ to the constant map at $ac$.
+
+For $i\in L$, $v\in V$ let $f_{iv}:X'\to Y$ replace the vertex
+$iv$ by $ic$ and fix all other vertices. This is simplicial
+since $c$ is absent in $X'$. On the closed star of $iv$,
+extend the chosen homotopy on the link to a homotopy beginning
+with $f_{iv}$, using the homotopy extension property. Off the
+open star use the chosen homotopy itself. The resulting end map
+$h_{iv}$ is constant at $ac$ off that open star.
+
+For a fixed $v$, the open stars of $iv$ for $i\in L$ are disjoint.
+Thus the homotopies patch together to deform the simultaneous
+change $f_v$, replacing column $v$ by $c$, to the map given
+by $h_{iv}$ on each such star and $ac$ elsewhere. For a fixed
+$i$ the same argument deforms the simultaneous change $g_i$
+sending every $iv$ to $ic$. All patches agree on their overlaps
+since there they use the chosen homotopy.
+
+In the abelian group $[\Sigma^2 X',\Sigma^2 Y]$ this gives
+\[
+ [\Sigma^2 f_v]=\sum_{i\in L}[\Sigma^2 h_{iv}],\qquad
+ [\Sigma^2 g_i]=\sum_{v\in V}[\Sigma^2 h_{iv}].
+\]
+Indeed each patched map factors through a wedge of copies of
+$Y$ followed by the fold map, with the indicated coordinate
+maps. After suspension the fold is the sum of the projections,
+as seen on each summand. Precomposition by a suspension
+respects addition. We suspend twice to allow rearranging the sum.
+
+Every $g_i$ lands in the star of $ic$. For $v\ne b$, the map
+$f_v$ lands in the star of $av$. Summing the two identities over
+all columns and all rows therefore gives $[\Sigma^2 f_b]=0$.
+Under the identification $X'\cong X$, this is the desired
+double suspension of the inclusion. In particular the inclusion
+is zero on reduced integral homology. The cofiber sequence
+then injects $\HH_*(Y;\Z)$ into $\HH_*(M_{m+1,n+1};\Z)$.
+
+\para{Simple connectivity}
+Assume $3\le m\le n$. There is a matching $F$ of size four
+avoiding $ab$. In $Y$ take the union $U$ of the closed stars
+of the four corresponding vertices. This is contractible by
+the nerve lemma. Indeed the intersection for any nonempty
+subset of $F$ is the closed star of that matching. Every
+vertex lies in $U$ since it meets at most two members of $F$.
+
+Distinguish one member $e$ of $F$. Every one-simplex outside
+$U$ is a pair of rooks meeting all four members, so exactly one
+of the two meets $e$. Orient it from that rook to the other.
+In the fundamental group presentation after collapsing $U$
+every triangle has at most two uncollapsed edges. If there
+are two, their common vertex is either the initial vertex of
+both or the terminal vertex of both. Thus each relation is
+trivial, kills a generator or identifies two generators.
+The group is free. Its abelianization vanishes by the homology
+injection and the chessboard connectivity bound \cite{BLVZ}.
+This proves simple connectivity of $Y$.
+
+\para{Removing the suspensions}
+The same homology injection and the Hurewicz theorem show
+that $Y$ is $c$-connected for
+\[
+ c=\min\left\{m+1,
+          \left\lfloor\frac{m+n+3}{3}\right\rfloor\right\}-2 .
+\]
+The dimension of $X$ is $m-1$. When $m=n$, each maximal
+matching of size $m$ has a free codimension-one face, since a
+matching of size $m-1$ has a unique completion. Collapsing one
+such face per maximal matching gives dimension at most $m-2$.
+The resulting dimension bound is at most $2c$ in both cases.
+The Freudenthal suspension theorem therefore gives injectivity
+on homotopy classes of maps from $X$ to $Y$ under suspension,
+and the same holds after suspending both spaces once more.
+Here one may pass to reduced suspensions of the connected
+based complexes, since the targets are simply connected.
+Double suspension nullity now implies nullity.
+
+\para{Small boards}
+By symmetry it remains to consider $m\le2$ and $m\le n$.
+For $m=1$, $X$ is discrete and $Y$ is connected when $n\ge2$.
+Indeed $M_{2,n+1}$ is the bipartite graph with all edges except
+the diagonal, and deleting $ab$ leaves it connected. For $n=1$
+the source is a point. For $m=n=2$ the source collapses to a
+discrete space and the target is connected.
+
+For $m=2$ and $n\ge4$, start with the graph $M_{2,n+1}$ on
+the two old rows. For each old column $v$, the additional vertex
+$av$ cones off the connected subgraph avoiding $v$. These cones
+give all of $Y$. The graph cycles are normally generated by
+chordless cycles, by splitting along chords. These have length
+four or six since each vertex has only one non-neighbour on
+the opposite side. A chordless six-cycle uses just three columns,
+as its three missing cross edges pair vertices in the same column.
+It therefore lies in one of the coned subgraphs. The same holds
+for a four-cycle unless $n=4$ and all four old columns occur.
+In that case the vertex in column $b$ of the first row joins
+both second-row vertices of the cycle. The resulting two
+four-cycles each omit an old column. Thus $Y$ is simply
+connected, and the map from the graph $X$ is nullhomotopic.
+
+Finally $M_{3,4}$ is a torus. Each vertex link is the hexagon
+$M_{2,3}$, the face counts are $12,36,24$, and the surface is
+connected and orientable. For the orientation, order a triangle
+by its three rows and multiply by the sign of the column list
+completed by the unused column. The two completions of any
+edge have opposite induced signs. Deleting the open star of
+$ab$ gives a punctured torus with boundary $X$. Its boundary
+loop is a nontrivial commutator. Its suspension is null by
+Hurewicz, since the boundary is zero in first homology and
+$\Sigma Y$ is simply connected. This proves all assertions.
+\end{proof}
+
+\begin{remark}
+The double suspension argument still applies if any set of
+squares disjoint from row $a$ and columns $b,c$ is deleted
+throughout. Those three lines suffice for all replacements and
+all the specified cones. We do not use the full-board estimates
+to remove the suspensions in that setting.
+\end{remark}

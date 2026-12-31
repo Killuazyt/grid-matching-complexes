@@ -1,0 +1,233 @@
+\section{Chessboard diagonals with a unique minimizing pair}
+\label{sec:chess:diagonal}
+
+Let $p\ge5$ be prime. For $x,y\ge1$ set
+$t=T(x,y)$, $m=t+x$, $n=t+y$ and
+\[
+ H(x,y)=\HH_{t-1}(M_{m,n};\F_p),\quad
+ U(x,y)=\HH_{t-1}(M_{m,n};\Z_{(p)}).
+\]
+By Theorem~\ref{thm:chess:bound}, $H(x,y)=U(x,y)/pU(x,y)$.
+
+\begin{theorem}\label{thm:chess:diagonal}
+Let $2\le A,B\le p-1$ with $A+B=p+1$. For every integer $s\ge0$ put
+\[
+ x=A+s,\qquad y=B+s,\qquad a=A-1,\qquad b=B-1.
+\]
+Then $t=bx+ay-ab=AB-1+(p-1)s$ and
+\begin{equation}\label{eq:chess:diagonal}
+ \HH_{t-1}(M_{t+x,t+y};\Z)[p^\infty]
+ \ \cong\ H(x,y)
+ \ \cong\ D^{\mathcal B_B(x,y)}\boxtimes D^{\mathcal B_A(y,x)} .
+\end{equation}
+The first isomorphism is reduction. In particular the group is
+elementary abelian and absolutely simple with the original action.
+\end{theorem}
+
+This includes the squares $x=y=X\ge r=(p+1)/2$, with
+$t=(p-1)X-(r-1)^2$. In general increasing $s$ by one adds $p$
+points to each side. We make this change in two steps. At the
+intermediate point there are two minimizing pairs, and we will
+need to separate the corresponding right labels.
+
+\subsection{The alternating projection for a single step}
+
+For a module $V$ with one symmetric group acting on $N$ points
+let $I_d(V)$ denote induction of $V\boxtimes\mathbf1_d$ to
+$\gr_{N+d}$. Other group actions on $V$ are retained.
+Write $\mathsf A_c^R$ for projection onto sign on the first $c$
+right points, and $\mathsf A_c^L$ for its left analogue.
+We keep the actions on the points outside the chosen set.
+
+\begin{lemma}\label{lem:chess:step}
+Suppose $T(u,v)-T(u,v-1)=d$ with $v\ge2$ and $1\le d\le p-2$.
+For $V=H$ or $U$ there is a surjection
+\begin{equation}\label{eq:chess:step}
+                 I_d(V(u,v-1))\twoheadrightarrow
+                      \mathsf A_{d+1}^R V(u,v),
+\end{equation}
+where induction is on the left. Its kernel is an image of
+$I_{d+1}(W)$ for some module $W$. The transposed formula applies
+when the left deficit increases.
+\end{lemma}
+
+\begin{proof}
+Use the filtration by the number of rooks on the chosen $d+1$
+right points as in Lemma~\ref{lem:filtration}. There are only
+two layers, with $d$ or $d+1$ such rooks. Fixing the set of
+their partners on the left leaves shifted ordinary chains on the
+remaining board. Permuting those partners acts trivially since
+the orientation sign cancels the sign on the chosen right points.
+The lower layer thus gives the source of \eqref{eq:chess:step}.
+In the upper layer the deficits are unchanged and the remaining
+matching size is $T(u,v)-d-1$, so homology there vanishes in
+the required size by Theorem~\ref{thm:chess:bound}.
+The preceding term of the long exact sequence is induced from
+the same upper layer, giving the kernel assertion.
+\end{proof}
+
+We record three facts about $\rho=\mathcal B_C(u,v)$ for
+$2\le C\le p-1$, $u\ge2$, $v\ge C$. Put $d=p-C$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Alternating on $C$ letters in $D^\rho$ gives
+$D^{\mathcal B_C(u-1,v)}$ on the remaining letters.
+Indeed an alternating vector must have initial residues
+$0,-1,\ldots,1-C$ for the $X_j$. By Lemma~\ref{lem:alcove}
+these steps are exactly the first column, and all paths starting
+that way give such vectors. Subtracting this column shifts all
+remaining contents by one without changing the action formula.
+\item There is no vector in $D^\rho$ invariant on $d+1$ letters.
+The required prefix $0,1,\ldots,d$ is impossible. In the particle
+description site $d$ is initially occupied, so its departure
+$d+1$ precedes any arrival $d$.
+\item If $v>C$, let $\rho_0=\mathcal B_C(u,v-1)$. Then
+\begin{equation}\label{eq:chess:hom}
+       \dim\operatorname{Hom}(I_d(D^{\rho_0}),D^\rho)=1
+\end{equation}
+for maps of symmetric group modules. Indeed $\rho$ is obtained
+from $\rho_0$ by adding $d$ boxes in row $c$ of
+\eqref{eq:chess:partition}, including the case $c=1$ when
+$\rho_0$ is rectangular. Every path to $\rho_0$ admits this
+continuation, whose successive differences are $1$. Hence
+$D^{\rho_0}\boxtimes\mathbf1_d$ occurs on restriction.
+Conversely the column word of $\rho_0$ forces the entire prefix
+path, and only these $d$ boxes can remain. Thus a generating
+word vector has at most a one-dimensional space of possible
+images. Frobenius reciprocity gives the equality.
+\end{enumerate}
+
+In particular, whenever the target on the induced side is
+$D^\rho$ with $d=p-C$, (ii) shows that every map to that simple
+from the source in \eqref{eq:chess:step} kills the kernel.
+We use this conclusion also after forgetting the action on the
+other side.
+
+\subsection{The intermediate point}
+
+Induct on $s$, transposing if necessary to have $A\ge3$.
+At $s=0$ the partitions are exactly those in
+Theorem~\ref{thm:chess}. We have $B\le p-2$. For $s\ge1$ use subscripts $0,1,2$ for
+\[
+ (u_0,v_0)=(x-1,y-1),\qquad (u_1,v_1)=(x-1,y),\qquad
+ (u_2,v_2)=(x,y).
+\]
+Write $H_i,U_i$ for the corresponding groups, $m_i,n_i$ for the
+two side lengths, and put
+\[
+ L_i=\mathcal B_B(u_i,v_i),\qquad R_i=\mathcal B_A(v_i,u_i).
+\]
+The unique minimizer at $0$ and $2$ is $(a,b)$.
+At $1$ the minimizers are $(a,b)$ and $(a-1,b+1)$.
+The two increases in $T$ are $a$ and $b$, respectively.
+
+\begin{proposition}\label{prop:chess:intermediate}
+As a module for the two symmetric groups,
+\[
+ H_1\cong (D^{L_1}\boxtimes D^{R_1})\oplus E .
+\]
+All right factors of $E$ and of $pU_1/p^2U_1$ have label
+$R'_1=\mathcal B_{A-1}(y,x-1)$.
+\end{proposition}
+
+\begin{proof}
+We first show
+\begin{equation}\label{eq:chess:first}
+       \mathsf A_A^R H_1\cong D^{L_1}\boxtimes D^{R_0}.
+\end{equation}
+By Lemma~\ref{lem:chess:step} and induction the source is
+$I_a(D^{L_0})\boxtimes D^{R_0}$.
+By (ii) and (iii) it has a nonzero map to the displayed target
+which passes to the quotient. That map is unique up to a scalar.
+It remains to bound the quotient.
+
+\para{The left action}
+At the intermediate point $|(x-1)-y|\le p-4$.
+Theorem~\ref{thm:chess:bound} leaves only $L_1$ and
+$L'_1=\mathcal B_{B+1}(x-1,y)$ on the left, and $R_1,R'_1$
+on the right.
+The two word classes are separated as in
+Lemma~\ref{lem:splittable:block}. On $\{a-1,a\}$ the first class
+begins with $a-1$ and the second with $a$, by initial occupancy.
+In the first class there are at least three such letters.
+The column reading has $a-1$ at the top of column $a$, then
+$a,a-1$ in column $a+1$, since its first $x-1\ge a+1$ columns
+are full. Alternating strings with opposite starts and length
+at least three cannot agree after one adjacent interchange.
+Thus the projected module is semisimple on the left.
+On the right it is a sum of copies of $D^{R_0}$, so it is
+semisimple for the product as well.
+No map $I_a(D^{L_0})\to D^{L'_1}$ is nonzero, since the
+column word of $L_0$ also has $a-1$ before $a$ and cannot be
+a prefix of any word of $L'_1$. Here we use Frobenius reciprocity
+with the old points first. This proves \eqref{eq:chess:first}.
+
+\para{Recovering the right action}
+On $\{b,b+1\}$ the class of $R_1$ begins with $b+1$ and that
+of $R'_1$ with $b$. In $R_1$ the first column ends in $b+1$,
+and columns $b+1,b+2$ start with $b,b+1$, since $y\ge B+1$.
+Again Lemma~\ref{lem:splittable:block} gives semisimplicity on
+the right. Its isotypical summands are invariant under the
+commuting left action. Alternation on $A$ letters kills the
+height-$A-1$ summand and takes $D^{R_1}$ to $D^{R_0}$ by (i).
+The vanishing for the shorter label follows directly
+from the particle rule, since the prefix $0,-1,\ldots,1-A$
+would require a particle at $-A$.
+Consequently \eqref{eq:chess:first} identifies the entire
+$R_1$ summand as claimed.
+
+Finally $p\mathsf A_A^R U_1=0$ by
+Lemma~\ref{lem:chess:step} over $\Z_{(p)}$ and the induction
+hypothesis. Since $pU_1/p^2U_1$ is a quotient of $H_1$,
+only $R'_1$ can occur in it.
+\end{proof}
+
+\subsection{The second step and the exponent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chess:diagonal}]
+Let $Y=\mathsf A_B^L H_2$. By Lemma~\ref{lem:chess:step}
+and Proposition~\ref{prop:chess:intermediate} there is a surjection
+\begin{equation}\label{eq:chess:second}
+ (D^{L_1}\boxtimes I_b(D^{R_1}))\oplus I_b(E)
+                   \twoheadrightarrow Y ,
+\end{equation}
+now inducing on the right. There is no map from $I_b(D^{R'_1})$
+to $D^{R_2}$ except zero. The column word of $R'_1$ contains
+$b$ before $b+1$, whereas any word of $R_2$ has the opposite
+order of first occurrences. Indeed $R'_1$ has width at least
+$y\ge b+2$, and the initial occupancy test is the same as for
+$R_1$ on the target side. Thus the required prefix is absent.
+By (ii) and (iii), on the first summand the map to
+$D^{L_1}\boxtimes D^{R_2}$ exists, is unique up to a scalar,
+and passes to $Y$.
+
+At the final point $|x-y|\le p-3$ and the minimizing pair
+is unique, so Theorem~\ref{thm:chess:bound} allows only
+$L_2,R_2$ on $H_2$.
+Lemma~\ref{lem:splittable:block} makes $Y$ semisimple on the
+right. The preceding Hom calculations therefore give
+\[
+                 Y\cong D^{L_1}\boxtimes D^{R_2}.
+\]
+Indeed the second summand in \eqref{eq:chess:second} maps to
+zero, and the multiplicity on the right is at most $\dim D^{L_1}$
+by \eqref{eq:chess:hom}.
+
+By (i), $\mathsf A_B^L$ takes each possible factor
+$D^{L_2}\boxtimes D^{R_2}$ to $D^{L_1}\boxtimes D^{R_2}$.
+Its exactness and the simplicity of $Y$ prove the field assertion.
+
+For the exponent apply the second surjection over $\Z_{(p)}$,
+multiply by $p$ and reduce. This gives a surjection
+\[
+ I_b(pU_1/p^2U_1)\twoheadrightarrow
+                   \mathsf A_B^L(pU_2/p^2U_2).
+\]
+The target is a quotient of $Y$. All right factors before
+induction on the left side of this display have label $R'_1$,
+so the same prefix argument gives zero target. Since
+$pU_2/p^2U_2$ is a quotient of the simple $H_2$ detected by
+this projection, it vanishes. Finite generation over $\Z_{(p)}$
+now gives $pU_2=0$. This completes the induction, including
+the asserted identification by reduction.
+\end{proof}

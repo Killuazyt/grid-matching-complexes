@@ -11,10 +11,17 @@
    factor and no divisible side has both other lengths $1\bmod 3$.
    The [facet bound](../research/proofs/saturation.md) alone does not
    imply the link estimates. Try a $2\times4$ terminal block.
-2. Consolidate [the bottom groups](../research/proofs/complete-bottom.md)
-   and [their modules](../research/proofs/complete-modules.md) into a
-   standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
-   Test the flow model one degree higher and on grid inclusions.
+2. Use the [complete graph and chessboard manuscript](../paper/complete)
+   and [source comparison](../docs/complete-graphs.md). At one step
+   beyond the chessboard threshold compare the two projected
+   inductions with the full group. Their intersection gives the
+   $(m+n)d$ lower bound when $x+y=p+1$. Test whether the quotient
+   vanishes using the two exceptional residues in §18.4. Independently
+   test the case $t\ge xy$, $p\ge x+y$ for the presence of torsion.
+   At a complete graph try the first shift in §18.5. Is the image
+   of the cuts the whole elementary part? Test the flow model one
+   degree higher and on grid inclusions. Preserve the separate
+   noncomputational proof of the bottom groups.
 3. Four rows. Extend the pair method to longer lengths. Look for
    a computable range of positive slopes in the [growing-deficit estimates](../research/proofs/four-row-moving-pole.md).
    Test for additional sphere factors past the square-root transition.

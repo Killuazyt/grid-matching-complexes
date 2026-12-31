@@ -474,3 +474,13 @@ Run `make check-four-seams-review` for
 [five independent scripts](../research/reviews/four-row-closures.md)
 using Python 3.12 with assertions enabled. They share the raw
 pair states and tables and compute the relevant ranks separately.
+
+## Odd-primary calculations
+
+Use `make check-complete check-boundary check-boundary-review`.
+The [manuscript guide](../paper/complete) separates the independent
+tableau and integral checks from the uniform arguments. The
+[chessboard test](verification/check_chessboard.py) evaluates the
+section with every possible spare column on the boards through five
+rows and five columns. It also tests the partition formulas and
+computes ranks by two exact methods for sample prime boundaries.

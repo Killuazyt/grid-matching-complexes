@@ -1,0 +1,155 @@
+\subsection{Residue summands under a cut}\label{sec:chess:compare}
+
+There is also an equivariant comparison. Use $R=\Z_{(p)}$,
+$F=\F_p$. A count $C=(C_i)_{i\in F}$ records the multiplicities of
+the residues in a word. Write $\epsilon_i$ for the coordinate
+vectors and $\sigma(C)=\sum_i iC_i\in F$. At $N=\sum_i C_i$ the
+sum $e_C$ of the word projectors of Lemma~\ref{lem:lattice}
+with this count is central in $R\gr_N$. Indeed use the regular
+representation. Over $\Q$ the sum selects entire ordinary
+irreducibles, so centrality holds over $R$. The transposition
+sum $\sum X_j$ has just the generalized eigenvalue $\sigma(C)$
+modulo $p$ on this summand. Adding a scalar of residue different
+from $-\sigma(C)$ gives a unit on it, by the determinant on the
+projected regular representation.
+
+On modules of count $C$, let $E_i$ denote restriction by one
+point followed by projection to $C-\epsilon_i$, and $F_i$
+induction by one point followed by projection to $C+\epsilon_i$.
+Use zero for negative counts. These summands exhaust restriction
+and induction since the product of consecutive-level projectors
+is zero unless the counts differ by one box, by ordinary tableau
+branching over $\Q$. Superscripts indicate the side being changed.
+For $m=t+x$, $n=t+y$ put
+\[
+   G=\HH_{t-1}(M_{m,n};R),\qquad
+   P_t(C,D)=e_C^L e_D^R\,\im\big(G[p]\to G/pG\big),
+\]
+where $G[p]$ is the subgroup killed by $p$.
+
+\begin{lemma}\label{lem:chess:compare}
+Suppose $P_t(C,D)\ne0$ and put $\ell=y-x$ modulo $p$.
+For $i\in F$ put $j=-1-i$, $C'=C+\epsilon_j$,
+$D'=D+\epsilon_i$. Then
+\begin{align}
+ E_j^L P_{t+1}(C',D')&\cong F_i^R P_t(C,D)
+                      &&(i\ne\ell),\label{eq:chess:compareR}\\
+ E_i^R P_{t+1}(C',D')&\cong F_j^L P_t(C,D)
+                      &&(i\ne\ell-1).\label{eq:chess:compareL}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $K_u(a,b)=\HH_u(M_{a,b};R)$ and $c(a,b)=(a+b-(a-b)^2)/2$.
+On any nonzero summand of counts $C,D$ on the $m$ by $n$ board,
+$\sigma(C)+\sigma(D)+c(m,n)=0$ in $F$, since the Laplacian
+acts by zero on homology in every degree. Delete the last row of
+the enlarged board. Its long exact sequence contains
+\[
+ K_t(m,n+1)\longrightarrow
+ \operatorname{Res}^L K_t(m+1,n+1)\longrightarrow
+ \operatorname{Ind}^R K_{t-1}(m,n)\longrightarrow K_{t-1}(m,n+1).
+\]
+Indeed relative chains have one rook in the last row. Placing
+it first shifts the remaining chains by one and induces from
+the stabilizer of its column.
+
+Project to counts $(C,D')$. On both outer terms the Laplacian
+has residue $i+c(m,n+1)-c(m,n)=i-\ell$. Thus for $i\ne\ell$
+both terms vanish. In the induction term the previous right
+count must be $D'-\epsilon_k$ for some $k$, and the Laplacian
+condition forces $k=i$. In the restriction term the upstairs
+left count must be $C+\epsilon_l$. Since $c(m+1,n+1)=c(m,n)+1$,
+we get $l=-1-i$. This gives an isomorphism over $R$.
+Taking the indicated images modulo $p$ commutes with the
+exact functors and gives \eqref{eq:chess:compareR}. Transposition gives
+\eqref{eq:chess:compareL}.
+\end{proof}
+
+\begin{corollary}\label{cor:chess:advance}
+For $x,y\ge2$, $x+y\ge p+1$, put $t=T(x,y)$, $m=t+x$,
+$n=t+y$. Then
+\begin{equation}\label{eq:chess:step-rank}
+ e_p\big(\HH_t(M_{m+1,n+1};\Z)\big)
+       \ \ge\ (1+\min(m,n))\, d_p(x,y).
+\end{equation}
+If $|x-y|\le p-3$, one may replace the minimum by the maximum.
+\end{corollary}
+
+\begin{proof}
+On $F$-modules $V$ of count $D$ the usual branching identity
+in the Grothendieck group is
+\[
+ [E_i F_i V]-[F_i E_i V]
+       =(\mathbf1_{i=0}-2D_i+D_{i-1}+D_{i+1})[V].
+\]
+To verify it, check ordinary Specht lattices and reduce.
+This suffices by unitriangularity of the decomposition matrix
+on $p$-regular labels \cite{James} and exactness of the projections.
+The class of a reduction is independent of the lattice, since for
+nested lattices with finite quotient $Q$ the kernel and cokernel
+of multiplication by $p$ on $Q$ have equal classes.
+In ordinary branching the paths adding and removing different
+boxes cancel by exchanging the two steps. The coefficient counts
+addable minus removable $i$-boxes. This vector starts at
+$\epsilon_0$ and adding a box of residue $l$ changes it by
+$-2\epsilon_l+\epsilon_{l-1}+\epsilon_{l+1}$ by inspecting its
+neighbours.
+
+For a minimizing pair put $A=a+1$, $B=b+1$. The right label is
+$\rho=\mathcal B_A(y,x)$. Write $x+1=kA+c$, $1\le c\le A$.
+If $c<A$, the addable residues are
+$\ell+c-1,\ell+A-1,-A$ and the removable ones
+$\ell-1,\ell+c-1$. If $c=A$, the addable residues are
+$\ell+A-1,-A$ and the only removable one is $\ell-1$.
+Thus the coefficient at $\ell$ is zero unless $\ell=-A$.
+Also $E_\ell D^\rho=0$. Indeed a removable $\ell$-box occurs
+only at $c=1$, at the end of the last row. Removing it would
+give width difference $p-A+1$, impossible in
+Lemma~\ref{lem:alcove}. When $\ell\ne-A$ we get
+$E_\ell F_\ell D^\rho=0$, hence $F_\ell D^\rho=0$
+by Frobenius reciprocity, since $F_\ell$ is left adjoint
+to $E_\ell$ on the indicated summands.
+
+If $\ell\ne-A$ for every minimizer,
+\eqref{eq:chess:compareR} therefore includes the entire right
+induction of the boundary module on restriction. Indeed the
+comparisons for distinct $(C,D,i)$ have disjoint targets on
+restriction, since the counts downstairs and upstairs recover
+the residues and the old counts. This gives the bound with
+$n+1$. Interchanging the sides gives $m+1$ if $\ell\ne B$
+for every minimizer. In the outer range the minimizer is
+unique and $B\ne-A$ since $A+B=p+1$. In the range
+$|x-y|\le p-3$ both tests hold. In fact
+$|(y-x)-(B-A)|\le1$ by the minimizing rule, so
+$(y-x)+A$ and $B-(y-x)$ both lie between $1$ and $p-1$.
+Indeed if $B=p-1$ then $B-A=p-3\ge y-x$, and if $A=p-1$
+then $B-A=3-p\le y-x$.
+This proves the corollary.
+\end{proof}
+
+At $x+y=p+1$ we can replace the factor on the right of
+\eqref{eq:chess:step-rank} by $m+n$. Write $V=P_t(C,D)$
+for the initial simple module. Its right label is $\beta$.
+By the removable-box calculation above, the only possible
+last letter of a right path is $k=\ell-1$. At $k$ the branching
+coefficient is $-1$. With $E=E_k^R$ and $F=F_k^R$, two applications
+of the identity give
+\[
+         [E^2FV]=[EFEV]-[EV]=[FE^2V]=0.
+\]
+Indeed the coefficient on $EV$ is $1$, and $E^2V=0$ since no
+word ends in two equal letters. On $W=EFV$ the coefficient
+is $-1$, so $[EFW]=-[W]$ forces $W=0$. By adjunction $FV=0$.
+The only remaining induction residue is $i=y-1$, with coefficient
+two, since all other residues have zero coefficient and zero
+restriction. On the left the analogous residue is $j=x-1=-1-i$.
+
+Thus in the \emph{same} new summand $V'=P_{t+1}(C',D')$
+of Lemma~\ref{lem:chess:compare} the subspaces $E_j^L V'$ and
+$E_i^R V'$ have dimensions $(n+1)d$ and $(m+1)d$ respectively,
+where $d=d_p(x,y)$. The projections commute, so the intersection
+is $E_i^R E_j^L V'\cong E_i^R F_i^R V$. This has dimension $2d$
+since $E_i^R V=0$. The dimension of the sum gives the stronger
+bound. At $p=3$, $x=y=2$ this gives $10$, attained on
+$M_{6,6}$ by \cite[Table~1.2]{SW}.
