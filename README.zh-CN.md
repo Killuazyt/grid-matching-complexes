@@ -62,6 +62,19 @@ $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
 $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个链环的下界。
 可用 C++17 编译器运行 `make check-depth` 复核。
 
+## 用平面图实现任意有限复形的悬挂
+
+**[PROVED，内部复核]** 对任意非空有限单纯复形 $K$，存在最大度不超过三、
+围长任意大的平面二分图 $G$，使 $M(G)\simeq \Sigma^s |K|\vee W$。
+悬挂次数 $s$ 取决于输入。因而任意有限阿贝尔群都能作为某一维整数同调的
+直和因子。对复射影平面应用这个定理还可得到非零的第二 Steenrod 平方。
+
+[短证明](research/proofs/universality.md)只用五边形、两个三角形和一条悬边，
+以三个端口模拟独立集的限制，再核对映射拼接和楔和分裂。
+[完整分解](research/proofs/pentagon-splitting.md)也给出其他因子。
+证明无需计算机，可用 `make check-pentagon` 复核小例。
+[文献对照](docs/universality.md)说明了已有的独立集复形结果和新论证的分工。
+
 ## 平面图中的挠元
 
 **[PROVED，计算机辅助]** 正二十面体图的匹配复形是 64 个三维球面和

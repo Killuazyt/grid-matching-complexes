@@ -1,0 +1,85 @@
+# Matching complexes, graph suspensions and torsion
+
+Source check on 31 December 2026 UTC. The
+[transfer theorem](../research/proofs/universality.md) gives a wedge
+summand of the ordinary matching complex of a simple planar bipartite
+graph of maximum degree three. In particular the **input** complex
+can be any finite complex. The suspension count depends on the input.
+
+## Independence complexes
+
+* Jakob Skwarski, [*Operations on a graph G that shift the homology of
+  the independence complex of G*](https://www.math.kth.se/xComb/skwarski.pdf#page=25),
+  Section 5.1, studies planarization. The convention here for the
+  planarization result follows the next reference.
+* Jonathan Ariel Barmak, [*Star clusters in independence complexes of
+  graphs*](https://doi.org/10.1016/j.aim.2013.03.016), 2013. In the
+  [preprint, Section 7](https://arxiv.org/pdf/1007.0418#page=19)
+  Proposition 7.2 treats suspension over a subgraph. Theorem 7.3
+  credits Skwarski for the planar realization, while Theorem 7.5
+  gives a maximum-degree-three realization. Both are for
+  independence complexes up to iterated suspension. We use the
+  construction for two crossing edges, the special case of a
+  complete bipartite subgraph, and plane vertex splittings.
+* Türker Bıyıkoğlu and Yusuf Civan, [*Bounding Castelnuovo-Mumford
+  regularity of graphs via Lozin's transformation*](https://arxiv.org/pdf/1302.3064#page=7),
+  2013 preprint, Proposition 3.4. Replacing a vertex by a four-vertex
+  path with the old neighbours distributed between its ends suspends
+  the independence complex. This also explains the shift of matching
+  complexes upon a three-vertex edge subdivision, by using line graphs.
+
+These results do not by themselves put the final independence
+complex on a line graph. The pentagon construction transfers the
+independent-set conditions to such a graph with a geometric section.
+The [full splitting](../research/proofs/pentagon-splitting.md) gives
+the other summands by modifying the independence graph locally.
+
+## The graph class and the degree must be specified
+
+The [planar comparison](../research/proofs/planar-torsion.md#prior-work-and-scope)
+discusses Bayer, Jelić Milutinović and Vega's conjecture and
+[Xu's 2026 counterexample](https://doi.org/10.5281/zenodo.23437631).
+The pentagon result supplies an existence proof for torsion in
+planar matching complexes without a Smith form. The small
+[polyhedral examples](../research/proofs/planar-torsion.md)
+give much smaller graphs for the primes two and three.
+
+[Karasuma's December 2026 preprint](https://doi.org/10.5281/zenodo.25632758),
+Theorems B and C, studies all odd primes for complete and complete
+bipartite graphs. See the [source comparison](complete-graphs.md).
+Those families have special symmetry. The independent-set transfer
+does not answer the corresponding questions for either family.
+Multiple chessboard complexes with capacities, as studied for example
+by [Limonchenko and Yu](https://arxiv.org/abs/2610.37827), also have
+different input restrictions.
+
+[Miyata and Ramos, *The graph minor theorem in topological
+combinatorics*](https://doi.org/10.1016/j.aim.2023.109203),
+[preprint Corollary 4.4](https://arxiv.org/pdf/2012.01679#page=23),
+bound torsion in a fixed degree and for fixed capacity and graph
+first Betti number. Their genus parameter counts graph cycles.
+Planarity places no constant bound on this number.
+
+[Jiangdong Ai, Eric Ramos and Yongtang Shi, *The categorical graph
+minor conjecture and matching complexes*](https://arxiv.org/abs/2611.27657v2),
+v2, 6 December 2026, [Theorem 1.6(ii)](https://arxiv.org/pdf/2611.27657v2#page=4),
+give one annihilator $b_i$ for fixed homological degree $i$, uniformly
+over all graphs and all degree capacities. See their
+[Question 8.1](https://arxiv.org/pdf/2611.27657v2#page=25) about
+effectivity. The dimension of the summand in the pentagon construction
+grows. There is no conflict with this fixed-degree result.
+
+## Search limitations
+
+The review included searches of arXiv full text, the open web, the
+OpenAlex works index and the references of the papers above. Queries
+combined matching complexes with torsion, planar graphs, wedge
+summands, Moore spaces, suspension, universality, line graphs,
+claw-free graphs, Skwarski, Lozin and Steenrod operations.
+Examples of the [suspension search](https://api.openalex.org/works?search=%22matching%20complex%22%20AND%20%22suspension%22%20AND%20%22planar%20graph%22)
+and [the wedge search](https://api.openalex.org/works?search=%22matching%20complexes%22%20AND%20%22wedge%20summand%22)
+can be rerun. They returned nine and six records respectively.
+These checks did not locate the matching-complex transfer in (4)
+of the proof. In particular the index may miss recent deposits or
+equivalent results in other language. No claim of priority or
+external mathematical review is made.

@@ -129,3 +129,7 @@
 * Obtained six full homotopy types of cubic graphs by deleting
   matchings from four-row closures. These include a single Moore
   space and a 3-connected bipartite example with order 27.
+
+* Proved the transfer of arbitrary finite complexes up to suspension
+  to wedge summands in planar matching complexes, with a second
+  proof giving all other terms in the transfer.

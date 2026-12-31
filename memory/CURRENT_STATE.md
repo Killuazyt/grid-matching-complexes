@@ -250,3 +250,12 @@ reach order 27 on 48 vertices. The six words in `check_cubic.py` give
 all the input data. Use `make check-cubic`. No saved pivots are needed.
 The planar census is separate and continues. A local construction to
 transfer independence complexes to matching complexes is under review.
+
+After b05f4b6, [universality](../research/proofs/universality.md)
+has a short proof by the local cochain and a second proof with
+all summands. Both are independent of computation. The optional
+`make check-pentagon` checks the local data and a short list of
+examples in two implementations. The graph of the initial search
+was replaced by a smaller edge list with all three ports cofacial.
+For provenance see the [literature notes](../docs/universality.md).
+The ongoing census is separate.

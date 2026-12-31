@@ -13,6 +13,12 @@ There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
 dimensions. The classification has passed two stages
 of internal review. The second also covers the attachment theorem. See the [scope of the second audit](research/reviews/manuscript-review.md).
 
+**Further result.** An [eight-vertex construction](research/proofs/universality.md)
+puts an iterated suspension of *any* finite simplicial complex inside a
+planar matching complex as a homotopy wedge summand. It gives arbitrary
+finite torsion and nontrivial Steenrod squares. The proof is independent
+of the strip calculations.
+
 ## A short counterexample
 
 **[REFUTED]** At $n=17$ the reduced Euler characteristic is $-320$.
@@ -114,6 +120,23 @@ includes $2\times4\times n$, $2\times5\times n$ and
 $2\times2\times2\times n$ for all $n$. It also bounds all links
 with deletions and leaves on the first layer. Run `make check-depth`
 with a C++17 compiler to check the weights.
+
+## From a pentagon to arbitrary finite complexes
+
+**[PROVED, internal review]** For every nonempty finite simplicial
+complex $K$ there is a planar bipartite graph $G$ of maximum degree at
+most three with $M(G)\simeq \Sigma^s |K|\vee W$. Its girth can be
+arbitrarily large. Neither the number of suspensions nor the other
+summand is fixed.
+
+The key is a pentagon with two exterior triangles and a leaf.
+For an independence graph $H$ on $n$ vertices of degree at most
+three and with $m$ edges, replace each vertex by a copy and connect
+assigned ports by three-edge paths. The [transfer theorem](research/proofs/universality.md)
+splits off $\Sigma^{2n+m}I(H)$. The [full formula](research/proofs/pentagon-splitting.md)
+expresses the whole homotopy type using $3^n$ independence graphs.
+See [prior work](docs/universality.md) and run `make check-pentagon`
+for small checks. The proof does not rely on the computations.
 
 ## Torsion in planar graphs
 

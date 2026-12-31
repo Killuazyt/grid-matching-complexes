@@ -344,3 +344,12 @@ The [six words](../research/proofs/cubic-torsion.md) replace the need
 for a graph collection. The integral edge sweep also works alone with
 `python3 experiments/verification/check_cubic.py`. The complete run
 took about one minute with Python 3.12 and Clang on the review machine.
+
+### Pentagon transfer
+
+Use `make check-pentagon`, Python 3.9+ with assertions enabled. The
+first calculation checks the local retract and several examples.
+The second checks the full splitting, using different port choices
+and independent-set enumeration. The generator `pentagon.replace`
+returns the graph order, edge list and suspension count relative
+to the input independence complex.

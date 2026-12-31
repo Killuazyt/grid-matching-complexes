@@ -31,7 +31,10 @@
    mask implementation.
 5. Extend the formal signed count to recurrence consequences,
    including nonvanishing and the sign distribution.
-6. Test minimality of [the planar examples](../research/proofs/planar-torsion.md)
+6. Quantify the [pentagon construction](../research/proofs/universality.md).
+   Aim for graphs of logarithmic size in the cyclic order. Compare
+   the fixed-degree annihilator in Ai, Ramos and Shi, Question 8.1.
+   Test minimality of [the planar examples](../research/proofs/planar-torsion.md)
    by a full census. Check whether nonzero torsion in subgraphs
    can appear in links of ordinary grids.
 7. Preserve the short proof of the counterexample and the longer

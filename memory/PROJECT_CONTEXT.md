@@ -36,3 +36,12 @@ A positive answer to an edge question deletes both endpoints. A negative
 answer deletes only that edge. Keep the distinction between a pure
 vertex-decomposable skeleton and the full matching complex. The full
 complex need not be pure.
+
+Beyond the original strips the [pentagon theorem](../research/proofs/universality.md)
+transfers arbitrary independence complexes after suspended degree
+reduction. The result has an additional wedge summand. Each vertex
+of a subcubic input costs eight vertices, each edge costs two and
+the shift is $2n+m$. To recover the other summands use the
+[three labels](../research/proofs/pentagon-splitting.md).
+Preserve the distinction between the degree bound on a graph and
+the degree capacity in a complex $M_d(G)$.

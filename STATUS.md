@@ -41,6 +41,7 @@
 | [PROVED, computer-assisted] | Bottom homology of complete graphs at all $n\ge12$, including exact quadratic and quartic ranks | [Proof](research/proofs/complete-bottom.md), [skew-cycle relations](research/lemmas/skew-cycles.md), [source comparison](docs/complete-graphs.md) |
 | [PROVED, internal review] | Full mod-three submodule structure in those groups | [Specht modules and direct proof of simplicity](research/proofs/complete-modules.md), [review](research/reviews/complete-graphs.md) |
 | [PROVED, computer-assisted] | Six 3-connected cubic graphs with Moore summands of orders 3, 6, 12, 24, 27 and 36 | [Deletion words and homotopy types](research/proofs/cubic-torsion.md) |
+| [PROVED, internal review] | Any finite complex up to suspension as a wedge summand for planar bipartite graphs of maximum degree three and arbitrarily large girth | [Pentagon transfer](research/proofs/universality.md), [complete splitting](research/proofs/pentagon-splitting.md), [sources](docs/universality.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
