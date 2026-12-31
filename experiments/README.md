@@ -125,3 +125,26 @@ paths and computes the ranks 11 and 23 modulo three after reflection and
 translation. It also tests the sign quotient on four vertices and sign
 conventions for up to 17 triples. All these checks are optional. The
 proof of the infinite family is by hand.
+
+## Complete graphs on twelve and fourteen vertices
+
+Run `make check-complete` with ordinary Python 3.9 or later. The
+[integer check](verification/check_k14_filling.py) takes roughly a second
+on the development machine and uses about 104 MB. It expands the
+[1,967 rows](results/k14-filling.csv) by six signed permutations,
+then compares every coefficient of the boundary against $15\Gamma$ in
+[the proof](../research/proofs/complete-fourteen.md).
+The [prime-field check](verification/check_complete_ranks.py) recomputes
+the [three ranks](results/complete-ranks.csv), working one character
+at a time. See [the reduction](../research/lemmas/complete-ranks.md).
+
+To reproduce the search independently of certificate verification,
+
+~~~sh
+mkdir -p tmp
+python3 experiments/scripts/find_k14_filling.py > tmp/regen.csv
+cmp tmp/regen.csv experiments/results/k14-filling.csv
+~~~
+
+On Python 3.12.14 this took about 32 seconds and 274 MB. It needs only
+the standard library. No generated binary matrices are needed.

@@ -61,6 +61,19 @@ $\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成�
 [像恰好由有向面积模三为零的循环组成](research/proofs/grid-area.md)，维数为
 $(m-1)(n-1)-1$。这是像的维数，同调本身可能更大。
 
+## 14 顶点完全图
+
+**[PROVED，计算机辅助]** [整数同调计算](research/proofs/complete-fourteen.md)得到
+
+$$
+\widetilde H_4(M(K_{14});\mathbb Z)
+\cong(\mathbb Z/3)^{2157}\oplus(\mathbb Z/5)^{233}.
+$$
+
+[Jonsson](https://arxiv.org/pdf/1203.5658v2#page=5) 已经算出了两个素数下的秩。
+这里给出一个[整数链证书](experiments/results/k14-filling.csv)，直接证明 15 倍生成循环是边界，
+因此整个群的指数恰为 15。用 `make check-complete` 可核对证书和两个素数下的秩。
+
 ## 复现
 
 用 Python 3.9 或更新版本在仓库根目录运行

@@ -24,3 +24,9 @@ the grid. Use [detection](../research/proofs/detection.md) and the
 rank of the map to graph flows, the rank under completion and the
 rank of the source homology. The first two can give lower bounds on
 the third. Keep track of the coefficient ring when doing this.
+
+For complete graphs write $M_N=M(K_N)$ and
+$\nu_N=\lceil(N-4)/3\rceil$. The bottom group is reduced homology
+in that degree. On $N=14$ distinguish the two known field dimensions
+from the [integral chain equality](../research/proofs/complete-fourteen.md).
+Use signed orbits only with their stabilizers checked.

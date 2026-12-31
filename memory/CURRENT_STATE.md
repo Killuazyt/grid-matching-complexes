@@ -71,3 +71,13 @@ gives the exact image under a further projection to graph flows in
 two dimensions for $mn\equiv2\pmod3$. This does not give the full rank
 of the map to the complete graph. Run `make check-grids` for the five
 small covers. No running job is needed.
+
+After 6ca4454, [an integral filling](../research/proofs/complete-fourteen.md)
+gives the exact exponent 15 for the fourth group of $M(K_{14})$.
+Together with [two field ranks](../research/lemmas/complete-ranks.md),
+already known from Jonsson and reproduced here, this establishes
+$(\mathbb Z/3)^{2157}\oplus(\mathbb Z/5)^{233}$. The same rank program
+reproduces the bottom rank 56 on twelve vertices over $\mathbb F_3$.
+The orbit argument uses integral generation twice, including the
+Petersen graph. The check `make check-complete` does not depend on the
+search script. No computation needs to be left running.

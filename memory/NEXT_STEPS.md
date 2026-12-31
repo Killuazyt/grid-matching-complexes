@@ -4,7 +4,8 @@
    determine the bottom mod-three homology of complete graphs. For
    $N\equiv0$ try constant divergence on edges. For $N\equiv2$ try
    skew arrays on disjoint pairs of edges with constant row divergence.
-   Test whether relations on 12 and 14 vertices generate all relations.
+   The [12 and 14 vertex ranks](../research/lemmas/complete-ranks.md)
+   are verified. Test whether relations on these sets generate all relations.
 2. Four rows. Study the odd top rank and the other end of the
    support. The next obstruction to a wedge proof is realizing
    generators in three or more consecutive degrees. Test the

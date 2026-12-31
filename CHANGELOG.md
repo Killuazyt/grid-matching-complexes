@@ -39,3 +39,8 @@
   and determined the exact signed area obstruction for the projection
   to graph cycles on rectangles. Added five independently checked
   path covers.
+
+* Verified an integral filling of 15 times a generating orbit
+  representative on fourteen vertices. Determined the exact exponent
+  and reproduced the previously computed 3- and 5-ranks. Added a
+  certificate, an independent checker and a regenerator.

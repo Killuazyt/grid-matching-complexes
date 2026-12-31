@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-grids paper
+.PHONY: check check-four check-grids check-complete paper
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -17,6 +17,10 @@ check-four:
 
 check-grids:
 	$(PYTHON) experiments/verification/check_grid_area.py
+
+check-complete:
+	$(PYTHON) experiments/verification/check_k14_filling.py
+	$(PYTHON) experiments/verification/check_complete_ranks.py
 
 paper:
 	./paper/build.sh

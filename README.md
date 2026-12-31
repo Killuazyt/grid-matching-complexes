@@ -117,6 +117,23 @@ $m\times n$ grid with $m,n\ge4$. The proof uses the winding number of
 two moving points and five explicit covers. This gives an image of
 dimension $(m-1)(n-1)-1$. There may be other homology classes in the kernel.
 
+## The complete graph on fourteen vertices
+
+**[PROVED, computer-assisted]** The [integral calculation](research/proofs/complete-fourteen.md)
+gives
+
+$$
+\widetilde H_4(M(K_{14});\mathbb Z)
+\cong(\mathbb Z/3)^{2157}\oplus(\mathbb Z/5)^{233}.
+$$
+
+[Jonsson](https://arxiv.org/pdf/1203.5658v2#page=5) obtained the two
+prime ranks. An explicit chain bounding 15 times an integral orbit
+generator settles the exponent. Check the
+[certificate](experiments/results/k14-filling.csv) directly with
+`python3 experiments/verification/check_k14_filling.py`. The proof
+needs no assumption about which other primes might occur.
+
 ## Reproduce the results
 
 ~~~sh

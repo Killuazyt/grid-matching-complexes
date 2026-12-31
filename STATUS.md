@@ -16,6 +16,7 @@
 | [PARTIAL] | Four-row wedge decomposition through length 12 | [Proof](research/proofs/four-row-short.md), [integral ranks through 13](experiments/results/four-row-ranks.csv) |
 | [PROVED, internal review] | Sphere classes survive all edge additions on the same grid vertices, including the even four-row top group modulo three | [Detection theorem](research/proofs/detection.md) |
 | [PROVED, internal review] | For $mn\equiv2\bmod3$, $m,n\ge4$, the image in graph cycles is the signed-area-zero hyperplane over $\mathbb F_3$ | [Configuration space proof and ladder case](research/proofs/grid-area.md) |
+| [PROVED, computer-assisted] | $\widetilde H_4(M(K_{14});\mathbb Z)$ has exponent 15 and equals $(\mathbb Z/3)^{2157}\oplus(\mathbb Z/5)^{233}$ | [Integral filling](research/proofs/complete-fourteen.md), [rank checks](research/lemmas/complete-ranks.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
