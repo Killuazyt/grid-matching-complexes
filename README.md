@@ -108,6 +108,24 @@ gives a wedge of spheres with exactly these multiplicities. See the
 [internal review](research/reviews/first-review.md) for the extra hypotheses
 needed to pass from cellular chains to a homotopy equivalence.
 
+## Two ends and a cylinder
+
+[Read the companion paper](output/pdf/three-row-strips-and-cylinders.pdf) · [Source and checks](paper/cylinders)
+
+**[PROVED, computer-assisted]** For $n\ge4$, all $41^2$ pairs of
+endpoint conditions give wedges. These conditions include keeping
+any subset of an end column and allowing a downward closed family
+of sets of pendant edges. With one end fixed, all inclusions at the
+other end are simultaneously represented by degree matrices.
+
+For the cylinder $P_3\square C_n$ with $n\ge10$, integral homology
+and homology over every field have exactly the same support as the
+open strip. A family of sphere summands accounts for all but an
+exponentially small proportion of the total Betti number. The full
+wedge result holds for $3\le n\le20$. At circumference 20 the ranks
+are 2,237, 223,310 and 48 in dimensions 19, 20 and 21. The full
+homotopy classification for unbounded circumference is open.
+
 ## Attaching another graph
 
 **[PROVED, internal review]** Attach any finite simple graph $H$ by

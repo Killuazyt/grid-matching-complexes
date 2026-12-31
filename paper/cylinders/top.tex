@@ -1,0 +1,542 @@
+\section[The top layer]{Top spheres at multiples of ten}\label{sec:top}
+Let $K_n=M(P_3\square P_n)$ and $Z_n=M(P_3\square C_n)$. Write
+$X_n\subset Z_n$ for the subcomplex of matchings leaving some cut
+empty. A cut precedes the column of the same index, taken modulo $n$.
+
+\begin{theorem}[Top spheres at full multiples]\label{thm:top}
+Suppose $n=10q$ with $q\ge3$. Put $d=11q-1$. Open the
+cylinder at each of the ten cuts $s=0,\ldots,9$, obtaining ten
+inclusions of $K_n$. Their sum induces an isomorphism
+\begin{equation}\label{eq:top:1}
+\bigoplus_{s=0}^9\widetilde H_d(K_n;\mathbb Z)
+\ \xrightarrow{\ \cong\ }\ \widetilde H_d(Z_n;\mathbb Z).
+\end{equation}
+The analogous statement holds for $X_n$ and over every field.
+In particular each complex has top Betti number $10\cdot 2^q$.
+All these classes split off simultaneously as a wedge of $d$-spheres.
+
+For $q=2$ the top Betti number is $48$. The same ten inclusions
+realize 40 sphere summands. A pentagon construction gives the
+other eight, and all 48 split off simultaneously.
+\end{theorem}
+
+For $q=1$ see
+Section~\ref{sec:basic}.
+
+\subsection{Coordinates on top homology}\label{ss:top:1}
+
+Work over any field $k$. Use excess grading, in which the reduced
+homology in dimension $n+j-1$ has excess $j$. By the cylinder
+support theorem the top excess is $q$. For $q\ge2$ the inclusion
+of $X_n$ in $Z_n$ induces an isomorphism there, since the relative
+coloring complex has homology only in excess zero and one.
+
+Use the differential graded algebra $D=T(V_0\oplus V_1)$ from
+Section~\ref{ss:product:3}. Write $R_m=(V_1)_m$ for the relation
+generators of length $m$, and use $B=H^0(D)$, $M=H^1(D)$,
+$V=M_{10}$. Thus $\dim V=2$ and the letter algebra $B$ includes
+the scalars in length zero. Set $L=B\otimes V_1\otimes B$ and
+$M^a=M^{\otimes_B a}$, including $M^0=B$. Tensor products without
+a subscript are over $k$. The modules $M^a,L$ are free on either
+side, and $M^a$ starts in length $10a$. We use the injections
+\begin{equation}\label{eq:top:2}
+M^a\longrightarrow L^{\otimes_B a}
+=B\otimes V_1\otimes B\otimes\cdots\otimes V_1\otimes B
+\end{equation}
+of the support proof. They retain each relation in an open word
+and project the intervening letter gaps to $B$.
+
+On a top class of $X_n$ record the components
+\begin{equation}\label{eq:top:3}
+A_{m,s}\in R_m\otimes M^{q-1}_{n-m}
+\end{equation}
+of the marked relation construction in that proof. Here $s$ is
+the start of the relation. In particular $4\le m\le10$ by the
+length bound. These components determine the class. Indeed even
+the components for intervals containing one specified column
+suffice. The kernel is covered by the homology with a marked letter
+of some length $a>0$, and $M^q_{n-a}=0$.
+
+Expanding \eqref{eq:top:3} by \eqref{eq:top:2} gives $q$ consecutive relations cyclically with
+labeled positions and elements of $B$ in the gaps. Changing the
+root to the next relation cyclically permutes these coordinates
+with sign $(-1)^{q-1}$, already on the original cyclic words.
+Every consecutive pair of relations of lengths $l,h$ separated
+by a gap of length $b$ satisfies
+\begin{equation}\label{eq:top:4}
+l+b+h\le20
+\end{equation}
+in any nonzero coordinate. Indeed starting at the first relation
+and expanding just the next factor of $M$ leaves an element of
+$M^{q-2}_{n-l-b-h}$.
+
+We detail how to test a prefix of the open complement in \eqref{eq:top:3}.
+An allowed test can restrict the first $a$ open relations and
+the gaps preceding them, with no restriction on the gap just
+after this prefix. Expanding \eqref{eq:top:2} first on this prefix has target
+\[
+(B\otimes V_1)^{\otimes a}\otimes M^{q-1-a}.
+\]
+The subsequent expansion of the suffix is injective and preserves
+all tested data. Choose a homogeneous left free basis $W$ of
+$M^{q-1-a}$. For each element of $W$ the original prefix lies
+in $M^a_e$ with
+\begin{equation}\label{eq:top:5}
+10a\le e\le 10(a+1)-m .
+\end{equation}
+The final $B$ of its expansion is the coefficient in the free
+basis. Thus vanishing on the tested entries of the full cyclic
+tensor implies vanishing on those entries separately for each
+basis element. In reverse order, a test of the last $a$ open
+relations and the gaps following them has the same property, by
+a right free basis of the preceding factors. The initial gap of
+the tested suffix must then be unrestricted.
+
+\subsection{Detecting relations of length seven}\label{ss:top:2}
+
+We give the finite checks together with their uses. See Section~\ref{ss:top:7}
+for the algorithm and reproduction details.
+
+Suppose a nonzero class has largest marked length $m\le6$.
+For $4\le m\le6$, the projection of $M_e$ to relation lengths
+greater than $m$ is injective throughout $10\le e\le20-m$.
+This is Test~1 in Section~\ref{ss:support:4} with one additional length
+for each $m$. The extra derivative tests in lengths $16,15,14$
+give respectively $9457,10232,6602$ independent columns. Applying
+\eqref{eq:top:5} to the first open factor therefore contradicts maximality by
+changing the root. This proves that the components for $m\ge7$
+jointly detect every class.
+
+For $q=2$ these components satisfy the two-relation signed rotation
+test of the support proof at $n=20$. It sends the $18560$ basis
+columns to unordered pairs of relation positions and types with
+their following gaps, retaining pairs only when both lengths are
+at least seven. The two corresponding markings of a cyclic word
+cancel. The matrix has rank $18512$ over every field, giving the
+stated upper bound.
+
+Now take $q\ge3$. Suppose a largest marked length $m\ge8$ occurs.
+Write $u=(m,i)$ for a particular basis relation at this root.
+Consider the first two open factors in \eqref{eq:top:3}. We use the following
+sets of possible endings, independent of $q$. For $7\le h\le10$
+let $\mathcal E_h$ be the union of the supports of the expansions
+of $M^2_e$ in lengths $20\le e\le30-h$, keeping both relation
+lengths at least seven and dropping the initial gap. Thus entries
+of $\mathcal E_h$ have the form $(u,a,v,b)$ with relation types
+$u,v$ and basis gaps $a,b$. The union uses all products of two
+basis elements of $M$ in complementary lengths. These products
+span the balanced tensor product. It suffices to use supports
+over the integers, which can only enlarge the sets over a field.
+For $h=10,9,8,7$ these sets have sizes $247,2444,14107,59381$.
+
+In the two-factor prefix expansion, keep entries $(a,v,b,w,t)$
+with both relations of length at least seven, where $a,b,t$ are
+basis gaps. Let $h$ be the length of $w$. The entry is forbidden
+if
+\begin{equation}\label{eq:top:6}
+\max(\ell(v),h)>m
+\quad\text{or}\quad
+(u,a,v,b)\notin\mathcal E_h .
+\end{equation}
+The first condition uses maximality. For the second, change the
+root to $w$. The last two open relations are now $u,v$, with
+following gaps $a,b$. The suffix version of \eqref{eq:top:5} places their
+coordinates in $\mathcal E_h$. No condition was imposed on the
+initial gap of this suffix or on $t$ in \eqref{eq:top:6}.
+
+The projection of $M^2_e$ onto these forbidden entries has the
+following ranks for \emph{each} choice of $u$, with a dash outside \eqref{eq:top:5}.
+\[
+\begin{array}{c|r|rrr}
+m&\dim R_m&e=20&e=21&e=22\\ \hline
+10&8&4&-&-\\
+9&6&4&44&-\\
+8&6&4&44&268
+\end{array}
+\]
+These are full ranks by the open-strip series. Thus the component
+for $u$ vanishes by \eqref{eq:top:5}, a contradiction. Consequently every class
+is determined by its markings of length seven, and \emph{no} relation
+longer than seven occurs in its expanded coordinates.
+
+\subsection{Open products using only short relations}\label{ss:top:3}
+
+Let $K\subset M$ be the kernel of projection to relation lengths
+at least eight. For $0\le f\le3$ multiplication gives an isomorphism
+\begin{equation}\label{eq:top:7}
+\bigoplus_{a+b=f} B_a\otimes V\otimes B_b
+\longrightarrow K_{10+f}.
+\end{equation}
+Moreover the products $B_a V$ for $0\le a\le3$ form part of a
+homogeneous right free basis of $M$, using ordinary bases in both
+factors. Here is the finite verification. In length $10+f$ let
+$P=(MB_{>0})_{10+f}$. All entries in the table are dimensions.
+\[
+\begin{array}{c|r|r|r|r|r}
+f&M_{10+f}&\text{projection to lengths }{\ge8}
+&\text{image in \eqref{eq:top:7}}&P&P+B_fV\\ \hline
+0&2&0&2&0&2\\
+1&12&8&4&2&4\\
+2&44&34&10&14&18\\
+3&144&116&28&60&70
+\end{array}
+\]
+The third numerical column equals the source dimension in \eqref{eq:top:7}.
+Since $V$ has only short relations, the first three columns prove
+\eqref{eq:top:7}. The final two show independence in $M/MB_{>0}$. Extend the
+displayed classes to a homogeneous basis of this quotient and
+lift to $M$. These lifts generate by induction on length. They
+are a right free basis by the graded dimensions, since $M$ is
+already free and $B_0=k$.
+
+For every $p\ge1$ and $0\le f\le3$, the subspace of
+$M^p_{10p+f}$ whose expansion by \eqref{eq:top:2} has no relation longer
+than seven is precisely the following direct sum under multiplication.
+\begin{equation}\label{eq:top:8}
+\bigoplus_{e_0+\cdots+e_p=f}
+B_{e_0}\otimes V\otimes B_{e_1}\otimes
+\cdots\otimes V\otimes B_{e_p}.
+\end{equation}
+To prove this, first exclude long relations in slot one only.
+By \eqref{eq:top:5}, or directly by a left free basis of $M^{p-1}$, the
+resulting subspace is $(K\otimes_B M^{p-1})_{10p+f}$ inside
+$M^p$. Only the lengths covered by \eqref{eq:top:7} occur in the first factor.
+Thus each element can be written
+\[
+\sum_{\alpha} v_\alpha\otimes_B z_\alpha ,
+\qquad v_\alpha\in B_aV,\quad
+z_\alpha\in M^{p-1}_{10(p-1)+f-a},
+\]
+using the right basis just constructed, with $a\le f$. This
+expression is unique in $M\otimes_B M^{p-1}$. Expand all slots
+except the first. Replacing the first $M$ by $L$ is still
+injective since $L^{\otimes_B(p-1)}$ is left free. This remains
+true on any prescribed set of relation lengths in the last
+$p-1$ slots, since those projections give left free summands.
+Hence excluding long relations there is equivalent to the same
+condition on each $z_\alpha$ separately. Induction starting at
+\eqref{eq:top:7} proves \eqref{eq:top:8}. In particular the argument does not bound the
+length of a gap created \emph{after} expanding the suffix.
+
+We need three more finite facts. Each term in the expansion of
+$V$ with a relation of length seven places it at the left or
+right end of the ten columns. Denote these two projections by
+\[
+\ell_0:V\to R_7\otimes B_3,\qquad
+r_0:V\to B_3\otimes R_7.
+\]
+For $0\le b\le3$ form
+\begin{equation}\label{eq:top:9}
+\Gamma_b: V\otimes B_b\otimes V
+\ \longrightarrow\ R_7\otimes B_{6+b}\otimes R_7
+\end{equation}
+by applying $\ell_0$ to the first factor and $r_0$ to the last and
+multiplying the three middle gaps. These maps have independent
+columns, numbering $4,4,8,20$. In particular both single
+projections are injective. The map
+\begin{equation}\label{eq:top:10}
+\Xi:V\otimes B_3\longrightarrow R_7\otimes B_6
+\end{equation}
+obtained by applying $\ell_0$ and multiplying gaps has ten
+independent columns as well.
+
+\subsection{Eliminating the extra gaps}\label{ss:top:4}
+
+Fix $q\ge3$ and a root of length seven starting at $s$.
+By Section~\ref{ss:top:2} its complement has only short relations and lies in
+\eqref{eq:top:8} for $p=q-1$ and $f=3$. Think of each $V$ as a ten-column
+block. We first show that every gap $e_i$ between consecutive
+blocks is zero.
+
+Suppose the gap between blocks $i,i+1$ is $b>0$. Fix also the
+total surplus preceding block $i$. In the expanded coordinates
+take a relation of length seven at the left end of block $i$
+and one at the right end of block $i+1$. They have span $20+b$,
+so this projection vanishes by \eqref{eq:top:4}. The selected positions isolate
+just these values of $b$ and of the preceding surplus. Indeed the
+two selected relations belong to the specified slots, and any
+other choice of ends would give span at most $17+3=20$. Their
+left and right endpoints then determine the intervening gap and
+the location of the pair of blocks.
+
+On these summands the projection is injective. It is the tensor
+product of \eqref{eq:top:9} with the expansions of the prefix and suffix in
+\eqref{eq:top:8}, including their respective last and first gaps. These outside
+expansions are injective by \eqref{eq:top:8} and \eqref{eq:top:2}, or the identity on a
+single gap if no block remains. Neither outside gap merges with
+another at the selected pair since the two outer ends are occupied
+by the selected relations. The prefix and suffix have fixed total
+lengths by the chosen preceding surplus. This proves the assertion
+for every internal gap.
+
+Write $a$ and $3-a$ for the remaining initial and final gaps.
+In this open complement every relation of length seven now
+starts at an offset congruent to $a$ or $a+3$ modulo ten, measured
+from the start of the complement. Consequently any \emph{two}
+relations of length seven in the complement differ in starting
+position by $0,3$ or $7$ modulo ten. This statement applies to
+the complement of any root of length seven.
+
+If $a=1$ or $2$, select the first two blocks by \eqref{eq:top:9} with $b=0$.
+The first selected relation starts $7+a$ after the root. These
+positions determine $a$ since span twenty forces the two indicated
+ends. Expanding all later blocks with the final gap included is
+injective by \eqref{eq:top:8}. Change the root to the second selected relation.
+The original root and the first selected relation now lie in its
+complement, but their difference $7+a$ is neither $0$, $3$ nor
+$7$ modulo ten. This excludes both possibilities. We have proved
+that the only two parts of \eqref{eq:top:3} at length seven are
+\begin{equation}\label{eq:top:11}
+\begin{aligned}
+A_s^+&\in R_7\otimes B_3\otimes V^{\otimes(q-1)}
+&&(a=3),\\
+A_s^-&\in R_7\otimes V^{\otimes(q-1)}\otimes B_3
+&&(a=0).
+\end{aligned}
+\end{equation}
+In the first case every seven starts at a residue $s$ or $s+3$
+modulo ten, and in the second at $s-3$ or $s$. Call the common
+block start residue $s$ in the first case and $s-3$ in the second
+the phase. Two distinct residues in an expanded coordinate
+determine this phase uniquely, since the unordered pairs
+$\{i,i+3\}$ are all distinct modulo ten.
+
+\subsection{Gluing the exposed ends and realizing the basis}\label{ss:top:5}
+
+Compare the two roots $s$ and $s-7$ in the coordinates with
+all relations of length seven, at consecutive starts
+\[
+s-7,\ s,\ s+10,\ \ldots,\ s+10(q-2).
+\]
+The last gap before $s$ is empty. The two different residues
+force phase $s$. Thus the roots use $A_s^+$ and $A_{s-7}^-$,
+respectively. Read the tensor starting at $s$ and apply $r_0$
+to the last block of $A_s^+$. For the other root apply $\ell_0$
+to the first block of $A_{s-7}^-$ and move the marked relation
+to the end with the cyclic sign. The two resulting tensors in
+\begin{equation}\label{eq:top:12}
+R_7\otimes B_3\otimes V^{\otimes(q-2)}
+\otimes B_3\otimes R_7
+\end{equation}
+are equal. To see this from the actual cyclic coordinates, expose
+all $q-2$ intervening blocks at their left ends. This applies
+$\ell_0$ separately to the first $q-3$ of them and $\Xi$ to
+the last one with the following gap of length three. These maps
+are injective, including when $q=3$. The resulting coordinates
+agree by the change of root, proving equality already in \eqref{eq:top:12}.
+
+The common tensor belongs on one side to the image of $r_0$
+on the final two factors and on the other to the image of
+$\ell_0$ on the initial two factors. These conditions on distinct
+factors intersect in the tensor product of the two images, by
+choosing vector space complements. Hence there is a unique
+\begin{equation}\label{eq:top:13}
+D_s\in V^{\otimes q},\qquad
+A_s^+=(\ell_0\otimes 1)D_s .
+\end{equation}
+It determines $A_{s-7}^-$ as well by the same equality and
+injectivity of $\ell_0$.
+
+Compare next the roots $s$ and $s+10$, choosing the left end in
+every block except the third, where the right end is chosen.
+The starts are $s,s+10,s+23$ and $s+10i$ for $3\le i<q$.
+Again two residues occur, so the phase is uniquely determined.
+In \eqref{eq:top:13} this projection is
+\[
+\ell_0\otimes\Gamma_0\otimes\ell_0^{\otimes(q-3)}
+\]
+in the cyclic order starting at $s$. It is injective. Changing
+the root therefore gives $D_{s+10}$ from $D_s$ by moving the
+first block to the end with sign $(-1)^{q-1}$. By \eqref{eq:top:11} and \eqref{eq:top:13},
+all components of length seven are determined by the ten tensors
+$D_s$ for $0\le s<10$. This proves the upper bound $10\cdot 2^q$.
+
+For the lower bound take any $q\ge2$. The open top homology
+is $V^{\otimes q}$ via multiplication, by the product theorem and
+minimum length. Its inclusion at cut $s$ places these products
+in the positioned cyclic word model up to a common orientation
+sign. This follows from concatenation in the open algebra and
+the length-preserving substitution $A\to D$. Select a relation
+of length seven beginning at $s$ and the next relation of length
+seven ending just before column $s+20$. Each ten-column block
+has exactly one relation in its expansion. These two consecutive
+relations have span twenty, possible only at the left end of
+one block and the right end of the next. Hence every other phase
+has zero projection there. In phase $s$ the projection is
+$\Gamma_0$ tensored with the full expansion \eqref{eq:top:2} of the remaining
+$q-2$ blocks, which is injective. When $q=2$ the remaining
+factor is the unit. This proves the asserted independence in
+all characteristics.
+
+For $q\ge3$ the top integral homology is free by the support
+theorem. The ten inclusions have full rank and are independent
+over every prime field, so the integer index equals one. In detail,
+reduction of the integral top group tensored with a prime field
+injects into homology over that field, by universal coefficients.
+Any prime divisor of the index would contradict the proved
+independence. The same argument shows the lower family is
+primitive also at $q=2$.
+
+Finally all the classes constructed by the inclusions come from
+a wedge $W$ of $d$-spheres by the open sphere theorem. In the
+desuspended mapping cone for $X_n$ or $Z_n$, quotienting by the
+target wedge gives a map to a wedge of spheres. In dimension $d$
+this induces a split injection on homology. Indeed the target
+wedge has zero homology in that dimension by $M^q_{n-a}=0$ for
+every positive letter length $a$. The cokernel of the injection
+is a subgroup of a free abelian group by the cone sequence.
+The extra coloring spheres in the cone do not affect this argument.
+Since the classes of $W$ are primitive, a projection back to $W$
+can be realized on the quotient wedge by a degree matrix on its
+$d$-spheres. The composite on $W$ is a homology equivalence and
+can be adjusted to a homotopy retraction.
+
+As in Section~\ref{ss:basic:2}, the cofiber of the section has
+an $(n-2)$-connected CW model with no positive cells below $n-1$.
+The product of the retraction and the cofiber map can be moved
+into the wedge by cellular approximation, since both original
+complexes have dimension at most $\lfloor3n/2\rfloor-1<2(n-1)$.
+This induces an isomorphism on homology, hence a homotopy
+equivalence by simple connectivity. This proves simultaneous
+splitting.
+
+\subsection{Eight additional spheres from a pentagon}\label{ss:top:6}
+
+We now attain the upper bound of 48 from Section~\ref{ss:top:2} in length
+twenty, by exploiting two square-zero classes in the open algebra.
+
+Denote the five letters from the finite certificate by $a,b,c,d,e$
+of lengths $1,2,3,3,4$ in that order. In $T(V_0)$ take
+\begin{equation}\label{eq:top:14}
+F=e+ac-aab+aba,\qquad
+G=e-aba-ac+ad+baa-bb+ca .
+\end{equation}
+Their displayed terms are basis words in $B_4$, so each has
+primitive image there. For each $w=F,G$ we have $w^2=dS_w$
+in $D$, where $S_w$ has length eight and excess one. Its coefficient
+vector on the six \emph{single} relation generators of length eight,
+in certificate order, is respectively
+\begin{equation}\label{eq:top:15}
+c_F=(1,1,0,0,0,0),\qquad
+c_G=(0,0,1,1,-1,-1).
+\end{equation}
+These identities are checked directly in the free word basis.
+The vector in \eqref{eq:top:15} is the same for any choice of primitive
+$S_w$, since $M_8=0$ and a boundary of a two-relation word cannot
+contain a single undressed relation.
+
+Use the based model $U_i=P(K_i)$ of the cone proof, with one
+cell of dimension equal to the matching size, and the projection
+$Q:A\to D$ there. Choose an open size-four cycle $z$ in length
+four with $Qz=w$, for instance using the chain algebra section.
+Realize this cycle by a based cellular map $f:S^4\to U_4$.
+Indeed $U_4$ is 3-connected, and so is its four-skeleton.
+Hurewicz in that skeleton realizes the precise cycle since it
+has no boundaries in top degree.
+
+The product $f\wedge f$ followed by concatenation in $U_8$ is
+nullhomotopic. Its homology class is zero by \eqref{eq:top:14} and the
+square identity, with positive product sign in these even sizes.
+Now $U_8$ is 7-connected. Take a based cellular nullhomotopy
+$g:S^8\times[0,1]\to U_8$ ending at the constant map. The unique
+top cell of the reduced cone on $S^8$ maps on cellular chains
+to an element $y$ with $dy=z\cdot z$, choosing the orientation
+accordingly. Hence $Qy$ has the relation vector \eqref{eq:top:15}.
+
+For a cut $s\in\{0,1,2,3\}$ group the twenty columns into five
+successive blocks of four, numbered $0,\ldots,4$ from that cut.
+Regard the blocks as vertices of a pentagon as in
+Figure~\ref{fig:pentagon}. We construct a map
+\begin{equation}\label{eq:top:16}
+(S^4)^{\wedge5}\wedge P(M(C_5))
+\ \longrightarrow\ P(X_{20}) .
+\end{equation}
+In the cubical model of $P(M(C_5))$ the positive edge parameters
+belong to a matching of the pentagon. Use $g$ at each positive
+parameter on the two corresponding sphere factors and place the
+result in the eight columns of that pair, in cyclic order.
+Use $f$ on each remaining block. Concatenate with empty cuts
+between the chosen pieces. A zero parameter gives exactly two
+single blocks, so the maps agree on all common faces. A parameter
+one or a sphere basepoint gives the basepoint, as required.
+There is always an empty cut between pieces. This proves that
+\eqref{eq:top:16} is a well-defined based cellular map.
+
+\input{fig-pentagon}
+
+The matching complex of a pentagon is itself a pentagon. Thus
+the source of \eqref{eq:top:16} is homotopy equivalent to $S^{22}$. Its
+fundamental cycle uses each size-two matching once with coefficient
+$1$ or $-1$. On the corresponding cellular summand the map uses
+two copies of $y$ and one of $z$ in the indicated cyclic order,
+up to the orientation sign. Under $Q$ the full expansion from
+Section~\ref{ss:top:1} therefore detects the component with a relation of
+length eight starting at $s-4$, another starting at $s+4$ and
+the final letter gap of length four. Only the matching of blocks
+$(4,0)$ and $(1,2)$ contributes there, giving
+\[
+\pm c_w\otimes c_w\otimes [w]\qquad\text{in }
+R_8\otimes R_8\otimes B_4 .
+\]
+This uses the signed cyclic concatenation of the support proof.
+The two length-eight relations must be the entire two eight-column
+pieces, because each piece contributes at most one relation.
+
+These coordinates separate the four cuts since all eight-column
+pieces begin in residue $s$ modulo four. They separate $F,G$ by
+\eqref{eq:top:15}. The forty classes of Section~\ref{ss:top:5} have no relation of length
+eight at all, by Section~\ref{ss:top:3}. Thus the 48 classes are independent
+over every field. They form an integral basis by the same index
+argument as in Section~\ref{ss:top:5}. Opening at any additional cut only
+permutes the ten-column blocks of the original product classes
+up to a sign. Hence the extra eight classes are outside the sum
+of \emph{all} open-strip images in top degree.
+
+For $X_{20}$ and $Z_{20}$ the map \eqref{eq:top:16} desuspends to a sphere map
+in dimension 21 by Freudenthal, since both complexes are
+18-connected. Explicitly $P(X_{20})$ is homotopy equivalent to a
+reduced suspension and $21\le 2\cdot18+1$. The same quotient-wedge
+argument as in Section~\ref{ss:top:5} splits off the full family of 48 spheres.
+
+\subsection{Finite certificate}\label{ss:top:7}
+
+Run \texttt{python3 -B check\_cylinder\_top.py} with
+\texttt{check\_cylinder\_support.py} in the same directory.
+Both scripts use only the Python standard library. The top check
+imports the generator construction and integral unit elimination
+of the support certificate. It extends the open length bound from
+twelve to thirteen, where $\dim B_{13}=1137$ and $\dim M_{13}=144$.
+The remaining ingredients are the following.
+
+\begin{itemize}
+\item For a largest mark $m\le6$, check injectivity of the derivative
+  restricted to relation lengths at most $m$, retaining only
+  selected letters of length at least $\max(1,e-13)$ at the
+  three new lengths $e=20-m$. This requires no longer bases of
+  $B$. The two-relation estimate uses the unchanged signed
+  rotation test at length twenty.
+\item To form the supports in Section~\ref{ss:top:2}, take all pairs from the
+  one-factor kernel bases with total length from twenty through
+  twenty-three. Multiply the two adjacent gaps in $B$ and add
+  like terms. Ignore relation lengths below seven in this test.
+  The same products for lengths through twenty-two, restricted
+  separately by \eqref{eq:top:6} for each basis type $u$, give the independent
+  ranks in the table. Products need only span the balanced source.
+\item For \eqref{eq:top:7} multiply the two length-ten basis elements on the left
+  and right by all basis gaps of the specified lengths. For the
+  positive right products use every $M_{10+f-j}B_j$ with
+  $1\le j\le f$. For \eqref{eq:top:9} and \eqref{eq:top:10} use the specified end
+  projections and multiply the adjacent gaps in $B$.
+\item For the length twenty exception list the 86 free words of length
+  eight containing one relation. Their differential has rank 85.
+  Carrying along an identity matrix gives integer combinations with
+  differentials $F^2$ and $G^2$ in literal words. Recompute both
+  products and both primitive differentials and verify \eqref{eq:top:15}.
+
+\end{itemize}
+All rank assertions use integer pivots of absolute value one
+and exact zero tests on residual columns. In particular none
+uses a choice of characteristic. On the review machine the entire
+script took 8.44 seconds and 198,787,072 bytes peak resident memory
+with Python 3.12.14, or 11.55 seconds and 193,019,904 bytes with
+Python 3.9.6, measured by \textbf{/usr/bin/time -l} on macOS.

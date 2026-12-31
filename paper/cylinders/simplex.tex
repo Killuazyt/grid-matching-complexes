@@ -1,0 +1,242 @@
+\section[Independent initial pendants]{Independent pendants at the initial end}\label{sec:simplex}
+At the initial end of a strip of
+length $n$, delete a mask $U$ of vertices and add a pendant at each
+row in a disjoint mask $P$. The new pendant endpoints are distinct.
+At the other end choose any of the 41 conditions $(S,\mathcal F)$
+of Section~\ref{sec:arrows}.
+
+\begin{theorem}[Independent initial pendants]\label{thm:simplex}
+For $n\ge5$ every one of these $27\cdot41$ complexes is a
+wedge of spheres. Every sphere dimension is in
+\[
+[n-3,\ n+1+\lfloor(n-2)/10\rfloor].
+\]
+
+For each fixed initial end the inclusions at the other end admit the
+simultaneous description by equal-dimensional integer matrices and
+the individual diagonalization by zero and identity coordinates of
+the one-sided theorem. In particular this covers the $27^2$ graphs
+with independent pendants at both ends, including arbitrary boundary
+vertex deletions. The diagram assertion holds with either fixed end
+when both ends have independent pendants.
+\end{theorem}
+
+The proof for $n\ge9$ is uniform. The four shorter lengths in the
+statement use the small degree table in Section~\ref{ss:simplex:5}.
+
+\subsection{The extra states and the initial column}\label{ss:simplex:1}
+
+Introduce $K(U,P)$, the augmented simplex on $P$ in the size grading,
+with the generator for $H\subseteq P$ labeled $U\cup H$. Write
+$R=7\setminus(U\cup P)$. A deleted active vertex is marked as occupied.
+This convention forbids its incident horizontal at the next step and
+is forgotten together with the old active column.
+
+Write $L(U,P)$ for $K(U,P)$ with the vertical edges $v=3,6$ added
+when $v\cap U=\varnothing$. Here $v$ also denotes its two-bit mask.
+This is exactly the initial column. The following decompositions are
+written with the state names of Section~\ref{ss:input:states}.
+
+For each allowed vertical with $v\cap P\ne\varnothing$, choose one
+$p\in v\cap P$. Subtract the singleton edge $p$ from the vertical
+generator. The resulting cycle has label $U\cup v$.
+
+\begin{itemize}
+\item If $P\subseteq v$, split off $J_{U\cup v}[1]$.
+\item Otherwise $P\setminus v$ is a singleton $a$, and $U=0$. There is
+  one further generator using both the vertical and $a$. Adjust that
+  generator by the oriented pair $\{p,a\}$ of the simplex to make its
+  boundary the preceding cycle up to sign. This splits off $C_0[1]$
+  for $v=3$, or its reflection for $v=6$.
+
+\end{itemize}
+All basis changes are triangular, since the vertical generators are
+altered only by chains of the old simplex. Their labels only decrease
+in the corrections. Neither operation affects the other vertical.
+
+The remainder is $K(U,P)$ except in the following cases.
+
+\begin{itemize}
+\item $U=P=\varnothing$ gives $A_0$.
+\item $P=\varnothing$ and $U=4$ or $1$ gives $C_1$ or its reflection,
+  respectively.
+\item $U=\varnothing$ and $P=4$ or $1$ leaves $D$ or its reflection,
+  respectively, after the indicated splitting for the other vertical.
+
+\end{itemize}
+These are all cases in which some vertical is allowed and misses $P$.
+Use the ordinary name $J_7$ for $K(7,0)$.
+
+\subsection{The transition and its geometric realization}\label{ss:simplex:2}
+
+There is a labeled chain homotopy equivalence
+\[
+T K(U,P)\simeq L(P,R)[|P|].
+\]
+
+Indeed the old restrictions at a mask $W$ are zero unless $U\subseteq W$.
+For $U\subseteq W$ they are augmented simplices on $P\cap W$.
+They have homology only when this last set is empty, in which case
+it is one copy of degree zero. Thus the horizontal reduction retains
+exactly $P\subseteq H\subseteq 7\setminus U$, with differential
+deleting the bits of $H\setminus P$. Ordering the forced bits before
+the remaining ones, with the usual orientation correction, gives
+$K(P,R)[|P|]$ in the unsigned shift convention. Explicitly, relative to
+the increasing order of $H\setminus P$, multiply the copy $H$ by
+$(-1)^{\sum_{a\in H\setminus P}|\{p\in P:p<a\}|}$. Adding the verticals
+gives the formula.
+
+Here is the minor extension of the realization lemma needed for the
+simplex on three bits. For a complex with bottom dimension $d\ge2$,
+require for every cell of dimension $i\ge d+2$ and label $s$ that
+its sublevel homology vanish in positive dimensions below $i-1$.
+Then the same construction and lifting argument works in any finite
+width. At each stage the $(i-1)$-skeleton at $s$ is $(i-2)$-connected
+by Hurewicz, since its homology below $i-1$ agrees with the full
+sublevel. Relative Hurewicz for the next skeleton pair gives the same
+extension on the prescribed cellular chain. The argument on bottom
+cells and the homological Whitehead conclusion are unchanged.
+
+A simplex state satisfies this condition, since at the label of every
+positive-degree cell the restriction is an augmented nonempty simplex.
+Check the whole output for $L(U,P)$ as well. At the label of any
+degree-two cell of a simplex or of a split $C_0[1]$, the simplex
+sublevel contains at least one bit of $P$ and is acyclic. The extra
+summands start in degree one. A degree-three cell is possible only
+for $P=7$. Its label is full, and the total output there is the
+acyclic simplex plus two acyclic $C_0[1]$ summands of opposite
+orientations. The exceptional outputs $A_0,C_1,D$ and $D\oplus J_v[1]$
+and reflections satisfy the original width-two check. Restore the
+common dimension shift of at least two in all these checks. This
+proves that the decompositions lift to level equivalences for the
+initial column and for every subsequent step.
+
+\subsection{Terminal restrictions of a simplex state}\label{ss:simplex:3}
+
+The unreduced horizontal expansion of $K(U,P)$ is the augmented
+chain complex of a simplicial join. Each $p\in P$ gives a two-point
+choice between the old edge and the new horizontal, and each $a\in R$
+gives a single available horizontal. Thus it is a subcomplex of the
+boundary of a three-dimensional cross-polytope, allowing empty factors.
+Its boundary matrices are totally unimodular. For the top boundary
+orient the triangles consistently in the octahedral sphere, so that
+every edge row has at most two entries, with opposite signs when
+both occur. Use the column version of the sign criterion. The lower
+maps are graph incidences and the augmentation. This proves primitivity
+for every restricted arrow exactly as in the one-sided theorem.
+
+For $(S,\mathcal F)$ the restricted complex vanishes unless
+$U\subseteq S$. Put $J=P\cap S$. The same horizontal reduction as above
+now forces the bits of $J$. If $J\notin\mathcal F$ the result vanishes.
+Otherwise it is the augmented chain complex of
+\[
+\{H\subseteq R\cap S:\ J\cup H\in\mathcal F\}
+\]
+shifted by $|J|$. The family inside the display is a simplicial complex
+on at most three vertices. Its homology is free, in at most one size
+degree. The possibilities are 0 for the complex with only the empty
+face, 1 for a disconnected nonempty complex, and 2 for the boundary
+of the triangle. These numbers specify the possible size degree. The rank can be larger.
+
+These degrees after the shift are nondecreasing along arrows having
+nonzero endpoint groups. If $J$ stays the same this follows from
+inclusion of the displayed families. If $J$ grows, the old family had
+at most two possible vertices since $P\ne\varnothing$. Its contribution
+was therefore at most one before shifting. This proves the claim.
+For independent terminal pendants $\mathcal F=2^{P'}$ one can also
+read off the exact answer. A nonzero term occurs precisely when
+$U\subseteq S$ and $P\cap S=P'\setminus U$. It is then one copy of
+degree $|P\cap S|$.
+
+Combining these facts with Section~\ref{sec:arrows} gives the complete
+suspended arrow statement.
+
+\subsection{Bounds on the shifts}\label{ss:simplex:4}
+
+Consider one path starting at the modified first column. Let $r$ be
+its accumulated size shift after $m$ columns and put $\delta=r-m$.
+As long as the path stays in simplex states $K(U,P)$, the three masks
+rotate $(U,P,R)\mapsto(P,R,U)$ and the increment of $\delta$ is
+$|P|-1$. The sum of three increments is zero. At a current simplex
+state the three possibilities for $\delta$ according to the length
+modulo three are
+\[
+-1,\quad |U|-2,\quad -|P|
+\qquad (m\equiv1,2,0\pmod3).
+\]
+
+The state $K(7,0)$ is counted as $J_7$. The case $P=7$ is possible
+only in the first column since reaching it through the rotation would
+require the excluded $K(0,0)$, which is replaced by $A_0$. Thus
+$-2\le\delta\le0$ on continuing simplex paths. The terminal degree
+$a$ is at most $3-|U|$, and if $U=0$ then $\delta\le-1$ since
+$K(0,0)$ is excluded. Hence the corresponding dimensions
+$m+\delta+a-1$ lie in $[m-3,m+1]$.
+
+Upon first entering an ordinary state, use
+$\beta=\delta-\epsilon$ with $\epsilon=-1$ on $A_k,B_k,D,G$ and
+$\epsilon=0$ on $J_u,C_k,E$ and the corresponding reflections.
+An entry from the first column has $\beta=-1$ or $0$.
+For a later entry, before splitting $L(P,R)$ its offset is
+$\eta=\delta+|P|-1$, hence one of $|P|-2,-|R|,-1$.
+A split $J_v[1]$ or $C_0[1]$ requires $|P|\le1$ and $R\ne0$, so
+$\eta+1$ is $-1$ or $0$. An exceptional $C_1$ requires $|P|=1,R=0$,
+giving $\eta=-1$ or $0$. An exceptional $D$ requires $P=0,|R|=1$,
+giving $\eta+1=-1$ or $0$. The only other possible exit is from the
+initial $K(0,7)$ to $J_7$ at length two with $\beta=1$.
+
+In the ordinary transitions $\beta$ increases by one exactly at a
+return to $J_7$. Successive returns are separated by at least ten
+columns. The first positive value cannot occur before length two.
+Consequently $-1\le\beta\le1+\lfloor(n-2)/10\rfloor$ at length $n\ge2$.
+The ordinary terminal degree table gives
+$-2\le\epsilon+a-1\le0$, proving the stated bounds.
+
+\subsection{Desuspension and the finite boundary cases}\label{ss:simplex:5}
+
+For $n\ge5$ a common $(n-2)$-column ordinary strip is simply connected.
+Every extra edge meets that strip in at most one vertex. The same
+connected-link argument as in the one-sided case works at both ends.
+The objects are thus simply connected and then $(n-4)$-connected by
+the homology lower bound and Hurewicz. For $n\ge9$ the top bound
+$n+1+\lfloor(n-2)/10\rfloor$ is at most $2n-8$, the Freudenthal
+injectivity bound. The proof of the simultaneous matrix description
+now proceeds exactly as in the one-sided case.
+
+Here is a small finite check for $5\le n\le8$. Targets with zero
+reduced homology are contractible and can be omitted. Group the others
+by their smallest sphere dimension $d$. Each table entry records the
+maximum sphere dimension on such targets followed by the maximum
+sphere dimension on any proper predecessor of such a target with
+the same initial end.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$n$ & $d=n-3$ & $d=n-2$ & $d=n-1$ & $d=n$ \\
+\midrule
+5 & $(3,2)$ & $(4,4)$ & $(5,5)$ & $(6,6)$ \\
+6 & $(4,3)$ & $(5,5)$ & $(6,6)$ & $(7,7)$ \\
+7 & $(5,4)$ & $(6,6)$ & $(7,7)$ & $(8,8)$ \\
+8 & $(6,6)$ & $(7,7)$ & $(9,8)$ & $(9,9)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One way to verify this table uses only sets of states, ignoring positive
+multiplicities. For each initial pair $U,P$ start with the states and
+shifts in $L(U,P)$. At each step replace every $(X,r)$ by
+$(Y,r+s)$ for the summands $Y[s]$ with positive multiplicity in the
+ordinary or simplex transition. Take unions, since only support is at
+issue. For each terminal condition form the union of $r+a-1$ over
+these states and nonzero degrees $a$ in their restricted horizontal
+complexes. Exact degree sets in this finite calculation can be computed
+by binary elimination on the displayed matrices, since total
+unimodularity has already been proved. Take the maxima specified above
+over the 27 initial pairs and 41 terminal families.
+
+The first number of each entry is at most $2d-1$, sufficient to lift the
+object bases. The second is at most $2d-2$, sufficient to test every
+proper arrow by suspension. The identity arrows require no such test.
+This proves the stated range.

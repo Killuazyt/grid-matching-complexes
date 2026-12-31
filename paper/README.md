@@ -41,3 +41,8 @@ referee script has its own optional dependency, listed in the audit.
 
 * [The depth of grid matching complexes](depth) treats rectangles,
   cylinders, tori and bounds for higher-dimensional boxes.
+
+* [Matching complexes of three-row strips and cylinders](cylinders)
+  treats boundary inclusions, periodic support, ranks and sphere
+  summands. The [77-page PDF](../output/pdf/three-row-strips-and-cylinders.pdf)
+  uses the first manuscript as a prerequisite.

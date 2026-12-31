@@ -1,0 +1,419 @@
+\section[Geometric presentation]{A geometric presentation for every circumference}\label{sec:cone}
+The following construction gives a single mapping cone for
+the homotopy type in every length. It also reduces the calculation of
+each integral homology group to two adjacent matrices in the homology
+algebra of open strips. The individual sphere-to-sphere maps can
+carry stable homotopy information beyond their integer degrees.
+
+Fix $n\ge3$. Let $K_m=M(P_3\square P_m)$ be the open matching
+complex, $Z_n=M(P_3\square C_n)$ and $X_n\subset Z_n$ the subcomplex
+of matchings with an empty cut. For $m=0$ take the complex consisting
+of the empty face. A cut at position $i$ precedes column $i$, with
+indices modulo $n$. The columns stay labeled throughout.
+
+We use the free model from Section~\ref{ss:product:3},
+\[
+Q:A\longrightarrow D=T(V_0\oplus V_1),
+\qquad dV_0=0,\quad dV_1\subset T(V_0).
+\]
+Generators of $V_0$ are called letters, those of $V_1$ relations.
+Write $a$ for a basis letter, $r$ for a basis relation and
+$\ell$ for length. Each monomial in $dr$ has at least two letters.
+The homology algebra is
+\[
+H=\bigoplus_{j\ge0} H^j(A)=T_B M,\qquad B=H^0(A),\quad M=H^1(A),
+\]
+where superscripts indicate excess, the size of a matching minus
+its length. Write $H^j_m$ for the length-$m$ summand. In particular,
+$H^0_0=\mathbb Z$.
+
+\subsection{Statements}\label{ss:cone:1}
+
+For $j\ge0$ put
+\[
+\begin{aligned}
+F_j(n)&=\bigoplus_{a,\ 0\le b<\ell(a)} H^j_{n-\ell(a)},\\
+G_j(n)&=\bigoplus_{r,\ 0\le p<\ell(r)} H^j_{n-\ell(r)}.
+\end{aligned}
+\]
+Only generators of length at most $n$ occur. An offset $b$ or $p$
+specifies the position of column zero inside the marked generator.
+Define $L_j:G_j(n)\to F_j(n)$ on a summand by
+\begin{equation}\label{eq:cone:1}
+\begin{aligned}
+ L_j(r,p,t)&=\sum_{w}c_w\,(a,\ p-\ell(u),\ vtu),\qquad dr=\sum_w c_w w,\\
+ w&=uav,\qquad \ell(u)\le p<\ell(u)+\ell(a).
+\end{aligned}
+\end{equation}
+The factorization depends on the monomial. The output $vtu$ uses
+the open-strip product with its specified excess sign. In particular
+this formula only requires left and right multiplication by letters.
+Figure~\ref{fig:mark} shows how the position of the root changes.
+
+\input{fig-mark}
+
+Let
+\[
+\mathcal W_n=\{w\in\mathbb Z: |3w|<n,\ w\equiv n\bmod2\},
+\qquad c_n=|\mathcal W_n|+6\,\mathbf1_{3\mid n}.
+\]
+Extend $L_0$ by one column for each $w\in\mathcal W_n$, given by
+any lift to $F_0(n)$ of the connecting class of the corresponding
+circle in the relative coloring complex. The explicit formula is
+\eqref{eq:low:5}, using
+the projection $A\to D\to B$. Denote this enlarged matrix by
+$\overline L_0$ and use $\overline L_j=L_j$ for $j>0$.
+
+\begin{theorem}[Geometric cone]\label{thm:cone}
+There are the following integral group isomorphisms,
+with splittings not necessarily canonical.
+\begin{equation}\label{eq:cone:2}
+\begin{aligned}
+\widetilde H_{n+j-1}(X_n)
+&\cong\operatorname{coker}L_j\oplus\ker L_{j-1},\\
+\widetilde H_{n+j-1}(Z_n)
+&\cong\operatorname{coker}\overline L_j
+\oplus\ker\overline L_{j-1}
+\oplus\mathbb Z^{c_n\,\mathbf1_{j=0}} .
+\end{aligned}
+\end{equation}
+Use zero kernels for $j=0$. The formulas also hold over every field
+with all matrices taken in that field. There is no lower homology.
+Each space is homotopy equivalent to a mapping cone of a map
+between finite wedges of spheres, with the extra $c_n$ spheres
+of dimension $n-1$ split off in the case of $Z_n$. The maps are
+specified after one suspension in Sections~\ref{ss:cone:3} and~\ref{ss:cone:4}. In particular,
+any composite of two natural reduced ordinary cohomology operations
+of positive degrees vanishes on either space.
+\end{theorem}
+
+The group formulas are quick consequences of the chain model. In a
+positioned cyclic word for $D$ take the unique generator covering
+column zero and then read the remaining interval as an open word.
+The differential on the marked generator either vanishes or
+replaces a relation by words of letters, which gives \eqref{eq:cone:1}. All
+degrees of letters are zero in excess, so rerooting past $u$
+contributes no further Koszul sign. The unmarked word carries its
+usual differential, negated when the mark is a relation. This is
+exactly the chain mapping cone of the map \eqref{eq:cone:1} before passing to
+open-strip homology. Section~\ref{ss:support:2} identifies the positioned word
+complex with the homology model for $X_n$. The exact sequence of
+the cone gives the first line in \eqref{eq:cone:2} since the kernel is free. The
+geometric argument below proves the stronger assertions and the
+second line in \eqref{eq:cone:2}.
+
+\subsection{A based realization preserving joins}\label{ss:cone:2}
+
+For a finite simplicial complex $K$ with vertex set $V$ let $P(K)$
+be the space of points in $[0,1]^V$ whose positive support is in
+$K$, with the subspace of maximum coordinate one collapsed to a
+basepoint. If that subspace is empty add a disjoint basepoint.
+Thus $P(\{\varnothing\})=S^0$. For a nonempty realization of $K$
+this is its unreduced suspension. Indeed a nonzero point is a
+positive scalar times a point of maximum coordinate one, and
+normalizing by the sum of the coordinates identifies that cross
+section with $|K|$. The reduced and unreduced suspensions agree up
+to homotopy after choosing a vertex as basepoint.
+
+There is one nonbasepoint cell of dimension $|\sigma|$ for each
+face $\sigma$, including the empty face. Orient each coordinate
+from one towards zero. With any ordering of the vertices the
+cellular differential is the matching-size differential with
+the usual alternating signs. For complexes on disjoint vertex sets
+there is a natural identification
+\[
+P(K*L)=P(K)\wedge P(L).
+\]
+It preserves the coordinate order for ordered factors and the
+ordinary permutations of factors otherwise. In particular, for
+$U_m=P(K_m)$, concatenation across an empty cut is a based map
+$U_s\wedge U_t\to U_{s+t}$, associative with these identifications.
+The physical cellular product has no extra sign. The algebra $A$
+uses the additional sign $(-1)^{s k}$ when the second chain has
+matching size $k$.
+
+Write $J_m\subset U_m$ for the union of images of the products
+$U_s\wedge U_{m-s}$ with $0<s<m$, taking just the basepoint if
+$m=1$. The reduced cellular chains of $U_m/J_m$ are the indivisible
+linear complex in Section~\ref{ss:product:2}. Their homology in degrees
+$m$ and $m+1$ is $(V_0)_m$ and $(V_1)_m$, respectively, with no
+other degrees.
+
+We specify compatible sphere and disk maps in $U_m$. First choose
+a chain algebra section $s:D\to A$ of $Q$. For a homogeneous
+generator $v$ choose a lift $x$. Induct on length and subtract
+from $x$ a primitive of $dx-s(dv)$ in the acyclic kernel of $Q$.
+This works since $dv$ only uses shorter generators and $Q$ is a
+surjective quasi-isomorphism. The induced linear section gives
+a basis on the homology of $U_m/J_m$ because the linear part of
+$Q$ discards contractible pairs.
+
+For a letter $a$ of length $d$, choose a based map
+$f_a:S^d\to U_d$ representing the cycle class $[s(a)]$. This is
+possible by the open-strip sphere theorem, also for $d=1$.
+For a word $w=a_1\cdots a_k$ write $f_w$ for the product of the
+maps in that order with the physical coordinate convention,
+including $f_{\varnothing}=1_{S^0}$ for the empty word. Put
+\[
+\epsilon(w)=(-1)^{\sum_{i<j}\ell(a_i)\ell(a_j)}.
+\]
+For a relation $r$ of length $m$ define a based sphere map
+\begin{equation}\label{eq:cone:3}
+b_r:S^m\longrightarrow J_m,\qquad
+b_r=\sum_w c_w\epsilon(w) f_w,\qquad dr=\sum_w c_w w.
+\end{equation}
+Use a fixed pinch map and degree signs in this sum. Its homology
+class in $J_m$ is the class of $s(dr)$ by the product sign.
+To see this in $J_m$ itself, each product of at least two factors
+lands there. Replacing a letter representative by a homologous
+cycle changes the product by a boundary inside that product
+subspace.
+
+The composite of \eqref{eq:cone:3} with $J_m\hookrightarrow U_m$ is nullhomotopic.
+Indeed $s(dr)=ds(r)$ and $U_m$ is $(m-1)$-connected, with $m\ge4$.
+Choose a based nullhomotopy, or equivalently an extension over a
+reduced cone. Its relative homology class can be prescribed to
+equal $[s(r)]\in H_{m+1}(U_m,J_m)$. The two possible classes have
+the same boundary in $H_m(J_m)$, so their difference comes from
+$H_{m+1}(U_m)$. Every such absolute class is represented by a sphere
+by the open-strip sphere theorem. Pinching off that sphere in the
+interior adjusts the extension without changing its boundary.
+Write $g_r$ for this chosen extension. The maps $f_a$ and $g_r$
+now induce the two required bases in $U_m/J_m$.
+
+\subsection{The geometric cone for the empty-cut subcomplex}\label{ss:cone:3}
+
+Define based spaces
+\[
+\begin{aligned}
+\mathcal F_n&=\bigvee_{a,\ 0\le b<\ell(a)}
+S^{\ell(a)}\wedge U_{n-\ell(a)},\\
+\mathcal G_n&=\bigvee_{r,\ 0\le p<\ell(r)}
+S^{\ell(r)}\wedge U_{n-\ell(r)}.
+\end{aligned}
+\]
+The open-strip sphere theorem makes both finite wedges of spheres
+up to homotopy. Their reduced homology in dimension $n+j$ is
+$F_j(n)$ and $G_j(n)$.
+
+Define $\lambda:\mathcal G_n\to\mathcal F_n$ on the summand for
+$(r,p)$, with $m=\ell(r)$, by the very same pinch map and signs
+as in \eqref{eq:cone:3}, smashed with $1_{U_{n-m}}$. On the monomial $w=uav$
+covering the specified offset as in \eqref{eq:cone:1}, permute the factors
+\[
+S^{\ell(u)}\wedge S^{\ell(a)}\wedge S^{\ell(v)}\wedge U_{n-m}
+\ \longrightarrow\
+S^{\ell(a)}\wedge S^{\ell(v)}\wedge U_{n-m}\wedge S^{\ell(u)}.
+\]
+Leave the first sphere untouched and use the physical product
+$f_v\wedge 1\wedge f_u$ on the last three factors, followed by
+concatenation. Map into the summand $(a,p-\ell(u))$. This defines
+the desired based map, including empty $u$ or $v$ and $m=n$.
+
+There is a map
+$\mu:\mathcal F_n\to P(X_n)$ which uses $f_a$ on the designated
+letter and places this block starting at cut $-b$, with the given
+open suffix following it. There is always an empty cut at the
+start of the block, and also at its end when the suffix is nonempty.
+On each source summand, $\mu\lambda$ is exactly the map
+$b_r\wedge 1$ placed at cut $-p$. Indeed the permutations of smash
+factors in $\lambda$ merely change the reading order, while all
+coordinates keep their actual column positions. As all constituent
+maps use the same pinch in \eqref{eq:cone:3}, this description applies to the
+full sum. Hence $g_r\wedge1$ supplies a nullhomotopy in $P(X_n)$.
+We obtain a based map of the reduced mapping cone
+\begin{equation}\label{eq:cone:4}
+\Phi:\operatorname{Cof}(\lambda)\longrightarrow P(X_n).
+\end{equation}
+
+To see that \eqref{eq:cone:4} is an equivalence, filter the target by the length
+of the indivisible interval containing column zero. Cut at every
+empty cut to form the intervals. Deleting an edge can only subdivide
+them, so this gives subcomplexes. Begin with the basepoint. The
+quotient at filtration value $m$ is
+\begin{equation}\label{eq:cone:5}
+\bigvee_{p=0}^{m-1}(U_m/J_m)\wedge U_{n-m}.
+\end{equation}
+Indeed at fixed interval and offset the matching is free on
+the complementary interval. Creating an internal empty cut in
+the distinguished interval decreases the filtration. Conversely,
+two placements of an interval of length $m$ can represent the same
+matching only in lower filtration unless their offsets agree.
+This includes $m=n$, where the quotient records a unique empty cut.
+
+Filter the cone by the lengths of its indexing letters and relations.
+The map $\lambda$ strictly decreases the indexing length, since
+every $dr$ is decomposable. Its successive cone quotients are
+therefore the wedges of $S^m\wedge U_{n-m}$ for letters and
+$S^{m+1}\wedge U_{n-m}$ for relations, one copy for each offset.
+Map \eqref{eq:cone:4} respects the filtrations. On their quotients it is given
+by the chosen representatives $f_a,g_r$ modulo $J_m$, smashed with
+the identity. These induce integral homology isomorphisms by
+the basis properties in Section~\ref{ss:cone:2} and the K\"unneth theorem.
+Finite induction gives an integral homology isomorphism in \eqref{eq:cone:4}.
+Both spaces are simply connected. For the target, $X_n$ contains
+the entire one-skeleton of $Z_n$ since $n\ge3$, and $Z_n$ is
+connected. For the source both spaces defining the cone are
+wedges of spheres in dimensions at least $n$. Thus \eqref{eq:cone:4} is a
+homotopy equivalence.
+
+Here is a check of the signs in \eqref{eq:cone:1}. For a summand indexed by
+length $d$ and offset $b$, identify its homology in dimension
+$n+j$ by the sign
+\begin{equation}\label{eq:cone:6}
+(-1)^{b(n-1)+d(n-d+j)}
+\end{equation}
+on both sides of the geometric matrix. This is the sign for the
+initial cut $-b$ together with the excess algebra convention.
+To verify it directly put
+$x=\ell(u)$, $y=\ell(a)$, $z=\ell(v)$, $k=n-m+j$.
+The monomial sign in \eqref{eq:cone:3}, followed by the permutation and the
+product conversion for $vtu$, has total exponent modulo two
+\[
+(xy+xz+yz)+x(y+z+k)+zk+(z+n-m)x .
+\]
+The two internal word exponents from $\epsilon(u)$ and
+$\epsilon(v)$ have each occurred twice. The displayed exponent
+agrees modulo two with
+\[
+p(n-1)+mk+(p-x)(n-1)+y(n-y+j),
+\]
+the sum of \eqref{eq:cone:6} for the source and target. Thus the homology map
+is exactly \eqref{eq:cone:1} in these coordinates.
+
+For $j=0$ the map $\mu$ in these coordinates agrees with the
+identification in Section~\ref{ss:low:2}. In
+fact $b(n-1)$ cancels the change from cut zero to cut $-b$ and
+$d(n-d)$ cancels the signed product convention. Applying $Q$ to
+the selected letter representative gives that letter on homology
+since $Qs=1$. Thus the connecting columns computed by opening the
+coloring loops are lifts in precisely these same coordinates.
+
+\subsection{Adding the occupied cuts}\label{ss:cone:4}
+
+Set $X=P(X_n)$ and $Z=P(Z_n)$. The relative coloring calculation
+gives free relative homology in dimensions $n$ and $n+1$ of ranks
+$c_n$ and $|\mathcal W_n|$, with no other groups. Moreover both
+$X$ and $Z$ are $(n-1)$-connected by \eqref{eq:cone:4} and the connectivity
+theorem for cylinders.
+
+Choose a basis of $H_n(Z,X)$ and lift it to $H_n(Z)$ using
+$H_{n-1}(X)=0$. Hurewicz represents these lifts by sphere maps.
+Consequently there is a map
+\[
+Y=X\vee \bigvee^{c_n}S^n\longrightarrow Z
+\]
+extending the inclusion. Regard this as an inclusion into its
+mapping cylinder $Z'$. The maps through the cylinder give the
+same relative homology as the original pairs with $X$. In
+particular $H_n(Y,X)\to H_n(Z',X)$ is an isomorphism. The triple
+sequence shows that $H_i(Z',Y)$ vanishes except in dimension $n+1$,
+where $H_{n+1}(Z',X)\to H_{n+1}(Z',Y)$ is an isomorphism. Since
+both spaces are simply connected, relative Hurewicz shows that
+the pair is $n$-connected and represents this whole group by
+relative disk maps in dimension $n+1$.
+
+The attaching spheres of these disks represent precisely the
+connecting classes in $H_n(X)$ included in $H_n(Y)$ by naturality.
+Hurewicz for $Y$ therefore allows us to move every attachment
+into $X$ by a homotopy on a collar. By \eqref{eq:cone:4} the map
+$H_n(\mathcal F_n)\to H_n(X)$ is surjective, since
+$\widetilde H_{n-1}(\mathcal G_n)=0$. Choose lifts of all the
+connecting classes and represent them by maps
+\[
+\delta:\bigvee^{|\mathcal W_n|} S^n\longrightarrow\mathcal F_n
+\]
+using Hurewicz. Their composites into $Y$ are homotopic to the
+attachments. Replacing the latter by those composites, and using
+\eqref{eq:cone:4} again, gives a map
+\begin{equation}\label{eq:cone:7}
+\operatorname{Cof}
+\left(\mathcal G_n\vee\bigvee^{|\mathcal W_n|} S^n
+\xrightarrow{\lambda\vee\delta}\mathcal F_n\right)
+\ \vee\ \bigvee^{c_n}S^n
+\longrightarrow Z'.
+\end{equation}
+Here the notation for the arrow means that $\lambda$ and $\delta$
+have common target. This map induces the chosen basis isomorphism
+relative to $Y$ and the homology isomorphism \eqref{eq:cone:4} with the extra
+sphere summands on the lower subspace. It is therefore a homology
+isomorphism and hence a homotopy equivalence of simply connected
+CW complexes. The integral cone sequence of \eqref{eq:cone:7} proves the
+second line of \eqref{eq:cone:2}. The same argument uses ordinary vector-space
+splittings over a field.
+
+\subsection{Desuspending the cone and a cohomological restriction}\label{ss:cone:5}
+
+For $Z_n$ we already have $(n-2)$-connectivity. For $X_n$ with
+$n\ge4$ the entire two-skeleton of $Z_n$ lies inside $X_n$.
+This gives simple connectivity, and the lower homology vanishing
+in \eqref{eq:cone:2} gives $(n-2)$-connectivity by Hurewicz.
+
+Here is a direct check at $n=3$. Number the nine horizontal grid
+edges by $3r+c$, with $0\le r,c<3$, where $c$ is the cut preceding
+column $c$. Number the six vertical edges by $9+2c+r$, with
+$r=0,1$ the upper row of the edge. The one-skeleton of $X_3$
+has these fifteen vertices and the 69 pairs of disjoint edges
+as its edges. Its triangles are the 101 pairwise disjoint triples
+other than triples of horizontal edges at three distinct cuts.
+Collapse the following spanning tree.
+\[
+\begin{gathered}
+(0,i)\quad(i=3,4,5,6,7,8,10,11,12,14),\\
+(1,3),\quad(1,13),\quad(2,3),\quad(2,9).
+\end{gathered}
+\]
+Each triangle with at least two trivial edges makes all its edges
+trivial in the fundamental group. Starting with the tree and
+applying this rule simultaneously at each round gives
+$14,36,42,54,65,69$ trivial edges. This proves simple connectivity
+and covers the last small case.
+
+Replace the wedges in \eqref{eq:cone:4} and \eqref{eq:cone:7} by sphere models. Every sphere
+has dimension at least $n$. In the target the largest dimension
+is at most $n+\lfloor(n-1)/10\rfloor$. In the source it is at most
+$n+\lfloor(n-4)/10\rfloor$ for $n\ge4$, with no source at $n=3$.
+These bounds use the open-strip sphere theorem and the minimum
+letter and relation lengths one and four. Remove one suspension
+from each wedge. The new target is $(n-2)$-connected. Every sphere
+map into its suspension desuspends in the required dimensions by
+Freudenthal suspension~\cite[Corollary~4.24]{Hatcher},
+since the desuspended source dimensions are at most $2n-3$.
+Use the chosen desuspended maps to form the two cones, adding
+the extra wedge of $(n-1)$-spheres for $Z_n$.
+
+For either resulting model $C$ and corresponding complex $K$ we
+have $\Sigma C\simeq\Sigma K$ and $\dim C\le 2n-3$. The bound
+includes the cone cells since $n+\lfloor(n-4)/10\rfloor\le2n-3$
+for $n\ge4$. By Freudenthal the unit $K\to\Omega\Sigma K$ is
+$(2n-3)$-connected. The adjoint of a suspended equivalence lifts
+up to homotopy along this unit, by the ordinary CW lifting argument
+through dimension $2n-3$. Its lift $C\to K$ induces the required
+homology isomorphism by suspension and is an equivalence by simple
+connectivity. This proves the unsuspended cone assertion.
+
+Finally consider a cofiber of a map $G\to F$ between finite wedges
+of spheres. Any additional sphere summands can be included in $F$,
+with zero component of the map. Every natural cohomology operation
+of positive degree on reduced ordinary cohomology vanishes on
+either wedge, as is seen by restriction to the individual spheres.
+The value of the first operation on a cofiber class therefore
+restricts to zero on $F$. It comes from $\Sigma G$ by the cofiber
+sequence. A second positive-degree operation vanishes on that
+wedge and hence on the value of the first operation by naturality.
+This proves the last assertion of the theorem.
+
+In particular, over a field a linear operation from excess $j$
+to excess $j+d$ for $d>0$ has rank at most
+\[
+\min\left\{\dim\operatorname{coker}\overline L_j
++c_n\mathbf1_{j=0},\
+\dim\ker\overline L_{j+d-1}\right\}
+\]
+for $Z_n$. The corresponding estimate for $X_n$ uses $L$ and no
+extra term. Indeed the operation kills the image from the suspended
+source, so it factors through restriction to the target wedge, and
+its values lie in the image from the suspended source. These images
+are the duals of the indicated groups by the cone sequence.
+A single operation can still be nonzero. This argument does not
+supply a general wedge-of-spheres theorem for cylinders.

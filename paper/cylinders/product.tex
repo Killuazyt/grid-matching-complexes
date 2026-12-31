@@ -1,0 +1,266 @@
+\section[Open multiplication]{Multiplication and a bimodule resolution for open strips}\label{sec:product}
+All tensor products without a subscript are over the integers.
+The horizontal length is always retained as an internal grading.
+
+\subsection{The algebra of open strips}\label{ss:product:1}
+
+Write $\mathcal A_n$ for the augmented chains of the matching complex of
+$P_3\square P_n$, graded by matching size. Use the empty matching in
+size zero at $n=0$. Regrade by \emph{excess}, so that the differential
+decreases excess by one. With $A=\bigoplus_{n\ge0} \mathcal A_n$, set
+\[
+H^j=\bigoplus_{n\ge0} H_{n+j}(\mathcal A_n),\qquad
+B=H^0,\qquad M=H^1 .
+\]
+
+The superscript is an excess in homology. Here $M$ is a bimodule, and
+the notation $H_{n+j}(\mathcal A_n)$ refers to size before
+regrading. Multiplication concatenates matchings and omits the three
+horizontal edges at the exposed cut. Orient the first matching before
+the second. To have the ordinary derivation sign with the new grading,
+multiply a product of a chain of length $a$ and one of size $s$ by
+$(-1)^{as}$. This is associative since both length and size add.
+Indeed the second differential term then has sign given by the
+excess of the first chain. The induced algebra agrees with the join
+product up to these specified orientation signs.
+
+\begin{theorem}[Open products]\label{thm:product}
+Multiplication induces an isomorphism of bigraded
+associative algebras
+\[
+T_B(M)\ \xrightarrow{\ \cong\ }\ \bigoplus_{j\ge0} H^j .
+\]
+Both the left and right $B$-modules underlying $M$ are free.
+Writing $F(x,t)=P/(Q_0-tR)$ as in \eqref{eq:open},
+their free generator series is $T(x)=R/Q_0$, and
+$\operatorname{Hilb}(B)=P/Q_0$. In particular the minimum length
+in $M$ is ten, with precisely two generators there.
+\end{theorem}
+
+\begin{proof}
+Apply the labeled splitting of $\mathcal T^n J_7$ from \eqref{eq:transitions}. Stop each path the first time it returns
+to a summand $J_7$ in positive length. Such a summand at length $a$
+has translated size $a+1$. Call the free group on these summands
+$G_a$. The remaining paths have excess zero on full homology, or
+are acyclic. These assertions follow directly from the transition
+list \eqref{eq:transitions} and the offset calculation in Section~\ref{ss:arrows:4}.
+
+Choose a labeled chain inclusion up to homotopy from each returning
+summand $J_7[a+1]$ to $\mathcal T^a J_7$. Its image on the generator is a
+cycle $g$ in size $a+1$. Applying $\mathcal T^b$ to this inclusion gives the
+multiplication by $[g]$ on the homology of a suffix of length $b$,
+up to the chosen orientation sign. Indeed the starting mask $7$ of
+the suffix forbids every horizontal edge at this cut. The lifted
+map replaces that starting generator by $g$ and leaves the suffix
+edges unchanged. Reordering faces and identifying translated
+complexes can only change the common sign in each bidegree.
+Equivalently, orient the prefixes before the suffixes when lifting
+the map. Then the usual differential rule for a product with a
+cycle gives this statement directly.
+
+The labeled direct sum and the preservation of chain homotopy
+equivalences by $\mathcal T$ show that multiplication yields the isomorphism
+\[
+G\otimes H^{j-1}\longrightarrow H^j,\qquad
+G=\bigoplus_{a\ge1} G_a,\qquad j\ge1 .
+\]
+This is right $B$-linear by associativity. For $j=1$ it gives
+$M\cong G\otimes B$. Consequently $M\otimes_B H^{j-1}\to H^j$ is an
+isomorphism for every $j\ge1$, which proves the algebra assertion.
+Reflection of the columns reverses products up to signs and shows
+the corresponding freeness on the left. The return series follows
+from $F=(P/Q_0)/(1-tR/Q_0)$. All assertions also hold over any field
+by the integral free decompositions.
+\end{proof}
+
+\subsection{Indecomposable strips at the chain level}\label{ss:product:2}
+
+A nonempty matching word of \emph{positive length} means a matching
+together with its underlying strip of positive length. The matching
+itself may be empty. Call such a word indivisible at the chain level
+when at least one horizontal edge crosses every cut between consecutive
+columns. The length-one condition is vacuous. Every word of positive
+length factors uniquely by cutting at all its empty cuts. Thus the
+underlying graded algebra of $A$ is the free tensor algebra on these
+indivisible words, using either orientation for each generator.
+
+Let $\mathcal U_n$ be the complex of indivisible words of length $n$ with any
+differential term creating an empty cut set to zero. Equivalently this
+is the linear part of the differential on the free algebra generators.
+The other terms have two or more factors. Write $u_{n,j}$ for the
+rank of $H_{n+j}(\mathcal U_n)$ in size grading.
+
+\begin{lemma}[Linear generators]\label{lem:linear}
+These groups are free, and the only nonzero ranks are
+\[
+\begin{array}{c|rrrr}
+n&1&2&3&4\\ \hline
+u_{n,0}&1&1&2&1\\
+u_{n,1}&0&0&0&1
+\end{array}
+\qquad
+u_{n,1}=2\left(\left\lfloor\frac{n-1}{3}\right\rfloor+
+\left\lfloor\frac{n-2}{3}\right\rfloor\right)-2
+\quad(n\ge5).
+\]
+\end{lemma}
+
+\begin{proof}
+Replace the horizontal operation of the labeled calculation
+by its quotient omitting the empty horizontal choice. Denote the
+result, followed by the usual vertical operation, by $\mathcal T^+$. This gives
+exactly $\mathcal U_n$ when started at the actual first column $A_0$. It
+preserves labeled equivalences by the same lift of maps and
+homotopies. It ignores every old generator of label $7$. In particular
+it can be applied to the quotient of a direct sum after dropping
+a summand supported in that label.
+
+At length one we have $A_0$. In the horizontal reduction at length
+two discard its label-zero copy of the old full homology. The result
+has a generator $v$ of label $2$ in size one, three generators
+$a,b,c$ of respective labels $3,5,6$ in size two, and $r$ of label
+$7$ in size three. The differentials can be oriented as
+\[
+da=-v,\qquad db=0,\qquad dc=v,\qquad dr=a-b+c .
+\]
+No vertical copy is allowed. Thus the full homology has rank one
+in size two. Among proper restrictions only masks $2$ and $5$
+have homology, generated by $v$ and $b$ respectively. At length
+three these give precisely $J_5[3]$ and $J_2[3]$. No horizontal
+differential or vertical copy is possible.
+
+For $l\ge1$ let $\mathcal P_l$ be the path of $l$ consecutive vertices colored
+cyclically $1,2,4$. Its starting color is $2,4,1$ according as $l$ is
+$1,2,0$ modulo three. Put the vertices in degree zero with their
+color as label. Give each edge the union label in degree one and
+the difference boundary of its ends. For \emph{each} vertex of color
+$1$ or $4$ add a degree-one generator labeled $7$ with differential
+that vertex.
+
+Then $\mathcal P_1=J_2$, $\mathcal T^+ J_5=\mathcal P_1[1]$, and
+$\mathcal T^+ \mathcal P_l\simeq \mathcal P_{l+1}[1]$. To see the last assertion, each
+horizontal singleton gives a new vertex for each maximal nonempty
+run avoiding its color. Each old vertex gives a horizontal pair,
+joining the two runs containing it. This is the path calculation
+for the ordinary $C_l$ family. The starting colors follow by
+taking the second color of the old path for $l\ge2$. For $l=1$
+the new path has colors $4,1$. The vertical attachments are exactly
+the required generators, including all of them because we have
+not removed any extra full-label summands.
+
+Hence $\mathcal U_n\simeq(\mathcal P_{n-2}\oplus \mathcal P_{n-3})[n]$ for $n\ge4$ in
+the labeled sense. A path $\mathcal P_l$ has $2\lfloor(l+1)/3\rfloor$
+outer vertices. For $l\ge2$ contracting the edges leaves one
+vertex with that many generators mapping to it, giving homology
+only in degree one of rank $2\lfloor(l+1)/3\rfloor-1$.
+For $l=1$ there is just the isolated vertex. This proves the
+formula.
+\end{proof}
+
+\subsection{Eliminating contractible generators}\label{ss:product:3}
+
+Put $V_j=\bigoplus_n H_{n+j}(\mathcal U_n)$ with the length grading, and
+$V=V_0\oplus V_1$. There is a quasi-isomorphism of integral
+differential graded algebras
+\[
+A\longrightarrow D=T(V_0\oplus V_1)
+\]
+in which $dV_0=0$ and every $dV_1$ is a sum of products of at
+least two elements of $V_0$. In particular $B=T(V_0)/(dV_1)$.
+The choices of generators and relations need not be canonical.
+
+Here are details to ensure that no formality assumption is involved.
+In each positive length split the free linear complex $\mathcal U_n$ into
+homology representatives and pairs $l,d_{\mathrm{lin}}l$. This is
+possible integrally by freeness of the computed homology and of
+subgroups of free abelian groups. Replace $d_{\mathrm{lin}}l$ in the
+graded algebra generators by $d l$. This is an invertible triangular
+change of generators since all nonlinear terms use strictly shorter
+lengths. The two-sided differential ideal generated by the pairs can
+be killed. Filter by the number of factors, in decreasing order. The
+filtration is finite in every length. On its associated graded the
+map to the quotient kills precisely the tensor words involving at
+least one contractible pair. Each such summand is contractible.
+Thus the quotient induces an isomorphism on homology in every length.
+In the quotient the linear differential is zero. The degrees of
+$V_0,V_1$ now give the asserted form of $d$. This also describes
+a finite procedure in every fixed range of lengths.
+
+\subsection{A free bimodule resolution}\label{ss:product:4}
+
+For $v\in V_1$ write $dv=\sum a_1\cdots a_s$ with coefficients
+understood, each $a_i\in V_0$. Let $\partial$ denote the bimodule
+map sending $1\otimes v\otimes 1$ to the sum
+\[
+\sum_{i=1}^s \overline{a_1\cdots a_{i-1}}\otimes a_i\otimes
+\overline{a_{i+1}\cdots a_s}
+\]
+over all the words and all positions, with the same coefficients.
+Bars denote passage to $B$.
+
+\begin{theorem}[Bimodule sequence]\label{thm:bimodule}
+There is an exact sequence of graded $B$-bimodules
+\[
+0\to M\to B\otimes V_1\otimes B
+\xrightarrow{\partial} B\otimes V_0\otimes B
+\xrightarrow{\delta} B\otimes B
+\xrightarrow{\mu} B\to0 ,
+\]
+where $\delta(b\otimes a\otimes c)=ba\otimes c-b\otimes ac$
+and $\mu$ is multiplication. In particular $M$ is a third
+syzygy of the diagonal bimodule. This specified resolution need
+not be minimal.
+\end{theorem}
+
+\begin{proof}
+Let $L$ be the kernel of $D\otimes D\to D$. Since $D$
+is free as a graded algebra, the map
+\[
+D\otimes V\otimes D\to L,\qquad
+u\otimes a\otimes w\mapsto ua\otimes w-u\otimes aw
+\]
+is an isomorphism of graded bimodules. Indeed for a word with $s$
+factors there are $s+1$ places for the tensor separator. Their
+successive differences form a basis for the kernel of summation.
+
+Under this identification $L_0=D\otimes V_0\otimes D$ is a
+subcomplex. Its quotient is $D\otimes V_1\otimes D$ with just
+the outside differentials and the usual grading signs. The
+connecting homomorphism from degree one to degree zero is the
+displayed $\partial$ by telescoping a word in $dv$.
+
+The multiplication on homology is split surjective in each degree
+by the unit. The K\"unneth formula applies because the homology of
+the ordinary strip is free. Hence
+\[
+H_0(L)=\ker(B\otimes B\to B),\qquad
+H_1(L)=\ker\big((M\otimes B)\oplus(B\otimes M)\to M\big),
+\]
+where the second map is the sum of the two actions. Under the
+first inclusion the map $H_0(L_0)\to H_0(L)$ is $\delta$.
+Under the second inclusion the image of $H_1(L_0)$ consists of
+the balancing relations within the two separate summands, with
+one element of $V_0$ moved across the tensor sign. Since $V_0$
+generates $B$, the quotient by those relations identifies
+$H_1(L)/\operatorname{im} H_1(L_0)$ with
+$\ker(M\oplus M\to M)\cong M$. The long exact sequence for
+$L_0\subset L$ proves all the claimed exactness.
+\end{proof}
+
+Tensor the sequence on the right over $B$ with $M^{\otimes_B j}$
+for $j\ge0$, using $M^{\otimes_B 0}=B$. Exactness is preserved
+by the left freeness in Section~\ref{ss:product:1}. The middle three terms remain
+free bimodules because $M^{\otimes_B j}$ is right free. Splicing
+the resulting sequences gives a graded free bimodule resolution
+of $B$ whose syzygy at step $3j$ is $M^{\otimes_B j}$. In excess
+notation this is exactly the strip group $H^j$.
+
+A check on the ranks is the identity
+\[
+\frac{1+T(x)}{\operatorname{Hilb}(B)}
+=1-\operatorname{Hilb}(V_0)+\operatorname{Hilb}(V_1)
+=\frac{1-2x-2x^3+4x^4+2x^5+x^6}{(1-x)(1-x^3)} .
+\]
+It also follows by clearing the polynomials of the ordinary strip
+series. The exact sequence gives a module interpretation of that
+identity.

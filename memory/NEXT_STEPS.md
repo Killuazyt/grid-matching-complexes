@@ -30,10 +30,13 @@
    does not preserve the sufficient obstruction test.
    The obstruction to a geometric realization is a gap of two
    or more from the lowest homology of a target sublevel.
-4. Classify the one-sided boundary modifications. Determine which
-   inclusions are coordinate maps after choices of sphere bases.
-   For periodic strips, test actual seam edges independently of any
-   mask implementation.
+4. For [three-row cylinders](../paper/cylinders) determine whether
+   the geometric maps between the wedges in Section 13 have
+   nontrivial unstable components. Try circumference 21 or a
+   parametric proof of primitivity of their matrices. For open
+   strips, determine which inclusions are *simultaneously*
+   coordinate maps and whether both endpoints can vary at once.
+   The one-fixed-end degree-matrix result is complete.
 5. Extend the formal signed count to recurrence consequences,
    including nonvanishing and the sign distribution.
 6. Quantify the [pentagon construction](../research/proofs/universality.md).

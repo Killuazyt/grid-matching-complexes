@@ -1,0 +1,305 @@
+\section[The first cylinder degree]{An integral presentation in the first cylinder degree}\label{sec:low}
+\subsection{Cutting and projecting}\label{ss:low:1}
+
+Write $A$ for the augmented open-strip chain algebra, with the product
+sign $(-1)^{a s}$ for a prefix of length $a$ followed by a suffix of
+matching size $s$. Use $B=H^0(A)$, where the superscript denotes excess.
+Suppose we have chosen a length-preserving chain algebra map
+$q:A\to B$ inducing an isomorphism in excess zero. Such a map exists
+by projecting through the free model $D=T(V_0\oplus V_1)$ of the
+construction in Section~\ref{ss:product:3} and then onto $B$. Section~\ref{ss:low:4} gives a faster construction
+through any of the lengths needed below.
+
+Define $C_n(B)$ as follows. Take one copy of $B_n$ rooted at each
+cut $t\in\mathbb Z/n$ of the labeled cycle. A cut precedes the
+column of the same index. For all products of positive-length
+elements impose
+\begin{equation}\label{eq:low:1}
+(uv,t)=(vu,t+\ell(u)),\qquad \ell(u)+\ell(v)=n .
+\end{equation}
+Thus cyclic rerooting preserves the positions of all occupied
+column intervals. It does not identify different rotations of the
+labeled cycle.
+
+Let $X_n$ consist of matchings having an empty cut. For a chain
+with a given empty cut $t$, put its edges in linear order beginning
+there, apply $q$ on the resulting strip, and multiply by
+$(-1)^{t(n-1)}$. This prescription induces an isomorphism
+\begin{equation}\label{eq:low:2}
+H^0(X_n)\ \longrightarrow\ C_n(B).
+\end{equation}
+Here and below the notation on a matching complex means homology
+in augmented excess grading.
+
+To prove \eqref{eq:low:2}, one can first use the positioned word complex of
+Section~\ref{ss:support:2}. Substitution by $q$ followed by \eqref{eq:low:1}
+defines a chain map, with the stated adjustment for the initial
+cut. Moving an indivisible prefix past the rest uses the Koszul sign
+in excess. If any factor has nonzero excess its image under $q$
+vanishes, so the sign is then immaterial.
+
+For the particular projection $A\to D\to B$ the assertion follows
+at once. The first map induces a quasi-isomorphism on positioned
+words. In $D$ all generators are in excess zero or one. Thus cycles
+of excess zero are the positioned words of letters. The boundaries
+are exactly substitutions of $dV_1$ into such words, including at
+intervals covering the chosen initial cut. This is the presentation
+\eqref{eq:low:1}, since $B=T(V_0)/(dV_1)$.
+
+The same conclusion holds for any $q$ as above. Indeed the free
+model projection $Q:A\to D$ admits a chain algebra section. For a
+generator $v$ choose a homogeneous lift $x$ of $v$ and induct on
+length. The difference $dx-s(dv)$ is a cycle in the acyclic kernel
+of $Q$, since $dv$ uses strictly shorter generators. Subtract a
+primitive in the kernel to define $s(v)$. Then $Qs=1$, so $s$ is
+also a quasi-isomorphism on positioned words. The composite $qs$
+induces a length-preserving algebra isomorphism in excess zero,
+which gives \eqref{eq:low:2} by the preceding presentation. This argument works
+with all lengths truncated after any fixed bound.
+
+\subsection{A smaller integral matrix}\label{ss:low:2}
+
+Let $\mathcal L$ be a graded alphabet presenting $B$ with defining
+relations $\mathcal R$ and a fixed integral word basis $\mathcal B_m$
+in each length $m$. Write $[u]$ for normal reduction to that basis.
+A word below is always a word of elements of $\mathcal L$.
+
+Fix column zero. Each positioned cyclic word of letters has exactly
+one letter containing column zero. The group $C_n(B)$ has generators
+\begin{equation}\label{eq:low:3}
+(a,j,t),\qquad a\in\mathcal L,\quad 0\le j<\ell(a),\quad
+t\in\mathcal B_{n-\ell(a)} .
+\end{equation}
+The letter $a$ begins $j$ columns before column zero, and $t$ reads
+the remaining interval in increasing cyclic order, starting just
+after $a$. Only letters of length at most $n$ occur. We use the
+empty word in length zero.
+
+For a relation $r=\sum_w c_w w$ of length $m\le n$, a number
+$0\le p<m$, and $t\in\mathcal B_{n-m}$, include the column
+\begin{equation}\label{eq:low:4}
+\sum_w c_w\,(a,\ p-\ell(u),\ [vtu]),
+\quad w=uav,\qquad \ell(u)\le p<\ell(u)+\ell(a).
+\end{equation}
+The decomposition $uav$ depends on the particular monomial $w$.
+The notation in the third coordinate is extended linearly.
+
+Indeed before imposing any relation of $B$, rerooting allows an
+unambiguous readout beginning at the letter covering column zero.
+All substitutions of relations on intervals missing column zero
+give exactly the reduction of its complementary open word. This
+produces \eqref{eq:low:3}. The remaining relations are those whose interval
+contains column zero, with offset $p$. Their complementary interval
+may already be reduced to the basis since it misses column zero.
+Rerooting each monomial then gives precisely \eqref{eq:low:4}. The argument also
+applies to $m=n$ and proves the integral presentation.
+
+\subsection{Closing the occupied cuts}\label{ss:low:3}
+
+The relative complex $(Z_n,X_n)$ has the cellular homology of the
+coloring space from Section~\ref{ss:support:1}, with excess equal to
+cell dimension. Put
+\[
+\mathcal W_n=\{w\in\mathbb Z:\ |3w|<n,\quad w\equiv n\bmod 2\}.
+\]
+Its relative homology in excess zero is free of rank
+$|\mathcal W_n|+6\,\mathbf1_{3\mid n}$, and in excess one it is free
+on one loop for each $w\in\mathcal W_n$. The open free model gives
+$H^{-1}(X_n)=0$ since positioned words in $D$ have nonnegative
+excess. Thus there is a noncanonical isomorphism
+\[
+H^0(Z_n)\ \cong\
+\mathbb Z^{|\mathcal W_n|+6\,\mathbf1_{3\mid n}}
+\oplus
+\operatorname{coker}\big(\text{columns of \eqref{eq:low:4} and \eqref{eq:low:5}}\big).
+\]
+
+Here is an explicit generator loop in sector $w$. Choose integer
+heights with $h_0=0$, first $(n+3w)/2$ ascending steps and all
+remaining steps descending, so $h_{i+n}=h_i+3w$. Let $b$ be the
+initial height vector plus six at every site. While a height is
+strictly below $b$, follow descending steps from such a site to a
+local minimum still below $b$. That strict inequality persists at
+every step and no infinite descent is possible in this sector.
+Raise the minimum by two. This stays below or equal to $b$ by
+parity. After exactly $3n$ flips all heights have increased by six.
+This is one deck translation in the contractible lift, so the loop
+generates the indicated integral summand.
+
+For each flip at site $p$, use the colors given by the residues
+modulo three and take both the old and new colors at $p$. Encode
+the other sites by their single colors just before the flip. Call
+the resulting tuple of subsets $S$. Order colors by $0<1<2$, and
+put $\eta=1$ if the new color exceeds the old and $\eta=-1$
+otherwise. For $t\ne p$ delete the single edge at $t$. The remaining
+matching is an indivisible linear strip of length $n$ whose
+horizontal choices are $S_{t+1},\ldots,S_{t+n-1}$ in cyclic order,
+with both end vertical choices empty. Denote this chain by
+$U(S,t)$, oriented in the displayed order and by increasing color
+within each cut. The additional column for sector $w$ is
+\begin{equation}\label{eq:low:5}
+\sum_{\text{flips}}\ \sum_{t\ne p}
+\eta\,(-1)^{p+t+n\mathbf1_{p<t}}\,
+\big(q(U(S,t)),\,t\big).
+\end{equation}
+Expand the rooted words on the right in \eqref{eq:low:3} by taking the letter
+at offset $(-t)\bmod n$ of each word and reducing the remaining
+cyclic interval.
+
+For the sign in \eqref{eq:low:5}, the oriented coloring edge gives
+$\eta(-1)^p$ in matching chains with cuts ordered from zero.
+Terms deleting a member of the doubleton sum to zero along the
+loop. Deleting the singleton at $t$ has sign $(-1)^a$ with
+$a=t+\mathbf1_{p<t}$. The remaining $n$ edges must be rerooted
+past the $a$ earlier ones, contributing $(-1)^{a(n-a)}$.
+The final factor $(-1)^{t(n-1)}$ in \eqref{eq:low:2} yields exactly the sign
+displayed in \eqref{eq:low:5}. This proves the connecting map formula directly
+over the integers.
+
+\subsection{Constructing the projection with a labeled terminal column}\label{ss:low:4}
+
+This section justifies the short recurrence used in the certificate.
+Letters are chosen in lengths one through four. All relations are
+constructed in increasing length. During construction write $B'$ for
+the current presented algebra, and use only its components through
+the computed length. Adding a relation of length $m$ cannot change
+an earlier component.
+
+Keep a free left $B'$-module with a basis $E_m$ in each positive
+length $m$. Each basis element has an excess and a label giving the occupied
+rows in its last column.
+The differential has degree $-1$, preserves total length and can
+only decrease this occupied mask by inclusion. Coefficients belong
+to $B'$ in excess zero, with zero differential. The terminal module
+$F$ also has a $B'$-linear chain map $P:F\to B'$ forgetting the
+last label. The projection of actual matchings to $F$ will be
+denoted by $f$ and $q=Pf$.
+
+At length one the three generators $e_v$, for $v=0,3,6$, correspond
+to the empty vertical choice or a vertical edge. Their degrees are
+$\mathbf1_{v\ne0}-1$, their labels are $v$, and
+$d e_3=d e_6=e_0$. The map $f$ is initially the identity.
+Below we explain the construction of $P$ after each extension,
+including this initial step.
+
+\paragraph{Extending the labeled module.}
+
+Assume the construction has reached length $m-1$. A new column
+uses a horizontal mask $h$ and a vertical choice $v$ with
+$h\cap v=\varnothing$. For nonempty $h$ make a raw generator
+$R_{h,v}x$ for each $x\in E_{m-1}$ with $h$ disjoint from its label.
+Its new degree is
+\[
+|x|+|h|+\mathbf1_{v\ne0}-1 ,
+\]
+where $|x|$ denotes excess, and its new label is $h\cup v$.
+On earlier elements the operators $R_{h,v}$ are already defined
+using their earlier raw-to-reduced projections. Extend them
+$B'$-linearly. For an empty new cut use the convention
+\[
+R_{0,v}x=P(x)e_v .
+\]
+The differential of a new raw generator is
+\begin{equation}\label{eq:low:6}
+d R_{h,v}x=R_{h,v}(dx)
++(-1)^{|x|}\sum_b(-1)^{\operatorname{index}(b)}
+R_{(h,v)\setminus b}x .
+\end{equation}
+The index starts at zero among the horizontal edges in increasing
+row order, followed by the optional vertical edge. All terms are
+defined because labels decrease under the differential.
+
+On actual matching chains $R_{h,v}$ means append the indicated edges
+with sign
+\[
+ (-1)^{\ell(x)(|h|+\mathbf1_{v\ne0})}.
+\]
+This gives \eqref{eq:low:6}
+by the product sign, also when the deleted horizontal singleton
+makes the cut empty. For that term the signed product gives exactly
+the displayed empty-cut convention after projection. Formula \eqref{eq:low:6}
+is compatible with $d^2=0$. Deletions in the new block cancel in
+pairs, the old and new differential terms anticommute, and the
+empty-cut rule satisfies \eqref{eq:low:6} because $P$ is a chain map. In checking
+this identity on a smaller generator with coefficients, all
+coefficients have excess zero.
+
+Perform unit cancellations of a raw generator and one target of
+its differential only when the labels agree and the target has
+coefficient $\pm1$ in length $m$. Explicitly set the upper
+generator to zero and solve its differential for the target. This
+is a quotient by a contractible pair after changing the lower basis
+element to that differential. The basis change and contraction
+respect every allowed restriction because the labels agree and
+the remaining terms have no larger label. The resulting reduced
+basis is $E_m$. Retain the quotient images of the raw generators
+to define $R_{h,v}$ at this step.
+
+Define $f$ on actual matchings recursively by the same appending
+rule and the signed convention preceding \eqref{eq:low:6}. It is a chain map by
+\eqref{eq:low:6}. When appending to a chain with an earlier empty cut the
+coefficient for the earlier word remains unchanged. In particular
+$f(uv)=q(u)f(v)$ for a product in $A$ with positive-length second
+factor. This follows first at the empty cut by the rule for
+$R_{0,v}$, and then inductively by $B'$-linearity for each appended
+column. The signed appending convention is consistent with this
+calculation since the signs for two prefix lengths multiply to
+the sign for their sum.
+
+After discarding positive-length coefficients, these recurrences
+are the labeled $T^+$ construction on indivisible words $U_m$ in
+Section~\ref{ss:product:2}. Indeed the empty-cut term disappears and every
+nonempty horizontal choice remains. The map induced by $f$ on
+this linear part is a labeled chain homotopy equivalence by
+induction. A labeled equivalence remains one after the nonempty
+horizontal and vertical choices, and the same-label unit quotients
+are labeled homotopy equivalences. In particular the unlabeled
+linear part has the computed homology of $U_m$.
+
+\paragraph{Forgetting the terminal label.}
+
+Temporarily disregard labels and perform the same unit quotients
+on the length-$m$ linear part, retaining all terms with shorter
+terminal generators as coefficients in the formulas for eliminated
+lower elements. Do this on a copy, so that the labeled basis still
+serves the next extension. The certificate checks that the
+surviving generators have precisely the linear homology ranks.
+Consequently the surviving linear differential is zero. Denote
+the degree-zero survivors by letters and the degree-one survivors
+by relations.
+
+Extend $P$ by giving each surviving degree-zero element its own
+letter plus a chosen homogeneous combination of earlier letters.
+Give nonzero degrees image zero. For a surviving degree-one element
+$y$, impose the relation $P(dy)=0$. For eliminated elements use
+the quotient formulas. These prescriptions make $P$ a chain map,
+since only differentials from degree one can have nonzero image.
+The resulting $q=Pf$ is a chain algebra map by the preceding
+product rule. Adding the chosen combinations of earlier letters
+is a triangular change of generators.
+
+We justify the induced isomorphism on $H^0$. In $A_m$ the
+decomposable subcomplex has no negative excess homology. Filter it
+by the number of indivisible factors, at least two. Each associated
+graded summand is a tensor product of complexes $U_i$ with free
+homology in excesses zero and one. The filtration is finite, so
+the assertion follows. Thus $H^0(A_m)\to H^0(U_m)$ is surjective.
+The linear equivalence above shows that each new letter is the
+image under $q$ of a cycle modulo a combination of earlier letters.
+Induction and multiplication therefore give a surjection
+$H^0(A_m)\to B'_m$. The certificate verifies a free basis of $B'_m$
+of the known open-strip rank in each required length. The surjection
+is an isomorphism, proving that $B'$ serves as $B$ in \eqref{eq:low:2}.
+
+For clarity, the basis computation itself uses the following
+elimination. Before imposing relations that start at the first
+letter, reduce proper suffixes, leaving basis candidates $a u$ with
+$u\in\mathcal B_{m-\ell(a)}$. The remaining relations are exactly
+the previously known relations times basis suffixes, together
+with the new relations of length $m$. Reduce proper suffixes again
+after each multiplication. Integral unit elimination gives the
+normal forms on all candidates. Replacing a new relation by its
+reduction against previous ones and omitting zeros preserves the
+defining ideal in every higher length. This also explains why the
+number of defining relations retained by the certificate can be
+smaller than the number of degree-one survivors of $U_m$.

@@ -1,0 +1,202 @@
+\begingroup
+\leftskip=0.65em\rightskip=0.65em\small
+\noindent\textbf{Abstract.}
+We study the matching complex of a three-row grid when the two ends
+carry independent boundary conditions or are joined to form a cylinder.
+For all $41^2$ endpoint pairs the open complex is a wedge of spheres
+from length four onward. With one end fixed, the maps at the other
+end admit simultaneous descriptions by degree matrices. For the
+cylinder $P_3\square C_n$, $n\ge10$, the reduced homology over
+$\Z$ and every field is supported in exactly the dimensions
+$n-1,\dots,n-1+\lfloor n/10\rfloor$. We give a mapping cone
+presentation in all lengths and determine the homotopy types through
+length twenty. A rationally enumerated family of sphere summands
+accounts for all but an exponentially small fraction of the total
+Betti number, uniformly over the coefficient field. Near the top
+the sphere count is exact. The proofs combine labeled integral
+chains, the multiplication on open strips and geometric maps
+associated to marked relations in cyclic words.
+\par\endgroup
+
+\section[Main results]{Two ways to close a strip}\label{sec:intro}
+For a finite simple graph $G$ write $M(G)$ for its matching complex.
+Its vertices are the edges of $G$, and its faces are the sets of
+pairwise disjoint edges, including the empty set. We use the same
+symbol for a simplicial complex and its realization when this causes
+no ambiguity. Write $P_m$ for the path on $m$ vertices, $C_n$ for
+the cycle on $n\ge3$ vertices and $\square$ for Cartesian product.
+Our two basic spaces are
+\[
+ K_n=M(P_3\square P_n), \qquad Z_n=M(P_3\square C_n).
+\]
+If the dimension is $n+j-1$, call $j$ the \emph{excess}. It is the
+difference between the size of a matching and the number of columns
+in the corresponding augmented chains.
+
+For the open strip, Jonsson's results on grids with a side length
+divisible by three~\cite[Lemma~2.3 and Corollary~2.5]{Jonsson}
+give the connectivity and nonvanishing in dimension $n-1$.
+Chauhan, Sharma and Shukla~\cite[Theorems~1.2 and~1.3]{CSS} also
+prove these bounds and vanishing in the top simplicial dimension.
+The companion paper~\cite{Open} gives the wedge decomposition,
+with the first positive excess at length ten. The change at that
+length sets the scale for both questions studied here. How do the
+individual spheres behave under inclusions at an end? Which
+classes survive when the cut between the first and last columns is
+closed? At length twenty each of ten distinct openings detects
+four top classes. These forty classes leave eight further spheres,
+which we construct using a pentagon of nullhomotopies.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+
+\markboth{1\enspace Main results}{}
+\subsection{Boundary maps}
+An endpoint condition retains a subset of the three vertices in an
+end column. It allows a pendant edge at each retained vertex and
+specifies a downward closed family of permitted sets of these
+pendants, including the empty set. The 41 choices include ordinary
+vertex deletion and the addition of independent pendant edges.
+We write $M_n(u,v)$ for the resulting simplicial complex with
+conditions $u,v$ at the two ends. The labels on the pendant
+endpoints are fixed across all inclusions. Figure~\ref{fig:ends}
+illustrates the two constructions.
+
+Inclusion maps are a specific difficulty here. An earlier
+classification of three-row matching complexes was withdrawn
+after an error in the treatment of nullhomotopies of
+inclusions~\cite{GSS}. We will first identify the maps on a common
+suspended diagram. The last step requires checking injectivity of
+suspension separately for the possible source and target dimensions.
+
+\begin{theorem}[Endpoint diagrams]\label{thm:mainboundary}
+For $n\ge4$ each $M_n(u,v)$ is homotopy equivalent to a wedge of
+spheres in dimensions
+\[
+ n-3\ \le d\ \le n+1+\lfloor(n-2)/10\rfloor .
+\]
+Fix either endpoint. One choice of based wedge models at all objects
+of the other endpoint diagram makes every inclusion a sum of maps
+between spheres of equal dimension in the based homotopy category.
+Each individual map can be diagonalized with only identity and zero
+coordinates. The choices for this last step may depend on the map.
+\end{theorem}
+
+Sections~\ref{sec:arrows}--\ref{sec:four} prove this statement.
+For $n\ge10$ the precise dimensions form an interval. Its lower end
+is determined by three small strips and its upper end by one integer
+per condition. The complete table is in Section~\ref{sec:endpoints}.
+All $41^2$ series share a rational denominator. At any fixed positive
+weight on excess, the matrix of leading coefficients indexed by pairs
+of endpoints has rank one (Section~\ref{sec:series}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.76cm,y=.69cm,line cap=round,line join=round,
+                    every node/.style={font=\small}]
+ \foreach \a/\lo in {0/1,10.4/0}{
+   \begin{scope}[shift={(\a,0)}]
+   \foreach \y in {0,2}{\draw[slate!65] (0,\y)--(5,\y);}
+   \draw[slate!65] (\lo,1)--(5,1);
+   \foreach \x in {\lo,...,5}{
+     \draw[slate!65] (\x,0)--(\x,2);
+     \foreach \y in {0,1,2}{\fill[ink] (\x,\y) circle (1.65pt);}
+   }
+   \end{scope}
+ }
+ \foreach \y in {0,2}{\fill[ink] (0,\y) circle (1.65pt);}
+ \draw[teal,line width=1.4pt] (-1,2)--(0,2);
+ \fill[teal] (-1,2) circle (1.8pt);
+ \foreach \y in {0,1,2}{
+   \draw[clay,line width=1.4pt] (5,\y)--(6,\y);
+   \fill[clay] (6,\y) circle (1.8pt);
+ }
+ \node[below,align=center] at (2.5,-.38) {A deleted middle vertex\\and four potential pendants};
+ \foreach \y/\bit in {0/4,1/2,2/1}{
+   \draw[teal,line width=1.4pt] (9.5,\y)--(10.4,\y) (15.4,\y)--(16.3,\y);
+   \node[left,teal] at (9.5,\y) {$\bit$};
+   \node[right,teal] at (16.3,\y) {$\bit$};
+ }
+ \draw[clay,densely dashed,line width=.9pt] (12.9,-.21)--(12.9,2.3);
+ \node[above,clay] at (12.9,2.3) {a cut};
+ \node[below,align=center] at (12.9,-.38) {A cylinder opened along the seam\\with matching row labels};
+\end{tikzpicture}
+\caption{The two boundary problems. On the right, two half-edges with
+the same label form a single edge. The dashed cut is empty for a
+matching precisely when it uses none of the three crossing edges.}
+\label{fig:ends}
+\end{figure}
+
+\subsection{Cylinders}
+The cylinder has no preferred initial column. We retain the column
+labels and allow the place where a word begins to change. This
+distinction keeps periodic words integral and is essential to the
+multiplicity formula below.
+
+\begin{theorem}[Cylinder support and geometry]\label{thm:maincylinder}
+For $n\ge3$ the complex $Z_n$ is $(n-2)$-connected and is a mapping
+cone up to homotopy of a map between finite wedges of spheres. For
+$n\ge10$, over $\Z$ and over every field, one has
+\[
+  \HH_{n+j-1}(Z_n)\ne0
+       \quad\Longleftrightarrow\quad 0\le j\le\lfloor n/10\rfloor.
+\]
+The top group is free over $\Z$. There are simultaneous homotopy
+sphere summands in every displayed dimension. For $3\le n\le20$
+the entire space is a wedge of spheres, with multiplicities in
+Sections~\ref{sec:basic} and~\ref{sec:verification}.
+\end{theorem}
+
+To obtain the cone, we first find a free differential graded algebra
+for open strips (Section~\ref{sec:product}). Its generators have only
+two excesses, zero and one. Their products give a model for the
+subcomplex $X_n\subset Z_n$ of matchings with an empty cut.
+The relative complex is governed by the coloring space
+$\operatorname{Hom}(C_n,K_3)$ studied by
+\v Cuki\'c and Kozlov~\cite{CK}, where $K_3$ here denotes the
+complete graph. We give the signs and a proof using integer heights
+in Section~\ref{sec:support}. The two adjacent integral matrices
+of Section~\ref{sec:cone} then determine any one homology group.
+The geometric presentation also implies that every composite of
+two positive-degree reduced ordinary cohomology operations is zero.
+The matrices alone need not detect all attaching maps.
+
+\begin{theorem}[Ranks and sphere summands]\label{thm:maincounts}
+Let $\beta_{n,j}=\rank\HH_{n+j-1}(K_n;\Z)$ and, over a field $k$,
+let $b_{n,j}(k)=\dim_k\HH_{n+j-1}(Z_n;k)$. For $n\ge10$ and every
+$j$ in the support,
+\[
+  c\,\beta_{n,j}\le b_{n,j}(k)\le C\,\beta_{n,j}
+\]
+for positive absolute constants $c,C$. The lower bound is realized
+by a simultaneous wedge of spheres. Put $r=n-10j$ and let $T(x)$ be
+the first-return series in \eqref{eq:seriesinput}. For $j\ge 2r+17$
+and $r\ge0$ the full integral group splits off geometrically as
+\[
+  \frac{n}{j}[x^n]T(x)^j
+\]
+spheres in dimension $n+j-1$. For $r=0$ this formula holds already
+for $j\ge3$, when it gives $10\cdot2^j$. The top rank at $n=20$
+is $48$.
+\end{theorem}
+
+The comparison is proved in Section~\ref{sec:comparison}.
+Sections~\ref{sec:top} and~\ref{sec:windows} give the exact formulas
+and construct the projections onto the indicated spheres.
+Section~\ref{sec:limits} counts a simultaneous summand by a rational
+function in length and excess. Its complement has exponentially
+smaller weighted Betti number for every positive weight, uniformly
+over $k$. This gives the interior asymptotics and a local normal
+limit for the excess. These splittings do not settle whether every
+$Z_n$ is a wedge of spheres or has torsion-free homology.
+
+\paragraph{Scope of the verification.}
+Several steps use finite integer calculations. We specify the
+matrices in the proofs, give the ranks or unit tests they must pass
+and list the accompanying programs in Section~\ref{sec:reproduction}.
+In particular the large computations through $n=20$ are separate
+from the local tests used for all sufficiently long cylinders.

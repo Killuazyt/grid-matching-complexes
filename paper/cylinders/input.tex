@@ -1,0 +1,242 @@
+\section[The open strip input]{The open strip input}\label{sec:input}
+
+We recall the results of the companion manuscript~\cite[Sections~3--6]{Open}
+that will be used here. We include the states and the relevant
+differentials to fix the signs of the new maps. The proofs of the
+ordinary transitions and their level equivalences are in that manuscript.
+We prove the endpoint extensions and cyclic constructions below.
+For the standard topological results on CW complexes, homological
+Whitehead, Hurewicz and suspension we use the conventions of
+Hatcher~\cite[Chapters~0 and~4]{Hatcher}.
+
+\subsection{Size, labels and the transfer}\label{ss:input:transfer}
+Grade the augmented integral simplicial chains by the number of
+edges in a matching. Size $q$ corresponds to reduced dimension
+$q-1$, including size zero for the empty face. We use reduced
+homology throughout except when ordinary homology is explicitly
+specified. Encode the top, middle and bottom rows by the bits
+$1,2,4$. A mask is a subset of these bits, written as their sum.
+Thus $5$ is the two outer rows, $7$ is the full set and
+$H^c=7-H$. Set operations on masks have their usual meanings.
+We use $[P]$ for the indicator of a condition $P$.
+
+A finite free complex $X$ with a labeled basis has a subcomplex
+$X(S)$ on the generators whose labels are contained in $S$.
+Differentials, labeled maps and labeled homotopies never increase
+the label under inclusion. A labeled chain equivalence is a
+chain homotopy equivalence with both maps and both homotopies
+labeled. Write $X[r]$ for translation of degrees by $r$, keeping
+the matrices unchanged. This convention is isomorphic to signed
+translation. A bar over a state exchanges the top and bottom bits.
+The state $J_S$ is a single generator of degree zero and label $S$.
+
+Denote the operation of adding a column by $\mathcal T$, also
+written $T$ in the state calculations. It acts on a labeled complex
+in two steps. First form the horizontal complex with generators
+$(x,H)$ for $x$ in the chosen basis of $X(H^c)$, of degree
+$\deg x+|H|$ and label $H$. Its differential is
+\begin{equation}\label{eq:horizontal}
+ d(x,H)=(d_Xx,H)+(-1)^{\deg x}\partial(x,H).
+\end{equation}
+The operator $\partial$ removes one horizontal bit with alternating
+signs, starting with $+$ in increasing order. Then, for each
+vertical mask $v=3,6$, adjoin a cone generator $v y$ of label
+$v\cup H$ and differential $y-v\,dy$ over each horizontal generator
+$y$ labeled by a mask $H$ disjoint from $v$. The two verticals
+meet. With the new vertical first, the old edges next and the new
+horizontals last, these are the matching chains. In particular
+$\mathcal T^nJ_7$ gives $K_n$ since the initial full mask excludes
+all incoming horizontals. Both operations preserve labeled chain
+equivalences and direct sums.
+
+When the old restrictions have free homology only in degrees zero
+and one, each horizontal copy can first be reduced to that homology.
+Take representatives $i$, projection $\pi$ and a homotopy $h$ sending
+each cancelled lower basis element to its paired upper element.
+The reduced horizontal differential on old degree $q$ is
+\begin{equation}\label{eq:hred}
+  \delta=(-1)^q\pi\partial i+\pi\partial h\partial i .
+\end{equation}
+The second term vanishes on old degree one. One obtains this formula
+by replacing each old lower member of a pair by the full boundary
+of its upper member. The resulting change is triangular in the
+number of horizontal bits. After factoring out the pairs, a further
+substitution increases the old degree by one, so no higher term
+survives in the indicated range. This is a labeled reduction with
+respect to the new mask. The old mask can be retained on the
+\emph{unreduced} horizontal complex, as in Section~\ref{sec:arrows}.
+
+\subsection{The ordinary states}\label{ss:input:states}
+For $k\ge0$ set
+\[
+  \lambda=k\bmod3,\quad
+  p=\lfloor(2k+1)/3\rfloor,\quad l=[\lambda=1],\qquad
+  I=\begin{cases}\{0,\dots,p\},&\lambda=2,\\
+                   \{1,\dots,p\},&\lambda=0,1.\end{cases}
+\]
+Write $s_k=|I|=\lfloor(2k+2)/3\rfloor$ and $c_k=\lfloor 2k/3\rfloor$.
+The parameters $p,l$ in this subsection describe the states.
+Degree-zero generators are called vertices, degree-one generators
+edges. In $A_k$ take vertices $v_0,\dots,v_p$ of mask zero except
+for $v_0$ of mask $2$ when $\lambda=1$. In $B_k$ take
+$v_l,\dots,v_p$ of mask zero and put $v_0=0$ when $l=1$. The
+edge lists are as follows.
+\begin{center}
+\begin{tabular}{@{}cllcl@{}}
+\toprule
+State & Edge & Range & Mask & Boundary\\
+\midrule
+$A_k$ & $\alpha_i$ & $1\le i\le p$ & 3 & $v_i-v_{i-1}$\\
+      & $\beta_i$ & $i\in I$ & 5 & $v_i$\\
+      & $\gamma_i$ & $1\le i\le p$ & 6 & $v_{i-1}$\\
+      & $\mu,\nu$ & & $3,6$ & $v_p,v_p$\\
+\midrule
+$B_k$ & $\alpha_0$ & $l=0$ & 1 & $v_0$\\
+      & $\alpha_i$ & $1\le i\le p$ & 1 & $v_i-v_{i-1}$\\
+      & $\beta_i$ & $i\in I$ & 2 & $v_i$\\
+      & $\gamma_i$ & $1\le i\le p+1$ & 4 & $v_{i-1}$\\
+      & $L_6,R_3$ & & $6,3$ & $v_l,v_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is one exception in the table. In $B_k$ at $l=1$, the
+edge $\gamma_1$ has mask $5$ and zero boundary.
+All degree-two generators have mask $7$. In each state there is
+one with boundary $\alpha_i-\beta_i+\gamma_i$ for each
+$1\le i\le p$. In $B_k$ there are also the two boundaries
+$\alpha_l-L_6$ and $\gamma_{p+1}-R_3$.
+
+The state $C_0$ has a degree-one generator of mask $7$ mapping
+by $1$ to a vertex of mask $3$. For $k\ge1$ take an ordered path
+on $k$ vertices colored cyclically in the order $1,2,4$. The
+starting color is $4,1,2$ for $k\equiv1,2,0\bmod3$, respectively.
+Give each edge the union of the two vertex masks and the usual
+oriented incidence boundary. Complete $C_k$ by an edge of mask
+$7$ mapping to any chosen vertex. In the three further states,
+subscripts below indicate masks.
+\begin{itemize}
+\item $D$ has a vertex $x_0$, two edges $e_4,e_3$ mapping to it,
+and a degree-two generator of mask $7$ with boundary $e_4-e_3$.
+\item $E$ has vertices $x_5,x_6$ and an edge of mask $7$ mapping to
+$x_6-x_5$.
+\item $G$ has a vertex $x_0$ and edges $e_1,e_2,e_6$ mapping to
+it. Its degree-two generator of mask $7$ has boundary $e_1-e_6$.
+\end{itemize}
+
+\begin{proposition}[Ordinary transitions, {\cite{Open}}]\label{prop:input}
+The following are labeled chain equivalences, together with their
+reflections.
+\begin{equation}\label{eq:transitions}
+\begin{aligned}
+ TJ_7 &= A_0,\\
+ TA_k &\simeq A_{k+1}[1]\oplus(J_3\oplus J_6)^{\oplus s_k}[2],\\
+ TJ_3 &\simeq D\oplus J_6[1],\\
+ TD   &\simeq E[2],\\
+ TE   &\simeq G\oplus J_3[1],\\
+ TG   &\simeq B_0[1]\oplus C_0[2],\\
+ TB_k &\simeq B_{k+1}[1]\oplus(C_0\oplus\br C_0)^{\oplus s_k}[2],\\
+ TC_k &\simeq C_{k+1}[1]\oplus J_7^{\oplus c_k}[2].
+\end{aligned}
+\end{equation}
+On forgetting labels, $A_k,B_k$ have homology of rank $s_k+1$
+in degree one, $G$ has rank one there, $J_S,E$ have rank one in
+degree zero and $C_k,D$ are acyclic. All the groups are free and
+there is no further homology.
+\end{proposition}
+
+We record the intermediate horizontal formulas from the proof of
+\eqref{eq:transitions}. In $A_k$ the simultaneous fillings of $v_i$
+for $0\le i\le p$ are given by
+\[
+ a_i=\mu-\sum_{t=i+1}^p\alpha_t,\qquad
+ g_i=\begin{cases}\gamma_{i+1}&i<p,\\ \nu&i=p.\end{cases}
+\]
+ In $B_k$ use
+$a_i=\sum_{t=l}^i\alpha_t$ and $g_i=\gamma_{i+1}$, including
+$a_0=0$ if $l=1$. In both states $H_1$ in the size grading has basis
+\[
+ w_i=[g_i-a_i]\ (0\le i\le p),\qquad
+ w_{-1}=[\beta_0-a_0]\quad(\lambda=2).
+\]
+The $w_i$ have new horizontal label zero. In the reduced horizontal
+complex for $A_k$ use $w_{-1}=z$ also at $\lambda=0$, where $z$ is
+an extra degree-one generator of mask $2$. The degree-two generators
+$a'_i,b'_i,g'_i$ have masks $3,5,6$, the degree-three $r'_i$ mask $7$.
+Their differentials are
+\begin{equation}\label{eq:ah}
+ \delta a'_i=w_i-w_{i-1},\quad \delta b'_i=w_i,\quad
+ \delta g'_i=w_{i-1},\quad \delta r'_i=a'_i-b'_i+g'_i .
+\end{equation}
+The index range is $l\le i\le p$ except that $b'_i$ starts at zero.
+
+In $B_k$ the degree-two generators of masks $1,4$ each give a copy
+$e_a(H_1)$ mapping isomorphically to $H_1$. At mask $2$ take
+$e_2(\langle w_0,\dots,w_p\rangle)$ with the same rule.
+The extra generator $z$ of mask $5$ at $\lambda=0$ is now a cycle
+in degree two. The degree-three generators $u_i$ of mask $7$ have
+\begin{equation}\label{eq:bh}
+\begin{aligned}
+ \delta u_i&=e_1(w_i-w_{i-1})-e_2(w_i)+e_4(w_{i-1}) &&(i\in I),\\
+ \delta u_0&=e_1(w_0)-e_2(w_0)-z &&(\lambda=0).
+\end{aligned}
+\end{equation}
+For $C_k$, $k\ge1$, the reduced horizontal part is the path on
+$k+1$ vertices in the next state, translated up by one before
+adding the full-mask edge. Its new vertices correspond to maximal
+nonempty runs avoiding a color, and its edges to the old vertices.
+Two consecutive old vertices have exactly one such run in common.
+
+\subsection{The geometric and enumerative inputs}
+A labeled CW complex has a basepoint and cells of dimension at
+least two away from the basepoint. Each attaching map takes values
+in the sublevel of its cell. A level equivalence preserves all
+sublevels and is a homotopy equivalence on every one of them.
+For a simplicial complex $K$ containing the empty face, write
+\[
+  \mathcal S K=\Sigma^2|S^0*K|.
+\]
+Here $*$ is the simplicial join and the outer suspensions are
+reduced, based at one pole. The nonbasepoint cells correspond to
+faces of size $q$ and have dimension $q+2$. At a new edge with
+endpoints $e$, attach the reduced cone on the sublevel avoiding
+$e$ and label the cone cells by adjoining $e$ to their labels.
+This realizes edge addition up to level equivalence. At each
+allowed level it is the ordinary reduced mapping cone of an
+inclusion. These operations preserve level equivalences and wedges.
+
+The geometric input from~\cite[Section~6]{Open} is that the
+individual transitions in \eqref{eq:transitions}, translated so
+their cells start in dimension at least two, admit level
+equivalences to the indicated wedges. The proof realizes an
+integral chain map into the unreduced target at each cell's own
+label. For a cell of dimension $i$ above the bottom, the required
+lower skeleton at that label is $(i-2)$-connected. Relative
+Hurewicz on the consecutive skeleta specifies the cellular chain.
+Absolute Hurewicz on the lower skeleton identifies its boundary,
+and a homotopy on a collar corrects the attaching map. This is
+a local condition on a single transition. Section~\ref{sec:simplex}
+gives the additional width check needed for new states.
+
+Finally use the polynomials
+\begin{equation}\label{eq:seriesinput}
+\begin{aligned}
+ L(x)&=(1-x)(1-x^3),\qquad Q_0(x)=L(x)^3(1-x-x^3),\\
+ P(x)&=L(x)(1+x^2)(1-2x+x^2+3x^4-3x^5+x^6+x^7+2x^8),\\
+ R(x)&=2x^{10}(1+x+x^2+4x^3+5x^4+3x^5+x^6),\\
+ B_0(x)&=P(x)/Q_0(x),\qquad T(x)=R(x)/Q_0(x).
+\end{aligned}
+\end{equation}
+The function arguments distinguish these scalar series from
+the state $B_0$ and the column operation $T$. In the transition
+diagram the paths from $J_7$ back to $J_7$ with no earlier return
+have series $tT(x)$, with $x$ marking length and $t$ marking
+excess. In particular, $T(x)=2x^{10}+10x^{11}+\cdots$.
+The open-strip theorem of~\cite{Open} gives for $n\ge1$
+\begin{equation}\label{eq:open}
+ K_n\simeq\bigvee_{j=0}^{\lfloor n/10\rfloor}
+          \bigvee^{\beta_{n,j}} S^{n+j-1},
+ \qquad
+ \beta_{n,j}=[x^n]\,B_0(x)T(x)^j .
+\end{equation}
+For the rank formula the empty strip contributes one term at
+$(n,j)=(0,0)$. All indicated coefficients are positive.

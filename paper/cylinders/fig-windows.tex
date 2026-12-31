@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.635cm,y=.75cm, line join=round, line cap=round,
+         every node/.style={font=\small}]
+ \draw[slate!75] (0,1.15) rectangle node {$V$} (10,1.86);
+ \draw[slate!75] (10,1.15) rectangle node {$V$} (20,1.86);
+ \draw[teal,thick,fill=mist] (0,0) rectangle node {$R_7$} (7,.71);
+ \draw[slate,fill=slate!6] (7,0) rectangle node {$B_3$} (10,.71);
+ \draw[slate,fill=slate!6] (10,0) rectangle node {$B_3$} (13,.71);
+ \draw[teal,thick,fill=mist] (13,0) rectangle node {$R_7$} (20,.71);
+ \foreach \k in {0,1,...,20}{
+    \draw[slate!65] (\k,-.07)--(\k,-.16);
+ }
+ \foreach \k/\lbl in {0/{s},7/{s+7},10/{s+10},13/{s+13},20/{s+20}}{
+    \draw[slate] (\k,-.07)--(\k,-.28);
+    \node[below] at (\k,-.28) {$\lbl$};
+ }
+ \foreach \k/\lbl in {3.5/{\ell_0},16.5/{r_0}}{
+    \draw[teal,-{Stealth[length=1.5mm]}] (\k,1.12)--(\k,.75);
+    \node[right,teal] at (\k,.93) {$\lbl$};
+ }
+ \draw[clay] (7,-.93)--(7,-1.12)--(13,-1.12)--(13,-.93);
+ \node[below,clay] at (10,-1.12) {multiplication into $B_6$};
+\end{tikzpicture}
+\caption{The projection $\Gamma_0$ on a selected twenty-column
+interval. It reads the two outside seven-column relations and
+multiplies only the two gaps between them. Neither outside
+coefficient is restricted.}
+\label{fig:window}
+\end{figure}

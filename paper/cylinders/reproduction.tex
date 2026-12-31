@@ -1,0 +1,84 @@
+\section[Reproducing the checks]{Reproducing the finite checks}\label{sec:reproduction}
+
+The repository contains the verification programs beside the
+companion paper~\cite{Open}. Run the commands in
+\href{\repo/tree/main/experiments/verification}{\texttt{experiments/verification}}
+using Python 3.9 or later. All Python programs use the standard
+library. The two direct checks also import the integral edge-cone
+routine from
+\href{\repo/blob/main/experiments/scripts/edge_cones.py}{\texttt{experiments/scripts/edge\_cones.py}}
+in the same checkout.
+
+\subsection{Local certificates and direct comparisons}
+
+{\small\begin{verbatim}
+python3 -B check_full_boundaries.py
+python3 -B crosscheck_full.py
+python3 -B check_boundary_support.py
+python3 -B check_boundary_ranks.py
+python3 -B check_cylinder.py
+python3 -B check_cylinder_support.py
+python3 -B check_cylinder_top.py
+\end{verbatim}}
+
+The table gives elapsed seconds for one run under Python 3.12.14.
+The script column omits the extension \texttt{.py}. The longest of
+these seven checks used less than 240 MB of resident memory.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Script & Seconds & Scope \\
+\midrule
+\texttt{check\_full\_boundaries} & 0.09 & All short desuspension bounds\\
+\texttt{crosscheck\_full} & 0.27 & $6{,}724$ integral supports\\
+\texttt{check\_boundary\_support} & 0.96 & Costs and the exact recurrence period\\
+\texttt{check\_boundary\_ranks} & 1.85 & $11{,}767$ integral rank tables\\
+\texttt{check\_cylinder} & 14.12 & Ten-column pairs and $3\le n\le12$\\
+\texttt{check\_cylinder\_support} & 2.15 & Three tests of Section~\ref{ss:support:4}\\
+\texttt{check\_cylinder\_top} & 9.62 & Tests of Section~\ref{ss:top:7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first program builds the $41$ conditions, their $579$
+comparabilities including identities and the state differential
+matrices. It computes the maxima for lengths four through eight
+and exhausts the six exceptional arrows of Section~\ref{sec:four}.
+The second uses direct edge attachments for all $41^2$ pairs from
+length two through five. The third checks both costs for each
+condition and the period certificate of Section~\ref{ss:endpoints:2}.
+The fourth uses \texttt{boundary\_ranks.py} and the direct program
+to compare multiplicities from length two through eight. It also
+checks the six sets of exceptional ranks, the $24$ seam minima
+at lengths seven through nine and the first-return series through
+degree $80$. These comparisons use the same edge-cone routine
+but the direct calculations do not use the state transitions.
+
+The cylinder support program checks the selected projections of
+the one-factor and two-factor modules and the signed rotation
+condition. For example in length $22$ the two-factor calculation
+finds $268$ unit pivots in $320$ columns, whereas the length-$19$
+rotation test has $4{,}940$ independent columns. The top program
+imports the support program and extends its word basis to length
+thirteen. It verifies, in particular, the two squares and their
+single-relation coordinates in Section~\ref{ss:top:6}.
+
+\subsection{Larger matrices and the role of computation}
+The checks for lengths thirteen through nineteen use the driver
+\texttt{check\_cylinder\_low.py}, the generator
+\texttt{cylinder\_low\_matrix.py}, the support program just listed
+and the two C++ sources
+\texttt{find\_cylinder\_pivots.cpp} and
+\texttt{check\_cylinder\_pivots.cpp}. The explicit length-twenty
+run adds \texttt{check\_cylinder\_residual.py} and the top program.
+The commands, compiler requirements, matrix sizes, time and memory
+measurements are in Section~\ref{sec:verification}.
+
+The large pivot searches enter only the finite homotopy classifications
+of Section~\ref{sec:verification}. The rank comparisons, exact range
+near the top and asymptotics use the local calculations above.
+The integer tests certify properties of the displayed finite matrices.
+The transitions with unrestricted ages, the identification with
+geometric maps and the uniform estimates require the arguments in
+the text.

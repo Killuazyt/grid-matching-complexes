@@ -1,0 +1,204 @@
+\section[A first cylinder splitting]{Connectivity and a first simultaneous sphere summand}\label{sec:basic}
+Let $K_n$ be the ordinary open strip, and put
+$Z_n=M(P_3\square C_n)$ for $n\ge3$. A cut consists of the three
+horizontal edges between consecutive columns. The cut preceding
+column zero is called the seam. For masks $a,b$ let $D_n(a,b)$
+denote the open strip with independent pendants on the indicated
+rows at the left and right ends. We often write a graph in place
+of its matching complex when the meaning is clear.
+
+\begin{theorem}[Ten-column sections]\label{thm:basic}
+The space $Z_n$ is $(n-2)$-connected. Write
+$n=10k+r$, $0\le r<10$. For $k\ge1$ it has a simultaneous
+wedge summand with multiplicity of $S^{n+j-1}$ the coefficient
+of $t^j$ in the first entry for even $r$, or the second for
+odd $r$, of
+\[
+\begin{pmatrix}16+2t&12\\12+2t&16\end{pmatrix}^{k}
+\binom{1}{0}.
+\]
+\end{theorem}
+
+In lengths $3$ through $12$ the following are the integral Betti
+numbers, with no torsion and no additional degrees.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$n$ & $j=0$ & $j=1$ \\
+\midrule
+3 & 16 & 0 \\
+4 & 15 & 0 \\
+5 & 24 & 3 \\
+6 & 48 & 0 \\
+7 & 58 & 1 \\
+8 & 84 & 21 \\
+9 & 94 & 6 \\
+10 & 129 & 86 \\
+11 & 143 & 274 \\
+12 & 185 & 689 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All these short cylinders are wedges of spheres, by simple
+connectivity and the two-adjacent-degree Hurewicz argument. The proof imposes no wedge hypothesis on the complementary summand.
+
+\subsection{Connectivity}\label{ss:basic:1}
+
+Filter by seam mask $S$ in an order extending inclusion.
+The successive chain quotients are open strips with mask $S$
+deleted at each end, shifted up by $|S|$ in matching size.
+For the two equal boundary conditions $(7\setminus S)/0$,
+the minimum excesses after this shift at lengths $7,8,9$
+are $0$ for all masks other than $7$, where the minimum
+is $1$. One obtains these numbers directly by the endpoint
+transitions. By the support formula of Section~\ref{sec:endpoints}
+they continue at all greater lengths. This proves the required
+lower vanishing by the exact sequences of the filtration.
+At lengths three through six the same conclusion follows
+from the direct integral computations below.
+
+First $Z_n$ is simply connected for $n\ge4$. Choose six disjoint
+graph edges in the first four columns. These form a simplex in the
+matching complex. Every graph edge is disjoint from some member,
+and each adjacent pair in the matching complex is disjoint from
+a common member. In an edge loop insert such a member along each
+edge, using a triangle, and then remove the original vertices using
+triangles with their new neighbors in the fixed simplex. Repeated
+vertices require only a degenerate move. This contracts the loop.
+At $n=3$ the elementary triangle check in Section~\ref{ss:basic:3} applies. The
+lower vanishing and Hurewicz now imply $(n-2)$-connectivity.
+
+\subsection{A family of ten-column sections}\label{ss:basic:2}
+
+For the ten-column construction set $P=D_{10}(1,6)$,
+$Q=D_{10}(1,3)$, $I=P\cap Q=D_{10}(1,2)$ and $U=P\cup Q$ with
+common pendant names. The union is the same as $D_{10}(1,7)$
+with the external endpoints of the two right outer pendants
+identified. By the finite data $H_9(U)=0$ and $H_9(I,K_{10})=0$.
+Mayer--Vietoris and the pair sequence give a split surjection
+\[
+H_9(K_{10})\longrightarrow H_9(P)\oplus H_9(Q)
+\cong\mathbb Z^{16}\oplus\mathbb Z^{12}.
+\]
+
+Also $H_{10}(K_{10})\cong\mathbb Z^2$ maps split injectively to
+\emph{each} of $H_{10}(P),H_{10}(Q)$, since the relative groups vanish
+in degree eleven and are free in degree ten. All three spaces are
+simply connected by the six-edge argument and have free homology
+only in dimensions nine and ten. They are wedges of spheres in
+these dimensions by the usual relative Hurewicz argument. Hence
+sections by sphere generators and projections implementing the
+required coordinate functionals exist as actual maps.
+
+A block has input $a$ and output $b$, each top or bottom. Its
+auxiliary complex is $D_{10}(a,7\setminus b)$, treating rows as
+bits. For input top this is $P$ for staying and $Q$ for switching.
+For input bottom reflect the entire construction. Choose a preferred
+state $p$, top for even $r$ and bottom for odd $r$. At each block
+allow the following letters.
+
+\begin{itemize}
+\item Sixteen low letters stay in the input state and twelve low letters
+  switch to the other state. They are sections of the combined
+  degree-nine surjection.
+\item Two high letters use the ordinary degree-ten basis and both output
+  $p$, whichever the input state.
+
+\end{itemize}
+For a fixed input use the corresponding coordinate projections from
+the auxiliary complexes to spheres. In equal dimensions the
+projection of the inclusion of the section of another letter is
+zero on homology, while the matching letter gives degree one.
+For high letters this uses the single prescribed output, so that
+we never count the same high basis twice.
+
+Start with input top, use $k$ blocks, and require final output $p$.
+Every cut sends the crossing in the output row to an incoming left
+pendant of the next block, and the other two crossings to right
+pendants of the preceding block. When $r=0$ close the last block
+directly to the first with output top. This is valid also at $k=1$,
+where each seam edge has just one of its ends replaced by a pendant
+endpoint. When $r>0$ insert the tail of length $r$ with left pendant
+on $p$ and right pendants on the two rows other than top.
+
+On the ordinary tail take the vertical-choice sphere
+$(S^0)^{*r}$. In the auxiliary tail alternate verticals beginning
+with the one covering $p$. The final one covers both middle and
+bottom by the parity choice. This face is maximal. The alternating
+choice excludes adding any interior horizontal, and the end
+conditions exclude all pendants. Collapse the complement of its
+open face to obtain a projection of degree one on the sphere, with
+orientations chosen appropriately. For $r=1$ this is the map to
+$S^0$ isolating one vertex.
+
+For each allowed word, join the section maps and include the blocks
+in $Z_n$ by omitting their cut edges. This gives a sphere of
+dimension $n+j-1$, where $j$ is the number of high letters. Use
+the word's cut assignments to map $Z_n$ into the corresponding
+join of auxiliary complexes, followed by the join of the sphere
+projections. The first differing letter of two words has the
+same input, so its local composite is zero on reduced homology.
+The join formula therefore gives the identity matrix on the
+collection of spheres in each total dimension. The number of
+words with a given number of high letters is the polynomial in the
+theorem, using states ordered as preferred and opposite. Every
+coefficient through $t^k$ is positive since at least one low
+choice reaches either output from either input, and high choices
+always reach the preferred state.
+
+Finally let $A$ be the wedge of the indicated spheres. The sections
+give a based map $s:A\to Z_n$ after adjusting basepoints. The
+product of the projections factors up to homotopy through the wedge
+by cellular approximation since $\dim Z_n\le\lfloor3n/2\rfloor-1
+<2(n-1)$. Its composite with $s$ is a homology equivalence between
+simply connected complexes, hence a homotopy equivalence. This
+gives a retraction up to homotopy. The cofiber $C_s$ is simply
+connected and $(n-2)$-connected by the homology sequence and
+Hurewicz. In a CW model with no positive cells below $n-1$, the
+product with $A$ again has no mixed cells through $\dim Z_n$.
+The retraction and cofiber map therefore give a homology equivalence
+$Z_n\to A\vee C_s$, hence a homotopy equivalence.
+
+\subsection{Finite checks}\label{ss:basic:3}
+
+The following table gives the nonzero ranks for the maps just
+used, encoded by polynomials whose variable records the ordinary
+reduced homological dimension. The middle column is the homology
+of the pair. These groups are free.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pair or inclusion & Source & Relative & Target \\
+\midrule
+$K_{10}\to P$ & $273z^9+2z^{10}$ & $431z^{10}$ & $16z^9+176z^{10}$ \\
+$K_{10}\to Q$ & $273z^9+2z^{10}$ & $431z^{10}$ & $12z^9+172z^{10}$ \\
+$K_{10}\to I$ & $273z^9+2z^{10}$ & $327z^{10}$ & $41z^9+97z^{10}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The union $U$ gives $265z^{10}+z^{11}$. The certificate
+\texttt{check\_cylinder.py} uses the integral edge-cone algorithm in
+\texttt{edge\_cones.py}. A new matching vertex adds the suspended
+chains of its link with the inclusion as the off-diagonal
+boundary. Keeping relevant occupied vertices as labels, cancel
+a pair only at a unit entry with identical labels. This is a
+chain equivalence on all sublevels by the usual change of basis.
+For a pair, keep membership of the smaller complex as one more
+filtration. Restriction, quotient and forgetting that filtration
+give the three required computations.
+
+For the short cylinders, append the three seam edges last. To
+limit fill-in on these final steps the script uses a sparse choice
+of unit pivots with equal retained masks. The quotient by the
+upper pivot generator and its differential is unchanged. The script
+checks the grading, filtration and square-zero conditions and
+requires zero final differential. At length three it also collapses
+a spanning tree of the one-skeleton and uses the triangle relations
+until all 69 edges represent trivial generators. This proves the
+simple connectivity used above.

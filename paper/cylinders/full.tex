@@ -1,0 +1,398 @@
+\section[Two arbitrary ends]{Two arbitrary endpoint conditions}\label{sec:full}
+\begin{theorem}[Two arbitrary ends]\label{thm:full}
+Choose independently at each end of a three-row strip a
+retained mask $S$ and a downward closed family $\mathcal F\subseteq2^S$
+containing the empty set. At that end delete the rows outside $S$,
+introduce pendant edges at the rows of $S$ and allow only selections
+of these edges belonging to $\mathcal F$. For $n\ge5$ all $41^2$
+complexes are wedges of spheres in dimensions
+\[
+[n-3,\ n+1+\lfloor(n-2)/10\rfloor].
+\]
+
+With either end fixed, simultaneous wedge models for all 41 conditions
+at the other end make the inclusions matrices of maps between spheres
+of equal dimensions in the based homotopy category. Each individual
+arrow admits bases giving only identity and zero coordinates. This
+does not assert simultaneous bases as both ends vary.
+\end{theorem}
+
+Only the fourteen new initial conditions require a proof. We give the
+additional state transitions, check the terminal maps, and then use
+the realization and desuspension arguments of Section~\ref{sec:simplex}.
+
+\subsection{Extending the infinite families}\label{ss:full:1}
+
+In $A,B$ allow parameters $(p,\lambda)$ with $\lambda=0,1,2$ and
+$p\ge[\lambda=1]$. Use the usual lists of generators and
+$s=p+[\lambda=2]$. The new parameter after one step is
+\[
+(p',\lambda')=(p+[\lambda\ne1],\ \lambda+1\bmod3).
+\]
+
+Write $A^*,B^*$ for the extra starting states $(0,2)$. The proofs
+of the two transitions in~\cite[Section~4]{Open} continue to apply.
+Indeed the index sets use only $p,\lambda$. The new parameter rule
+is the one obtained by counting the ordered vertices there.
+The extra starting case uses the single vertex $v_0$ and has
+$I=\{0\}$. For $A^*$ all three generators with labels $3,5,6$
+map to this vertex. For $B^*$ there are five generators with
+labels $1,2,4,3,6$ mapping to it, with the two old end relations
+and no interior relations. In particular the basis vector $w_{-1}$
+exists in both, and the arguments involving consecutive differences
+use the single difference $w_0-w_{-1}$. The restriction, sign
+and realization arguments use the same index sets and the same
+bound $p\ge[\lambda=1]$. In particular a reference to a first
+path edge when $\lambda=1$ is legitimate.
+
+In the $C$ path family allow any starting color in the period
+$1,2,4$, with reflection allowed. For a one-vertex path let $W_a$
+denote the state with vertex of color $a$ and degree-one generator
+of label $7$ mapping to it. The usual $C_1$ is $W_4$. The path
+proof gives a new path of length one more, starting at the next
+color in cyclic order, and a copy of $J_7[2]$ for each outer-colored
+vertex of the new path after the first such vertex. The path itself
+has translation one. In length one the new two colors are the two
+other colors, which may be ordered cyclically. The only new orbit
+needed starts with $W_2$. The terminal path proof uses only that
+three successive colors are distinct. It therefore holds throughout
+this orbit.
+
+\subsection{Four exceptional states}\label{ss:full:2}
+
+Use a degree-zero vertex $x$ with label zero and write $e_a$ for
+a degree-one generator of label $a$ mapping to $x$. In each of
+$Y,Z,Q$ include $e_1,e_4,e_3,e_6$ and two degree-two generators
+of label $7$ with boundaries
+\[
+e_6-e_1,\qquad e_3-e_4.
+\]
+
+Complete the definitions as follows.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+State & Additional degree-one generator & Additional degree-two boundary & Label of its generator \\
+\midrule
+$Y$ & $e_2$ & $e_2-e_1$ & 7 \\
+$Z$ & none & $e_4-e_1$ & 7 \\
+$Q$ & $e_2$ & $e_4-e_1$ & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fourth state $F$ consists of degree-zero vertices of labels
+$2,5$ and a degree-one generator of label $7$ mapping to their
+difference. Abbreviate $W=W_1\oplus W_4$. The transitions are
+\begin{equation}\label{eq:full:1}
+\begin{aligned}
+TY&\simeq Y[1]\oplus W[2],\\
+TZ&\simeq F[2]\oplus W[2],\\
+TF&\simeq Q,\\
+TQ&\simeq Z[1]\oplus W[2].
+\end{aligned}
+\end{equation}
+
+It is useful also to take $Q_3$ to be $Y$ with the last degree-two
+label changed to $3$. Then
+\begin{equation}\label{eq:full:2}
+TQ_3\simeq Y[1]\oplus W_1[2].
+\end{equation}
+
+Here are details verifying all coefficients needed in these formulas.
+
+\paragraph{\texorpdfstring{The states $Y,Q_3,Q$}{The states Y,Q3,Q}.}
+
+Full homology has rank one in degree one. In each state the three
+proper two-bit restrictions have homology only in degree one.
+The singletons are acyclic and the empty restriction is the point
+in degree zero. In the horizontal reduction there is therefore a
+degree-one full homology generator of new label zero. At horizontal
+label $a=1,2,4$, the degree-two generators are the degree-one
+homology of the complementary two-bit restriction. The following
+lists record both their dimensions and the ranks of their maps
+to the degree-one generator.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input & Dimensions at $1,2,4$ & Ranks at $1,2,4$ \\
+\midrule
+$Y$ & $(2,1,2)$ & $(1,1,1)$ \\
+$Q_3$ & $(2,1,1)$ & $(1,1,1)$ \\
+$Q$ & $(2,0,2)$ & $(1,0,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each nonzero rank-one map is onto, by the displayed old relations.
+Use the edges $e_a$ as fillings on singleton restrictions. The
+degree-three generator at horizontal label $7$ is the old vertex
+$x$. Its second-order boundary at the three singleton labels is,
+up to the overall orientation convention,
+\[
+[e_2-e_4],\qquad [e_4-e_1],\qquad [e_1-e_2],
+\]
+in the respective restrictions. This follows by deleting two
+bits in both possible orders. After projection to the full homology
+group, the first two components are opposite generators for $Y,Q_3$,
+and the first and third are opposite generators for $Q$.
+
+The vertical operation adds two copies with labels $3,6$ mapping to
+the degree-one generator, and a full-label filling for each zero
+column at $1,4$. The nonzero columns at $1,4$ give the two end
+relations with the verticals. Subtract the full-label fillings
+to remove the zero-column components from the old degree-three
+boundary. Each removed zero column and its filling is now $W_a[2]$.
+The remaining relation is exactly the third relation for the
+output state in \eqref{eq:full:1} or \eqref{eq:full:2}, after orienting generators.
+
+\paragraph{\texorpdfstring{The states $Z,F$}{The states Z,F}.}
+
+The state $Z$ is acyclic. Its restriction at each two-bit mask
+has one degree-one class. At masks $2,0$ there is one degree-zero
+class each. The other restrictions are acyclic. The horizontal
+reduction has degree-two generators at $1,2,4,5$ and a degree-three
+generator at $7$. Its coefficient at $5$ is a unit by first-order
+deletion. Its coefficient at $2$ is a unit from the two fillings
+$e_1,e_4$ whose difference generates degree-one homology at mask
+$5$. The vertical copies fill the generators at $1,4$, so their
+coefficients in the last relation can be removed. This gives
+$F[2]$ and $W[2]$.
+
+For $F$ the full degree-zero class is hit by each of the horizontal
+singletons. The only further generator, at horizontal label $5$,
+maps to the difference of the columns at $1,4$. The two verticals
+and their two end relations give exactly $Q$.
+
+\subsection{The fourteen new initial conditions}\label{ss:full:3}
+
+Write $P$ for the mask of allowed pendant singletons, and
+$I\subseteq\{3,5,6\}$ for the allowed pairs. All cases here forbid
+a triple. Use reflection freely. In the first column, a pendant
+selection $H$ has label $(7\setminus S)\cup H$ and the usual
+augmented simplex boundary restricted to the allowed family. Add
+the allowed vertical edges as usual. Table entries indicate whether
+the decomposition holds at column one or after one further transition.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$S$ & $P$ & $I$ & Column & Decomposition \\
+\midrule
+3 & 3 & empty & 2 & $A_0[1]^{\oplus2}\oplus J_3[2]$ \\
+5 & 5 & empty & 2 & $A^*[1]$ \\
+7 & 3 & empty & 1 & $G\oplus J_3[1]$ \\
+7 & 5 & empty & 1 & $B_0$ \\
+7 & 7 & empty & 1 & $B^*$ \\
+7 & 7 & $\{3\}$ & 1 & $Q_3$ \\
+7 & 7 & $\{5\}$ & 1 & $Q$ \\
+7 & 7 & $\{3,5\}$ & 2 & $(W_1^{\oplus2}\oplus W_4)[2]\oplus J_7[3]$ \\
+7 & 7 & $\{3,6\}$ & 2 & $(W_1\oplus W_2\oplus W_4)[2]$ \\
+7 & 7 & $\{3,5,6\}$ & 2 & $A_0[2]\oplus W[2]\oplus J_7[3]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The column-one rows follow by listing the allowed faces. In
+the $P=3$ row subtract the edge $e_1$ from the additional vertical
+of label $3$ to split off the displayed $J_3[1]$.
+
+For $S=3$ the initial column has a vertex of label $4$ and three
+edges of labels $5,6,7$ mapping to it. Split off $J_7[1]$ by
+subtracting either of the first two edges from the last. The
+remainder has full reduced chain homology of rank one in degree
+one, and just the degree-zero point at proper mask $4$. Thus
+the horizontal reduction has one generator in degree one and
+a degree-two generator of label $3$. Both verticals map to the
+degree-one class. Subtract a multiple of the vertical of label
+$3$ to set the differential on the extra degree-two generator
+to zero, proving the first row after adding $TJ_7[1]$.
+
+For $S=5$ the initial vertex has label $2$, with two edges of
+labels $3,6$ mapping to it. The horizontal reduction has a
+degree-one generator and a degree-two generator of label $5$.
+The latter maps to a primitive generator by the difference of
+the two edge fillings. The two verticals complete $A^*[1]$.
+
+It remains to consider $P=7$ with two or three allowed pairs.
+In all three rows the singleton restrictions are acyclic and
+the empty restriction is the degree-zero point. At the three
+horizontal singleton labels the degree-two generators are of
+multiplicities
+\[
+2-[6\in I],\qquad 1-[5\in I],\qquad 2-[3\in I].
+\]
+
+These are the degree-one homology ranks on the respective
+two-bit restrictions. The full old complex is acyclic for two
+allowed pairs. There is also one degree-three generator at label
+$7$ from the old point. By the same two-deletion computation as
+above its boundary is a primitive vector in the singleton group
+opposite the missing pair, with other components zero. The
+verticals fill the groups at $1,4$. Thus if $5$ is missing the
+horizontal relation gives $W_2[2]$, while if $6$ is missing it
+can be cleared by the vertical fillings and gives $J_7[3]$.
+This proves the two-pair cases.
+
+With all three pairs the full old complex has a single degree-two
+homology class, the cycle around the three pendant edges. The
+horizontal reduction therefore also has one degree-two generator
+of label zero. To justify this case use the triangular pair
+cancellation of Section~\ref{ss:input:transfer} before truncating its formula
+at second order. The surviving generators are still the old
+homology bases at each horizontal label. The degree-three generator
+at $7$ may now have a third-order component at label zero.
+No knowledge of this coefficient is required. The verticals
+on the label-zero class give two generators of labels $3,6$
+mapping to it. The verticals also fill the two singleton classes
+at $1,4$. Thus every component of the degree-three boundary can
+be cleared using these new full or lower-label generators.
+The last row follows.
+
+\subsection{Geometry of the decompositions}\label{ss:full:4}
+
+For an initial boundary condition the occupied label includes all
+deleted rows. Sublevels not containing this fixed mask are the
+basepoint in the based model. All other sublevels are obtained by
+retaining the corresponding allowed first-column matchings. Adding
+the next horizontals and then the verticals therefore uses the
+same geometric construction as in Section~\ref{sec:input}.
+
+The width-two realization test applies to all the new decompositions.
+For the initial conditions in Section~\ref{ss:full:3}, any degree-two face has
+a label at whose sublevel the degree-zero vertex is filled by a
+degree-one face. In $Y,Z,Q,Q_3$ the same assertion holds even at
+the extra two-bit labels of the last two states. For a translated
+sum in \eqref{eq:full:1} or \eqref{eq:full:2} of width two, all top cells have label $7$
+apart from the case with output $Q$. The bottom-degree homology
+at $7$ vanishes in the bottom summands. For the last row of the
+initial table and for the enlarged path states the outputs have
+width at most one. The $A,B$ changes preserve the ordinary width
+checks. With the common suspension shift restored, this verifies
+the hypotheses of the realization lemma for every added transition.
+
+\subsection{Terminal arrows for the four exceptional states}\label{ss:full:5}
+
+Use the two labels of the unreduced horizontal expansion as in the
+one-sided boundary proof. The state $Q_3$ occurs only as an initial
+state, so it is unnecessary at a terminal column $n\ge2$.
+
+First the raw horizontal boundaries are totally unimodular. For
+$Y,Z,Q$ the first boundary is graph incidence. For the second
+boundary all selected rows can be signed positively. Indeed each
+column is a difference of two rows, up to signs and a possible
+zero term. In degree three there are no terms involving an old
+vertical label $3,6$ or a full old label. For $Y,Z$ the triple
+horizontal column and the two-horizontal columns on singleton
+edges are the corresponding oriented triangles in the boundary
+of an octahedron. The old edge and the horizontal in each given
+row are the two opposite vertices. For $Q$ there is also the
+triangle using the old edge pair $5$ and the new horizontal $2$,
+in the same octahedron. The labels of all its edges agree with
+the corresponding two-edge faces. Thus orientation of the
+triangles gives at most two incidences in any row, opposite when
+both occur. This gives the column version of the sign criterion.
+For $F$ the only old edge has full label and there is no degree
+three. The first differential is graph incidence and the second
+uses only the horizontal pair on the vertex of label $2$.
+This proves the primitive-image property on every restricted arrow.
+
+Here are upper choices for the unique possible homology degree,
+allowing the group in that degree to vanish. Let $m$ count allowed
+singletons and put $b=[|S|=2\text{ or }m>0]$ for a proper mask.
+In an expression involving $5\in\mathcal F$ the symbol $5$
+denotes the two-bit pair.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+State & Proper $S$ & Full $S$ \\
+\midrule
+$Y$ & $b$ & $1+[1\in\mathcal F\text{ or }4\in\mathcal F]$ \\
+$Z$ & $b$ & $2$ \\
+$Q$ & $b+[5\in\mathcal F]$ & $1+[1\in\mathcal F\text{ or }4\in\mathcal F]$ \\
+$F$ & $0$ & $[m>0]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All entries are nondecreasing along inclusions.
+
+For the full mask use the horizontal reductions preceding \eqref{eq:full:1}.
+In $Y,Q$ a singleton $1$ or $4$ fills the unique degree-one
+class, and the full relation when present is injective. Without
+these two singletons the sole possible column beyond the
+degree-one class is the injective one at $2$ in $Y$. In $Z$
+the degree-three relation is injective, and all other generators
+have degree two. In $F$ any singleton fills the vertex and the
+only higher relation is injective.
+
+For a proper mask the two vertices of $F$ cannot both occur.
+Any surviving vertex has at most one available extra horizontal
+bit within that proper mask, proving the assertion for $F$.
+For $Y,Z,Q$ with at most one retained bit there is only the old
+vertex and possible edges filling it. At a two-bit mask the old
+vertex is always filled. In the absence of an old degree-two
+cell every remaining degree-two column has the form $(e_a,b')$
+with $a,b'$ the two different bits of $S$, or $(x,S)$. When
+the latter is present the family is $2^S$ and the ordinary
+horizontal quotient retains only old labels containing $S$.
+Otherwise each $(e_a,b')$ is independent by its own
+$(x,b')$ coordinate. The only exception to consider is the
+extra old cell at $S=5$ in $Q$. If the horizontal pair is
+allowed the quotient retains only that degree-two cell. If it
+is forbidden the old relation is still injective together with
+the other columns, using their distinct $(x,b')$ coordinates.
+This proves the table.
+
+\subsection{Shifts and desuspension}\label{ss:full:6}
+
+Set $\epsilon=-1$ for $Y,Z,Q$ and zero for $F$. Use the ordinary
+values for all enlarged $A,B,C$ states and their reflections.
+The offset $\beta=u-h-\epsilon$ of the two-ended strip proof
+is preserved by \eqref{eq:full:1}, and increases by one only at a return to
+$J_7$ in the ordinary transitions. The column-one and column-two
+entries in Section~\ref{ss:full:3} start with $\beta=0$ or $1$, and $1$ is
+possible only at column two. A new path may reach its first
+$J_7$ sooner than an ordinary path, but after reaching $J_7$
+all its subsequent returns take at least ten columns. The only
+initial entry with $\beta=1$ outside $J_7$ is $A_0[2]$ in the
+last row, from which a first return could appear nine columns
+later. We address this one-column endpoint issue below.
+
+In the last row the $A_0[2]$ path at column two is exactly the
+ordinary path started at column one with $J_7[2]$. It has
+$\beta\le1+\lfloor(n-1)/10\rfloor$. To reach the upper sphere
+dimension $n+1+\lfloor(n-1)/10\rfloor$ when $n\equiv1\pmod{10}$
+would require both the maximum number of returns and terminal
+degree $\epsilon+a-1=0$. But the maximum number of returns at
+such a length ends precisely at $J_7$, where this terminal
+quantity equals $-1$. All other paths have the ordinary bound
+$\beta\le1+\lfloor(n-2)/10\rfloor$ or start with $\beta=0$ and
+make their first increase no earlier than column two. The table
+above again gives $-2\le\epsilon+a-1\le0$. The stated interval
+therefore holds for all paths.
+
+The simple-connectivity argument for the two-ended strip applies
+unchanged. When adding extra edges in succession, a new vertex
+has a link containing all internal matches avoiding its endpoint,
+and each other allowed extra edge in the link is adjacent to
+some vertex of this common connected subcomplex. The downward
+closed family restricts only simultaneous choices of pendant
+edges. Thus Hurewicz gives $(n-4)$-connectivity and the same
+Freudenthal argument works for $n\ge9$.
+
+For $5\le n\le8$ the maxima table of Section~\ref{ss:simplex:5}
+is unchanged. The calculation now takes all $41^2$ endpoint pairs
+and all $579$ comparable terminal pairs per initial condition,
+including identities. The direct method in
+Section~\ref{sec:reproduction} checks the supports independently
+at all $41^2$ pairs for each of the lengths $2,3,4,5$.
+Thus all object and proper-arrow bounds needed for desuspension
+hold in the indicated range. This proves Theorem~\ref{thm:full}.

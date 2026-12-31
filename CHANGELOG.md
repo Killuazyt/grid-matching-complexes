@@ -164,3 +164,8 @@
 * Proved planar minimality by degree-two reductions and an integer
   census. Included the unique smallest cubic and both smallest
   quartic examples among 3-connected planar graphs.
+
+* Classified 41 by 41 endpoint conditions on three-row strips.
+  Gave a geometric cylinder presentation, integral support, sphere
+  estimates and the full classification through circumference twenty.
+  Added the companion paper and the corrected length-four audit.

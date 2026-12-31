@@ -273,3 +273,21 @@ $-320$ at length seventeen, cannot validate a proposed splitting.
 Unindexed manuscripts, indexing delays, different terminology and simultaneous
 work remain possible. The evidence supports describing independent
 calculations and comparisons to named earlier results.
+
+## Endpoint conditions and cyclic boundary
+
+A further search on 31 December 2026 UTC used the CSS title and
+identifier with citation, cylinder, strip, three-row, periodic,
+path and cycle variants. An arXiv full-text search also used
+line graphs of grid graphs. The author record for
+[CSS](https://arxiv.org/abs/2609.27366) still gives the three-row
+open problem. Separate the earlier [two-row matching
+calculation](https://arxiv.org/abs/1606.01204) by Braun and Hough,
+[Thapper's cylinders](https://arxiv.org/abs/0812.1165) for vertex
+independence, and the [perfect matching problem](https://arxiv.org/abs/2611.18058)
+of Chandrakar, Chau, Goyal, Karki and Subhash. Perfect matchings
+generate only the faces extendible to such matchings. For
+$P_3\square C_n$ the present [second paper](../paper/cylinders)
+takes every matching. The search did not locate a prior version
+of its support or boundary-map theorems. Coverage of repositories,
+citations and unpublished work remains incomplete.

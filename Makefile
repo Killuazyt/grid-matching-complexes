@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -44,6 +44,27 @@ check-odd: tmp/second/ten
 
 check-lines:
 	$(PYTHON) experiments/verification/check_line_graphs.py
+
+check-cylinders:
+	$(PYTHON) -B experiments/verification/check_full_boundaries.py
+	$(PYTHON) -B experiments/verification/crosscheck_full.py
+	$(PYTHON) -B experiments/verification/check_boundary_support.py
+	$(PYTHON) -B experiments/verification/check_boundary_ranks.py
+	$(PYTHON) -B experiments/verification/check_cylinder.py
+	$(PYTHON) -B experiments/verification/check_cylinder_support.py
+	$(PYTHON) -B experiments/verification/check_cylinder_top.py
+
+check-cylinders-review:
+	$(PYTHON) -B research/reviews/endpoint_arrows.py
+	$(PYTHON) -B research/reviews/cylinder_crosscheck.py
+	$(PYTHON) -B research/reviews/cone_crosscheck.py
+	$(PYTHON) -B research/reviews/cylinder_growth_check.py
+	$(PYTHON) -B research/reviews/cylinder_windows.py
+	$(PYTHON) -B research/reviews/cylinder_counts.py
+
+check-cylinders-long:
+	$(PYTHON) -B experiments/verification/check_cylinder_low.py
+	$(PYTHON) -B experiments/verification/check_cylinder_low.py 20
 
 check-four:
 	$(PYTHON) experiments/verification/check_four_row_support.py
@@ -182,3 +203,6 @@ paper:
 
 paper-depth:
 	./paper/build-draft.sh depth
+
+paper-cylinders:
+	./paper/build-draft.sh cylinders

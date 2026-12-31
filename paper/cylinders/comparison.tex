@@ -1,0 +1,489 @@
+\section[Uniform comparison]{Uniform comparison with open strips}\label{sec:comparison}
+Let $K_n=M(P_3\square P_n)$ and $Z_n=M(P_3\square C_n)$. For a field
+$k$ put
+\[
+\beta_{n,j}=\operatorname{rank}\widetilde H_{n+j-1}(K_n;\mathbb Z),
+\qquad b_{n,j}(k)=\dim_k\widetilde H_{n+j-1}(Z_n;k).
+\]
+As before, a size of $n+j$ means excess $j$. We use
+\[
+L=(1-x)(1-x^3),\quad U=1-x-x^3,\quad
+B_0=P/Q_0,\qquad T=R/Q_0,\qquad Q_0=L^3U ,
+\]
+with $P,R$ from \eqref{eq:seriesinput}. Thus
+$\beta_{n,j}=[x^n] B_0T^j$ for $j\ge0$. Here $T$ always denotes
+a scalar series. Write $\mathcal T$ for the labeled one-column
+operation.
+
+\begin{theorem}[Uniform bounds]\label{thm:comparison}
+There are absolute constants $c,C>0$ such that for
+$n\ge10$, every $0\le j\le\lfloor n/10\rfloor$ and every field $k$,
+\begin{equation}\label{eq:comparison:1}
+c\,\beta_{n,j}\ \le\ b_{n,j}(k)\ \le\ C\,\beta_{n,j}.
+\end{equation}
+More precisely, $Z_n$ admits a simultaneous wedge summand with
+multiplicity $a_{n,j}$ in dimension $n+j-1$, given by
+\begin{equation}\label{eq:comparison:2}
+\sum_{j\ge0}a_{n,j}t^j
+=[x^n]\,
+\frac{x^3/U+tT L/(1+x)}{1-tT}.
+\end{equation}
+These integers themselves satisfy $a_{n,j}\ge c\,\beta_{n,j}$.
+\end{theorem}
+
+The upper estimate uses only the two local one-factor and two-factor
+tests from the exact cylinder support theorem and the homology algebra
+of the open strip. It is independent of the geometric cone construction.
+
+\subsection{An explicit split map in three columns}\label{ss:comparison:1}
+
+Redirect the top seam edge to a pendant at the first column, and
+the two other seam edges to distinct pendants at the last column.
+This defines a simplicial map since disjoint edges remain disjoint.
+The resulting composite
+\begin{equation}\label{eq:comparison:3}
+K_n\longrightarrow Z_n\longrightarrow D_n(1,6)
+\end{equation}
+is the ordinary inclusion into a strip with the specified pendants.
+Masks use bits $1,2,4$ for the top, middle and bottom rows.
+
+Number the vertices of the first three columns consecutively from
+zero, reading each column from top to bottom. Name the edges
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+&a&b&c&d&e&f&g&h&i&j&k&l\\ \hline
+&01&12&03&14&25&34&45&36&47&58&67&78 .
+\end{array}
+\]
+Here a triple of letters denotes the oriented two-simplex with
+that order of its matching edges. In the ordinary strip take
+\[
+z_3=cek-aek-bgk+agk+bck-cei+aei+bhi-ahi-bci+bgh-agh
+\]
+and its reflection $z_6$ in the middle row. The reflection carries
+along the order of each oriented simplex. The displayed chain has
+zero boundary by cancellation of its ordered two-letter faces.
+For $S=3,6$ the chain $z_S$ uses only subsets of $S$ as occupancy
+masks of the last column.
+
+In the complex with the left pendant already added, take the two
+cochains
+\[
+\chi_3=\delta_{agk},\qquad \chi_6=\delta_{cgl}-\delta_{bcl}.
+\]
+The first triple is a maximal matching. The two triples in the
+second cochain extend only to the matching $bcgl$, where their
+incidence signs agree. Each support contains vertex zero, hence
+the added pendant creates no further extension. This verifies
+the cocycle identities. On the support of $\chi_S$ the last
+occupancy mask contains $S$, and
+$\chi_S(z_{S'})=\mathbf1_{S=S'}$.
+
+Let $E=J_3\oplus J_6$, where $J_S$ is a single generator of label
+$S$ in size zero. In the labeled chains just before the fourth
+column, the cycles give a map from $E[3]$ to the ordinary strip
+and the cocycles a map from the strip with the left pendant back
+to $E[3]$. The occupancy checks show that both maps preserve
+labels, and their composite across the inclusion is the identity.
+
+Apply $\mathcal T^{n-3}$, using the ordinary construction on the
+left and the left-pendant construction on the right. Functoriality
+gives the same split maps on chains. Apply the operation adding the
+two right pendants to the outgoing map. Naturality of the inclusion
+before these two pendants are added shows that the composite
+through \eqref{eq:comparison:3}, between the chosen incoming and outgoing maps, is
+the map on $\mathcal T^{n-3}E[3]$ that adds the two right pendants.
+Now decompose the latter labeled complex by the ordinary
+transition theorem. Every summand $J_6$ or $J_7$ survives with
+its identity map, since its labels forbid both right pendants.
+The decomposition and its inverse can be applied before and
+after adjoining pendants. Thus the indicated identity coordinates
+are simultaneous split homology coordinates of \eqref{eq:comparison:3} over the integers.
+
+Both the source and the final target of \eqref{eq:comparison:3} are wedges of spheres,
+by the open-strip and endpoint theorems. The split integral
+coordinates therefore give a map from their wedge $W$ of spheres
+to $Z_n$ and a map back. Use degree matrices in each dimension on
+the wedge models, with zero entries between distinct dimensions.
+Their composite is a homology equivalence of simply connected
+wedges. Adjust by its homotopy inverse to obtain a retraction.
+The cofiber of the section is $(n-2)$-connected by simple
+connectivity and homology vanishing. Replace that cofiber by a CW
+model with no positive cells below $n-1$. The product of the
+retraction and the cofiber map can be moved into the wedge by
+cellular approximation since
+$\dim Z_n\le\lfloor3n/2\rfloor-1<2(n-1)$. This gives a homology
+equivalence to the wedge and therefore a homotopy equivalence.
+It remains to count the specified summands.
+
+\subsection{Counting paths and obtaining the lower estimate}\label{ss:comparison:2}
+
+Count paths in the ordinary transition diagram with their true
+multiplicities. A length-$a$ path with translation $b$ carries
+weight $x^a t^{b-a}$. From $J_7$ the initial portion up to first
+entering the pair of states $J_3,J_6$ has generating function
+\[
+I=x^2\sum_{k\ge0}\left\lfloor(2k+2)/3\right\rfloor x^k
+=\frac{x^3(1+x)}{L}
+\]
+for each individual orientation. Every first return to $J_7$
+passes through this pair. Starting in $E$, the paths that first
+reach $J_7$ therefore have generating function $tT/I$, since
+the first-return series from $J_7$ is $tT$.
+
+Starting in $E$, paths ending in $J_6$ without reaching $J_7$
+have generating function $1/U$. At each visit to the orientation
+pair there is a one-step switch and a three-step return preserving
+orientation through the intermediate states $D,E$ of the ordinary
+transition diagram. Here the latter state name $E$ is local to
+that diagram. Exiting to $G$ cannot revisit the pair without
+first reaching $J_7$. Each sequence of the one- and three-step
+choices gives exactly one starting orientation ending at $J_6$.
+Thus from $J_7$ to $J_6$ without a later $J_7$ the series is $I/U$.
+
+Including repetitions, the paths starting in the two chosen
+three-column summands and ending in $J_6$ contribute
+\[
+x^3\left(\frac1U+\frac{tT}{I}\frac{I/U}{1-tT}\right)
+=\frac{x^3}{U(1-tT)} .
+\]
+Those ending in $J_7$ contribute $x^3tT/(I(1-tT))$.
+This proves \eqref{eq:comparison:2}, with no formal subtraction of path counts needed.
+
+Let $\rho$ be the positive root of $U$. Both $B_0$ and $T$ have
+a simple pole at $\rho$, positive coefficients in their respective
+ranges starting at zero and ten, and no other singularities of
+modulus at most $\rho$. This follows from the open-strip series
+and the nonnegative return formulas. The pole is unique on its
+circle since $x+x^3=1$ and $|x|=\rho$ force $x=\rho$.
+In particular, for each fixed $q\ge0$ the coefficients of
+$B_0T^q$ are asymptotic to a positive constant times
+$n^q\rho^{-n}$.
+
+At $j=0$ the lower series is $x^3/U$, comparable coefficientwise
+to $B_0$ from length three. At $j=1$ the lower series is
+\[
+K=\left(\frac{x^3}{U}+\frac{L}{1+x}\right)T .
+\]
+It is positive in every length from ten. Its first three coefficients
+there are $2,6,14$, and from length thirteen the paths ending in
+$J_6$ alone suffice for positivity. It has a unique dominant pole
+of order two at $\rho$, like $B_0T$. Thus $K\ge c B_0T$
+coefficientwise for some $c>0$, by the positive limiting ratio
+and the finitely many earlier coefficients. Multiplication by
+$T^{j-1}$ proves the uniform lower bound at every $j\ge1$.
+
+\subsection{Open factors and the data at marked positions}\label{ss:comparison:3}
+
+Work over an arbitrary field $k$. Use the notation of the product
+and cylinder support proofs. Let $B=H^0(A)$, $M=H^1(A)$ and
+$M^a=M^{\otimes_B a}$, with $M^0=B$. These are free on either
+side and have series
+\[
+\operatorname{Hilb}(M^a)=B_0T^a .
+\]
+Write $V=V_1$ for the space of relation generators,
+$v_m=\dim V_m$ and $P'=B\otimes V\otimes B$. Here and below
+tensor products without a subscript are over $k$. We use the
+bimodule injections
+\begin{equation}\label{eq:comparison:4}
+M^a\hookrightarrow (P')^{\otimes_B a}
+= B\otimes V\otimes B\otimes\cdots\otimes V\otimes B
+\end{equation}
+of the cylinder support proof. In particular $v_m=0$ for $m<4$
+and $v_m=O(m)$.
+
+First restrict to the empty-cut complex $X_n$. Use its positioned
+cyclic word model from that proof. For each relation length $m$
+and starting column $s$ there is a homology map
+\begin{equation}\label{eq:comparison:5}
+A_{m,s}:H^j(X_n)\longrightarrow V_m\otimes M^{j-1}_{n-m}
+\quad(j\ge1).
+\end{equation}
+Here the superscript denotes excess. Sum over markings of one
+generator, divide out the subcomplex with a marked letter and
+keep just the specified start and length. Only the open complement
+has a differential after this quotient.
+
+The common kernel of the maps \eqref{eq:comparison:5} \emph{whose marked interval contains
+column zero} has dimension at most
+\begin{equation}\label{eq:comparison:6}
+[x^n]\,(x+2x^2+6x^3+4x^4)B_0 T^j .
+\end{equation}
+Indeed mark the unique generator containing column zero. The
+differential replaces that generator by a word with exactly one
+factor containing column zero. Thus words with a marked letter
+form a subcomplex, and the indicated maps are the quotient to
+the marked relations. The subcomplex has homology indexed by
+a letter, its offset and an open class of excess $j$. Its
+dimension is exactly \eqref{eq:comparison:6}, using the five letter lengths
+$1,2,3,3,4$. For $j=0$ the same expression bounds the whole
+homology. Since the coefficients of $B_0$ are positive and
+asymptotically geometric, \eqref{eq:comparison:6} is at most a constant times
+$\beta_{n,j}$, uniformly by multiplication by $T^j$.
+
+For $j\ge2$ we can also record two consecutive marks. In \eqref{eq:comparison:5}
+write $M^{j-1}=M\otimes_B M^{j-2}$, use \eqref{eq:comparison:4} on the first factor
+and keep an initial letter gap of length $b$ and next relation
+of length $h$. The resulting map has target
+\begin{equation}\label{eq:comparison:7}
+V_m\otimes B_b\otimes V_h\otimes M^{j-2}_{n-m-b-h}.
+\end{equation}
+Call $m+b+h$ the span of these two relations. The two positions
+are $s$ and $s+m+b$, taken modulo $n$.
+
+We use two compatibility facts about \eqref{eq:comparison:5} and \eqref{eq:comparison:7}.
+
+\begin{itemize}
+\item Expand all remaining open factors by \eqref{eq:comparison:4}. The resulting tensors
+  have a relation at each mark and elements of $B$ in the gaps.
+  Rerooting at any relation gives the corresponding tensor for
+  that marking, up to a sign. This is the cyclic permutation of
+  the marked words before projecting the letter gaps to $B$.
+  Thus if one of the maps \eqref{eq:comparison:5} or \eqref{eq:comparison:7} vanishes on a class, every
+  fully expanded coordinate matching its marked data vanishes,
+  even when read from another root.
+\item A projection selecting specified relation lengths, positions
+  measured from a given root, and internal gaps in the first $a$
+  open factors can be made before expanding the remaining factors.
+  Indeed the prefix expansion has target
+  $B\otimes V\otimes\cdots\otimes B\otimes V\otimes M^{j-1-a}$.
+  Expanding the last entry by \eqref{eq:comparison:4} is injective and leaves the
+  prefix data unchanged. Furthermore choose a homogeneous left
+  free basis $W$ for $M^{j-1-a}$, so that
+  $M^{j-1-a}=B\otimes W$. Then the input is
+  $M^a\otimes W$ and its prefix expansion is precisely \eqref{eq:comparison:4}
+  tensored over $k$ with $W$. The last $B$ of the prefix is
+  unrestricted in the projections used below. Consequently
+  vanishing on the specified data is detected separately for
+  every homogeneous basis element of $W$.
+
+\end{itemize}
+The second fact is important. No flatness of kernels of the finite
+tests is being assumed. The suffix is a free module and only its
+initial coefficient is absorbed into the last gap of the prefix.
+
+\subsection{A bounded set of positions suffices}\label{ss:comparison:4}
+
+Assume $j\ge3$. Use the following sets of positions, always taking
+the image modulo $n$ of each interval of integers.
+\[
+R=[-8,256],\qquad R_m=[-8,32(m-4)]\quad(4\le m\le9).
+\]
+Record three families of linear data of a homology class.
+
+\begin{enumerate}
+\item Record \eqref{eq:comparison:5} for $m\ge10$ whenever $s\in R$ or the interval of
+   the relation contains zero.
+\item Record \eqref{eq:comparison:7} at all starts $s\in R$ whenever the span is at least
+   twenty.
+\item For $4\le m\le9$ and $s\in R_m$ use \eqref{eq:comparison:5} and set
+   $a=1$ for $m\le6$ and $a=2$ otherwise. Choose $W$ as in
+   Section~\ref{ss:comparison:3}. In $V_m\otimes M^a\otimes W$, record just the
+   components whose middle factor has length
+\begin{equation}\label{eq:comparison:8}
+d\ge10(a+1)-m .
+\end{equation}
+
+\end{enumerate}
+We claim that if all the recorded data vanish then \eqref{eq:comparison:5} vanishes
+for every marked interval containing zero. By the first family
+it suffices to prove the vanishing of \eqref{eq:comparison:5} for $s\in R_m$ in
+descending order $m=9,\dots,4$. These intervals include all
+starting positions of short relations containing zero.
+
+Fix such $m,s$. By \eqref{eq:comparison:8} it remains to consider the projections
+to $M^a_d\otimes W$ with
+\begin{equation}\label{eq:comparison:9}
+10a\le d\le10(a+1)-m-1.
+\end{equation}
+First fix a homogeneous suffix basis element of $W$. Its length
+and the total length determine $d$. The tests below constrain only
+positions and intervening gaps in the prefix, leaving its last
+$B$-factor unrestricted. They therefore apply to this coefficient
+by Section~\ref{ss:comparison:3}.
+
+The first $a$ open relations in such a prefix start at most
+$m+d\le29$ positions ahead of $s$, independently of the suffix
+basis element. Their starting positions lie in $R$. If a new
+relation has length $h>m$ with $h\le9$, its position also lies
+in $R_h$, since the upper endpoint increases by at least 32.
+Thus any term exhibiting a longer relation in the prefix is
+zero by the previous steps or by the first family. Any term
+exhibiting a pair of consecutive prefix relations of span at
+least twenty is zero by the second family. The compatibility
+facts of Section~\ref{ss:comparison:3} apply separately at every length in \eqref{eq:comparison:9}.
+
+For $m=9,8$ the possible two-factor lengths in \eqref{eq:comparison:9} are 20 and
+at most 21. The two-factor test of the cylinder support proof
+is injective there using pairs with both relation lengths at
+least seven and span at least twenty. For $m=7$ the additional
+length 22 is possible. The test there also uses pairs with one
+relation of length at least eight, covered by the descending
+argument. Thus the tested projection of each two-factor term
+is zero and the term itself must vanish.
+
+For $4\le m\le6$ the one-factor test of the same proof is injective
+in all lengths $10\le d\le19-m$ using relation lengths greater
+than $m$. These are exactly the remaining ranges in \eqref{eq:comparison:9}, and
+all those projected terms vanish. This finishes the descending
+argument and proves the claim. The use of residue classes for
+the starting positions creates no multiplicity difficulty. A
+specified column in a labeled word has only one containing
+factor, and the tests above only need the presence of the
+indicated positions in the recorded sets.
+
+\subsection{Bounding the recorded dimensions}\label{ss:comparison:5}
+
+All estimates are coefficientwise. Use $f\preceq g$ for
+$f_i\le C g_i$ at every coefficient, with a fixed constant
+independent of $n,j$ and the field. In particular such an
+estimate may be multiplied by any common nonnegative series.
+
+For the first family the dimension in length $n$ is bounded by
+the coefficient of
+\[
+\left(\sum_{m\ge10}(m+265)v_m x^m\right) B_0 T^{j-1}
+\preceq B_0 T^j .
+\]
+Here at most $m$ possible starting positions cover zero and
+$|R|\le265$. The sum in parentheses begins in degree ten and has
+polynomially bounded coefficients, while $T$ is positive from
+degree ten and has asymptotically geometric growth.
+
+For the second family use
+\[
+D_2(x)=265\sum_{m+b+h\ge20} v_m v_h [x^b]B_0\, x^{m+b+h},
+\]
+where the coefficient extraction applies only to $B_0$.
+The dimension is bounded by the coefficient of
+$D_2 B_0 T^{j-2}$. The coefficient of $x^q$ in $D_2$ is
+$O(\rho^{-q})$ since $[x^b]B_0=O(\rho^{-b})$ and
+$\sum_m v_m\rho^m<\infty$. Thus $D_2\preceq T^2$ by its
+starting degree and the positive coefficients of $T^2$ from
+degree twenty.
+
+For the third family fix one of the six values of $m$, and
+its corresponding $a$. The suffix basis has series $T^{j-1-a}$
+by left freeness. The dimension is bounded by the coefficient of
+\[
+265v_m\left(\sum_{d\ge10(a+1)-m}\beta_{d,a} x^{m+d}\right)
+T^{j-1-a}.
+\]
+The series in parentheses starts in degree $10(a+1)$. Its
+coefficients are $O(q^a\rho^{-q})$ at degree $q$, whereas those
+of $T^{a+1}$ are positive from that starting degree and asymptotic
+to a positive constant times $q^a\rho^{-q}$. The expression is
+therefore $\preceq T^j\preceq B_0 T^j$.
+
+The common kernel of the recorded data is bounded by \eqref{eq:comparison:6}.
+Adding the preceding estimates proves the uniform upper bound
+for $j\ge3$ on $X_n$, hence also on $Z_n$, since the relative
+coloring complex is supported in excess zero and one.
+
+For $j=1,2$ record every \eqref{eq:comparison:5} whose marked interval contains zero.
+Their total dimension is bounded by the coefficient of
+\[
+\left(\sum_{m\ge4}m v_m x^m\right)B_0T^{j-1}.
+\]
+For these two fixed $j$ this is $O(n^{j-1}\rho^{-n})$, since
+the parentheses have radius of convergence at least one. Together
+with \eqref{eq:comparison:6} this is $O(\beta_{n,j})$ throughout $n\ge10j$.
+For $j=0$ it suffices to use \eqref{eq:comparison:6} alone. The relative coloring
+groups contribute at most $O(n)$ further dimensions at $j=0,1$.
+These terms are absorbed by the estimates for $n\ge10$.
+This proves the theorem.
+
+\subsection{Exponential rates and distribution of excess}\label{ss:comparison:6}
+
+The following consequences are uniform in the coefficient field,
+including a field that depends on $n$. Put
+\[
+Z_n(t;k)=\sum_j b_{n,j}(k)t^j,\qquad
+r(t)\in(0,\rho),\quad tT(r(t))=1\quad(t>0).
+\]
+Use the ordinary open-strip pole and local limit estimates.
+They follow from Sections~\ref{ss:series:2}--\ref{ss:series:4}.
+All comparisons here use positive multiplicative constants.
+Section~\ref{sec:limits} determines the asymptotic ratio at
+interior densities.
+
+\begin{itemize}
+\item For fixed $j\ge0$, $b_{n,j}(k)=\Theta(n^j\rho^{-n})$.
+  For fixed surplus $d=n-10j\ge0$ the order as $j\to\infty$ is
+  $\Theta(2^j j^d)$. Indeed $T=2x^{10}(1+5x+O(x^2))$ and
+  $B_0(0)=1$, so the open coefficient divided by $2^j$ is a
+  polynomial in $j$ with leading term $5^d j^d/d!$.
+\item For $t>0$ we have $Z_n(t;k)=\Theta(r(t)^{-n})$, locally
+  uniformly in $t$. The same estimate applies to the polynomial
+  of the simultaneous summands in \eqref{eq:comparison:2}.
+\item For indices $j/n$ in a fixed compact subinterval of $(0,1/10)$
+  put $t=t(j/n)$, where $t(\alpha)$ is the unique solution of
+\[
+\mu(t)=\frac1{t r(t) T'(r(t))}=\alpha .
+\]
+  Then
+\[
+b_{n,j}(k)=\Theta\bigl(n^{-1/2}r(t)^{-n}t^{-j}\bigr).
+\]
+  This follows by applying \eqref{eq:comparison:1} to the corresponding open-strip
+  local asymptotic, uniformly on the indicated compact interval.
+
+\end{itemize}
+For a single formula including both endpoints put
+\[
+h(\alpha)=\inf_{t>0}\big(-\log r(t)-\alpha\log t\big)
+\quad(0\le\alpha\le1/10).
+\]
+Then
+\begin{equation}\label{eq:comparison:10}
+\lim_{\substack{n\to\infty\\j/n\to\alpha}}
+n^{-1}\log b_{n,j}(k)=h(\alpha)
+\quad\text{for }0\le j\le\lfloor n/10\rfloor .
+\end{equation}
+For every fixed $t>0$ the upper bound follows by extracting a
+single term from the positive polynomial. In the interior the
+minimizer is $t(\alpha)$, since the derivative of $-\log r(t)$
+with respect to $\log t$ equals $\mu(t)$, increasing strictly from
+zero to $1/10$. This gives equality by the third estimate.
+For the endpoints use
+\[
+\beta_{n,j}\ge 2^j [x^{n-10j}] B_0 .
+\]
+The bound gives the required lower exponents
+$-\log\rho$ at zero and $(\log 2)/10$ at $1/10$. The matching
+upper bounds follow by taking $t$ to zero and infinity,
+respectively, since $r(t)\to\rho$ at zero and
+$r(t)\sim(2t)^{-1/10}$ at infinity.
+
+For completeness, $h$ is continuous up to the ends. Indeed the
+preceding lower bound gives the continuous affine minorant
+$\alpha\log2-(1-10\alpha)\log\rho$ with equality at the ends,
+and the infimum of continuous functions is upper semicontinuous.
+Thus \eqref{eq:comparison:10} is uniform in the sense that
+$n^{-1}\log b_{n,j}(k)-h(j/n)$ tends to zero uniformly over the
+allowed indices and fields, by taking convergent subsequences of
+$j/n$. For $t>0$ give excess $j$ probability
+$b_{n,j}(k)t^j/Z_n(t;k)$. The fractions $j/n$ obey a large
+deviation principle with rate function
+\[
+I_t(\alpha)=-\log r(t)-\alpha\log t-h(\alpha)
+\]
+on $[0,1/10]$ and $+\infty$ outside. The closed-set upper bound
+uses at most $n+1$ summands. For the open-set lower bound approach
+each allowed point by a sequence of supported indices in the set.
+
+If $J$ denotes the random excess, the comparison of probabilities
+with the open strip is by fixed constants in both directions.
+Consequently, for each fixed $t>0$,
+\[
+\mathbb E J=n\mu(t)+O(\sqrt n),\qquad
+\operatorname{Var}(J)=\Theta(n).
+\]
+The upper bounds follow from the open estimate for the second
+moment about $n\mu(t)$. For the variance lower bound one may take
+the infimum over all centers of that second moment, using the
+uniform lower comparison of probabilities before taking the
+infimum. The same comparison implies concentration in windows
+of width $O(\sqrt n)$ with arbitrarily high fixed probability.
+It alone does not prove a Gaussian limit for cylinders.

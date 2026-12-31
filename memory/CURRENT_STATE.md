@@ -357,3 +357,14 @@ The manifest covers 206 jobs with an exact test of every residual
 differential. The regular censuses are being extended, with
 completed shards reusable via `--resume`. The repository contains
 only the completed ranges.
+
+The [three-row sequel](../paper/cylinders) covers all 41 endpoint
+choices and the cylinder. [PROVED, computer-assisted] The endpoint
+theorem fixes one end, and only the individual inclusions are
+diagonalized. The cylinder theorem gives a cone presentation for
+all lengths, exact support for $n\ge10$, rank estimates and sphere
+summands. The full wedge classification is proved through 20. Use
+`make check-cylinders`, `make check-cylinders-review` and
+`make check-cylinders-long`. The 20-column run checks 86,093 unit
+pivots and the remaining 460 by 39,664 matrix of rank 46.
+The 77-page draft is built with `make paper-cylinders`.

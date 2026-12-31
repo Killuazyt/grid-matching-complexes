@@ -1,0 +1,386 @@
+\section[Terminal conditions]{Terminal conditions and their inclusion maps}\label{sec:arrows}
+Identify the three rows with bits $1,2,4$ and their full set with $7$.
+Choose a retained mask $S\subseteq7$ and a downward closed family
+$\mathcal F\subseteq 2^S$ containing the empty set. Define $K_n(S,\mathcal F)$
+by retaining just the rows of $S$ at the boundary column of the ordinary
+strip. Allow new pendant edges in those rows, with distinct new endpoints,
+and keep the matchings whose chosen set of pendant rows belongs to
+$\mathcal F$. Inclusion of both parameters gives a simplicial inclusion.
+
+There are 41 conditions. The numbers of choices for $\mathcal F$ on
+$0,1,2,3$ retained rows are $1,2,5,19$, respectively. Of the 41, the
+27 choices $\mathcal F=2^P$ for $P\subseteq S$ are the usual boundary
+deletions and independent pendants. Ten more are realized by allowing
+some of the new pendant edges to share an outer endpoint. The last four
+involve all three singletons and permit either exactly one pair or all
+pairs while forbidding the triple.
+
+\begin{theorem}[One fixed ordinary end]\label{thm:arrows}
+For $n\ge4$ the following hold.
+
+\begin{enumerate}
+\item Each $K_n(S,\mathcal F)$ is a wedge of spheres, all of dimensions
+   between $n-2$ and $n+\lfloor n/10\rfloor$.
+\item Simultaneous choices of wedge models make every inclusion in the
+   diagram a direct sum of integer matrices between spheres of equal
+   dimensions, in the based homotopy category.
+\item The image of each individual inclusion on integral homology is a
+   direct summand. One may change bases for that arrow to obtain only
+   identity and zero coordinates. In particular its mapping cone is
+   also a wedge of spheres.
+
+\end{enumerate}
+\end{theorem}
+
+The last basis changes may depend on the arrow. The simultaneous
+statement in part 2 places no restriction on the integer entries of
+the matrices in the initially chosen bases.
+
+For the specific arrow
+\[
+\psi_n: K_n(5,\{\varnothing\})\longrightarrow K_n(7,2^{\{1\}}),
+\]
+the identity coordinates come exactly from occurrences of $\overline E$
+in the state expansion. With $L,Q_0,R$ as in \eqref{eq:seriesinput},
+\[
+\sum_{n\ge4,\ j\in\mathbb Z}
+x^nt^j\operatorname{rank}\operatorname{im}
+\widetilde H_{n+j-1}(\psi_n;\mathbb Z)
+=\frac{x^5(1+x)L^2}{Q_0-tR}.
+\]
+
+\subsection{A common geometric model for the arrows}\label{ss:arrows:1}
+
+Use the based space $\mathcal S K=\Sigma^2|S^0*K|$.
+In the horizontal part of the next column operation, retain both the
+old and new masks until all three horizontals are installed. For a
+state $X$ the cellular generators are $(x,H)$ with old mask
+$u=\operatorname{label}(x)$ disjoint from $H$. Their two labels are
+$(u\cup H,H)$. Their degrees and differentials, before restoring the
+common shift, are
+\[
+\deg(x,H)=\deg x+|H|,\qquad
+d(x,H)=(d_Xx,H)+(-1)^{\deg x}\partial(x,H).
+\]
+
+Here $\partial$ deletes one horizontal bit in increasing order with
+alternating signs. Denote the resulting chain complex by $Y_X$,
+and its subcomplex on $u\cup H\subseteq S$, $H\in\mathcal F$ by
+$Y_X(S,\mathcal F)$. These are exactly the allowed matching choices
+before adding any vertical in the new column.
+
+The indicated restrictions of the geometric models are unions of
+sublevels. A level equivalence induces equivalences on these unions
+since intersections are sublevels and the gluing is along subcomplexes.
+The horizontal cone construction preserves level equivalences and
+commutes with wedges by the construction in Section~\ref{sec:input}. Consequently the
+diagram of the spaces $\mathcal S K_n(S,\mathcal F)$ is connected
+by a zigzag of objectwise homotopy equivalences to the diagram of
+wedges of the restricted state models. All arrows in this last diagram
+preserve the individual state summands. For comparable conditions they
+are inclusions of cellular subcomplexes before any further chain
+reductions. This simultaneous geometric model matters when computing
+the maps on homology.
+
+\subsection{Total unimodularity of the unreduced horizontal step}\label{ss:arrows:2}
+
+\begin{lemma}[Integral horizontal boundaries]\label{lem:tu}
+All differential matrices of $Y_X$ are totally unimodular
+for every basic state $X$ and every reflection of a state.
+\end{lemma}
+
+We use the sufficient direction of the
+Ghouila-Houri criterion~\cite{GH}.
+For completeness, suppose any subset of rows can be signed so that
+every column sum of those signed rows is $0,1$ or $-1$. This property
+passes to submatrices. In a smallest square counterexample to total
+unimodularity all cofactors lie in $\{0,1,-1\}$. The vector of cofactors
+of the last column is perpendicular to every preceding column. Sign
+the rows in its support by the hypothesis. The new sum on each
+preceding column is even by reduction modulo two, and hence zero. Since
+the square matrix is nonsingular, the new sign vector must be the
+cofactor vector up to overall sign. The sum on the last column is
+therefore the determinant up to sign, a contradiction. The same
+argument works with columns in place of rows.
+
+We call an old degree-zero generator a vertex $v$, and an old
+degree-one generator an edge $e$. The old edge boundaries are graph
+incidence vectors with a possible basepoint deleted. We use the names
+of generators in Section~\ref{ss:input:states}.
+
+\begin{itemize}
+\item The first differential is again a graph incidence matrix with the
+  basepoint row omitted. For any subset of rows take all signs positive.
+\item The rows of the second differential consist of old edges $e$ and
+  copies $(v,a)$ with one horizontal bit. Given a selected set of
+  rows, assign a common sign $\sigma_i$ to all selected copies of
+  $v_i$. The columns $(v_i,\{a,b\})$ then satisfy the criterion.
+  For an edge with $de=v_i$, sign its selected row by $\sigma_i$.
+  This handles the columns $(e,a)$ with boundary $(v_i,a)-e$.
+  An edge having zero boundary requires no constraint from such a column.
+\item For a path edge $\alpha_i$ with $d\alpha_i=v_i-v_{i-1}$, choose
+  $\sigma_i=-\sigma_{i-1}$ exactly when its row is selected, and sign
+  the selected edge by $\sigma_i$. The signs can be chosen recursively
+  along the path. If the row is absent, the two vertex contributions
+  have opposite coefficients and equal signs. If it is present, the
+  two vertex contributions each have signed coefficient $\sigma_i$
+  when selected, and the edge row contributes $-\sigma_i$. The column
+  sum always has absolute value at most one. Use this also for the
+  path in $C_k$. In the exceptional residue of $B_k$, the initial
+  $v_0$ is absent. Choose a formal $\sigma_0$ and apply the rule
+  starting with $\alpha_1$. Give the zero-boundary $\gamma_1$ the sign
+  $\sigma_0$ when selected.
+\item For the old degree-two columns in $A_k,B_k$, the relation
+  $\alpha_i-\beta_i+\gamma_i$ has signed sum
+  $\sigma_i(1-b-g)$ if the first row is selected, and
+  $\sigma_i(-b+g)$ otherwise. Here $b,g$ indicate selection of the
+  second and third row. The two end relations in $B_k$ use differences
+  of rows assigned the same endpoint sign. For $D,G$ the sole relation
+  is likewise a difference of two edges with the same endpoint sign.
+  These cases exhaust the second differential.
+\item For the third differential sign a selected set of \emph{columns}.
+  The possibilities are $(v,7)$ for a vertex of mask zero and
+  $(e,\{a,b\})$ for an old edge labeled by the remaining singleton.
+  No old degree-two generator permits a further horizontal bit. A row
+  $(e,a)$ occurs in at most one of the selected columns. At a row
+  $(v,\{a,b\})$ the possible contributions come from its one triple
+  column and the incidences of selected edges in the remaining color.
+  Only the single-color $\alpha$ path in $B_k$ can have edges
+  connecting two different nonbase vertices. Orient it consistently
+  along the path, starting at the basepoint for the first edge.
+  Give all its selected two-horizontal columns positive sign. At any
+  vertex the resulting signed incidence in that color has absolute
+  value at most one. Choose the sign of its selected triple column
+  to cancel that incidence when nonzero, and arbitrarily otherwise.
+  In each other color at that vertex there is at most one edge to the
+  basepoint. Choose the sign of its selected two-horizontal column
+  independently to cancel the triple contribution when present.
+  The same rule applies to states with only edges to the basepoint
+  in singleton colors. The labels of edges in the $C_k$ path have
+  two bits, so these do not enter the third differential.
+  Reflection only permutes colors and changes orientation signs.
+\item There are no higher cells. The edges all have nonempty masks, and
+  every old degree-two cell has full mask.
+
+\end{itemize}
+This proves the lemma. In particular every subcomplex given by a
+subset of generators and every quotient of two such nested subcomplexes
+has free integral homology. Indeed its boundary matrices are submatrices
+of the ones just treated. A rank-$r$ nonzero matrix has some nonzero
+$r$-minor, which here is a unit, so its image is primitive in the free
+target group. The homology group embeds into the cokernel of the
+incoming matrix. For an inclusion the quotient of target homology by
+the image embeds in relative homology, so the image is primitive as well.
+This argument works for arbitrary nested downward closed restrictions
+on both masks of the horizontal step.
+
+\subsection{One possible homology degree for each state}\label{ss:arrows:3}
+
+Write $m$ for the number of singleton masks in $\mathcal F$ and $b$
+for the number of two-bit masks in it. Write $[A]$ for the indicator
+of a condition and $a\in\mathcal F$ for an allowed singleton $a$.
+The table gives a possible degree for the homology of
+$Y_X(S,\mathcal F)$. It is allowed to vanish in that degree too.
+For reflected states reflect the bits in the table.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+State & Proper $S$ & Full $S=7$ \\
+\midrule
+$J_u$ & $0$ & $0$ \\
+$E$ & $0$ & $[1\in\mathcal F\text{ or }2\in\mathcal F]$ \\
+$C_0$ & $0$ & $1$ \\
+$C_k,\ k\ge1$ & $[m=2]$ & $1$ \\
+$A_k$ & $[|S|=2\text{ and }m>0]$ & $1+[b\ge2]$ \\
+$B_k,G$ & $[|S|=2\text{ or }m>0]$ & $1+[1\in\mathcal F\text{ or }4\in\mathcal F]$ \\
+$D$ & $[|S|=2\text{ or }m>0]$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All entries are nondecreasing in the two parameters. Only
+$J_3,J_6,J_7$ occur as $J_u$.
+
+\paragraph{Full mask.} The horizontal reduction in Section~\ref{sec:input}
+preserves the new masks, so it restricts to every $\mathcal F$.
+Use the reduced horizontal complexes there, before the vertical step.
+
+\begin{itemize}
+\item The $J_u$ have at most one possible horizontal singleton, which if
+  present fills the sole vertex. For $E$, either of its two horizontal
+  singletons fills the sole vertex. For $D$ there are the two generators
+  in degree two and the full-mask relation. That relation is injective
+  whenever present.
+\item $C_0$ gives a single possible generator in degree one. For $C_k$ with
+  $k\ge1$ we take a subgraph of the path from the horizontal reduction.
+  Its edge incidence map is injective.
+\item For $A_k$ use \eqref{eq:ah}. A single pair label gives an independent family
+  in degree two. Label $3$ gives the successive differences on a path,
+  while $5$ and $6$ separately hit distinct basis vectors. Any two of
+  these three families together span the entire allowed degree-one
+  group. For $3$ together with $5$ or $6$ use the path and one filled
+  vertex. For $5$ with $6$ their lists cover all vertices. This includes
+  the extra $z$ at residue zero when bit $2$ is allowed. The full-mask
+  relations are independent by their distinct $b'_i$ entries.
+\item For $B_k$, either allowed singleton $1,4$ gives an isomorphism onto
+  the degree-one group. Without those singletons there is at most the
+  injective copy at $2$. The exceptional $z$ has label $5$ and therefore
+  requires both $1,4$. The full-mask relations are independent by
+  \eqref{eq:bh}, using the distinct $e_2(w_i)$ coordinates. For $G$
+  the same two singleton labels each fill the sole degree-one class.
+  The additional degree-two generator has label $3$, which requires
+  $1$. The full-mask relation has unit coefficient there.
+
+\end{itemize}
+\paragraph{Proper mask.} There are at most two retained rows. For
+$\mathcal F=2^P$, the horizontal complex is chain equivalent to the
+quotient of $X(S)$ by the union of the $X(S\setminus\{p\})$ for
+$p\in P$. In cellular terms this retains exactly
+$P\subseteq\operatorname{label}(x)\subseteq S$. One proof installs
+the allowed singletons successively. Each is the cone on an inclusion
+and collapsing the cone replaces it by the corresponding quotient.
+This can be done simultaneously on the restrictions allowing the
+remaining bits. Equivalently, filter by old degree. For each old
+generator the horizontal chain complex is a simplex in augmented
+grading on $P\setminus\operatorname{label}(x)$ and contracts if this
+set is nonempty. The projection onto the stated quotient is a chain
+map and has an acyclic kernel by this finite filtration.
+
+For $P=\varnothing$ use the proper-mask restrictions of~\cite[Section~4]{Open}. For $P\ne\varnothing$ all old top cells are absent and
+only graph incidences remain. $J_u,E,C_0$ can have only vertices.
+In $A_k$ the one possible vertex is $v_0$ at residue one with $P=2$.
+If $|S|=2$ that vertex is filled by $\alpha_1$ or $\gamma_1$.
+If $|S|\le1$ no edges of $A_k$ can remain. In $B_k,D,G$ any
+nonempty $P$ removes every vertex. For $C_k$ and a singleton $P$,
+a surviving path edge has exactly one surviving endpoint. No such
+endpoint has two surviving incident edges because the two neighbors
+would have distinct colors other than its own. Hence there is no
+degree-one homology. With two required bits only edges remain.
+
+The only proper-mask family not of this form has $|S|=m=2$ with
+the pair forbidden. It is obtained by coning the two singleton
+restrictions separately in $X(S)$. Each singleton restriction has
+homology at most in degree zero. There is no old degree-two generator.
+If $X(S)$ has vanishing degree-zero homology the cone sequence gives
+only degree one. Otherwise the remaining possibilities are as follows.
+For $E,C_0,J_u$ a surviving degree-zero vertex has exactly the two-bit
+label $S$, with both singleton restrictions empty as reduced complexes.
+For $A_k$ with $S=5$ in residue zero the exceptional vertex class is
+hit from the singletons. In $C_k$ with $k\ge1$ each component of the
+induced forest contains a vertex of one of the two singleton colors.
+Thus the two singleton maps together surject on degree zero in the last
+two cases. These checks prove the table.
+
+\subsection{Lifting the arrow description}\label{ss:arrows:4}
+
+Every shifted state subcomplex has all its nonbase cells in dimension
+at least two. The lemma and table give free homology in at most one
+degree. Hurewicz and homological Whitehead therefore identify it with
+a point or a wedge of spheres of that degree. If a map between two
+such realizations goes to a strictly higher degree, it is null by
+connectivity. In equal degrees it is determined by its integer matrix
+by Hurewicz. The common diagram of Section~\ref{ss:arrows:1} gives the simultaneous
+description after applying $\mathcal S$. The primitive-image result
+of Section~\ref{ss:arrows:2} permits individual basis changes with all nonzero Smith
+coefficients equal to one. These changes are realized by homotopy
+equivalences of sphere wedges.
+
+For a path of $n$ transitions let $r$ be the accumulated shift and $j$
+the number of returns to $J_7$ after leaving the initial state.
+Define $\epsilon=-1$ on $A_k,B_k,D,G$ and $\epsilon=0$ on
+$J_u,C_k,E$, with the same convention for reflected states.
+The list of transitions gives
+\[
+r-n=j+\epsilon.
+\]
+
+Every return takes at least ten steps since the first possible visits
+to $J_3$ or $J_6$, $G$, $C_0$ and $C_2$ occur at steps $3,6,7,9$.
+The table permits degree $a=2$ only with $\epsilon=-1$. Hence every
+sphere before suspension has dimension
+$r+a-1\in[n-2,n+\lfloor n/10\rfloor]$.
+
+For $n\ge4$ each boundary complex is simply connected. Start with
+the ordinary $(n-1)$-column strip and add the allowed boundary edges
+one at a time, retaining exactly the simplices allowed by the boundary
+rule. The initial strip is simply connected by \eqref{eq:open}. Every inserted edge meets the fixed strip in at most one
+vertex. The attaching link contains a simplex on at least three of
+the fixed matching edges of that strip. Every other vertex of the
+link is joined to at least one of the three, since all three are
+internal to the fixed strip and adding one of them cannot change
+the pendant mask. Thus all links in this construction are connected.
+Apply van Kampen and then Hurewicz with the homology bounds to get
+$(n-3)$-connectivity for all objects.
+
+For $n\ge6$ the upper bound $n+\lfloor n/10\rfloor$ is at most $2n-6$.
+Freudenthal makes threefold suspension an isomorphism on homotopy
+groups in these degrees. Take a common basepoint edge in the fixed
+strip. Collapsing the suspension meridian gives the natural identification
+$\mathcal S K\simeq\Sigma^3|K|$ on this diagram. Lift the suspended
+sphere bases by Freudenthal and use naturality of homology suspension
+and homological Whitehead to obtain unsuspended wedge equivalences.
+For each arrow its equality with the claimed matrix map can be tested
+one source sphere at a time after suspension, by injectivity on the
+target homotopy group.
+
+The remaining ranges can be checked directly. Only $A_{n-1},J_3,J_6,D,E$
+and the relevant reflections can occur up through step five.
+
+\begin{itemize}
+\item At $n=5$ the generic injectivity bound is 4. With $m=0$ the only
+  possible sphere dimensions are 3 and 4. With $m>0$ a sphere in
+  dimension 3 is possible only for $A_4$ at $S=2$ with singleton
+  $2$ allowed. All its predecessors have spheres only in dimension
+  3 or none. Every other target with $m>0$ is at least 3-connected,
+  giving injectivity through dimension 6 against the overall maximum 5.
+\item At $n=4$ the state $A_3$ has residue zero and $E$ has not appeared.
+  With $m>0$ the smallest possible dimension is 3. For the singleton
+  retained masks this uses that all $A_3$ vertices have label zero
+  and are killed by the allowed singleton. Injectivity holds through
+  dimension 4. With $m=0$ and $S=3,6,7$ the restrictions of $A_3,D$
+  and reflected $D$ also yield no dimension-2 homology. All remaining
+  targets and their predecessors have spheres only in dimension 2,
+  where the generic injectivity bound suffices.
+
+\end{itemize}
+These checks include the identity maps, hence also suffice for lifting
+the individual object bases. Taking cofibers of the separate identity
+and zero coordinates proves the mapping-cone assertion.
+
+\subsection{\texorpdfstring{The image of $\psi_n$}{The image of psi}}\label{ss:arrows:5}
+
+At each state the arrow is the inclusion $X(5)\to X$ followed by the
+map to the cone of $X(6)\hookrightarrow X$. The acyclic $C_k,D$
+therefore contribute zero. For $A_k$ the source has at most degree
+zero and the full state has degree one. For $B_k,G$, $X(6)\to X$
+is an equivalence of shifted realizations. The same holds for their
+reflections by using $X(3)$. States $J_3,J_6,J_7$ have zero source.
+State $E$ is killed by $X(6)$, while $\overline E$ has degree-zero
+labels $5,3$ and degree-one label $7$. Its restriction at $5$ maps
+isomorphically to the full state and its restriction at $6$ is trivial.
+This gives precisely the claimed identity coordinates.
+
+Weight each step of a transition path by $x$, with an extra $t$ for
+a return to $J_7$. On visiting $E$ the number of returns is exactly the
+excess $r-n$. First count paths before any return. Let
+$s=(x+x^2)/L$ and $c=xs$. The two orientations $J_3,J_6$ have
+equal visit series $U$, and each orientation of $E$ has series
+$V=x^2U$. The paths entering one fixed $J$ directly from the $A$
+family have series $x^2s$. Further visits come from the opposite
+$J$ or the corresponding $E$. Thus
+\[
+U=x^2s+xU+xV,\qquad V=\frac{x^4s}{1-x-x^3}.
+\]
+
+Across both orientations $G$ has series $2xV$, so $B_0$ has series
+$2x^2V$. Both orientations of $C_0$ together have series
+$2x^2V(1+2xs)$ from the direct and $B$-family exits.
+The first return therefore has weight
+\[
+xtc\cdot2x^2V(1+2xs)=\frac{tR}{Q_0}.
+\]
+
+Restarting at $J_7$ after every return multiplies $V$ by
+$1/(1-tR/Q_0)$. This gives the announced series with first term $x^5$.

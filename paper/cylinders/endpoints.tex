@@ -1,0 +1,214 @@
+\section[Support for two ends]{Exact support for all endpoint pairs}\label{sec:endpoints}
+We determine the support by first returns for high excess and by
+a finite recurrence for low excess. The certificate in
+Section~\ref{sec:reproduction} tests equality of two complete
+transition configurations, which gives a period valid for all
+subsequent lengths.
+
+For endpoint conditions $u,v$ write $M_n(u,v)$ for the two-ended
+strip of length $n$, and define
+\[
+S_n(u,v)=\{j:\widetilde H_{n+j-1}(M_n(u,v);\mathbb Z)\ne0\}.
+\]
+
+By the wedge theorem these are precisely the excesses of the sphere
+dimensions, with the same support over every field. For the table write
+a condition as $S/F$, where $S$ is the retained mask and $F$ is a
+string listing all allowed pendant masks, including $0$. Thus $7/0$
+is an ordinary end and $7/01234567$ has three independent pendants.
+The integer $c$ of each condition is given below.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$c$ & Conditions \\
+\midrule
+$-9$ & 7/0123456 \\
+$-8$ & 7/012345, 7/012456, 7/01234567 \\
+$-7$ & 7/012346 \\
+$-6$ & 7/0123, 7/0246, 7/0145, 7/01234, 7/01245, 7/01246 \\
+$-5$ & 7/012, 7/024, 7/0124 \\
+$-4$ & 7/014 \\
+$-3$ & 7/01, 7/04 \\
+$-2$ & 7/02 \\
+$-1$ & 3/012, 3/0123, 6/024, 6/0246 \\
+$0$ & 7/0, 5/014, 5/0145 \\
+$1$ & 3/01, 3/02, 6/02, 6/04 \\
+$2$ & 5/01, 5/04 \\
+$3$ & 3/0, 6/0 \\
+$4$ & 1/01, 4/04 \\
+$5$ & 5/0 \\
+$6$ & 2/02 \\
+$8$ & 1/0, 4/0 \\
+$9$ & 2/0 \\
+$11$ & 0/0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[All endpoint supports]\label{thm:endpoints}
+Every nonempty $S_n(u,v)$ for $n\ge4$ is an integer
+interval. The numbers of ordered pairs with empty support at lengths
+four, five and six are $70,18,4$, respectively. All supports are nonempty for $n\ge7$.
+Put $b_r(u,v)=\min S_{7+r}(u,v)$ for $r=0,1,2$. Then for $n\ge10$,
+\begin{equation}\label{eq:endpoints:1}
+S_n(u,v)=
+\left[b_{(n-7)\bmod3}(u,v),\
+\left\lfloor\frac{n-c(u)-c(v)}{10}\right\rfloor\right]
+\cap\mathbb Z .
+\end{equation}
+\end{theorem}
+
+Thus the lower endpoint needs only three fixed small strips. Each
+$b_r$ belongs to $\{-2,-1,0,1\}$. In particular this gives the
+connectivity of every noncontractible strip, namely
+$n+b_{(n-7)\bmod3}(u,v)-2$ for $n\ge7$.
+
+For example both ends ordinary have $c=0$ and $b_r=0$. Removing
+both entire end columns gives $c(u)+c(v)=22$, so the upper excess
+is $\lfloor(n-2)/10\rfloor-2$ as required by the change of length.
+Two ends allowing every pendant pair but forbidding the triple give
+upper excess $\lfloor(n+18)/10\rfloor$. This realizes the general
+upper bound of the wedge theorem at every length $n\ge10$.
+
+\subsection{Splitting a path at the full-label state}\label{ss:endpoints:1}
+
+Begin at column two, using the second-column decompositions. For each
+summand let $h$ count columns, let $r$ be its translation in matching
+size and write $\delta=r-h$. For ordinary states and their extensions
+write $\beta=\delta-\epsilon$, with
+\[
+\epsilon=-1\text{ on }A,B,D,G,Y,Z,Q,\qquad
+\epsilon=0\text{ on }J,C,E,F,
+\]
+including the enlarged families and all reflections. Through the
+ordinary transitions $\beta$ is constant except that entering $J_7$
+increases it by one. In a terminal state having nonzero restricted
+homology in degree $a$, its contribution to the excess is
+\begin{equation}\label{eq:endpoints:2}
+j=\delta+a=\beta+\epsilon+a,\qquad -1\le\epsilon+a\le1 .
+\end{equation}
+
+For the continuing simplex states $K(U,P)$ the rotation and the
+terminal simplex calculation give $-2\le j\le2$. Upon exit to
+ordinary states the earlier offset bounds apply.
+
+Break a path at all occurrences of $J_7$ at or after column two.
+For a first occurrence of length $p$ write $\alpha$ for the
+translation minus $p$. For a terminal path of length $h$ starting
+at $J_7$ with no further $J_7$, write $\gamma$ for its translation
+plus its terminal homology degree minus $h$. Include the possibility
+$h=0$. The path bounds give
+\[
+\alpha\le2,\qquad \gamma\le1.
+\]
+
+Indeed the initial ordinary offset is at most one, and we have
+allowed one increase to reach $J_7$. A path that never reaches
+$J_7$ after initialization has $j\le2$ by \eqref{eq:endpoints:2} or the simplex
+bound. Reflections do not affect these assertions.
+
+Define
+\[
+c_{\rm in}(u)=\min(p-10\alpha),\qquad
+c_{\rm out}(v)=\min(h-10\gamma)
+\]
+over the corresponding initial and terminal paths. Both are the
+integers $c$ in the table. This finite assertion is the function
+\texttt{costs} in the certificate. It follows the positive summands
+without multiplicities for $2\le p\le31$ and $0\le h\le21$,
+respectively. At the first occurrence the path stops, and in the
+terminal calculation no further occurrence is allowed. These
+finite ranges suffice because the computed minima are at most
+$11$. Larger $p$ or $h$ already have cost greater than $11$ by
+the preceding bounds.
+
+Between successive occurrences of $J_7$ a first return of length
+$\ell$ contributes excess one. Every integer $\ell\ge10$ is possible,
+and shorter returns are impossible. One can read this from $R/Q_0$
+in \eqref{eq:seriesinput}. Equivalently, follow a shortest return
+and allow an arbitrary extra number of steps along the $A$ family
+before its exit. All exit multiplicities remain positive.
+
+For every path having at least one occurrence, if $k$ counts
+subsequent returns, then
+\[
+n=p+\ell_1+\cdots+\ell_k+h,\qquad j=\alpha+k+\gamma,
+\]
+so $n-10j\ge c(u)+c(v)$. Conversely for $j\ge4$ take initial
+and terminal paths achieving the minima. Then $k=j-\alpha-\gamma$
+is at least one. If the inequality holds, use $k$ returns of
+length ten, adding the entire nonnegative difference to one
+of their lengths. This realizes the requested pair $(n,j)$.
+Thus for every $j\ge4$,
+\begin{equation}\label{eq:endpoints:3}
+j\in S_n(u,v)\quad\Longleftrightarrow\quad
+10j\le n-c(u)-c(v).
+\end{equation}
+
+\subsection{A finite calculation for all lower excesses}\label{ss:endpoints:2}
+
+For a fixed initial condition keep the set of pairs $(X,\delta)$,
+ignoring multiplicities. The update from $X$ to $X'[t]$ is
+$(X',\delta+t-1)$. Make the following two simplifications at
+every update.
+
+\begin{enumerate}
+\item Outside the continuing simplex states discard every pair with
+   $\beta>4$. These paths stay outside the simplex states, their
+   $\beta$ never decreases, and \eqref{eq:endpoints:2} prevents their subsequent
+   contribution to $j\le3$.
+\item In the infinite families identify ages $k\ge4$ of the same
+   residue modulo three. Use representatives $4,5,6$. Here the
+   ordinary $A,B,C$ use their original ages. For the extra $A,B$
+   families use age zero at $(p,\lambda)=(0,2)$ and increase by
+   one at each step. In the new color orbit use age one at $W_2$.
+
+\end{enumerate}
+For the second simplification the sets of possible successors,
+including translations, respect the identification. The only
+multiplicities that matter are zero versus positive. The $A,B$
+exit multiplicities are positive throughout this range, and the
+path family always has at least two outer colors in the next
+path in this range.
+
+To see that all terminal tests respect the identification, fix a
+residue, a reflection and a terminal condition. Along a progression
+$k=k_0+3i$ starting at $k_0=1,2,3$, each count of old generators
+by label and degree is affine in $i$. For $A,B$ the parameter
+$p$ increases by two, with the residue parameters fixed. For a
+path, extending by three adds one vertex of each color and one
+edge of each two-color type. Restricting the raw horizontal
+expansion at any terminal condition preserves this affine dependence,
+since each old labeled generator contributes a fixed list of
+horizontal copies. The terminal degree tables give the same unique
+possible homology degree all along the progression. The homology
+rank is therefore the Euler characteristic times a fixed sign and
+is affine in $i$. It is nonnegative for every $i\ge0$. Its positivity
+is consequently constant for $i\ge1$, as required.
+
+These simplifications are exact for all low-excess tests.
+\texttt{check\_boundary\_support.py} evaluates the following finite
+certificate. The vector consists of one such set for each of the
+41 possible left ends.
+
+\begin{itemize}
+\item At lengths $64$ and $67$ the entire vectors agree, including all
+  generator-state names, reflections, translated offsets and
+  representative ages. The deterministic recurrence proves period
+  three thereafter.
+\item At each length from 4 through 67, for each pair of ends, the
+  computed set in $j\le3$ is empty or an interval. The empty-set
+  counts are exactly those in the theorem.
+\item At lengths $10$ through $67$ the lower endpoint equals the
+  corresponding value at lengths $7,8,9$, and the upper endpoint
+  equals the smaller of three and the proposed bound in \eqref{eq:endpoints:1}.
+
+\end{itemize}
+At every $n\ge64$ the right-hand bound in \eqref{eq:endpoints:1} is at least three,
+since each cost is at most eleven. Periodicity therefore propagates
+the entire third check. Finally \eqref{eq:endpoints:3} supplies the remaining excesses
+and makes the full support an interval. All counts are finite
+integer and binary operations on the displayed state matrices.
+No extrapolation of an observed Betti sequence is used.

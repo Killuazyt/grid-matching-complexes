@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.76cm, line join=round, line cap=round,
+   every node/.style={font=\small},letterblock/.style={draw=teal,fill=mist,line width=.8pt},
+   ordinary/.style={draw=slate,fill=slate!5},zero/.style={clay,thick,densely dashed}]
+ \node[anchor=east] at (-.35,2.4) {Root at $-p$};
+ \node[anchor=east] at (-.35,.4) {Root at $-b$};
+ \draw[ordinary] (0,2) rectangle node {$u$} (3,2.8);
+ \draw[letterblock] (3,2) rectangle node {$a$} (6,2.8);
+ \draw[ordinary] (6,2) rectangle node {$v$} (8.5,2.8);
+ \draw[draw=slate,fill=slate!13] (8.5,2) rectangle node {$t$} (13,2.8);
+ \draw[teal] (0,3.04)--(0,3.21)--(8.5,3.21)--(8.5,3.04);
+ \node[above,teal] at (4.25,3.21) {a monomial of $dr$};
+ \draw[letterblock] (0,0) rectangle node {$a$} (3,.8);
+ \draw[ordinary] (3,0) rectangle node {$v$} (5.5,.8);
+ \draw[draw=slate,fill=slate!13] (5.5,0) rectangle node {$t$} (10,.8);
+ \draw[ordinary] (10,0) rectangle node {$u$} (13,.8);
+ \draw[zero] (3.85,1.90)--(3.85,2.92);
+% The offset is unchanged relative to the marked letter.
+ \draw[zero] (.85,-.10)--(.85,.92);
+ \draw[clay,-{Stealth[length=1.8mm]},thick] (3.85,1.83) .. controls (3.85,1.34) and (.85,1.36) .. (.85,.98);
+ \node[right,clay] at (4.05,1.43) {column zero, with $b=p-\ell(u)$};
+ \draw[teal] (3,-.24)--(3,-.41)--(13,-.41)--(13,-.24);
+ \node[below,teal] at (8,-.41) {open product $vtu$};
+\end{tikzpicture}
+\caption{One term in \eqref{eq:cone:1}. The vertical marks denote the
+same column of the labeled cycle. Rereading the word at the
+start of $a$ moves $u$ past the complementary interval $t$.}
+\label{fig:mark}
+\end{figure}

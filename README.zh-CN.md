@@ -36,6 +36,15 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 **[PROVED，内部复核]** [几何实现](research/proofs/homotopy-type.md)给出了全部同伦型的证明。
 它解释了为什么这些整数恰好是楔和中各维球面的个数。见[首轮复核](research/reviews/first-review.md)和[第二轮逐项复核](research/reviews/manuscript-review.md)。
 
+**[PROVED，计算机辅助]** [三行条带与圆柱的英文续篇](output/pdf/three-row-strips-and-cylinders.pdf)
+处理了两端各有 41 种边界条件的情形。长度至少为 4 时，全部 $41^2$ 种组合均给出球面楔和。
+固定一端后，另一端的一族包含映射可以同时用同维球面间的整数矩阵表示。
+四列时有六个特殊映射需要[单独论证](research/reviews/endpoint-arrows.md)。
+
+圆柱 $P_3\square C_n$ 在 $n\ge10$ 时非零同调所在维数与开条带完全相同。
+已确定周长 3 至 20 的完整同伦型。周长 20 时，19、20、21 维的球面个数依次为
+2,237、223,310 和 48。更长圆柱是否总为球面楔和仍待证明。
+
 **[PROVED，内部复核]** 将任意有限简单图 $H$ 用任意一组边接到三行十列网格的末列，
 匹配复形仍然能分出两份 $\Sigma^{11}\mathcal M(H)$。当 $H$ 没有边时，每份按 $S^{10}$ 理解。例如 $H=K_7$ 时，
 十二维约化整数同调必含 $(\mathbb Z/3)^2$ 直和项。

@@ -1,0 +1,234 @@
+\section[Finite calculations]{Integral calculations through circumference twenty}\label{sec:verification}
+\begin{theorem}[Lengths thirteen through nineteen]\label{thm:verification}
+For $13\le n\le19$ the following homotopy equivalences hold, with multiplicities as in the table.
+\[
+Z_n \simeq \bigvee^{b_0} S^{n-1}\ \vee\ \bigvee^{b_1} S^n .
+\]
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$n$ & $b_0$ & $b_1$ & Rows & Columns & Unit pivots & Free cokernel rank \\
+\midrule
+13 & 246 & 1701 & 3895 & 5210 & 3653 & 242 \\
+14 & 297 & 3878 & 6327 & 9449 & 6035 & 292 \\
+15 & 432 & 8256 & 10124 & 16662 & 9702 & 422 \\
+16 & 571 & 16892 & 15973 & 28839 & 15407 & 566 \\
+17 & 768 & 33611 & 24849 & 49134 & 24087 & 762 \\
+18 & 1137 & 64737 & 38256 & 82131 & 37130 & 1126 \\
+19 & 1542 & 121469 & 58379 & 135080 & 56843 & 1536 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+This extends the short cylinder calculations through length 12. The
+matrix presentation in Section~\ref{sec:low} holds for every $n\ge3$. The finite calculation
+does not imply torsion-freeness for arbitrary $n$.
+
+\subsection{Integral verification and the homotopy conclusion}\label{ss:verification:5}
+
+The matrix generator in \texttt{cylinder\_low\_matrix.py} implements
+Sections~\ref{ss:low:1}--\ref{ss:low:4}. Its only project dependency is
+\texttt{check\_cylinder\_support.py}, from which it uses ordinary integral
+word reduction and echelon routines. Besides the stated rank checks
+it verifies the differential grading, the label condition, the
+square of the differential and $Pd=0$ at each labeled step.
+
+For each length the matrix is read by two C++ programs. The search
+program \texttt{find\_cylinder\_pivots.cpp} proposes a sequence of unit
+pivots. To limit memory use it can defer the longer columns and
+reduce them when needed through already computed pivots. Its
+floating point scores only guide the search. The verifier
+\texttt{check\_cylinder\_pivots.cpp} uses the initial matrix and the
+proposed row and column indices. It checks that the indices are
+distinct on each side. Reading the pivot columns in order, it
+substitutes every earlier pivot expression and checks that the
+selected coefficient is $1$ or $-1$. It records the resulting
+solution for that row in terms of strictly later or free rows.
+It then reads all other columns independently and requires their
+reductions to vanish. Integer arithmetic in this verification uses
+signed 64-bit coefficients with checked 128-bit intermediate values.
+Every substitution is integral and invertible as an elimination
+of one generator and relation. The verified cokernel is therefore
+free on the unselected rows.
+
+The exact support theorem gives only excesses zero and one in this
+range, with the upper group free. For the second rank we use a
+separate signed matching count. Put
+\[
+T_{ab}=\mathbf1_{a\cap b=\varnothing}\,
+(-1)^{|b|}\big(1-\mathbf1_{(a\cup b)\cap3=\varnothing}
+-\mathbf1_{(a\cup b)\cap6=\varnothing}\big)
+\]
+for the eight incoming and outgoing horizontal masks $a,b$.
+The parentheses sum over the possible vertical choices in that
+column. Closing the strip takes the trace, giving
+$b_0-b_1=(-1)^n\operatorname{tr}(T^n)$ in the excess grading.
+The empty matching is included.
+
+By connectivity and Hurewicz, representatives for a basis in
+dimension $n-1$ give a map of a wedge of $(n-1)$-spheres to $Z_n$.
+Use its mapping cylinder to make this an inclusion. The pair is
+$(n-1)$-connected, so relative Hurewicz lifts the relative classes
+in dimension $n$ to relative sphere classes. Their boundaries vanish
+in $\pi_{n-1}$ of the wedge by Hurewicz and the homology sequence.
+They therefore lift to absolute sphere classes. Since the relative
+homology in dimension $n$ agrees with that of $Z_n$, this gives
+a homology isomorphism from the indicated wedge of spheres.
+The spaces are simply connected, so homological Whitehead proves
+the theorem.
+
+\paragraph{Reproduction.}
+
+Use the five files listed in Section~\ref{sec:reproduction}. Use Python 3.9
+or later and a C++17 compiler with signed 128-bit integers and a
+count-trailing-zeros intrinsic, such as Clang or GCC, on a
+little-endian machine. There are no third-party Python packages.
+Run the checks with the following commands.
+
+{\small\begin{verbatim}
+python3 -B check_cylinder_low.py 13
+python3 -B check_cylinder_low.py
+\end{verbatim}}
+
+The first command is a small test. The second recomputes every
+matrix, searches for pivots and verifies them from the original
+matrix. Any list of lengths from 13 through 19 may be supplied
+for a partial run or a restart. The search and verification programs
+can be used separately to retain the sequence of indices. For
+example, in length 16 the expected matrix cokernel rank is 566.
+
+{\small\begin{verbatim}
+python3 -B cylinder_low_matrix.py 16 matrix.bin
+c++ -std=c++17 -O3 find_cylinder_pivots.cpp -o finder
+c++ -std=c++17 -O3 check_cylinder_pivots.cpp -o checker
+./finder 16 matrix.bin pivots.bin
+./checker matrix.bin pivots.bin 566
+\end{verbatim}}
+
+The independent verification concerns the matrix and the proposed
+indices. It does not independently rederive the recurrence or certify
+the proof in a formal proof assistant.
+
+The full range passed in two independent invocations of the driver.
+Both used Apple Clang 21.0.0 with C++17 and optimization level three.
+Python 3.9.6 ran lengths 13 through 16 in 20.74 seconds with a peak
+resident set of 189,251,584 bytes. Python 3.12.14 ran lengths 17
+through 19 in 422.68 seconds with a peak resident set of 1,256,194,048
+bytes. The combined wall time was 443.42 seconds including both
+compilations. The temporary directory needs about 220 MB for the
+largest matrix plus the executables and pivot sequence. Observed
+times by phase in seconds follow. The timings describe a single machine.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Length & Matrix & Pivot search & Independent replay \\
+\midrule
+13 & 0.32 & 0.45 & 0.44 \\
+14 & 0.78 & 2.37 & 0.28 \\
+15 & 1.83 & 1.19 & 0.89 \\
+16 & 4.61 & 3.30 & 3.40 \\
+17 & 8.17 & 16.40 & 19.54 \\
+18 & 23.27 & 27.07 & 33.86 \\
+19 & 44.97 & 114.37 & 134.18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The three degrees at length twenty}\label{ss:verification:6}
+
+\begin{theorem}[Length twenty]\label{thm:twenty}
+The next length has homotopy type
+\[
+Z_{20}\simeq
+\bigvee^{2237} S^{19}\ \vee \bigvee^{223310} S^{20}\ \vee \bigvee^{48} S^{21}.
+\]
+\end{theorem}
+
+This step also uses the independent top-layer argument in
+Section~\ref{sec:top} and the geometric presentation in
+Section~\ref{sec:cone}. The latter needs only the general
+cut and projection argument above.
+
+The integral presentation of Sections~\ref{ss:low:1}--\ref{ss:low:4} has $88{,}369$
+rows, $219{,}119$ columns and $54{,}317{,}370$ nonzero entries.
+The same search and replay as in Section~\ref{ss:verification:5} give $86{,}093$ unit
+pivots. In this case the replay records the remaining nonzero
+columns after substitution. They occupy $460$ of the $2{,}276$
+unselected rows and form a matrix $A$ of size $460$ by $39{,}664$.
+
+Here is an exact certificate that $A$ has rank 46 and primitive
+image. Use the first 200 nonzero columns in descending order of their
+original indices. Greedy elimination modulo $2,3,5$ selects three
+square minors of order 46. Fraction-free integral elimination gives
+their absolute determinants
+\[
+8433978571430306940597,\quad
+1970819377897124086240,\quad
+8789456348406402048.
+\]
+Their greatest common divisor is one. In particular the rank is
+at least 46 and, if it equals 46, all nonzero invariant factors are
+units by the determinantal divisor formula.
+
+For the upper bound transpose $A$ and let $U$ be the first selected
+minor in that orientation. Write $J$ for its ordered column indices
+and $W$ for the 46 complete rows of $A^{\mathsf t}$ used in it.
+The checker fraction-freely eliminates $[U\mid W]$ to $[dI\mid N]$,
+checking the exact divisions and the scalar diagonal. The pivot
+choices ensure all leading minors are nonzero. Divide $d,N$ by their
+common factor. Every row $v$ of $A^{\mathsf t}$ is then tested against
+\[
+d v = v_J N .
+\]
+Since $d\ne0$, the span of the 46 rows of $N$ over $\mathbb Q$ contains
+all such $v$. This proves the upper bound.
+
+For speed the checker evaluates this last identity as an integer
+polynomial at a power of two $b$. The coefficient of $b^i$ stands
+for coordinate $i$ in a fixed order. All input entries have absolute
+value below $2^{63}$, and the base is strictly greater than
+\[
+2^{63}\big(|d|+\max_j\sum_i |N_{ij}|\big).
+\]
+Every coefficient of the difference has magnitude less than $b$.
+If its value at $b$ is zero then the constant coefficient must vanish
+by reduction modulo $b$. Divide by $b$ and repeat. Thus signed
+coordinates cannot produce a false equality. The byte conversion adds
+and then subtracts the same fixed offset in each coordinate.
+
+The original cokernel is therefore free of rank
+$88{,}369-86{,}093-46=2{,}230$. There are seven sectors
+$w=-6,-4,-2,0,2,4,6$ in Section~\ref{ss:low:3}, giving rank $2{,}237$ in
+dimension 19. In dimension 21 the top-layer theorem gives rank 48
+over every field and integrally, with all 48 classes split off by
+spheres. Universal coefficients in that dimension exclude any torsion
+in dimension 20. The signed count in Section~\ref{ss:verification:5} now reads
+\[
+b_0-b_1+48=\operatorname{tr}(T^{20})=-221025,
+\]
+so $b_1=223310$. After splitting off the 48 top spheres, the complement
+is simply connected with free homology only in dimensions 19 and 20.
+The relative Hurewicz and Whitehead argument of Section~\ref{ss:verification:5} applies to
+that complement, proving the theorem.
+
+Run the driver with the additional length explicitly.
+
+{\small\begin{verbatim}
+python3 -B check_cylinder_low.py 20
+\end{verbatim}}
+
+This run also uses \texttt{check\_cylinder\_residual.py} and
+\texttt{check\_cylinder\_top.py}. It needs about 1 GB of temporary disk
+space for the matrix, pivot list, residual and executables.
+
+A clean run under Python 3.12.14 and Apple Clang 21.0.0 took
+789.37 seconds including compilation. Matrix generation took
+124.32 seconds, the pivot search took 304.53 seconds and the
+independent replay, residual and top checks together took
+359.50 seconds. The observed maximum resident size was
+2,647,916,544 bytes.

@@ -1,0 +1,364 @@
+\section[Cyclic words]{Cyclic words and the exact support of the cylinder}\label{sec:support}
+\begin{theorem}[Cylinder support]\label{thm:support}
+Let $Z_n$ be the matching complex of $P_3\square C_n$,
+$n\ge10$. Over the integers and over every field its reduced homology
+in degree $n+j-1$ is nonzero exactly for
+\[
+0\le j\le\lfloor n/10\rfloor.
+\]
+The group at the top of this interval is free over the integers.
+The lower bound is realized by simultaneous homotopy sphere summands.
+\end{theorem}
+
+The proof does not decide freeness in all lower degrees or the full
+homotopy type.
+
+In this section a cut is the set of three horizontal edges between two
+neighboring columns. Number the columns and the cuts cyclically, using
+the residue classes modulo $n$. The cut at $i$ precedes column $i$.
+We grade by excess, the size of the matching minus the number of
+columns, using augmented chains.
+
+\subsection{Matchings occupying every cut}\label{ss:support:1}
+
+Let $X_n$ be the subcomplex of matchings with an empty cut. We first
+show that the quotient of the chain complex for $Z_n$ by the one for
+$X_n$ has homology only in excesses zero and one.
+
+Every column of a matching occupying all cuts has at least two vertices
+occupied by horizontal edges. It cannot contain a vertical edge.
+Recording the nonempty row sets $S_i$ of horizontal edges gives the
+cellular chains of the following cubical complex, in dimension
+$\sum_i(|S_i|-1)$. At each site $i$ choose one or two of the three
+colors, with consecutive choices disjoint. The cell is the product
+of the simplices on these sets. Each factor is a point or an interval.
+The boundary deletes individual elements from two-element sets.
+With cuts ordered $0,\ldots,n-1$ and colors ordered within each cut,
+the difference between matching and product boundary signs is
+$(-1)^i$ at site $i$. Multiplying the corresponding cell by
+$(-1)^{\sum_i i(|S_i|-1)}$ therefore gives a chain isomorphism.
+This is the coloring complex $\operatorname{Hom}(C_n,K_3)$
+of~\cite{CK}, with $K_3$ denoting the complete graph in this expression.
+
+Here is a self-contained description of the needed homology.
+Represent the colors by residues modulo three. Lift a coloring to
+integer heights with successive differences $+1$ or $-1$, using the
+unique such step lifting each color change. Require the height at
+site zero to be even. Thus
+\[
+h_{i+n}=h_i+3w
+\]
+for an integer $w$, and the only ambiguity is the simultaneous
+translation of the heights by a multiple of six. A change at one
+site is possible precisely at a local extremum, where the height
+changes by two. Independent changes at nonadjacent extrema give the
+cubes. This lifts all cells, and $w$ is constant on each component.
+
+When $|3w|=n$ all steps point the same way, giving three isolated
+colorings per such $w$. For every allowable $|3w|<n$, the lifted
+cubical complex is contractible. Indeed pointwise minima and maxima
+preserve the conditions on heights. They preserve the Lipschitz
+bound of one, and consecutive heights have opposite parity. Any
+finite collection of cubes therefore lies in an interval $[a,b]$
+of heights, with all cubes between its bounds included. Such an
+interval is finite and contractible. Order its vertices by increasing
+sum of the heights in one period, breaking ties arbitrarily. If
+$h\ne a$ then a site with $h_i>a_i$ can be followed uphill to a
+local maximum. The strict inequality persists on each uphill step
+and there cannot be an infinite uphill run. This maximum can be
+lowered. All the lowerable maxima of $h$ are nonadjacent, and all
+can be lowered together. The cubes with highest vertex $h$ are thus
+the incident faces of one cube, attached along the union of its
+facets opposite $h$. This attachment preserves contractibility.
+The induction starts with $a$. The lifted complex is locally finite,
+so the interval argument gives vanishing of every homotopy group
+and path connectivity. It is a CW complex and hence contractible.
+
+Translation by six acts freely and properly discontinuously on
+the lift. The quotient in this sector has contractible universal
+cover and fundamental group $\mathbb Z$, hence has the homotopy
+type of a circle. This proves the asserted two-degree bound.
+It follows that the inclusion of $X_n$ in $Z_n$ induces a homology
+isomorphism in every excess $j\ge2$.
+
+\subsection{Marked blocks in cyclic words}\label{ss:support:2}
+
+Write $A$ for the open-strip differential graded algebra, with the
+orientation convention of Section~\ref{ss:product:1}. It is free as a graded
+algebra on the indivisible matching words. For a free graded algebra
+$E$ on positive-length generators with length-preserving derivation
+$d$, define two complexes in total length $n$.
+
+\begin{itemize}
+\item $X_n(E)$ has cyclic words in the generators placed around the
+  \emph{labeled} columns, modulo changing the choice of initial cut.
+  A generator occupies its length of consecutive columns. Moving
+  the prefix $u$ of $uv$ to the end changes the starting column
+  by the length of $u$ and contributes the Koszul sign
+  $(-1)^{|u||v|}$ in excess degrees. This does not quotient by
+  rotations of the column labels. Use the differential given by
+  the derivation on a rooted representative.
+\item $P_n(E)$ has the same positioned cyclic words, with one generator
+  marked. Represent the word starting with that generator. The
+  differential on an unmarked generator is the ordinary derivation.
+  On the marked one, take its differential and sum over marking
+  each resulting generator in turn, rerooting with the indicated
+  signs. All generators throughout have positive length.
+
+\end{itemize}
+These definitions agree with the following description. The map
+$N:X_n(E)\to P_n(E)$ sums over marking each generator once.
+For each fixed column $s$ there is a map $R_s:P_n(E)\to X_n(E)$
+which forgets the mark if it covers $s$ and is zero otherwise.
+Both are chain maps and $R_s N=1$. Indeed when a marked generator
+is replaced by a word, exactly one factor of that word occupies any
+specified column of its interval. This also verifies the marking
+rule under two successive substitutions. In particular $d^2=0$ on
+marked words, by summing the final marks in each term of $d^2$.
+No division by a number of possible markings occurs.
+
+For $E=A$ the complex $X_n(A)$ is the augmented excess-graded chain
+complex of $X_n$. Each matching with an empty cut is uniquely cut
+at all its empty cuts. To check signs, concatenate at an initial cut
+$i$ using the signed product of Section~\ref{ss:product:1} and multiply by
+$(-1)^{i(n-1)}$. Rerooting past a prefix of length $a$ and matching
+size $p$, with suffix of length $b$ and size $s$, contributes the
+sign $(-1)^{ps+as+bp}$ before this last adjustment. Its exponent
+is congruent to $(p-a)(s-b)+ab$ modulo two. The adjustment removes
+$ab$ since $a(n-1)\equiv ab$ modulo two. For any chosen start the
+rooted concatenation is compatible with the differential.
+
+We may replace $A$ here by the reduced differential graded algebra
+\[
+D=T(V_0\oplus V_1),\qquad dV_0=0,\qquad dV_1\subset T(V_0),
+\]
+from Section~\ref{ss:product:3}. The quotient map there induces a
+quasi-isomorphism on positioned cyclic words. In detail, a
+length-preserving map between free differential graded algebras
+acts by substitution. All its generator images use at least one
+factor. Filter by the number of factors in decreasing order. This
+is a finite filtration in each length. In the associated graded,
+the cut positions are fixed and only the linear parts of the maps
+and differentials occur. Choose the least cut of each configuration
+as the first. The summand is an ordinary tensor product of linear
+generator complexes. The linear map of Section~\ref{ss:product:3} discards
+contractible pairs, so the induced map is a homology isomorphism
+on each summand. The same proof works for marked words, although
+only the unmarked assertion is needed for the replacement.
+
+\subsection{A homology class with one relation marked}\label{ss:support:3}
+
+In $D$ call generators of $V_1$ relations and generators of $V_0$
+letters. Use $B=H^0(D)$ and $M=H^1(D)$. For brevity set
+$M^a=M^{\otimes_B a}$, including $M^0=B$. We use the following
+facts from Theorems~\ref{thm:product} and~\ref{thm:bimodule}.
+\[
+H^a(D)=M^a,\qquad
+M^a_{\ell}=0\quad(\ell<10a),\qquad
+M\hookrightarrow L=B\otimes V_1\otimes B.
+\]
+Subscripts here denote lengths. The last injection identifies $M$
+with the kernel of the relation derivative
+$\partial:L\to B\otimes V_0\otimes B$. Explicitly it reads the
+single relation in a degree-one cycle and projects the two words
+beside it to $B$. To check this description directly in the proof
+of the bimodule resolution, send a cycle $z$ of degree one to
+$z\otimes1-1\otimes z$ in the kernel of multiplication. The
+successive-difference basis expands this element by marking each
+generator of $z$. Projection to the marked relation summand leaves
+the claimed map.
+
+More generally, in an open word of excess $a$ retain all $a$ relations
+and project the intervening runs of letters, including the two
+outside runs, to $B$. The resulting homology map is the injection
+\begin{equation}\label{eq:support:1}
+M^a\longrightarrow L^{\otimes_B a} .
+\end{equation}
+Indeed a boundary vanishes since a replaced relation gives zero in
+$B$. On products of cycles the map is the tensor product of the
+preceding single-relation map. These products generate all homology
+by the algebra theorem. Injectivity follows by replacing one factor
+at a time, using the left and right freeness of $M$ and $L$ over $B$.
+
+Write $n=10q+r$, $0\le r<10$, $q\ge1$. Suppose a nonzero homology
+class of $X_n(D)$ exists in excess $j>q$. Its image under $N$ in
+$P_n(D)$ is nonzero by the retraction $R_s$. The subcomplex in which
+the mark is a letter has homology in excess $j$ equal to a direct
+sum of groups
+\[
+(V_0)_a\otimes M^j_{n-a}
+\]
+indexed also by the starting column of the mark. They all vanish by
+length. Thus our class injects into the homology of the quotient with
+marked relations, a direct sum of
+\begin{equation}\label{eq:support:2}
+(V_1)_m\otimes M^{j-1}_{n-m}
+\end{equation}
+over the possible lengths $m$ and starting columns. The quotient
+differential only acts on the unmarked open word. This proves that
+$j=q+1$ and $4\le m\le r$ for every nonzero component.
+
+Apply \eqref{eq:support:1} to the open factors of \eqref{eq:support:2}. This leaves exactly the cyclic
+words of $q+1$ relations, the gaps labeled by elements of $B$,
+summed over choices of one marked relation. The coordinates of the
+different markings are related by cyclic permutation, with the
+Koszul sign. This holds already on words since all gaps of letters
+have been projected to $B$. In particular a nonzero coordinate can
+be rerooted at \emph{any} of its relations without becoming zero. The
+column labels distinguish all these markings even for periodic
+words. Below take $m$ maximal among the nonzero components \eqref{eq:support:2}.
+
+One restriction on the resulting cyclic words will be important.
+If two consecutive relations have lengths $l,h$ and the gap
+between them has length $b$, then
+\begin{equation}\label{eq:support:3}
+l+b+h\le n-10(q-1)=10+r\le19 .
+\end{equation}
+To prove this, mark the first one. Its open complement is in $M^q$.
+Use the single-relation embedding on just the first factor of
+$M\otimes_B M^{q-1}$. The result belongs to
+$B\otimes V_1\otimes M^{q-1}$. Fixing the gap of length $b$ and
+the next relation of length $h$ leaves an element of $M^{q-1}$
+in length $n-l-b-h$. This proves \eqref{eq:support:3}, including $q=1$.
+
+\subsection{Three finite integral tests}\label{ss:support:4}
+
+The accompanying \texttt{check\_cylinder\_support.py} verifies the tests
+below by elementary integral substitutions and unit pivots.
+The tests hold after passage to every field. In each instance the
+projection onto specified homogeneous summands is in the word basis
+\[
+L^{\otimes_B 2}=B\otimes V_1\otimes B\otimes V_1\otimes B
+\]
+or its one-factor version. The letter gaps use integral bases of $B$.
+A projection which ignores restrictions on the two outside gaps
+is a $B$-bimodule map.
+
+\textbf{Test 1.} For $4\le m\le6$ the projection of $M$ onto terms with
+relation length greater than $m$ is injective in lengths
+$10\le d\le19-m$. Equivalently $\partial$ on the summands
+of $L_d$ having relation length at most $m$ is injective.
+Only derivative terms with selected letter of length at least
+$\max(1,d-12)$ are needed. The numbers of independent columns in
+successive lengths are
+\[
+\begin{array}{c|rrrrrr}
+m=4&155&326&663&1332&2612&5008\\
+m=5&295&636&1315&2658&5276&\\
+m=6&359&776&1625&3310&&
+\end{array}
+\]
+
+\textbf{Test 2.} In lengths $20,21$ the projection of $M^2$ onto terms
+with both relation lengths at least seven and $l+b+h\ge20$ is
+injective. In length 22 use terms with both relation lengths at
+least seven and
+\[
+l+b+h\ge20\quad\text{or}\quad\max(l,h)\ge8 .
+\]
+The verified ranks are $4,44,268$, respectively. Indeed these are
+the full ranks from $T(x)^2\operatorname{Hilb}(B)$. It suffices
+to exhibit these many unit pivots among the images of products of
+ordinary basis elements of $M$. Their unbalanced source counts are
+$4,48,320$. This argument allows the redundant columns coming from
+the tensor product over $B$.
+
+\textbf{Test 3.} For $n=17,18,19$ consider the direct sum of all
+$(V_1)_m\otimes M_{n-m}$ with $7\le m\le n-10$, indexed also by
+a marked starting column $i$ modulo $n$. Expand $M$ by its injection
+into $L$. A resulting term has marked relation $v$ beginning at $i$,
+letter gap $u$, second relation $w$, and gap $z$. Ignore terms for
+which $w$ has length below seven. Send every other term to the
+unordered pair
+\[
+\{(i,v,u),\ (i+m+\ell(u)\bmod n,w,z)\},
+\]
+where $\ell$ denotes length. This linear map is injective, with
+$136,1080,4940$ independent columns, respectively. The two elements
+of the pair have distinct marked positions. A cyclic sum over the
+two markings maps to zero since switching past one degree-one
+relation and the intervening degree-zero gap changes the sign.
+
+\subsection{Ruling out an extra degree}\label{ss:support:5}
+
+If $m\le6$, project the first factor of the unmarked $M^q$ onto terms
+with relation length greater than $m$. By Test 1 this projection
+is injective in the required total length. Indeed that factor
+cannot have length beyond
+\[
+n-m-10(q-1)\le19-m .
+\]
+Tensoring its kernel with $M^{q-1}$ is exact by left freeness.
+Subsequent application of \eqref{eq:support:1} to the remaining factors preserves
+injectivity by freeness of the projected outside module. The
+result would contain a relation longer than the maximal $m$.
+This contradiction leaves $7\le m\le r$.
+
+For $q\ge2$ the first two factors of $M^q$ now have total length
+at most $20+r-m\le22$. When $r-m\le1$ use the first projection
+of Test 2. When $r-m=2$ we necessarily have $m=7$ and $r=9$,
+so use its enlarged projection for all lengths. Both projections
+are bimodule maps. As above, tensoring with $M^{q-2}$ preserves
+the required injectivity by the lower bound on length and freeness.
+Thus there must be a nonzero term violating \eqref{eq:support:3}, or in the second
+case a relation longer than seven. Both are impossible.
+
+For $q=1$ the retained collection of \emph{all} markings of lengths
+at least seven is nonzero, since $m\ge7$. Test 3 maps this collection
+to zero by the signed interchange just described. Its injectivity
+is a contradiction. This finishes the upper bound.
+
+The preceding argument holds integrally and over every field. The
+universal coefficient theorem in the next higher dimension excludes
+torsion at the top. For the lower range use connectivity and the
+simultaneous sphere summands of Theorem~\ref{thm:basic}. In
+particular those summands give every excess from zero through $q$.
+
+\subsection{How the certificate constructs the matrices}\label{ss:support:6}
+
+Here are reproducibility details for the independent finite algorithm.
+Only the indivisible complexes through length 12 are needed.
+For each length, the script generates their words in excesses
+$-1,0,1,2$ with nonempty neighboring horizontal masks disjoint.
+A vertical choice is possible only at an end. The single-column
+case is handled separately. Orient the edges from left to right
+with increasing row order within a cut. In a boundary of excess
+one, deletion of the unique edge at a cut splits a word into two.
+To contribute a polynomial of letters, both sides must have excess
+zero. In addition to the face sign the product convention requires
+$(-1)^{ab}$ for their lengths $a,b$.
+
+First eliminate the linear boundary from excess zero to minus one.
+The chosen upper pivot words can be sent to zero. Eliminate the
+linear boundary from excess one to zero on the remaining rows.
+For each pivot relation solve for its lower letter word, including
+the previously computed polynomials from shorter factors. The
+unpaired lower words give $V_0$. For the surviving excess-one
+words, eliminate the linear boundary from excess two to one.
+The unpaired words now give $V_1$ and the transformed nonlinear
+polynomials give their differentials. This is the elimination in
+Section~\ref{ss:product:3} in low degrees. A nonpivot word
+represents its linear cycle after subtraction of earlier upper
+pivots. This explains why quotienting by pivot rows at the next
+step computes the correct lower boundary. The script verifies
+the predicted ranks at each step.
+
+To compute $B_d$ inductively, begin with words consisting of a
+letter followed by a basis word of lower length. Relations with a
+nonempty left factor have already been imposed in the suffix.
+It remains to impose $dv$ followed by all basis words of complementary
+length. Suffixes are reduced recursively. The resulting unit substitutions
+give a basis in each length through twelve. These dimensions agree
+with \eqref{eq:open}.
+
+Now form the derivative matrix of Section~\ref{ss:product:4}.
+For $M_{10},M_{11},M_{12}$ the kernel ranks are $2,12,44$.
+The certificate records integer dependencies by carrying an
+identity matrix through elimination. This produces bases over the
+integers and every field. The other derivative calculations need
+only the restricted target rows of Test 1, so no $B$-basis beyond
+length twelve occurs. Test 2 multiplies the neighboring letter
+gaps in $B$ and projects as specified. Test 3 uses the unordered
+pair as a row name. The script checks every required independent
+column by a unit pivot, without inferring an integer rank from a
+calculation in any one characteristic.

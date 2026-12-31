@@ -1,0 +1,42 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.8cm,y=.8cm, line join=round, line cap=round,
+   every node/.style={font=\small}]
+ \foreach \k in {0,1,2,3,4}{
+   \coordinate (v\k) at ({90-72*\k}:1.72);
+ }
+ \draw[slate!65,line width=1pt] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+ \draw[teal,line width=2.7pt] (v4)--(v0) (v1)--(v2);
+ \foreach \k in {0,1,2,4}{
+   \node[circle,fill=mist,draw=teal,minimum size=5.3mm,inner sep=1pt] at (v\k) {$\k$};
+ }
+ \node[circle,fill=clay!9,draw=clay,minimum size=5.3mm,inner sep=1pt] at (v3) {$3$};
+ \node[teal,above left] at ($(v4)!.5!(v0)$) {$g$};
+ \node[teal,right] at ($(v1)!.5!(v2)$) {$g$};
+ \node[clay,left=3.2mm] at (v3) {$f$};
+ \draw[-{Stealth[length=2mm]},slate,thick] (2.7,.2)--(3.55,.2);
+ \begin{scope}[shift={(4,-.18)},x=.44cm]
+  \foreach \k/\b in {0/4,1/0,2/1,3/2,4/3}{
+   \node[slate] at ({4*\k+2},1.03) {$\b$};
+  }
+  \draw[teal,fill=mist,thick] (0,0) rectangle node {$c_w$} (8,.68);
+  \draw[teal,fill=mist,thick] (8,0) rectangle node {$c_w$} (16,.68);
+  \draw[clay,fill=clay!9,thick] (16,0) rectangle node {$[w]$} (20,.68);
+  \foreach \k in {0,1,...,20}{
+    \draw[slate!70] (\k,-.04)--(\k,-.13);
+  }
+  \draw[clay,dashed,thick] (4,.72)--(4,1.55);
+  \node[clay,above] at (4,1.55) {cut $s$};
+  \foreach \k/\lbl in {0/{s-4},8/{s+4},16/{s+12}}{
+    \draw[slate] (\k,-.04)--(\k,-.26);
+    \node[below] at (\k,-.26) {$\lbl$};
+  }
+  \node[teal] at (10,-1.25) {$R_8\otimes R_8\otimes B_4$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The pentagon construction at circumference twenty.
+The matching $\{(4,0),(1,2)\}$ uses two eight-column nullhomotopies
+and one four-column sphere. Reading from $s-4$ exhibits its two
+pure relation coordinates. The block crossing $s$ stays intact.}
+\label{fig:pentagon}
+\end{figure}

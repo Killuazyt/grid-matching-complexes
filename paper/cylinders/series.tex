@@ -1,0 +1,233 @@
+\section[Endpoint series]{Rank series and asymptotics for the endpoint diagrams}\label{sec:series}
+Let $u,v$ be any two endpoint conditions.
+For $n\ge2$ define
+\[
+B_{uv,n}(t)=
+\sum_j \operatorname{rank}\widetilde H_{n+j-1}(M_n(u,v);\mathbb Z)t^j,
+\qquad
+F_{uv}(x,t)=\sum_{n\ge2}x^n B_{uv,n}(t).
+\]
+
+The chain calculations use reduced homology in the augmented convention
+also at the short lengths. The $41^2$ series have a common denominator
+and the same exponential rate of growth at every fixed $t>0$. The
+boundary conditions change the leading coefficient. These coefficients
+form a positive matrix of rank one.
+
+\subsection{Rationality}\label{ss:series:1}
+
+Let $L=(1-x)(1-x^3)$ and set
+\[
+U_+=1-x-x^3,\quad U_-=1+x-x^3,\quad Q_0=L^3U_+,\qquad
+T(x)=\frac{R(x)}{Q_0(x)}
+\]
+with $R=2x^{10}(1+x+x^2+4x^3+5x^4+3x^5+x^6)$ as in the ordinary
+strip theorem.
+
+\begin{theorem}[Common denominator]\label{thm:series}
+A common denominator in $x$ over Laurent polynomials
+in $t$ is
+\begin{equation}\label{eq:series:1}
+Q_0(x)\,U_-(x)\bigl(Q_0(x)-tR(x)\bigr).
+\end{equation}
+\end{theorem}
+
+No claim about minimality is needed.
+
+Use the first occurrence and final departure conventions of Section~\ref{ss:endpoints:1}, now counting all positive multiplicities. A path of
+length $p$ carrying translation $r$ has weight $x^pt^{r-p}$.
+For a terminal path multiply additionally by the homology rank and
+by $t^a$ for its terminal degree $a$. Let $A_u$ count initial
+paths ending at their first $J_7$ at or after column two. Let $D_v$
+count paths starting at $J_7$ with no later $J_7$, including the
+terminal test at $v$. Let $C_{uv}$ count paths with no $J_7$ at
+or after column two, including the same terminal test. The series
+of first returns from $J_7$ is $tT(x)$ by \eqref{eq:seriesinput}.
+The split at all occurrences gives the identity
+\begin{equation}\label{eq:series:2}
+F_{uv}=C_{uv}+\frac{A_uD_v}{1-tT(x)} .
+\end{equation}
+
+Each of the three factors before the geometric sum has bounded
+exponents of $t$. We verify denominator bounds in $x$.
+
+\begin{itemize}
+\item For a run in an $A,B$ or path family, exits have multiplicities
+  whose increment over three consecutive steps is constant. The same
+  holds for terminal ranks, allowing a finite exceptional initial
+  segment. Indeed the labeled counts increase over three steps by
+  the same amounts in all three residues. For $A,B$ the long index
+  intervals grow by two. For a path there is one more vertex of
+  each color and one more edge of each two-color type. The endpoint
+  tables give a common possible degree independent of the age once
+  the path is nonempty. Hence the rank is the signed Euler
+  characteristic of the terminal chain complex, with a fixed sign.
+  These runs have denominator dividing $L$, since the coefficient
+  sequence after multiplication by $1-x^3$ is eventually constant.
+  The growing steps have weight $x$.
+\item In the $J_3,J_6$ part the direct transition switches the
+  orientation with weight $x$. The three-step return through
+  $D,E$ preserves orientation with weight $x^3$. Thus before
+  exiting through $G$, or stopping, this part has denominator
+  dividing $U_+U_-$. On the symmetric orientation combination
+  only $U_+$ is needed.
+\item The continuing simplex rotation has weight $x^3$ per cycle.
+  The additional exceptional cycles in Section~\ref{ss:full:2}
+  have weight $x$ or $x^3$. Each contributes at most one factor
+  dividing $L$.
+
+\end{itemize}
+A path avoiding $J_7$ passes through at most three growing or cycling
+families of the types carrying factors $L$. In the ordinary part
+they are $A$, then $B$, then the path family, with the orientation
+part between $A$ and $B$. A simplex path can exit to the orientation
+part or later families, and cannot enter $A$ without first reaching
+$J_7$. The new exceptional cycles lead only into the path family.
+Thus $Q_0 U_-$ clears $C_{uv}$. In $A_u$ the exit toward $J_7$
+is invariant under reflection, so the symmetric orientation
+calculation suffices. In $D_v$ the entry from $J_7$ feeds the two
+orientations in equal multiplicities. Hence $Q_0$ clears both
+$A_u$ and $D_v$. Substitution in \eqref{eq:series:2} proves \eqref{eq:series:1}.
+
+\subsection{The dominant pole}\label{ss:series:2}
+
+Let $\rho$ be the positive zero of $U_+$. The series $T$ has
+positive coefficients at every integer from ten onwards, radius
+$\rho$, and diverges as $x$ increases to $\rho$. The other possible
+denominator factors of the three terms in \eqref{eq:series:2} have no zeros in
+$|x|<\rho$, using $|x|+|x|^3<1$ for the orientation part.
+
+For $t>0$ there is therefore exactly one $r=r(t)\in(0,\rho)$ with
+$tT(r)=1$. This is a simple zero of $1-tT(x)$. There are no
+other zeros of this modulus. Equality in the triangle inequality
+would require the powers of orders ten and eleven of $x/r$ to
+have the same phase, hence $x/r=1$. The occurrence and terminal
+paths of Section~\ref{ss:endpoints:1} show that both $A_u(r,t)$ and
+$D_v(r,t)$ are strictly positive for every pair. Consequently
+\begin{equation}\label{eq:series:3}
+B_{uv,n}(t)=a_{uv}(t)\,r(t)^{-n}
++ O\bigl((r(t)+\eta)^{-n}\bigr),
+\qquad
+a_{uv}(t)=\frac{A_u(r,t)D_v(r,t)}{r\,tT'(r)}
+\end{equation}
+for some $\eta>0$ depending on $t$. This follows by subtracting the
+simple pole and using the coefficient formula on a larger circle.
+The estimate holds locally uniformly for complex perturbations of
+$t$ by continuation of the simple zero, after decreasing the radius
+margin if needed. Finiteness of the list of endpoint pairs makes
+the same neighborhoods work for all of them.
+
+The matrix $(a_{uv}(t))$ is an outer product of strictly positive
+vectors and is symmetric by reversing the strip. In particular,
+\[
+\lim_{n\to\infty}
+\frac{B_{uv,n}(t)^2}{B_{uu,n}(t)B_{vv,n}(t)}=1.
+\]
+
+\subsection{Local distribution of sphere dimensions}\label{ss:series:3}
+
+Weight excess $j$ by its sphere multiplicity times $t^j$ and
+normalize by $B_{uv,n}(t)$. Denote the resulting random integer
+by $J_{uv,n,t}$. Define a probability distribution on lengths by
+\[
+p_\ell=t[x^\ell]T(x)\,r(t)^\ell .
+\]
+
+Write $m_t$ and $v_t$ for its mean and variance, and put
+\[
+\mu(t)=\frac1{m_t},\qquad \sigma^2(t)=\frac{v_t}{m_t^3}.
+\]
+
+\begin{theorem}[Endpoint local limit]\label{thm:serieslocal}
+Here $m_t=trT'(r)$ and
+$v_t=m_t+tr^2 T''(r)-m_t^2>0$. Uniformly in the endpoint choices,
+\[
+\mathbb E J_{uv,n,t}=n\mu(t)+O(1),\qquad
+\operatorname{Var}J_{uv,n,t}=n\sigma^2(t)+O(1),
+\]
+and the local limit holds
+\begin{equation}\label{eq:series:4}
+\sup_{j\in\mathbb Z}
+\left|
+\sqrt{n\sigma^2(t)}\,\mathbb P(J_{uv,n,t}=j)
+-
+\frac{1}{\sqrt{2\pi}}\exp\left(
+-\frac{(j-n\mu(t))^2}{2n\sigma^2(t)}\right)
+\right|\ \longrightarrow\ 0 .
+\end{equation}
+
+\end{theorem}
+
+To prove this set $g(s)=\log(r(t)/r(te^s))$ near zero. Logarithmic
+differentiation of $te^s T(r(te^s))=1$ gives
+$g'(0)=\mu(t)$ and $g''(0)=\sigma^2(t)$. Indeed the derivative of
+the length mean with respect to $\log r$ is the length variance.
+Equation \eqref{eq:series:3} and local analyticity give the stated moment estimates
+by differentiating the logarithm of the normalized series.
+
+For the local assertion use the characteristic function
+$B_{uv,n}(te^{i\theta})/B_{uv,n}(t)$. Near zero its leading term is
+\[
+\frac{a_{uv}(te^{i\theta})}{a_{uv}(t)}
+\exp\!\left(n\left(i\mu(t)\theta
+-\tfrac12\sigma^2(t)\theta^2+O(|\theta|^3)\right)\right)
+\]
+with exponentially small error. Thus after removing the central
+phase this function converges on the scale
+$\theta=y/\sqrt{n\sigma^2(t)}$ to $\exp(-y^2/2)$ and is bounded
+there by a constant times $\exp(-y^2/4)$ plus an exponentially
+small remainder on a fixed small angular interval. For any closed
+subinterval of $[-\pi,\pi]$ avoiding zero the equation
+$te^{i\theta}T(x)=1$ has no solution in $|x|\le r$. The same
+two consecutive positive coefficients would first force $x=r$
+and then $e^{i\theta}=1$. By compactness the coefficient estimate
+on those subintervals is exponentially small even after normalization.
+Fourier inversion and the integrable Gaussian bound now give \eqref{eq:series:4}.
+The convergence is uniform in $j$ because the remaining phase has
+modulus one. The same argument works uniformly for $t$ in compact
+subintervals of $(0,\infty)$.
+
+For $t=1$ the exponential growth base, the excess density and the
+variance per column have numerical values approximately
+\[
+r(1)^{-1}=1.823830,\qquad \mu(1)=0.0478111,\qquad
+\sigma^2(1)=0.00410089 .
+\]
+
+A sphere dimension is $n-1+J_{uv,n,1}$, so the boundary choices
+affect neither the leading mean density nor the leading variance.
+
+\subsection{Multiplicities at a prescribed interior density}\label{ss:series:4}
+
+As $t$ ranges over the positive reals the quantity $\mu(t)$ increases
+strictly from zero to $1/10$. This follows from the positive variance,
+the simple positive pole of $T$ at $\rho$, and the first positive
+coefficient at length ten. For $j/n$ in any compact subinterval of
+$(0,1/10)$ choose the unique $t$ with $\mu(t)=j/n$. Then \eqref{eq:series:3} and
+\eqref{eq:series:4} give the uniform asymptotic
+\[
+\operatorname{rank}\widetilde H_{n+j-1}(M_n(u,v);\mathbb Z)
+\sim
+\frac{a_{uv}(t)}{\sqrt{2\pi n\sigma^2(t)}}\,r(t)^{-n}t^{-j}.
+\]
+
+In particular the geometric-mean ratio for the two endpoint choices
+also tends to one at any such sequence of fixed excesses.
+
+\subsection{Exact computations}\label{ss:series:5}
+
+The companion \texttt{boundary\_ranks.py} accepts a length at least two
+and endpoint codes in the notation of the support table. It carries
+the positive multiplicities and the size translations, and obtains
+the final ranks by the unique-degree Euler calculation. For example
+
+{\small\begin{verbatim}
+python3 -B boundary_ranks.py 20 7/0123456 7/0123456
+\end{verbatim}}
+
+returns ranks $26,193544,44876$ in dimensions $20,21,22$.
+\texttt{check\_boundary\_ranks.py} verifies the first-return polynomial
+identity through length 80 and compares every full rank table
+against direct integral reductions for $2\le n\le8$. There are
+$7\cdot41^2=11767$ such comparisons. These checks are independent
+of the analytic proof above.

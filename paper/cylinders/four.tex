@@ -1,0 +1,153 @@
+\section[Length four]{Length four and the exceptional arrows}\label{sec:four}
+
+We complete Theorem~\ref{thm:mainboundary}. The labeled
+decompositions and the suspended descriptions hold unchanged.
+There are two issues before suspension. Some objects have
+nonabelian fundamental group. Six proper arrows between simply
+connected objects are one dimension beyond the injective range of
+Freudenthal.
+
+\subsection{The fundamental groups}\label{ss:four:graphs}
+
+Let $B$ be the matching complex on the internal two columns. It
+has the homotopy type of a bouquet of two circles. For a vertex
+$x$ of the internal grid let $B_x$ be the matching complex after
+removing $x$. Each $B_x$ is a tree. Removing a middle vertex leaves
+a five-vertex path. Removing an outer vertex leaves a four-cycle
+with a pendant. Their matching complexes are paths on four and
+five vertices, respectively.
+
+Insert the extra matching vertices one by one, enforcing the
+endpoint rules on the inserted vertices. If the new graph edge
+meets the internal grid at $x$, the attaching link contains $B_x$.
+If it misses the grid, its link contains $B$. Either subcomplex
+is connected and contains two disjoint internal edges. Every other
+vertex of the link is adjacent to at least one of these two, since
+an extra edge has at most one internal endpoint and internal edges
+do not change the pendant masks. The link is therefore connected.
+Van Kampen shows that an insertion induces a surjection on
+fundamental groups. If there is any allowed edge missing the
+internal grid, insert it first. It cones off $B$, so the final
+space is simply connected.
+
+Suppose now that all extra edges meet the internal grid. Neither
+end admits a pendant or a vertical. At each end the set of
+horizontal edges is empty, a singleton or the two outer rows.
+Take any two of these edges $p,q$ at distinct internal vertices
+$x,y$. The complex with just these two extra edges is equivalent,
+under $B$, to the homotopy cofiber of
+\[
+     B_x\cup B_y\longrightarrow B .
+\]
+Indeed, after inserting $p$, put $B'=B\cup p*B_x$. The link
+of $q$ is $B_y\cup p*(B_x\cap B_y)$ and its inclusion into
+$D=B_y\cup p*B_x$ is an equivalence by gluing. Here
+$B_x\cap B_y$ is nonempty, since four of the six grid vertices
+cannot be independent. The map of pairs
+$(B,B_x\cup B_y)\to(B',D)$ is an equivalence on both members,
+since $B_x$ is contractible. This gives the cofiber assertion.
+
+Every triangle of $B$ is a perfect matching. Each of its edges
+is free because the two remaining grid vertices determine at most
+one further edge. In each triangle choose a pair of matching edges
+that already covers $x,y$. If one edge joins them include that
+edge and either other edge. Collapsing each triangle along its
+chosen pair preserves $B_x\cup B_y$ and leaves a connected graph.
+The cofiber therefore collapses a connected subgraph. On fundamental
+groups this kills a free factor, as is seen by extending a spanning
+tree of the subgraph.
+
+For the two outer vertices on the same side, $B_x\cap B_y$ consists
+of three points, the matching complex of a three-leaf star. The
+union of the two trees then has rank two. Its collapse kills both
+generators. Insert such a pair first whenever possible. Subsequent
+insertions preserve simple connectivity. The only remaining objects
+have at most one horizontal edge at each end. They are graphs up to
+homotopy, including $B$ and its one-edge extensions, which are
+equivalent to $B$. In particular every acyclic object is contractible.
+
+Fix the initial end and a basepoint vertex of $B$. Each proper
+inclusion into a noncontractible graph object starts at the
+common condition with no horizontal edge at the varying end.
+This source is equivalent to $B$. An arrow to a rank-two graph
+is a homotopy equivalence by the free-factor description. Transport
+the source basis to all such targets. Arrows to circles are
+determined by their maps on first homology. The primitive-image
+result applies, and changes of basis in rank two lift to based
+equivalences of the bouquet by elementary Nielsen moves. Maps
+from these graphs to simply connected targets are nullhomotopic.
+This proves all assertions involving the graph objects.
+
+\subsection{Choosing the three-dimensional generators}\label{ss:four:arrows}
+
+For the remaining targets, use the same maxima as in
+Section~\ref{ss:simplex:5}. We retain the first row to show the
+full calculation.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Least dimension $d$ & Largest on object & Largest on proper predecessors\\
+\midrule
+1 & 1 & 1\\
+2 & 3 & 3\\
+3 & 4 & 4\\
+4 & 5 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d\ge2$ the targets are simply connected by the preceding
+argument and $(d-1)$-connected by Hurewicz. The object column
+lies in the surjective range $2d-1$, so all object bases lift.
+Only $d=2$ needs a further argument for arrows.
+
+Write $S/F$ for a condition, listing every mask in $\mathcal F$
+as a digit of $F$. Thus $7/0123$ allows independent top and
+middle pendants. Let $u$ be the initial condition and $w<z$
+a strict inclusion at the other end. The following list gives
+all arrows with $d=2$ at the target and a dimension-three
+generator at the source. In the table, $h$ is the unique new
+pendant face and $m$ is the relative rank in degree three.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$u$ & $w$ & $z$ & $h$ & $m$\\
+\midrule
+$1/0$ or $2/0$ & $7/012$ & $7/0123$ & 3 & 1\\
+$2/0$ or $4/0$ & $7/024$ & $7/0246$ & 6 & 1\\
+$3/01$ & $6/0$ & $6/04$ & 4 & 4\\
+$6/04$ & $3/0$ & $3/01$ & 1 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every source has one generator in each of dimensions two and
+three. Every target has one in dimension two and $m+1$ in
+dimension three. If $S$ is the common retained mask on the
+right, the relative chains are precisely the augmented chains
+of $M_4(u,(S\setminus h)/0)$ shifted up by $|h|$. Indeed, after
+requiring $h$, deletion of any of its bits is zero in the quotient
+and no other pendant is allowed there. The resulting reduced
+homology groups before shifting are $\mathbb Z$ in degree one in
+each of the first two rows and $\mathbb Z^4$ in degree two in
+each of the last two, with no other nonzero groups. These finite computations use the same state procedure
+as the maxima table. The programs in Section~\ref{sec:reproduction}
+check the list, the six relative supports and the ranks.
+
+It follows that every such arrow induces a primitive injection on
+$H_3$. Each exceptional target receives only one such arrow and
+none of these targets is an exceptional source. In the suspended
+models choose the first degree-three basis element of that target
+to be the image of the source generator, completing to a basis by
+primitivity. Here and below degrees refer to the spaces before
+suspension. This is an integral change of basis among spheres of
+equal dimension, so every suspended arrow still has the matrix
+description. Lift the source generators first. For the distinguished
+generator of each target take the actual composite of the source
+sphere with the inclusion. Its threefold suspension is the prescribed
+class by construction. Lift the remaining generators by Freudenthal.
+
+These choices give wedge equivalences by homological Whitehead.
+They enforce the matrix description on the exceptional source
+three-spheres themselves. On all other source spheres mapping into
+simply connected objects the suspension test is injective by the
+table. This handles the six arrows simultaneously without discarding
+any possible unstable component. It proves Theorem~\ref{thm:mainboundary}.
