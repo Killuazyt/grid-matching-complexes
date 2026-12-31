@@ -1,0 +1,83 @@
+\section[Splitting the first group]{Splitting off the first possible group}
+\label{sec:split}
+We now combine the actual maps in Section~\ref{odd:section} with
+the suspension property. Throughout $m=\nu(G)>0$ and $d=d(m)$.
+
+\begin{theorem}\label{sp:theorem}
+For $m\ge4$ write
+$\HH_d(M(G))\cong\Z^b\oplus(\Z/3)^t$,
+where $t=0$ for $m$ even. There is a homotopy equivalence
+\[
+ M(G)\simeq\bigvee_b S^d\vee\bigvee_t P(3,d)\vee Y,
+ \qquad \operatorname{conn}Y\ge d .
+\]
+For $m=3$ the assertion holds after suspending both sides, and
+before suspension except in the cases with a torus summand.
+\end{theorem}
+
+\begin{proof}
+For even $m=2p$ use Theorem~\ref{ev:wedge}. Each $Y_c$ there
+is connected, so its $(p-1)$-fold suspension is at least
+$(p-1)$-connected. The smaller case $m=2$ also gives a map
+to a bouquet of zero-spheres inducing an isomorphism on
+$\HH_0$, by mapping each component to a point. At $m=1$ the
+complex is discrete. At $m=3$ use \cite{piOne}. The one extra
+case after suspending is the torus, for which
+$\Sigma(S^1\times S^1)\simeq S^2\vee S^2\vee S^3$ by suspending
+its commutator attachment. At $m=5$ the four-dimensional
+splitting in \cite{piOne} gives the assertion. Its degree-two
+input is algebraic, independent of the present theorem.
+
+For $m=2k+1\ge7$ proceed by induction. Set $X=M(G)$. We first
+construct a map
+\[
+                r:X\longrightarrow W=\bigvee_b S^k\vee
+                                   \bigvee_t P(3,k)
+\]
+inducing an isomorphism on $H_k$. An empty wedge is a point.
+If there are several components with edges, three or more
+components of odd matching number give $H_k=0$ by the join
+formula. With just one odd component use the equivalence of a
+join of nonempty based complexes with the suspension of their
+smash product, iterated over the components. For two factors
+this equivalence collapses the contractible union of the two
+subjoins in which one factor is the basepoint. Apply the maps
+of the preceding paragraph on the even components. This gives
+an isomorphism in the first possible degree since those first
+groups are free. The target is a wedge of suspensions of the
+odd component complex, each suspended at least once. Apply the
+small cases or induction and project to the relevant summands.
+
+Suppose $G$ is connected after discarding isolates. For $e\notin F$,
+deleting $V(e)$ leaves matching number $2k$ or $2k-1$. Compose
+the quotient inducing $q_e$ with a projection of its suspended
+target to spheres and Moore spaces in degree $k$ inducing an
+isomorphism in that degree. This projection exists by induction
+or the even case. Use also every anchor map to $S^k$ described
+earlier. Since $X$ is a suspension by Theorem~\ref{sus:many}, we
+can combine all these maps into one map to a wedge $D$ using
+the iterated pinch map. One may use based representatives by
+homotopy extension at the basepoint. Each projection of the
+pinch map is homotopic to the identity. Proposition~\ref{odd:split}
+therefore gives a split injection $H_k(X)\to H_k(D)$.
+
+An abstract left inverse, with target identified with $H_k(W)$,
+is induced by a map $D\to W$. On each sphere use Hurewicz. On a
+Moore summand the prescribed class is killed by three, so the
+sphere map composed with degree three is nullhomotopic and
+extends over the attached disk. This gives $r$.
+
+Both $X$ and $W$ are $(k-1)$-connected. The same Hurewicz and
+extension argument realizes the inverse on $H_k$ by a map
+$i:W\to X$. Let $Y$ be the homotopy cofiber of $i$. It is
+simply connected and has zero reduced homology through degree
+$k$, so is $k$-connected. The map $X\to Y$ induces an isomorphism
+on homology above $k$. Pinch $X$ again and apply $r$ to one
+copy and $X\to Y$ to the other. The resulting map to $W\vee Y$
+is an integral homology isomorphism of simply connected CW
+complexes, hence a homotopy equivalence.
+\end{proof}
+
+The construction uses only the indicated maps on homology.
+There is no requirement of uniqueness of the extensions across
+Moore cells.

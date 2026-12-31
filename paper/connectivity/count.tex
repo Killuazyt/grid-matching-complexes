@@ -1,0 +1,181 @@
+\section[Counting torsion]{Simultaneous projections and a positive count}
+\label{sec:count}
+Let $\nu(G)=2k+1$, $k\ge1$, and fix any maximum matching $F$.
+Write $R_W=G-V(W)$ with isolated vertices discarded. Set
+\[
+ T(G)=\operatorname{Tors}\widetilde H_k(M(G);\Z),\qquad
+ t(G)=\dim_{\mathbb F_3}T(G).
+\]
+By Corollary~\ref{odd:torsion} this is well defined, using the
+corresponding $k$ for each graph of odd matching number.
+
+We recall two conclusions of \cite{piOne}. Let $J_7$ be $K_{3,3}$
+with one additional vertex joined to two vertices of each shore.
+Call a graph of \emph{type $J_7$} if its simplification after
+discarding isolates has exactly seven vertices and contains $J_7$.
+At matching number three, $t$ is the indicator of this property.
+At matching number five and order ten, the second torsion rank
+is computed by the finite test of Lemma~\ref{odd:ten} for simple
+graphs. Each extra copy of an edge $e$ adds one to that rank
+if $G-V(e)$ has type $J_7$, and zero otherwise, by duplication.
+
+Let $\mathcal P$ be the set of matchings $W\subseteq E(G)\setminus F$
+of size $w\le k-1$ such that $\nu(R_W)=2(k-w)+1$ and $R_W$
+consists of square graphs and one graph $D_W$ satisfying
+\[
+       (|V(D_W)|,\nu(D_W))\in\{(7,3),(10,5)\},
+                  \qquad t(D_W)>0 .
+\]
+This distinguished graph is connected. At order seven this follows
+from the description by $J_7$. At ten it has a perfect matching,
+and for disconnected $D_W$ the first possible torsion would have
+to come from a single odd component with a perfect matching of
+size one or three, each impossible. By
+Proposition~\ref{odd:terminal} every nonzero torsion element is
+detected by some $q_W$ with $W\in\mathcal P$.
+
+For a seven-vertex $D$ as above set $\rho(D)=1$. For a ten-vertex
+$D$ set
+\begin{equation}\label{ct:rho}
+ \rho(D)=t(D)-\#\{e\in E(D): D-V(e)\text{ has type }J_7\}.
+\end{equation}
+The count includes each copy, so the difference is unchanged
+by simplification. Let $a(W)$ count square components of $R_W$
+whose simplifications are $K_4$.
+
+\begin{theorem}\label{ct:formula}
+For each distinguished graph $\rho(D)\ge0$, and
+\[
+        \boxed{\displaystyle t(G)=
+            \sum_{W\in\mathcal P}2^{a(W)}\,\rho(D_W).}
+\]
+In particular the count is independent of the fixed maximum matching.
+The terms are ranks of actual direct summands from a common wedge
+decomposition.
+\end{theorem}
+
+\subsection{A simultaneous decomposition}
+Put $X=M(G)/U_F$. For $W\in\mathcal P$ let $F_W$ be the surviving
+members of $F$. Counting gives
+\[
+        2(k-w)+1\le |F_W|\le \nu(R_W)=2(k-w)+1.
+\]
+Each $e\in W$ meets two groups, all $2w$ groups distinct. Their
+other endpoints are distinct and missed by $F_W$. At most one
+nonisolated vertex of $R_W$ is missed. Thus for each $e$ some
+$f_e\in F$ meets it with its other endpoint isolated in $R_W$.
+
+If $\sigma$ is a relative face containing $W$, deleting $e$
+leaves a matching disjoint from $f_e$. Thus every relative
+subface still contains $W$. The collection
+\[
+              \mathcal S(\sigma)=\{W\in\mathcal P:W\subseteq \sigma\}
+\]
+is consequently constant along relative face incidences, in
+all dimensions. Taking the cells for a given $\mathcal S$ with
+the basepoint gives subcomplexes and a finite wedge
+\begin{equation}\label{ct:wedge}
+                       X=\bigvee_{\mathcal S}X_{\mathcal S}.
+\end{equation}
+For a union $U$ of members of $\mathcal P$ let $X[U]$ be the
+subwedge of cells containing $U$ together with the basepoint,
+a point if $U$ is not a matching. These wedge projections
+commute. Their product projects to the subwedge for the union.
+
+If $U$ is a matching with $1\le u=|U|\le k$, the $F_U$ of
+surviving groups has at least $2(k-u)+1$ members. Relative faces
+containing $U$ are exactly $U\cup\tau$ for $\tau$ outside
+the star cluster $U_{F_U}$ in $M(R_U)$. Deleting an edge of $U$
+gives a face collapsed to the basepoint by the preceding argument.
+Hence
+\begin{equation}\label{ct:smash}
+ X[U]\cong
+ \frac{\Delta(U)*M(R_U)}
+ {(\partial\Delta(U)*M(R_U))\cup(\Delta(U)*U_{F_U})}
+ \cong\Sigma^u\big(M(R_U)/U_{F_U}\big).
+\end{equation}
+For the second homeomorphism record the $u$ weights on $U$ and
+the total remaining weight, giving a $u$-simplex with boundary
+collapsed. Normalize the remaining coordinates when the total
+is positive. Collapsing also where the normalized point is
+based gives the smash product. For $u=1$ the first subjoin in
+the denominator is $M(R_U)$. For $u=0$ take $X[\varnothing]=X$.
+On homology in the first allowed degree, the projection is $q_U$
+by putting $U$ first in the relative lists and deleting it.
+By detection the term with $\mathcal S=\varnothing$ has no
+degree-$k$ torsion.
+
+\subsection{The possible intersections}
+For a nonempty family of members of $\mathcal P$ with union $U$,
+we claim
+\begin{equation}\label{ct:int}
+ \operatorname{Tors}\widetilde H_k(X[U])\ne0
+      \quad\Longleftrightarrow\quad U\in\mathcal P .
+\end{equation}
+If $U$ fails to be a matching or $u>k+1$ the left hand side
+vanishes. At $u=k+1$ there is at most one cell in dimension
+$k$. Every $(k+1)$-cell of this subwedge has that face once
+with coefficient $\pm1$, so the group is free.
+
+At $u\le k$ use \eqref{ct:smash}. Torsion forces
+$\nu(R_U)=2(k-u)+1$, since a larger matching number gives
+vanishing or a free even first group. Thus $u\le k-1$. Fix a
+member $W$ of the family. Removing the endpoints of $U-W$
+in $R_W$ drops the matching number by two per edge. This is
+the maximum possible, so equality holds in each component.
+
+In a square one can therefore delete at most one edge. Its
+complementary pair must be nonadjacent, so it is a diagonal
+without the opposite diagonal. Such an edge cannot belong to
+$F_W$ and its removal leaves only isolates. In a seven-vertex
+$D_W$ no deletion can occur, since it would leave matching
+number at most one and lose the only possible source of torsion.
+In a ten-vertex $D_W$ at most one deletion can occur, for the
+same reason. One deletion of $e$ leaves matching number three
+and requires type $J_7$, with the eighth vertex isolated. This
+$e$ cannot belong to $F_W$, since otherwise four matched edges
+would survive. Thus $U\in\mathcal P$. Conversely
+\eqref{ct:smash} and the integral join formula give nonzero
+torsion for every member of $\mathcal P$.
+
+This argument describes the entire upper interval of $W$ in
+$\mathcal P$. In each square choose no edge or one copy of an
+unpaired diagonal. In a ten-vertex $D_W$ choose no edge or
+one edge as in \eqref{ct:rho}. In a seven-vertex $D_W$ choose
+nothing. Each choice is sufficient, since the edges are outside
+$F$ and give the required drop and residual components. Choices
+in the different components are independent.
+
+Every summand in \eqref{ct:wedge} contributing torsion has a
+largest member of $\mathcal S$. Indeed take the union of its
+nonempty $\mathcal S$. This is a matching, and the summand
+lies in its subwedge. By \eqref{ct:int} the union itself
+belongs to $\mathcal P$, and therefore to $\mathcal S$.
+Consequently $\mathcal S$ consists of precisely the members
+below that union.
+
+\begin{proof}[Proof of Theorem~\ref{ct:formula}]
+For a square component $C$ partition its edges according to the
+three pairings of its four vertices. Each pairing gives a complete
+bipartite graph between two parallel families, possibly with one
+side empty. At least two pairings have both sides present.
+Thus the reduced degree-zero rank is
+\[
+     c(C)=2^{[C_{\rm simple}=K_4]}+r(C),
+\]
+where $r(C)$ counts edge copies whose complementary pair is absent.
+The torsion rank for $X[W]$ is $t(D_W)\prod_C c(C)$.
+
+Sum the proposed weights over the entire upper interval of $W$.
+For each square the empty choice contributes
+$2^{[C_{\rm simple}=K_4]}$ and each of $r(C)$ further choices
+contributes one. A ten-vertex $D$ gives the empty choice of
+weight $\rho(D)$ and one choice of weight one per edge counted
+in \eqref{ct:rho}, adding to $t(D)$. A seven-vertex $D$ contributes
+one. The interval sum is therefore precisely the rank for $X[W]$.
+Downward induction shows that each proposed weight equals the
+actual rank of the summand with largest member $W$. This proves
+nonnegativity, in particular for \eqref{ct:rho} by taking $G=D$
+and $W=\varnothing$. Summing over the disjoint terms in
+\eqref{ct:wedge} proves the formula.
+\end{proof}

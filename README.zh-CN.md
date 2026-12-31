@@ -329,6 +329,8 @@ python3 experiments/verification/check_graded_series.py
 
 ## 奇数匹配数的连通度
 
+[英文论文，24 页](output/pdf/line-graph-connectivity.pdf) 汇集了四个取等问题、同伦分裂和挠群重数公式。
+
 **[PROVED]** 匹配数为 $2k+1$ 时，[第四问的图论判据](research/proofs/odd-certificate.md)
 判断何时连通度恰为 $k-1$。任选固定最大匹配，再找一组与它不共边的匹配，
 删除后一组的端点。余图满足两类路与四圈条件之一就能取等，反之也成立。

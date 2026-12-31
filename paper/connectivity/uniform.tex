@@ -1,0 +1,199 @@
+\section[The transversal criterion]{The transversal criterion and the equality summands}
+\label{sec:uniform}
+
+Let $H$ be $r$-uniform, $r\ge2$, and $J$ any subgraph of $L(H)$.
+In $V(J)$ take $F$ consisting of $rp$ disjoint hyperedges, $p\ge1$.
+Disjointness is required in $H$ itself. Put $X=I(J)$ and
+$D(x)=N_J(x)\cap F$. For each $r$-set $B\subseteq F$ form the graph
+\[
+             R_B=\overline{J[\{x:D(x)=B\}]}.
+\]
+Each of its vertices is a transversal using one point in each
+edge of $B$. Adjacency in $R_B$ means that the two vertices may
+occur together in a face of $X$.
+
+Partition $F$ into $p$ blocks $B_i$ of size $r$. In each $R_{B_i}$
+choose the vertex set $C_i$ of one connected component. An empty
+graph gives no choice. Keep this family precisely when
+\begin{equation}\label{ev:cover}
+  \text{for all } y\in V(J)\setminus\bigcup_i C_i
+     \quad\text{there exists } i \text{ with } C_i\subseteq N_J(y).
+\end{equation}
+Let $s$ count the retained families, without ordering the blocks.
+
+\begin{theorem}\label{ev:basis}
+In the above notation,
+\[
+ \operatorname{conn} X\ge p-2,\qquad
+ \HH_{p-1}(X)\cong\Z^s,\qquad
+ \operatorname{conn} X=p-2\ \Longleftrightarrow\ s>0 .
+\]
+When $p=2$ the fundamental group is free of rank $s$.
+For each retained family choose $x_i\in C_i$ and $f_i\in B_i$.
+The join of the discrete pairs
+\[
+           \{x_1,f_1\}*\cdots *\{x_p,f_p\}
+\]
+is a cross-polytope boundary in $X$. One fundamental cycle per
+family gives an integral basis, using differences of points at $p=1$.
+\end{theorem}
+
+\begin{proof}
+Let $U$ be the union of the closed stars of all $f\in F$ in $X$,
+the star cluster of \cite[Lemma~3.2]{Barmak}. Every nonempty
+intersection of these stars is the star of the corresponding
+set since $X$ is flag and $F$ a face. Each is a cone and the
+nerve is a simplex. Thus $U$ is contractible and the CW quotient
+$X/U$ is homotopy equivalent to $X$. A face $\sigma$ lies outside
+$U$ just when
+\[
+                     \bigcup_{x\in\sigma}D(x)=F .
+\]
+Each $D(x)$ has size at most $r$. This proves the connectivity
+bound by cell dimensions, also for arbitrary nonempty matchings
+with $p$ replaced by $\lceil |F|/r\rceil$.
+
+For $|F|=rp$ equality in the face size estimate requires
+a partition into $r$-sets with one transversal $x_i$ per block.
+Its $r$ points are all accounted for by the block. Hence choices
+in different blocks are disjoint in $H$ and compatible in $X$.
+Order the blocks by their least elements in a fixed order on $F$
+and orient the relative faces of size $p$ accordingly.
+
+An extension of such a tuple by $y$ has a second relative facet
+obtained by deleting $x_i$ just when $D(y)\supseteq B_i$, that is,
+$D(y)=B_i$. This can occur for at most one $i$. Ordering $y$
+immediately after $x_i$ gives opposite signs on the two facets.
+The relation identifies tuples differing by an edge of $R_{B_i}$.
+All such replacements occur, independently of the other coordinates.
+An extension without a second relative facet kills the tuple.
+
+After the identifications each generator is indexed by a product
+of components $\prod_i C_i$. A tuple in that product admits a
+killing extension exactly when it has a compatible extension
+outside $\bigcup_i C_i$. Indeed an extension in a chosen component
+permits replacement, and a vertex in another component of the
+same $R_{B_i}$ cannot be compatible with $x_i$. For a fixed
+outside vertex $y$, compatibility with some tuple means that in
+every $C_i$ at least one choice is compatible with $y$. Negating
+this statement gives \eqref{ev:cover}. No further relations occur
+in this degree. Each stated cycle maps to its own generator since
+only the facet omitting all $f_i$ survives the collapse.
+
+At $p=1$ reduced degree zero detects disconnectedness. At $p=2$
+the quotient has one vertex and a loop per relative edge.
+Each triangle gives a trivial word, kills one letter or identifies
+two directed letters, by the same orientation check. This gives
+the free group assertion. At $p\ge3$ the quotient has no cells in
+dimensions $1,\ldots,p-2$, so Hurewicz identifies the first
+possible homotopy group with the computed homology group.
+\end{proof}
+
+For $J=L(H)$ take $F$ any maximum matching if $\nu(H)>0$ is a
+multiple of $r$. This decides equality in \eqref{eq:AH}. The
+right hand side cannot be attained when nonintegral. When $H$
+is edgeless both sides are $-2$.
+
+\subsection{A splitting of spaces}
+For each retained choice $c$ put
+$K_{c,i}=I(J[C_i])$ and $Y_c=\prod_i |K_{c,i}|$. Each factor is
+nonempty and connected because its one-skeleton is $R_{B_i}[C_i]$.
+Remove from $X$ all the retained $p$-vertex faces and all their
+cofaces. The remaining subcomplex $X_0$ contains $U$.
+
+\begin{theorem}\label{ev:wedge}
+The space $X_0$ is $(p-1)$-connected. For $p\ge2$,
+\[
+ |X|\simeq |X_0|\ \vee\
+       \bigvee_c\left(S^{p-1}\vee\Sigma^{p-1}Y_c\right).
+\]
+For $p=1$ the decomposition is a disjoint union of $|X_0|$
+and the $Y_c$. For the full line graph of a simple ordinary
+graph each $Y_c$ is contractible.
+\end{theorem}
+
+\begin{proof}
+A removed face with $p+1$ vertices has all its relative
+$p$-vertex facets in one retained class. Hence the relations
+on the other generators are unchanged. The argument for
+connectivity at the end of the preceding proof now applies to
+$X_0/U$, giving the additional degree of connectivity.
+
+The join $K_c=\mathop{*}_i K_{c,i}$ lies in $X$. By
+\eqref{ev:cover} every coface of a tuple of class $c$ belongs
+to this join. Conversely every face of $K_c$ using all factors
+contains such a tuple. The other faces miss a block and belong to
+$U$. Distinct joins thus meet only inside $U$, so collapsing $U$
+splits off each join with its missing-factor subcomplex collapsed.
+For $p\ge2$ join weights identify this quotient with
+\[
+  (\Delta^{p-1}\times Y_c)/(\partial\Delta^{p-1}\times Y_c)
+       \cong S^{p-1}\wedge(Y_c)_+ ,
+\]
+where the plus adds a disjoint basepoint. With one suspension
+this is the unreduced suspension with its two poles identified.
+Identifying two points of a connected CW complex adds a circle
+up to homotopy, by a homotopy pushout. Further suspensions preserve
+wedges. At $p=1$ each $Y_c$ is a whole component. Finally for a
+simple graph a transversal between two disjoint edges has at most
+one disjoint transversal. Every factor is a point or an interval.
+\end{proof}
+
+\subsection{Paths and squares}
+
+\begin{theorem}\label{ev:graph}
+For a loopless multigraph $G$ one has
+$\operatorname{conn}M(G)=\nu(G)/2-2$ if and only if there is a
+family of vertex-disjoint copies of $P_4$ and $C_4$ such that
+every edge of $G$ meets an interior vertex of a selected path
+or lies entirely on the vertex set of a single selected cycle.
+The copies need not be induced. Every such family has size
+$\nu(G)/2$, and in the equality case it can be chosen to include
+any prescribed maximum matching, two outer or opposite edges
+per member.
+\end{theorem}
+
+\begin{proof}
+For necessity use the prescribed maximum matching in
+Theorem~\ref{ev:basis}. A singleton component $\{x\}$ gives a
+path with middle edge $x$. A nonsingleton component contains
+disjoint transversals and gives a cycle. Every edge in this
+component is internal to the four vertices. Any other edge
+required to meet both disjoint transversals by \eqref{ev:cover}
+is internal too. This accounts for all edges.
+
+Conversely select the two outer or opposite edges of each member
+as $F$. Any matching uses at most two edges charged to the
+interior vertices of each path and at most two internal to
+each square. Hence $F$ is maximum. A path middle edge forms a
+singleton component, since a disjoint transversal would join
+the two leaves in violation of the covering condition. In each
+square use the component of the other two opposite edges,
+consisting of them and their parallel copies. Each internal edge
+outside it meets both of the chosen transversals and all their
+copies. Parallel copies of a path middle edge meet the chosen
+one. Now \eqref{ev:cover} holds and Theorem~\ref{ev:basis} applies.
+For an edgeless graph take the empty family.
+\end{proof}
+
+In a bipartite graph this specializes to \cite[Theorem~1.5]{HNS}.
+The complete graph $K_4$ has equality and its matching complex
+has three components. It illustrates why the two diagonals are
+permitted. For an arbitrary subgraph $J$ the necessity statement
+of \cite[Theorem~3.3]{HNS} follows as well. When a chosen component
+contains two geometrically disjoint transversals use their square.
+All internal edges of a bipartite graph there are parallel to cycle
+edges. Otherwise the transversals of the component meet pairwise.
+Use any one as a path middle. Each of the others meets a middle
+vertex and is adjacent in $J$ to both block edges by definition
+of $D$. The edges covered by \eqref{ev:cover} are adjacent in $J$
+to the middle. This gives exactly the required path incidences.
+
+\paragraph{A counting example.}
+Take a simple $r$-uniform hypergraph $A$ on $rp$ vertices. Attach
+$r-1$ private vertices to each vertex, making one new pendant
+$r$-edge, and use the pendant edges as $F$. Each usable block has
+a unique transversal, the edge of $A$ on its old vertices. All
+partitions made from such blocks satisfy \eqref{ev:cover}. The
+first possible Betti number is the number of perfect matchings
+of $A$.

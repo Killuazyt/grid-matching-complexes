@@ -1,0 +1,101 @@
+\begingroup
+\leftskip=.65em\rightskip=.65em\small
+\noindent\textbf{Abstract.}
+For an $r$-uniform hypergraph with a matching of size $rp$,
+we compute the first possible homology of its matching complex,
+give a basis of cross-polytope boundaries and split off the
+corresponding summands. The formula allows deletion of arbitrary
+adjacencies of the line graph. It gives a criterion for equality in
+the connectivity bound of Aharoni and Haxell. For ordinary graphs
+the criterion uses paths and squares. At odd matching number we
+give a second criterion for equality after rounding. The proofs of
+these criteria are independent of computation. We also give
+counterexamples in both directions to a proposed higher-uniformity
+description by links of extremal hypergraphs. For ordinary graphs
+of matching number at least four the entire first possible homology
+splits off as spheres and mod-three Moore spaces. The torsion
+statement uses finite integral calculations. We obtain a positive
+counting formula for its multiplicity and a list of 228 minimal
+graphs at each odd matching number at least five.
+\par\endgroup
+
+\section[Introduction]{Four questions on line graphs}\label{intro}
+A matching in a hypergraph is a family of pairwise disjoint edges.
+Write $\nu$ for its maximum size. The matching complex $M(H)$ has
+one vertex for every edge of $H$ and one face for every matching,
+including the empty matching. For a graph $J$, let $I(J)$ have the
+independent sets of $J$ as faces. Then $M(H)=I(L(H))$ where
+$L(H)$ is the simple graph on the edge occurrences of $H$ with
+intersecting pairs adjacent. We distinguish repeated edges. Throughout
+all graphs and hypergraphs are finite, ordinary graphs are loopless
+and paths and cycles are indexed by numbers of vertices.
+
+We use homotopy connectivity $\operatorname{conn}$. The empty space
+has connectivity $-2$, a nonempty disconnected space has connectivity
+$-1$ and a contractible complex has infinite connectivity. We identify
+complexes with their realizations where appropriate. Homology is
+reduced with integer coefficients unless otherwise specified.
+An $r$-uniform hypergraph satisfies the classical bound
+\begin{equation}\label{eq:AH}
+  \operatorname{conn} M(H) \ \ge\ \frac{\nu(H)}r-2 .
+\end{equation}
+We follow the attribution in \cite[Theorem~1.2]{HNS}. The proof
+via the union of closed stars of a matching will be useful
+throughout. The same idea works for a matching in the vertex set of
+a subgraph of the line graph, even when edges of the line graph
+have been omitted.
+
+Haxell, Narins and Szabó characterized equality for bipartite
+graphs, in connection with cover numbers of partite hypergraphs.
+The questions in \cite[Section~5]{HNS} use two different notions
+of sharpness. In the order of those questions we obtain the
+following results.
+\begin{enumerate}
+\item For all graphs, equality in \eqref{eq:AH} holds precisely
+for a covering by vertex-disjoint four-vertex paths and cycles in
+the sense of Theorem~\ref{ev:graph}. Both diagonals of a cycle
+are permitted. A prescribed maximum matching can be incorporated.
+\item For all $r\ge2$ the criterion is a component test on
+transversals of $r$ matched edges at a time
+(Theorem~\ref{ev:basis}). The proof also gives the homotopy
+splitting of Theorem~\ref{ev:wedge}.
+\item At higher uniformity both proposed implications relating
+equality to whole-part links fail. One direction fails for every
+$r\ge3$. In the other direction we construct infinitely many
+examples in which every part fails and every link matching number
+is divisible by $r$ (Section~\ref{sec:links}).
+\item At matching number $2k+1$ in an ordinary graph, equality
+after rounding means connectivity $k-1$. It is equivalent to
+nonvanishing of $\HH_k$ over $\mathbb F_3$ and to an explicit
+path and square test (Theorem~\ref{odd:criterion}). Its proof
+includes the fundamental group case.
+\end{enumerate}
+
+\paragraph{Further structure.}
+Set $d(m)=\lceil m/2\rceil-1$ for positive ordinary matching
+number $m$. If $m\ge4$ we obtain
+\begin{equation}\label{intro:split}
+ M(G)\simeq \bigvee_b S^{d(m)}
+ \ \vee\ \bigvee_t P(3,d(m))\ \vee\ Y,
+ \qquad \operatorname{conn}Y\ge d(m),
+\end{equation}
+where $P(a,j)=S^j\cup_a D^{j+1}$ denotes attachment by a map of
+degree $a$. For $m$ even we have $t=0$. For $m$ odd we give a
+sum of nonnegative weights for $t$ and determine the minimal
+graphs with $t>0$ at fixed $m$. These results use both
+a local splitting into smaller tests and a geometric property of
+independence complexes of claw-free graphs. We obtain iterated
+suspensions under a size hypothesis. We also address Barmak's
+question \cite[after Proposition~5.12]{Barmak} on comparing
+homotopy types by classifying the disconnected ones.
+
+\paragraph{Dependencies.}
+The equality tests and the integral split injection of
+Proposition~\ref{odd:split} do not use any exhaustive computations.
+The exponent, the odd summands in \eqref{intro:split} and the
+obstruction count use finite calculations. We cite the accompanying
+paper \cite{piOne} for small matching numbers. Its first homology
+and fundamental group calculations are independent. Its use of
+the present paper at matching number five requires only
+Proposition~\ref{odd:split}. We indicate the computational inputs
+in Section~\ref{sec:checks}.

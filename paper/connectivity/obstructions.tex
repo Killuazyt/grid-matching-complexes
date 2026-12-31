@@ -1,0 +1,106 @@
+\section[Minimal obstructions]{The same finite obstruction list at every odd first degree}
+\label{sec:obs}
+Fix $k\ge2$. Consider the joint property
+\begin{equation}\label{ob:property}
+                    \nu(G)=2k+1,\qquad T(G)\ne0 .
+\end{equation}
+Write $\mathcal T$ for the 227 simple ten-vertex graphs of
+type \texttt{ten} in the
+\href{\repo/blob/main/experiments/certificates/second-cores.tsv}{table}
+of \cite{piOne}. These are the stopping types obtained by deleting
+edges while keeping a perfect matching and nonzero second torsion.
+All three entries marked \texttt{minimal=0} are included here,
+since we fix the matching number. These ten-vertex graphs have
+$t=1$. We will also use that a ten-vertex graph containing
+$J_7\sqcup P_3$ has second torsion, and that on ten vertices
+this torsion survives adding edges \cite{piOne}.
+
+\begin{theorem}\label{ob:thm}
+Exactly 228 graphs are subgraph-minimal for \eqref{ob:property},
+all simple. They are
+\[
+     J_7\sqcup(k-1)P_4,\qquad
+     T\sqcup(k-2)P_4\quad(T\in\mathcal T).
+\]
+These are also the minor-minimal graphs, whether or not parallel
+copies are retained under contraction. Each has $t(G)=1$.
+\end{theorem}
+
+\begin{proof}
+Every listed graph works, since $M(P_4)$ is the disjoint union
+of an interval and a point and joining with it suspends the
+complex. Now fix a maximum matching $F$ in a graph satisfying
+\eqref{ob:property}. By detection choose $W\in\mathcal P$.
+As in Section~\ref{sec:count}, every $e\in W$ together with its
+two incident members of $F$ gives a $P_4$. All these paths are
+disjoint. Their outer endpoints are unmatched in $R_W$ by $F_W$.
+Hence none lies in a square, and at most one among all of them
+belongs to $D_W$. The latter can occur only at order seven.
+Choose a spanning path in each square.
+
+Suppose $D_W$ has ten vertices. If its simplification has second
+torsion, delete edges preserving that property and a perfect
+matching until reaching a member of $\mathcal T$. Otherwise
+duplication would give an edge $ab$ whose endpoint deletion
+leaves type $J_7$ and an isolate $x$. Originally $x$ met $a$
+or $b$. Thus the simplification already contains $J_7\sqcup P_3$
+and has positive second torsion, a contradiction. This yields the
+second family.
+
+If $D_W$ has seven vertices it contains $J_7$. If every path
+avoids this graph we obtain the first family. Otherwise a single
+path shares an endpoint $z$ with $J_7$. Their union on ten
+vertices has a perfect matching. Indeed $J_7-z$ has a perfect
+matching for every $z$. When the apex is removed use $K_{3,3}$,
+and when a shore vertex is removed match the apex into the opposite
+shore and use the remaining $K_{2,2}$. Pair the path vertices
+separately. Omitting the path edge at $z$ exhibits $J_7\sqcup P_3$.
+Hence the union contains a member of $\mathcal T$. The numbers
+of remaining paths follow from $\nu(R_W)=2k+1-2|W|$.
+
+Any subgraph retaining \eqref{ob:property} must preserve the
+matching number on each component. On a $P_4$ this forces both
+outer edges and also the middle edge, since an isolated edge
+component makes the full complex a cone. The $J_7$ component
+must stay intact by the degree-one criterion. In $T$ any proper
+positive subgraph with a perfect matching would give a positive
+one-edge deletion with a perfect matching by survival under
+inclusion, contradicting the stopping rule. This proves subgraph
+minimality. Any contraction or vertex deletion in the second
+family leaves too few vertices. In the first family it leaves
+at most $4k+2$ vertices and no component with ten vertices.
+Neither type can occur as a subgraph, even allowing new parallel
+copies. The minor assertion follows.
+\end{proof}
+
+For $k=1$ the only minimal graph is $J_7$. For larger $k$ the
+theorem is a test for avoidance by a subgraph-closed or
+minor-closed class. Containment alone need not imply the property
+for a particular graph. For example $K_{11}$ has matching number
+five and vanishing second homology by \cite{piOne}.
+
+\begin{corollary}
+First possible torsion in an ordinary matching complex forces a
+subdivision of $K_{3,3}$ with at most four added vertices in the
+graph. For every planar graph and every $m=\nu(G)\ge4$ only
+spheres are needed in degree $d(m)$ of Theorem~\ref{sp:theorem}.
+At each odd matching number, simplifying the graph preserves the
+presence or absence of first possible torsion.
+\end{corollary}
+\begin{proof}
+The subdivision bound for the small list is verified in
+\cite{piOne}, and the resulting graph is nonplanar.
+For simplification, retain the representatives in $F$ and
+$W$. Every edge of $W$ joins distinct groups, so these
+representatives stay distinct. The residual squares persist,
+and the preceding ten-vertex argument and the description by
+$J_7$ preserve torsion on the distinguished component.
+Equation~\eqref{ct:smash} applied in the simplified graph
+gives torsion there. Merging copies gives a simplicial
+retraction for the reverse implication.
+\end{proof}
+
+The four extra vertices are needed for every $k\ge2$. Take the
+line graph of $K_{3,3}$ with one edge subdivided once before
+forming the line graph, as in \cite{piOne}, and adjoin $k-2$
+disjoint four-vertex paths.

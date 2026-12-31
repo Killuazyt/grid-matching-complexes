@@ -193,3 +193,7 @@
 
 * Removed the small fundamental group calculation from the odd
   connectivity test by working with nonidentity edge loops.
+
+* Collected the equality, suspension, multiplicity and obstruction
+  theorems into a manuscript. Cross-checked both forms of the odd
+  certificate against the full mod-three matrices.

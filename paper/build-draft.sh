@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 case "$1" in
     depth) output=depth-of-grid-matching-complexes ;;
     cylinders) output=three-row-strips-and-cylinders ;;
+    connectivity) output=line-graph-connectivity ;;
     *) echo "Unknown draft" >&2; exit 2 ;;
 esac
 mkdir -p ../tmp/pdfs ../output/pdf

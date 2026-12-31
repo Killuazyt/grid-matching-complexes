@@ -411,3 +411,9 @@ replaces both finite mod-three rank inputs for the complete-graph
 formulas and the filling for the 14-point exponent bound. Keep
 Karasuma's Lemmas 2.1–2.2 and Proposition 6.8(c) explicit in the
 source comparison. The 5-rank 233 is prior work.
+
+[PROVED] [Line graph manuscript](../paper/connectivity) now includes
+the entire computer-free equality argument and separate computer-assisted
+torsion results. The key split injection is Proposition 4.3. The
+small fundamental group classification is needed only for the
+stronger classification and exact torsion counts. Use `make paper-connectivity`.

@@ -1,0 +1,167 @@
+\section[Iterated suspensions]{Claw-free graphs and iterated suspensions}
+\label{sec:suspensions}
+
+Here $I(G)$ is the independence complex of a simple graph and
+$\alpha(G)$ its maximum face size. All suspensions of based CW
+complexes are reduced, or equivalently up to homotopy one may
+use ordinary suspension for nonempty spaces. A point counts as
+a suspension of itself.
+
+\begin{theorem}\label{sus:many}
+Suppose $G$ contains no induced $K_{1,r+1}$, $r\ge2$. Put
+$b=1+r(r-1)$. If $\alpha(G)\ge 1+b+\cdots+b^j$ then $I(G)$
+is homotopy equivalent to a $j$-fold suspension of a finite
+based CW complex. This applies to matchings of an $r$-uniform
+hypergraph with matching number in place of $\alpha$.
+For ordinary graphs the thresholds for one through four
+suspensions are $4,13,40,121$.
+\end{theorem}
+
+\begin{proof}
+First consider a finite complex $X$ with a nonempty contractible
+subcomplex $U$. Colour its vertices with $j+1$ colours, $j\ge1$,
+requiring every face outside $U$ to have all colours. Let $Z$
+be the slice on which each colour has total barycentric weight
+$1/(j+1)$ and put $Z_U=Z\cap |U|$. Then
+\begin{equation}\label{sus:slice}
+ |X|/|U|\cong
+ \Sigma^j\left((Z\sqcup\{*\})/(Z_U\sqcup\{*\})\right).
+\end{equation}
+Indeed for $z\in Z$, $t\in\Delta^j$, multiply the coordinates
+of colour $i$ by $(j+1)t_i$. The resulting point has colour
+totals $t$ and belongs to $|U|$ on
+$\partial\Delta^j\times Z$ and $\Delta^j\times Z_U$. Sending
+the extra point to the basepoint gives a map from the indicated
+smash product to the quotient. Every point outside $|U|$
+has positive totals and normalizes uniquely without changing
+its support. This gives a continuous bijection from a compact
+space to a Hausdorff one. The slice in each simplex is empty
+or a product of simplices, with intersections along faces, so
+the based quotient is a finite CW complex. The extra point
+handles an empty $Z_U$. Finally $|X|\simeq |X|/|U|$.
+
+For the theorem choose an independent set $F$ in blocks
+$F_0,\ldots,F_j$ with $|F_i|=b^i$. Let $U$ be its contractible
+star cluster in $I(G)$. Each vertex has at most $r$ neighbours
+in $F$ and each $f\in F$ has at most $r$ neighbours in any
+independent set $\sigma$. Give each vertex the colour of the
+first block with which it has an adjacency, using the last
+colour by default. If a face $\sigma$ outside $U$ misses colour
+$i$, each element of $F_i$ must be met by some member of
+$\sigma$ meeting an earlier block. There are at most
+$r\sum_{h<i}b^h$ such members and each has at most $r-1$
+neighbours left in $F_i$. But
+\[
+               r(r-1)\sum_{h<i} b^h=b^i-1<|F_i|.
+\]
+Thus all colours occur. Apply \eqref{sus:slice}. The case $j=0$
+is immediate. For hypergraphs pass to the line graph, where
+disjoint neighbours of a hyperedge use distinct points of it.
+\end{proof}
+
+For any graph a set of $t\ge2$ vertices at pairwise distance at
+least three gives a $(t-1)$-fold suspension. Colour their disjoint
+open neighbourhoods separately and the rest arbitrarily, and use
+\eqref{sus:slice}. Compare the connectivity statement of
+\cite[Corollary~5.14]{Barmak}. Thus an induced matching of size
+$t$ suffices for $t-1$ suspensions of a matching complex. In a
+simple graph of maximum degree $\Delta\ge1$ the graph on a maximum
+matching joining edges whose endpoints are adjacent has maximum
+degree at most $2(\Delta-1)$. Greedy selection guarantees
+$t\ge\lceil\nu/(2\Delta-1)\rceil$.
+
+For a connected nonempty ordinary matching complex, being a suspension
+up to homotopy is equivalent to having free fundamental group.
+Necessity follows by van Kampen. At matching number at least four
+use Theorem~\ref{sus:many}. At smaller matching number, the small
+classification of \cite{piOne} gives a wedge of circles and
+two-spheres whenever the fundamental group is free. The threshold
+four is sharp by the torus example below.
+
+\subsection{Which homotopy types occur?}
+Barmak asks whether the homotopy types of independence complexes
+of claw-free graphs and of matching complexes differ
+\cite[after Proposition~5.12]{Barmak}. They do, even when
+parallel edges are allowed in the latter class.
+
+\begin{proposition}\label{sus:classes}
+Write $D(b_1,\ldots,b_c)=\coprod_{i=1}^c\bigvee^{b_i}S^1$
+with $c\ge2$ and each $b_i\ge0$, allowing a point at $b_i=0$.
+The disconnected nonempty homotopy types in the following three
+classes are exactly the $D$ with the indicated conditions.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Class & Permitted ranks\\
+\midrule
+Claw-free independence complexes & All\\
+Simple graph matching complexes & All zero, or $c=2$ and $b_1b_2=0$\\
+Multigraph matching complexes & At most two positive, or $c=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+A triangle in an independence complex of a claw-free graph
+dominates its one-skeleton. Any vertex in a different component
+would be the centre of a claw. Thus disconnected examples are
+graphs, so each component has the type of a wedge of circles.
+Realize a positive $b$ by $K_{2,b+1}$ and a zero by a point.
+Their disjoint union is triangle-free. Its complement therefore
+has independence number at most two and is claw-free, and
+taking its independence complex recovers the desired graph.
+
+For a matching complex with an adjacent pair of vertices $a,b$,
+every graph edge in a different complex component meets both
+$a,b$ and lies on their four endpoints. If a second component
+has an adjacent pair it uses these same four vertices, forcing
+the first component onto them too. All graph edges now lie on
+four vertices. Each partition into pairs can give one complete
+bipartite component between two parallel families. If all
+three have an edge, all six endpoint pairs occur and there are
+no further components. If only one component contains edges
+there is at most one positive rank. Conversely assign one
+partition per positive $b$ with multiplicities $2,b+1$.
+If necessary use copies of one side of an unused partition
+for all isolated points. A star also gives all zero ranks.
+
+For a simple graph choose a cycle in a positive-rank component
+and a graph edge $uv$ in another component. Every graph edge
+on the cycle has type $ux$ or $vy$ with $x,y\notin\{u,v\}$.
+There are at least two distinct edges of each type. Another
+edge meeting them all and containing $u$ must contain $v$ by
+the distinct endpoints of the $v$-edges, and conversely. If
+it contains neither, all other endpoints of both types must
+lie among its two ends. There would be exactly two edges of
+each type, each disjoint from only one of the other type, an
+impossibility on a cycle. Thus $uv$ is the only edge outside
+the first component. Conversely take $uv$ with two leaves at
+$u$ and $b+1$ different leaves at $v$ to obtain $D(b,0)$.
+\end{proof}
+
+For instance the complement of four disjoint four-cycles is
+connected and claw-free and its independence complex is four
+disjoint circles. For simple matching graphs one circle and two
+points already distinguish the classes.
+
+\paragraph{Connected example for the simple convention.}
+For $t\ge1$ take the line graph of $K_{3,4}$ with $t$ extra copies
+of one edge. This connected claw-free graph on $12+t$ vertices
+has independence complex of type
+\[
+           (S^1\times S^1)\vee\bigvee^t S^2 .
+\]
+Indeed the original matching complex has 12 vertices, 36 edges,
+24 triangles and all vertex links six-cycles. Orient each triangle
+by row order times the sign of the permutation of its three columns
+followed by the unused column. Along each edge the two completions
+exchange the missing row's column and the unused column. This gives a
+connected closed orientable surface of Euler characteristic zero.
+Each duplicate cones off a six-cycle in a cone already present.
+No simple graph realizes the displayed type by its matching complex.
+By \cite{piOne} only $K_{3,4}$ and the pentagonal bipyramid have
+fundamental group $\mathbb Z^2$ up to graph isolates in this class,
+and each gives second Betti number one. The example itself uses
+parallel copies, leaving the connected comparison for multigraphs
+open.

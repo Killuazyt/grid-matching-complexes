@@ -84,7 +84,29 @@ def terminal(edges, p):
     return False
 
 
-def certificate(edges, F):
+def short_terminal(edges, p):
+    """The two alternatives in the line graph manuscript, including split D."""
+    for e in edges:
+        tail = tuple(f for f in edges if set(e).isdisjoint(f))
+        if len(tail) + 2 <= len(edges):
+            extra = components(tail)
+            if len(extra) == p - 1 and all(square(c) for c in extra):
+                return True
+    parts = components(edges)
+    for t in (1, 2):
+        n = p - 1 - t
+        if n < 0 or len(parts) - n not in (1, 2):
+            continue
+        for outside in combinations(range(len(parts)), n):
+            if not all(square(parts[i]) for i in outside):
+                continue
+            D = tuple(e for i, C in enumerate(parts) if i not in outside for e in C)
+            if len(vertices(D)) == 3 * t + 4 and paths(D, (3 * t, 4)):
+                return True
+    return False
+
+
+def certificate(edges, F, test=terminal):
     k = (len(F) - 1) // 2
     for w in range(k + 1):
         for W in combinations([i for i in range(len(edges)) if i not in F], w):
@@ -92,7 +114,7 @@ def certificate(edges, F):
             if len(used) != 2 * w:
                 continue
             R = tuple(e for e in edges if used.isdisjoint(e))
-            if terminal(R, k + 1 - w):
+            if test(R, k + 1 - w):
                 return W
     return None
 
@@ -133,10 +155,17 @@ def audit(edges, scores, all_bases=True):
     if not all_bases:
         bases = bases[:1] + bases[1:][-1:]
     for F in bases:
-        result = certificate(edges, F)
-        require(
-            (result is not None) == (value > 0), "mismatch", edges, F, value, result
-        )
+        for test in (terminal, short_terminal):
+            result = certificate(edges, F, test)
+            require(
+                (result is not None) == (value > 0),
+                "mismatch",
+                test.__name__,
+                edges,
+                F,
+                value,
+                result,
+            )
     scores[mu, bool(value)] += len(bases)
 
 

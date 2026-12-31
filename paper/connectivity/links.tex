@@ -1,0 +1,82 @@
+\section[Whole-part links]{Counterexamples for whole-part links}\label{sec:links}
+In an $(r+1)$-partite $(r+1)$-uniform hypergraph $K$, a whole-part
+link deletes a specified part from every edge, keeping multiplicities
+\cite[Definition~1.3]{HNS}. Write $\tau$ for the minimum number of
+vertices meeting every edge. Call $K$ extremal if $\tau(K)=r\nu(K)$
+and call an $r$-uniform $H$ tight if equality holds in \eqref{eq:AH}.
+We consider both higher-uniformity directions suggested by
+\cite[Theorem~1.4 and Section~5]{HNS}.
+
+\begin{proposition}
+For every $r\ge3$ some tight $r$-partite $r$-uniform hypergraph
+cannot be a whole-part link of any extremal $K$, even if one
+merges repeated link edges.
+\end{proposition}
+\begin{proof}
+Take $r$ disjoint $r$-edges $F_1,\ldots,F_r$, with one vertex in
+each part, and add one transversal $e$ taking the vertex of $F_i$
+in part $i$. This familiar tight example has matching number $r$
+and matching complex the disjoint union of a simplex and a point.
+
+The $r$ vertices of $e$ would cover any lift $K$. Extremality
+would force $\nu(K)=1$. Any two lifts of distinct $F_i$ must
+then intersect in the deleted part. Consequently all lifts of
+all $F_i$ use a single common vertex. That vertex and any one
+vertex of $e$ cover $K$, contradicting $\tau(K)=r$.
+\end{proof}
+
+\begin{proposition}
+For every prime power $q\ge3$ there is an extremal $(q+1)$-partite
+$(q+1)$-uniform hypergraph such that the whole-part link $H$
+at every part satisfies
+\[
+           q\mid \nu(H),\qquad
+           \operatorname{conn}M(H)>\nu(H)/q-2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Use the affine plane $\mathbb F_q^2$. The $q+1$ parts are its
+parallel classes of lines. The vertices are lines and each point
+gives the edge of the $q+1$ lines through it. This is the usual
+truncated plane construction before the following deletion. Keep
+all point edges except those indexed by
+\[
+                   D=\{(x,x^2):x\in\mathbb F_q\}.
+\]
+Call the result $K_0$. Two points determine a line, so $K_0$
+is intersecting. A parallel class covers all points. For a cover
+by $q-1$ lines of the $q(q-1)$ retained points, the lines would
+have to be pairwise disjoint and avoid $D$. They would be parallel
+and their missing line would be $D$. This is impossible since
+vertical lines meet $D$ once and other lines at most twice.
+Thus $\tau(K_0)=q=q\nu(K_0)$.
+
+Deleting a part makes two retained point edges disjoint exactly
+when they come from a single line of the deleted class. Hence
+the matching complex of that link is a disjoint union of $q$
+nonempty simplices. The link matching number is $q-1$ in any
+class where every line meets $D$ once, and $q$ otherwise.
+Write $a$ for the number of the former classes. The vertical
+class is one. For slope $t$ the intercepts at deleted points
+are $x^2-tx$. For $t\ne0$ the inputs $0,t$ have equal intercept.
+For $t=0$ in odd characteristic use $1,-1$. In characteristic
+two squaring is bijective. Thus $a=1$ in odd characteristic and
+$a=2$ in characteristic two.
+
+Take $q$ disjoint copies of each cyclic relabelling of the parts
+of $K_0$, with $m=q(q+1)$ copies in total. Their union $K$ has
+$\tau(K)=qm=q\nu(K)$. At each fixed part exactly $aq$ copies
+have the smaller matching number after deletion. The matching
+complex of a disjoint union is the join, so its whole-part link
+satisfies
+\[
+  \nu(H)=qm-aq=q(m-a),\qquad
+  M(H)\simeq \bigvee^{(q-1)^m} S^{m-1}.
+\]
+In particular its connectivity $m-2$ exceeds $m-a-2$ at every
+part, as required.
+\end{proof}
+
+These examples concern the proposed link implications. They
+satisfy the cover bound in Ryser's conjecture.

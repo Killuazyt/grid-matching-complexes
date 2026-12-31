@@ -19,7 +19,8 @@ planar matching complex as a homotopy wedge summand. It gives arbitrary
 finite torsion and nontrivial Steenrod squares. The proof is independent
 of the strip calculations.
 
-**Line graphs.** A [component criterion](research/proofs/line-graph-equality.md)
+**Line graphs.** [Read the 24-page manuscript](output/pdf/line-graph-connectivity.pdf).
+A [component criterion](research/proofs/line-graph-equality.md)
 characterizes exact equality in the matching number bound for all
 uniform hypergraphs. For graphs this gives a path and square
 description with diagonals allowed. Both proposed higher-uniformity

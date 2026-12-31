@@ -1,0 +1,819 @@
+\section{Odd matching number}\label{odd:section}
+
+We answer the odd matching number question in \cite[Section~5]{HNS}.
+The criterion uses one matching disjoint as an edge set from a given
+maximum matching. Its edges may share vertices with the maximum
+matching. The remaining graph is tested for squares and either a
+distinguished edge or a pair of paths.
+
+Throughout this section graphs are finite and loopless. Parallel
+edges are distinguished. We write $P_j$ for a path on $j$ vertices
+and call a graph on four vertices containing a $C_4$ a
+\emph{square graph}. Both diagonals and parallel copies are allowed.
+For a set of edges $W$, write $V(W)$ for their endpoints, with
+$V(a)$ denoting the two endpoints of a single edge $a$.
+
+\begin{theorem}\label{odd:criterion}
+Suppose $\nu(G)=2k+1$ and fix any maximum matching $F$.
+Then the following conditions are equivalent.
+\begin{enumerate}
+\item $\operatorname{conn}M(G)=k-1$.
+\item $\widetilde H_k(M(G);\mathbb Z)\ne0$.
+\item $\widetilde H_k(M(G);\mathbb F_3)\ne0$.
+\item There is a matching $W\subseteq E(G)\setminus F$ of size
+$w\le k$ such that, for $R=G-V(W)$ and $g=k-w$, one of the following
+two conditions holds. Ignore isolated vertices after each deletion.
+\begin{enumerate}
+\item[\textup{(A)}] There is an edge $a$ of $R$ meeting some other
+edge of $R$, and $R-V(a)$ is a disjoint union of $g$ square graphs.
+\item[\textup{(B)}] For some $t\in\{1,2\}$ with $t\le g$, the graph
+$R$ is a disjoint union of $g-t$ square graphs and a graph on $3t+4$
+vertices containing a spanning $P_{3t}\sqcup P_4$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+A union of zero square graphs has no edges. The graph on $3t+4$
+vertices in \textup{(B)} may have arbitrary further edges. In
+particular the test involves just seven or ten vertices outside the
+squares in this case. The proof of the homological criterion uses no
+enumeration of graphs. We give a separate finite calculation for the
+stronger integral conclusion that the torsion is elementary abelian
+of exponent dividing three.
+
+\subsection{Relative generators and restriction to a matching}
+
+Write $H(G)=\widetilde H_k(M(G);\mathbb Z)$ for $\nu(G)=2k+1$.
+Call the members of $F$ \emph{groups} and their two endpoints
+\emph{sites}. A vertex of $G$ outside these groups is external.
+The union $U_F$ of the closed stars of the groups in $M(G)$ is
+contractible by the star cluster lemma \cite{Barmak}. Indeed
+each intersection is the star of the corresponding face and the
+nerve is a simplex. A matching outside $U_F$ consists entirely of
+edges outside $F$ and meets every group. Its size is at least $k+1$.
+This argument works with any nonempty matching in place of $F$,
+with lower bound half its size rounded up.
+
+We call a matching of size $k+1$ outside $U_F$ a \emph{state}. An
+ordered state gives a generator of $H(G)$, since there are no
+relative chains in degree $k-1$. The relations are the signed
+relative boundaries of matchings of size $k+2$. For any abelian
+group $L$, a \emph{label} is an alternating $L$-valued function
+on ordered states satisfying these relations. Equivalently a label
+is a homomorphism $H(G)\to L$.
+
+\begin{lemma}\label{odd:restriction}
+For any matching $W\subseteq E(G)\setminus F$ of size $w\le k$
+there is a surjection
+\[
+ q_W\colon H(G)\longrightarrow
+ \widetilde H_{k-w}(M(G-V(W));\mathbb Z).
+\]
+Every label supported on states containing $W$ factors through $q_W$.
+\end{lemma}
+
+\begin{proof}
+Order $W$ and use the matching $F'$ of groups avoided by $W$ in
+$G-V(W)$. Its size is at least $2(k-w)+1$, even though it need not
+be maximum. Hence the relative chains downstairs vanish below degree
+$k-w$. The relative generators in that degree are in bijection with
+states containing $W$. Put $W$ first in its chosen order, then
+delete it, and send states missing an edge of $W$ to zero. Every
+relative boundary upstairs containing $W$ maps to the corresponding
+boundary downstairs multiplied by $(-1)^w$. All other boundaries
+map to zero. Every boundary downstairs arises in this way, proving
+both assertions.
+\end{proof}
+
+In particular, for $W=\{e\}$ write $q_e=q_W$. For $k\ge1$ this
+map is induced up to the orientation convention by
+\[
+ |M(G)|\longrightarrow |M(G)|/|M(G-e)|
+ \cong \Sigma |M(G-V(e))|.
+\]
+Indeed the quotient is the cone on the link with its base collapsed.
+The part of $U_F$ containing $e$ maps into the suspension of $U_{F'}$,
+so the relative chain formula agrees with the quotient map.
+
+\subsection{Moves and covering anchors}
+
+A \emph{transversal} for two groups joins one site of each. Every
+state has ordinary pairs of groups, each with a single transversal,
+and precisely one exceptional part of one of the following kinds.
+\begin{itemize}
+\item A single group $A$ has an edge to an external vertex or a
+parallel copy of $A$.
+\item Three groups $A,B,C$ have disjoint transversals on $AB,BC$.
+We call $A,C$ the leaves of this triple.
+\end{itemize}
+Indeed the $k+1$ edges have at most $2k+2$ incidences with distinct
+groups, counting separately for each edge, and must meet $2k+1$
+groups. Thus one edge meets a single group or one group is met twice.
+
+A coface of a state is obtained by adjoining a disjoint edge $z$.
+Dropping an old edge instead of $z$ gives another state precisely
+when $z$ meets all groups that were met only by that old edge.
+This gives the complete list of relations.
+\begin{itemize}
+\item A disjoint opposite transversal on an ordinary pair replaces
+its representative. We call this a \emph{flip}.
+\item If $z$ meets just one leaf of a triple, it replaces the arm at
+that leaf. The same rule applies at the free site of a single
+exceptional group. We call this a \emph{slide}.
+\item If $z$ meets both leaves, the two arms $x,y$ and $z$ form a
+triangle on the three groups. With $P$ the ordered ordinary list,
+the relation is
+\[
+ \ell(P,x,y)+\ell(P,y,z)+\ell(P,z,x)=0.
+\]
+\item If no replacement is possible, the state has label zero.
+\end{itemize}
+Flips and slides preserve the label when the replacement is put in
+the old position. Each move, including a move between two terms
+of a triangle, exchanges two disjoint edges of the actual graph.
+
+For each ordinary pair record the component of its representative
+in the disjointness graph of all transversals on that pair. This is
+either a singleton or two opposite choices with all their parallel
+copies. The singleton is the middle edge of a $P_4$ with the groups
+as outer edges. The other case gives a $C_4$ with the groups as
+opposite edges. A realization of a list of components chooses one
+representative of each. Any two realizations are connected by flips.
+
+An \emph{anchor} $(A,P)$ consists of a group $A$ and a pairing of
+the other groups with one ordinary component per pair. Its
+\emph{units} are the four sites of each pair, taken together, and
+each external vertex separately. A vertex of a unit is accessible
+if some representative leaves it free. This holds for all external
+vertices, for the two path ends in a singleton unit, and for every
+individual site in a square unit. A \emph{conflict} is an edge
+between accessible vertices of distinct units.
+
+We say that the anchor is \emph{covering} if there are no conflicts.
+Equivalently every edge of $G-V(A)$ meets an interior vertex of a
+chosen path or lies within a chosen square. Indeed an edge between
+the two ends of a singleton path would give a disjoint opposite,
+contrary to the singleton property. Thus for a covering anchor any
+edge avoiding $A$ and disjoint from a realization gives a flip.
+
+An \emph{attachment} is an edge $h\notin F$ meeting $A$ and disjoint
+from a realization $P^*$ of $P$. Order the ordinary positions once
+for each anchor. The \emph{anchor label} is one on every list
+$(P^*,h)$, with alternating signs, and zero elsewhere. This is an
+integral label for a covering anchor. Indeed an additional edge
+avoiding $A$ gives a flip, and one meeting $A$ gives a second
+attachment in the same last position. In either case precisely two
+supported terms occur with cancelling signs. If there is an
+attachment, the corresponding homomorphism is onto $\mathbb Z$.
+
+The anchor label is realized by a map $|M(G)|\to S^k$. Give each
+ordinary component its own colour, and give all edges outside $F$
+meeting $A$ one further colour. Leave the other edges uncoloured.
+A face using all colours contains a list $(P^*,h)$ and has no
+uncoloured vertex, by covering. Send it to $\Delta^k/\partial\Delta^k$
+by the total barycentric weights of the colours and collapse every
+face missing a colour to the basepoint. These maps agree on faces.
+For $k=0$ use the two points of $S^0$ for the two possibilities.
+The complex $U_F$ maps to the basepoint, and on relative generators
+the degrees give exactly the stated label.
+
+\subsection{An integral splitting into smaller tests}
+
+Let $\mathcal A$ denote all covering anchors having an attachment
+and write $\lambda_{A,P}$ for their homomorphisms.
+
+\begin{proposition}\label{odd:split}
+Discard isolated vertices. Suppose $G$ is connected and $k\ge1$.
+Exclude the three cases $(\nu(G),|V(G)|)=(3,6)$, $(3,7)$ or
+$(5,10)$. Then the homomorphism
+\begin{equation}\label{odd:map}
+ (\lambda_{A,P})_{(A,P)\in\mathcal A}\oplus(q_e)_{e\notin F}\colon
+ H(G)\longrightarrow
+ \mathbb Z^{\mathcal A}\oplus
+ \bigoplus_{e\notin F}\widetilde H_{k-1}(M(G-V(e));\mathbb Z)
+\end{equation}
+is a split injection. Every individual coordinate is onto.
+\end{proposition}
+
+\begin{proof}
+We prove that for every abelian group $L$, every $L$-valued label
+is a sum of multiples of anchor labels and labels factored through
+the $q_e$. The case $L=H(G)$ with the identity homomorphism as
+label will then give a left inverse to \eqref{odd:map}.
+
+\paragraph{Normalization.}
+At a fixed anchor $(A,P)$ form a bipartite graph of placements,
+with parts indexed by the two sites of $A$. A placement specifies
+an attachment from that site to an accessible vertex of a target
+unit and a compatible representative in that unit if it is
+ordinary. We omit parallel copies of $A$ here, since they cannot
+slide. All the other representatives can vary by flips without
+affecting the label of $(P^*,h)$.
+
+Join placements on opposite sides with distinct targets. They
+admit one common realization $P^*$ by independence of units, and
+their values agree by a slide. Conversely all slides at $A$ arise
+this way. Two compatible attachments to the same ordinary unit
+would have to use its two free sites in different groups, giving
+a triangle relation. Attachments to the same external vertex
+are incompatible.
+
+If there is a conflict between units $D,E$, every nonzero placement
+must target $D$ or $E$. Otherwise expose the conflict by independent
+choices in $D,E$ and adjoin it. No replacement is possible, forcing
+zero. Thus for a nonzero slide with targets $D,E$ every conflict
+must join these two units. When a conflict exists, neither site
+of $A$ can have an accessible contact in a third unit, since such
+a placement would be adjacent to a nonzero placement at the
+opposite site.
+
+In the placement graph there are at most two components containing
+edges. Indeed if two edges are in different components, their
+ordered targets must be $(D,E)$ and $(E,D)$, since there are no
+cross edges. A placement with a third target would connect the two.
+With only these targets each of the two parts containing edges
+is complete bipartite.
+
+For every covering anchor with a slide, subtract an $L$-multiple
+of its anchor label to make the common value of one component
+containing edges zero. These normalizations can be made
+simultaneously. In fact a state on a slide at $A$ belongs to no
+other covering anchor. For a single exceptional group this follows
+from uniqueness of that group. For a triple with arms $AB,BC$,
+the only other candidate is the leaf $C$. At this anchor $AB$
+is ordinary and the sliding edge from the free site of $A$ to a
+unit outside the triple is an exposed conflict. For each leaf
+the ordinary components of the anchor are uniquely determined.
+
+For the resulting label every nonzero slide at $A$ with targets
+$D,E$ therefore has the following properties.
+\begin{enumerate}
+\item[(i)] Every contact from either site of $A$ to an accessible
+vertex of a unit goes to $D$ or $E$.
+\item[(ii)] Every conflict joins $D$ to $E$.
+\item[(iii)] Either a conflict exists or both sites of $A$ have
+contacts to both $D$ and $E$.
+\end{enumerate}
+Indeed in the covering case a nonzero slide after normalization
+requires two components containing edges.
+
+\paragraph{A triple has at most one outside target.}
+Fix a nonzero state with a triple. Write the three pairs of sites
+as $a,a'$ in $A$, $b,b'$ in $B$, and $c,c'$ in $C$, so that
+the arms and their possible completion are
+\[
+                  x=ab,\qquad y=b'c,\qquad z=c'a'.
+\]
+Here $x,y$ are present and $z$ may be a formal pair of sites
+if the edge is missing. Fix the ordinary components outside the
+triple. Consider all nonzero states with these same components
+and any two of the indicated arms that exist, allowing arbitrary
+parallel copies. In this paragraph an outside contact is an edge
+from the triple to an accessible vertex in one of the outside
+units, including single external vertices.
+
+Call $A$ active if, in some such state, it is a leaf and can slide
+at its free site into an outside unit $D$. Its two targets at
+the anchor are $D$ and the ordinary pair $BC$ represented by $y$.
+By (i) and (ii) all outside contacts at the four sites
+\[
+                     Z_A=\{a,a',b,c'\}
+\]
+go to $D$. The sites $b,c'$ are free in $y$, so their contacts
+would be conflicts. If $y$ is flippable, the same holds at $b',c$.
+By (iii), either both sites of $A$ contact $D$ or some accessible
+site of $BC$ contacts $D$. The corresponding assertions hold
+cyclically.
+
+Suppose two active groups have different outside targets.
+Renaming the groups and their sites along the triangle of pairs,
+including a possible formal pair, take these groups to be $A,B$
+with targets $D,E$ respectively. Since
+$Z_B=\{b,b',a,c\}$, the common sites $a,b$ have no outside contacts.
+The slides must therefore use $a',b'$ respectively. In particular
+there are nonzero states with arms $x,y$ and $x,z$, so all three
+arms exist. Both anchors must have a conflict by (iii).
+
+At the first anchor $y$ cannot be flippable, since that would
+expose $b'$ which contacts $E$. Similarly $z$ cannot be flippable
+at the second. Thus the first conflict must use $c'$ and go to $D$,
+and the second must use $c$ and go to $E$. In the nonzero state
+with $x,y$ the free site $c'$ can now slide to $D$, after ordinary
+flips if necessary. This makes $C$ active, although its two sites
+have contacts to different outside units, contrary to (i).
+This proves the claim.
+
+\paragraph{Confinement.}
+Join two nonzero states, forgetting their order, whenever they
+occur in a common coface relation. Restriction to a connected
+component and extension by zero is again a label. Inside a component
+ordinary flips preserve the ordinary components and triangle moves
+preserve the three physical pairs of sites just used.
+
+When the triple slides at $A$ into an ordinary outside pair $D$,
+the new triple consists of $A$ and the two groups of $D$.
+The pair $BC$ is now ordinary. The reverse slide exists and is
+nonzero, so the preceding claim forces every slide from the new
+triple, even after flips or triangle moves, to target $BC$.
+Iteration confines the exceptional part to the same five groups.
+
+When the triple slides instead to an external vertex $v$, the
+exception becomes an edge from $A$ to $v$. At this anchor the
+reverse slide targets $BC$. By (i) any next slide must go to
+$BC$ since $v$ is occupied. A single exceptional group cannot
+slide between distinct external vertices, since this would
+replace one edge of $F$ by two disjoint edges. A parallel copy
+of the exceptional group has no free site. Thus a component with
+slides is confined either to five groups or to three groups and
+one external vertex. Without slides it stays on its original
+exceptional part, with at most one external vertex. In all cases
+the ordinary components outside the confined set remain fixed.
+
+\paragraph{Extracting a common edge.}
+If one actual edge occurs in every state of the component, its
+label factors through $q_e$ for that edge $e$ by
+Lemma~\ref{odd:restriction}. Otherwise every graph vertex is
+unused in at least one state of the component. Indeed adjacent
+states exchange disjoint edges, so a vertex used in both retains
+the same incident edge. Continuous occupancy throughout the
+component would give a common edge.
+
+Each ordinary pair outside the confined set must now be a square,
+as a singleton middle edge would occur throughout. Any prescribed
+site of such a square can be exposed by a flip independently of
+the rest. There can be no edge between distinct outside units or
+from such a unit into the confined set. In the latter case first
+choose a state leaving the specified vertex of the confined
+set unused, then expose the outside endpoint independently.
+Adjoining the edge cannot be an ordinary flip. It either forces
+zero or slides the exception outside the confined set, both
+impossible. The same argument applies to external vertices outside
+the confined set, which are always unused.
+
+Thus each outside square forms a separate graph component and
+the remaining outside vertices are isolated. Connectedness forces
+all groups and nonisolated vertices into the confined set.
+For $k\ge1$ this gives one of the three excluded sizes. Hence
+every component of the normalized label has a common edge, proving
+the required decomposition of labels and the splitting. The
+individual surjections were established above.
+\end{proof}
+
+\subsection{The small graphs and the proof of the criterion}
+
+\begin{lemma}\label{odd:small}
+Let $G$ be simple and let $(\nu(G),|V(G)|)$ be $(3,6)$, $(3,7)$
+or $(5,10)$. If there is any state, there is an
+$\mathbb F_3$-valued label nonzero on every state.
+\end{lemma}
+
+\begin{proof}
+Give the two sites of each group opposite signs. Put the exceptional
+part first in the ordered list. For a triple with arms
+\[
+           x=A_\alpha B_\beta,\qquad y=B_{-\beta}C_\gamma
+\]
+give the two arms weight $\alpha\beta\gamma$, where subscripts are
+the signs of the sites. Reversing the order of the arms negates
+this weight. For a single exceptional group use the sign of its
+site on the exceptional edge. Multiply by the product of the
+endpoint signs of the ordinary transversal if present. There is
+at most one such transversal. Extend by alternating signs.
+
+No coface forces zero by a one-term relation. In the ten-vertex
+case the free sites are the two free leaves and the two free
+sites of the ordinary pair. On six or seven vertices a triple
+has two free leaves and possibly one external vertex. A single
+exceptional group requires seven vertices and leaves one free
+site in that group and the two free sites of the ordinary pair.
+
+A flip reverses two signs. For a slide at $C$ with ordinary
+edge $u=D_\delta E_\epsilon$, replace $y$ by
+$z=C_{-\gamma}D_{-\delta}$. The list $(x,z,u)$ is an even
+reordering of $(z,u,x)$, whose weight is
+$(-\gamma)(-\delta)\epsilon\alpha\beta$. A slide to an external
+vertex gives the order $(x,z)$, the negative of $(z,x)$ with
+weight $(-\gamma)\alpha\beta$. This also checks the reverse
+slides, and interchanging the arms gives the slides at $A$.
+For a triangle completed by $z=C_{-\gamma}A_{-\alpha}$ the
+orders $(x,y),(y,z),(z,x)$ give the same weight, so their sum
+vanishes modulo three. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{odd:pi}
+If $\nu(G)=3$ and $H_1(M(G);\mathbb Z)=0$, then $M(G)$ is simply
+connected.
+\end{lemma}
+
+\begin{proof}
+The star cluster bound gives connectedness. If there are several
+graph components with edges, at least one has matching number one.
+The complex is then a join of a nonempty discrete set with a
+nonempty space. Collapsing one cone gives a wedge of suspensions.
+Its fundamental group is free, hence trivial by the hypothesis.
+Discard isolated graph vertices.
+
+In $M(G)/U_F$ label each directed relative edge $(x,y)$ by the
+element of the fundamental group it represents. Other edges have
+label one. Reversal inverts a label and each triangle has cyclic
+product one. Call an unoriented state supported if its label is
+nonidentity. A triangle cannot have exactly one supported side.
+In a flip or slide the two states are thus either both supported
+or both unsupported.
+
+Join supported states occurring in a common triangle. Suppose
+this graph has a component $C$. No actual graph edge $e$ can
+occur in every state of $C$. Otherwise $e\notin F$ and
+$M(G-V(e))$ is connected by Lemma~\ref{odd:restriction}. It
+has a vertex in $F$, since $e$ meets at most two groups. In
+this complex consider the nonempty set of $x$ with $(e,x)$
+in $C$. For a neighbour $y$ of $x$, the side $(x,y)$ in the
+triangle on $e,x,y$ cannot be supported, since then it would
+belong to $C$ and omit $e$. So $(e,y)$ is supported and in $C$.
+Our set is closed under neighbours but misses the vertex in
+$F$, a contradiction. It follows also that every graph vertex
+is unused somewhere in $C$, as a move exchanges disjoint
+edges and cannot change the edge at a continuously occupied
+vertex.
+
+There is no covering anchor with an attachment, since its label
+would give a surjection of first homology onto $\mathbb Z$.
+The confinement argument of Proposition~\ref{odd:split} now
+applies to the support alone. In detail, at a supported slide
+between targets $D,E$ a conflict must exist. Every conflict
+joins $D$ to $E$, as a placement targeting neither end could
+expose it by flips and give a one-term relation. Neither site
+can contact a third accessible unit since a placement there
+would slide from the opposite supported placement and itself
+be supported. These are precisely (i)--(iii) above. Hence the
+argument with $Z_A,Z_B$ gives at most one outside target for a
+moving triple. Triangle moves keep its three physical pairs
+fixed. After sliding out to an external vertex the only possible
+further slide returns to the same ordinary pair. A slide to a
+second external vertex would augment $F$. We conclude that
+across $C$ at most one external vertex is used. A component
+consisting only of singleton states would have a common
+exceptional edge, already excluded.
+
+Any further external vertex would be isolated. It cannot have
+an external neighbour by maximality. If it has a neighbour in
+a group, take a state in $C$ leaving that site unused and adjoin
+the edge. A second supported side of the resulting triangle
+belongs to $C$ and uses this further external vertex. Thus $G$
+has six or seven vertices. A supported triple in $C$ remains
+a state upon merging parallel copies. By Lemma~\ref{odd:small}
+the simplified graph gives nonzero first homology modulo three.
+Its matching complex is a retract of $M(G)$, contradicting
+integral vanishing by universal coefficients. Thus the quotient
+has no supported edges, and its edge loops generate its
+fundamental group.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{odd:criterion}]
+The star quotient has no positive cells below dimension $k$ and
+only one vertex for $k\ge1$. Thus the connectivity is at least
+$k-1$. For $k\ge2$ the first two conditions are equivalent by
+Hurewicz. For $k=1$ Lemma~\ref{odd:pi} implies that a nontrivial fundamental group has nontrivial
+abelianization. For $k=0$ the complex is discrete. The universal
+coefficient theorem proves that the third condition implies the
+second, since the preceding reduced integral homology vanishes.
+
+\paragraph{Sufficiency of the graph test.}
+Under \textup{(A)} take the edge $a$ and two opposite edges of
+each remaining square as a matching in $R$ of size $2g+1$.
+The anchor at $a$ with one square component per square is
+covering. The given other edge meeting $a$ is a compatible
+attachment, since a square can expose any one site. The anchor
+label works for this matching even if it is not maximum. Its
+construction uses only the absence of relative generators below
+size $g+1$, and the two-term cancellation at supported states.
+
+Under \textup{(B)} take alternating edges on each of the two
+paths, starting with the first edge of each path, as a matching
+of size $2t+1$ in the graph on $3t+4$ vertices. The remaining
+path edges form a state. Apply Lemma~\ref{odd:small} to the
+underlying simple graph. It is a retract on matching complexes
+when parallel copies are present, by mapping copies to fixed
+representatives. Each square graph has nonzero reduced homology
+in degree zero, since complementary pairs of edges on the four
+vertices give different components of its matching complex.
+The join formula thus gives nonzero reduced homology of $M(R)$
+in degree $g$ over $\mathbb F_3$.
+
+In both cases we have a nonzero homomorphism
+$\widetilde H_g(M(R);\mathbb Z)\to\mathbb F_3$, since
+$\nu(R)\ge2g+1$ ensures vanishing in the preceding degree.
+Precompose with $q_W$ from Lemma~\ref{odd:restriction}.
+This proves the third condition.
+
+\paragraph{Necessity of the graph test.}
+Suppose $H(G)\ne0$. We proceed by induction on the number of
+nonisolated vertices. If $k=0$ there are at least two edges and
+any one of them gives \textup{(A)} with $W$ empty.
+
+First suppose there are several components with edges.
+Measure degrees by matching size, one more than homological
+degree. The first possible size of each component is half its
+matching number rounded up. These lower bounds add under joins,
+and in the sum of these sizes the integral group is the tensor
+product of the first groups, since the Tor terms first occur
+one size later. Hence nonvanishing forces exactly one component
+of odd matching number and nonvanishing of every first group.
+Apply induction in the odd component and use the even case
+proved above in the other components, with the restrictions
+of $F$ as the chosen maximum matchings. In each even component
+we get a covering family of paths and squares. Add all the
+path middle edges to $W$. They are outside $F$, and deleting
+their endpoints leaves just the square graphs and isolated
+vertices. The counts in \textup{(A)} or \textup{(B)} are
+preserved, since each such path or square contributes one to $k$
+and each path contributes one to $w$.
+
+Now suppose $G$ is connected after removing isolated vertices.
+Whenever there is a covering anchor with an attachment, put in
+$W$ all the ordinary path middle edges. The attachment avoids
+their endpoints. The designated group and this attachment give
+\textup{(A)} with $g$ remaining squares.
+
+At one of the three sizes excluded from Proposition~\ref{odd:split}
+take a nonzero state for the identity label $H(G)\to H(G)$.
+If its exceptional edge is a parallel copy of a group, the
+remaining ordinary components must be covering. Otherwise a
+conflict could be exposed by flips and would give a one-term
+relation, since both sites of the exceptional group are occupied.
+We then have the preceding anchor case.
+
+For every other state at these sizes the union of its edges and
+$F$ consists of alternating paths. On ten vertices it is a
+spanning $P_6\sqcup P_4$. On seven vertices it is a spanning
+$P_3\sqcup P_4$ or a $P_6$ with one vertex left over.
+In the latter case let the seventh vertex be $v$ and order the
+path $1,\ldots,6$ so that some neighbour of $v$ has index
+$i\le3$, using connectedness. For $i=1$ there is a spanning
+$P_7$. For $i=2$ use the two paths $(v,2,1)$ and $(3,4,5,6)$,
+and for $i=3$ use $(1,2,3,v)$ and $(4,5,6)$. Thus the seven-
+and ten-vertex cases give \textup{(B)} with $W$ empty.
+
+On six vertices the alternating path is a $P_6$. Take an edge
+$e$ outside $F$ among its first two edges. The four vertices
+left after deleting $V(e)$ contain a $P_3$. If they contain
+a $C_4$, use \textup{(A)} with $a=e$ and $W$ empty.
+Otherwise they have an edge meeting every other edge. Indeed
+this is immediate for matching number one, and a matching of
+size two together with the presence of a $P_3$ gives a spanning
+$P_4$ whose middle edge has no disjoint edge in the absence of a
+$C_4$. There is at least one other edge. This gives
+\textup{(A)} with $W=\{e\}$.
+
+In every remaining case Proposition~\ref{odd:split} gives an edge
+$e\notin F$ with nonzero $\widetilde H_{k-1}(M(G-V(e));\mathbb Z)$.
+Put $G'=G-V(e)$. Its matching number is $2k-1$ or $2k$.
+If it is $2k-1$, the groups avoided by $e$ give a maximum matching
+$F'$ of $G'$. Use induction with $F'$ and add $e$ to the resulting
+matching $W$. This respects the original $F$, since all other
+members of $F$ are absent from $G'$.
+
+If $\nu(G')=2k$, the even criterion gives a covering family of
+$k$ paths and squares. At most one path middle edge can belong
+to $F$. Indeed $F$ restricts to at least $2k-1$ edges in $G'$.
+A matching there uses at most two edges charged to the interior
+vertices of each path and at most two internal to each square.
+A path middle edge uses both its interior vertices at once,
+reducing the total upper bound by one.
+
+Form $W_0$ from $e$ and all path middle edges outside $F$.
+If one middle edge belongs to $F$, keep it as $a$ and use
+$W=W_0$. Its path supplies another edge meeting it, and deleting
+its endpoints leaves precisely the required squares.
+If no such middle edge remains, let $w_0=|W_0|$.
+The graph $G-V(W_0)$ consists of $k+1-w_0$ square graphs
+apart from isolates. At most $2(k+1-w_0)$ groups can survive,
+so $W_0$ meets at least $2w_0-1$ groups. Each member of $W_0$
+therefore meets some group met by no other member. Otherwise
+the remaining $w_0-1$ edges would meet all those groups.
+Take any $a\in W_0$ and use $W=W_0\setminus\{a\}$.
+Its uniquely met group survives in $G-V(W)$ and is a different
+edge meeting $a$. This is \textup{(A)}, including the case
+$w_0=k+1$. The induction is complete.
+\end{proof}
+
+\subsection{The integral torsion bound}
+
+\begin{lemma}\label{odd:ten}
+For every simple graph $G$ on ten vertices with a perfect matching,
+the torsion subgroup of $H_2(M(G);\mathbb Z)$ is
+$(\mathbb Z/3)^s$ with $0\le s\le8$.
+\end{lemma}
+
+\begin{proof}[Proof by finite enumeration]
+We describe the full check, implemented in
+\texttt{second\_ten.cpp} with driver
+\texttt{check\_second\_ten.py}. It uses only graph generation and
+integer operations. The intermediate counts below include repeated
+isomorphism types after order seven.
+
+Label the five matched pairs $\{2i,2i+1\}$ for $0\le i<5$.
+First form the relative presentation for $K_{10}$ from the $40$
+edges between distinct pairs. There are $960$ states. Indeed
+there are $\binom53$ choices of the triple, three choices of its
+centre, two orders for the sites at that centre, two site choices
+at each leaf and four choices on the remaining pair. Each state
+allows six further edges among its four free sites. One completes
+a triangle and the other five give two-term relations. Thus there
+are $320$ three-term and $2400$ two-term relations.
+
+Equivalently the verifier enumerates the three- and four-edge
+matchings of the $40$ edges meeting all five groups. Order the
+edges by larger endpoint, then smaller endpoint, and use $(-1)^j$
+on deleting the entry of index $j$, starting with zero.
+Discard facets missing a group. Orienting each state by the
+sign used in Lemma~\ref{odd:small} makes the two-term relations
+equalities and every three-term relation a sum of three generators
+equal to zero, now over the integers. The program checks this
+independently by propagating signs along the two-term relations
+and testing the three coefficients of each remaining relation.
+For a subgraph containing the five matched pairs keep just the
+available states and relations. A relation is stored at its
+largest indexed state together with the one additional edge
+needed to activate it. Presence of that state and edge ensures
+presence of all its other terms.
+
+To generate the graphs, start with all $2^{21}$ labelled
+simple graphs on seven vertices. For each unvisited graph mark
+the orbit under all permutations and keep one representative.
+This gives $1044$ representatives. Extend by one vertex at a time,
+testing all neighbourhoods for which the new vertex minimizes
+the isomorphism-invariant code in the enlarged graph given by
+\[
+          2^{44}\deg(v)+\sum_{u\sim v}2^{4\deg(u)} .
+\]
+The sum is less than $2^{44}$, so the degree is compared first.
+No type is lost, since deleting a minimizing vertex and reversing
+the operation recovers a copy of every required graph. The degree
+filter can reject a new degree exceeding the old minimum by more
+than one. For an increase of one, every old vertex of minimum
+degree must be among the neighbours. At orders eight and nine
+the program reorders the vertices using iterated degree colour
+refinement, with ties broken by their old indices, and merges
+only graphs with identical full adjacency masks. This gives
+$12\,478$ and $278\,059$ retained masks respectively.
+
+At order ten require positive minimum degree. Test for a perfect
+matching by pairing the least remaining vertex with each possible
+neighbour in turn, recurring on the complement. Of $15\,345\,026$
+extensions, $15\,135\,731$ have a perfect matching. Relabel by
+one such matching for the relative presentation.
+
+For each graph identify the generators in each component of
+the two-term relations. Form the integer matrix of three-term
+relations on these classes, counting repetitions. Move an entry
+of least positive magnitude in the remaining matrix to its first
+diagonal position. Use integer row subtractions to reduce the
+entries below it, restarting if there is a nonzero remainder.
+Once the column is cleared, reduce the rest of its row by column
+subtractions, again restarting on a nonzero remainder. For a unit
+the row can simply be discarded with its column. A restart
+strictly reduces the least nonzero magnitude. Each separated
+nonzero diagonal entry gives a direct cyclic factor, so no
+divisibility ordering is needed. The program rejects any magnitude
+other than one or three. It also rejects coefficients of magnitude
+exceeding $10^6$, computing the products and differences in
+signed $64$-bit arithmetic before the bound check.
+
+The counts by the number $s$ of entries of magnitude three are
+\[
+\begin{array}{c|rrrrr}
+ s &0&1&2&3&4\\ \hline
+ \text{tests} &7\,006\,237&7\,949\,301&160\,174&9\,887&5\,321\\[3pt]
+ s &5&6&7&8&\\ \hline
+ \text{tests} &2\,563&1\,464&619&165&
+\end{array}
+\]
+with no rejections. This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{odd:torsion}
+For every loopless multigraph $G$ with $\nu(G)=2k+1$ there are
+nonnegative integers $b,s$ such that
+\[
+       \widetilde H_k(M(G);\mathbb Z)
+       \cong\mathbb Z^b\oplus(\mathbb Z/3)^s .
+\]
+\end{corollary}
+
+\begin{proof}
+Induct on the number of edges, ignoring isolated vertices. The
+case $k=0$ is immediate. When an edge $e$ is duplicated, the link
+of the new vertex lies in the star of the old one, so the new
+cone attachment adds the suspension of $M(G-V(e))$ as a wedge
+summand. Deleting the endpoints gives matching number $2k-1$
+or $2k$. In the odd case use induction and in the even case the
+first group is free. We may thus suppose the graph simple.
+For several components with edges the join argument in the proof
+of Theorem~\ref{odd:criterion} reduces a nonzero group to one
+odd component tensored with free groups. For a connected graph
+the first homology assertion of \cite{piOne} covers the cases
+of matching number three, and Lemma~\ref{odd:ten} covers the
+ten-vertex exception. Otherwise use the injection
+\eqref{odd:map}, again with induction or the even theorem on
+each summand. The torsion of a subgroup is annihilated by three
+whenever this holds for the ambient group.
+\end{proof}
+
+\paragraph{Why the prime three matters.}
+For $K_{5,5}$ take the diagonal matching and write $ij$ for the
+edge from row $i$ to column $j$. Every generator can be oriented
+as $(ab,bc,de)$ for a permutation $(a,b,c,d,e)$.
+The ordinary flip interchanges $d,e$. The slide adjoining $cd$
+and dropping $bc$ gives $(cd,de,ab)$ after an even permutation.
+These two permutations generate the symmetric group, since they
+are a transposition of neighbours and a rotation by two places.
+The triangle completed by $ca$ then gives three times the common
+generator. Lemma~\ref{odd:small} prevents this generator from
+vanishing. Hence $H_2(M(K_{5,5});\mathbb Z)=\mathbb Z/3$.
+Detection over $\mathbb F_2$ alone would fail even in the
+bipartite case.
+
+\subsection{Torsion is detected on a pair of paths with extra edges}
+
+\begin{proposition}\label{odd:terminal}
+For every certificate \textup{(B)} of Theorem~\ref{odd:criterion},
+$\Sigma^w M(R)$ is a homotopy wedge summand of $M(G)$, with
+projection inducing $q_W$ up to sign. For the fixed matching $F$,
+every nonzero torsion element of $H(G)$ has nonzero image under
+$q_W$ for some certificate \textup{(B)}. In particular $H(G)$ has
+torsion if and only if some such certificate has torsion in degree
+$t$ on its graph of order $3t+4$.
+\end{proposition}
+
+\begin{proof}
+In case \textup{(B)} we have $\nu(R)=2g+1$. The groups avoided
+by $W$ must form a maximum matching of $R$. Hence the edges of
+$W$ meet $2w$ distinct groups, and each releases the other sites
+of two groups. These released sites are unmatched in $R$. Among
+the nonisolated vertices of $R$ at most one is unmatched, by
+counting the vertices of the squares and of the $3t+4$ vertex
+graph. For every $e\in W$ choose one of the groups $f_e$ meeting
+$e$ whose released site is isolated in $R$.
+
+For $w>0$ let $X_0$ be the subcomplex of matchings missing at
+least one edge of $W$. Write $\Delta(W)$ for the simplex on $W$.
+The decomposition
+\[
+ M(G)=X_0\cup\bigl(\Delta(W)*M(R)\bigr)
+\]
+has intersection $\partial\Delta(W)*M(R)$. The join of the
+discrete pairs $\{e,f_e\}$ is a cross-polytope boundary. It can
+be joined to $M(R)$ inside $M(G)$ by our choice of the $f_e$.
+Remove the open facet $W$ from this boundary. The resulting
+ball joined to $M(R)$ lies in $X_0$ and contains the intersection.
+Thus the attaching inclusion into $X_0$ is nullhomotopic, giving
+\[
+                 M(G)\simeq X_0\vee\Sigma^w M(R).
+\]
+For $w=1$ the ball is the single vertex $f_e$ and the intersection
+is $M(R)$. Collapsing $X_0$ deletes the ordered entries of $W$
+on the surviving relative chains, giving $q_W$. For $w=0$ the
+assertion is immediate.
+
+For detection, induct on the number of nonisolated vertices.
+In a connected graph outside the three small orders, the
+injection \eqref{odd:map} detects any given nonzero torsion
+element on some $q_e$. Its target must have odd matching number
+$2k-1$, since the even group is free. Apply induction there and
+adjoin $e$ to the resulting matching, using the surviving groups
+as before. Successive restrictions give $q_W$ up to sign.
+There is no torsion for matching number one or on six vertices
+by \cite{piOne}. In the seven- and ten-vertex exceptions a state
+without an exceptional parallel copy must exist. Otherwise
+every state has such a copy, so the only relations are ordinary
+flips and one-term vanishing. The flips preserve the order of
+the ordinary pairs and the exceptional position, and the group
+is free. A state without this copy supplies the required spanning
+paths as in the proof of Theorem~\ref{odd:criterion}, so one
+can take $W$ empty.
+
+For multiple components use the tensor product with the free
+first groups of the even components. Choose in each even
+component a covering family whose basis coefficient, taken
+jointly over all the even components, gives a nonzero torsion
+element in the odd component. Such a coefficient exists by
+the even basis theorem. In each even component put all the
+chosen path middle edges into $W$. Restriction to these edges
+still detects the chosen coefficient. Indeed the coefficient
+on an ordered relative generator is one up to sign when it
+uses exactly the prescribed ordinary components and zero
+otherwise. One may first delete the chosen path middle edges,
+then read the prescribed square components on the remaining
+graphs. This is the same functional, since the path middle
+edges are singletons. If no squares remain, the empty matching
+has coefficient one in augmented size zero. Now use induction
+in the odd component and combine the chosen edges. The tensor
+product description proves detection, up to the sign of ordering
+the components.
+
+Finally the first allowed group of $M(R)$ is the tensor product
+of the group in degree $t$ on the graph of order $3t+4$ and
+nonzero free groups from the squares. The wedge splitting and
+detection give the last assertion.
+\end{proof}

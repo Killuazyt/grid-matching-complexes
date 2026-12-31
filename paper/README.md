@@ -46,3 +46,7 @@ referee script has its own optional dependency, listed in the audit.
   treats boundary inclusions, periodic support, ranks and sphere
   summands. The [77-page PDF](../output/pdf/three-row-strips-and-cylinders.pdf)
   uses the first manuscript as a prerequisite.
+
+* [Equality in the connectivity bound for matching complexes](connectivity)
+  treats exact and rounded equality, whole-part links and splittings.
+  See the [24-page PDF](../output/pdf/line-graph-connectivity.pdf).

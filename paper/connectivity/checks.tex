@@ -1,0 +1,43 @@
+\section[Checks and scope]{Computations, limitations and further questions}
+\label{sec:checks}
+The \href{\repo}{public repository} includes the following checks.
+The distinctions between supplemental tests and proof inputs are
+essential here.
+
+\begin{itemize}
+\item \texttt{make check-lines} compares Theorem~\ref{ev:basis}
+and its cycles with augmented simplicial boundary calculations over
+$\mathbb F_2$ and $\mathbb F_5$ on 1,800 deterministic samples
+with $r=2,3,4$, $p=1,2,3$. It also checks the affine examples
+over the fields of orders three, four and five.
+\item \texttt{make check-odd} tests the graph criterion against
+full mod-three boundaries. This includes 14,313 choices of maximum
+matching over representatives on seven vertices of odd matching
+number, and 177 further tests. The program compares both
+Theorem~\ref{odd:criterion} and a version allowing an explicit
+six-vertex path among the final tests. Neither calculation is a
+premise of the criterion. The second command of this target is
+the integer proof input in Lemma~\ref{odd:ten}.
+\item The degree-one results, the four-dimensional splitting and
+the obstruction table from \cite{piOne} are supported by
+\texttt{make check-first}, \texttt{make check-second} and
+\texttt{make check-cores}. The last also compares
+Theorem~\ref{ct:formula} with direct integral calculations on
+1,544 choices of maximum matching. These include all 227 ten-vertex
+types and examples with parallel edges and overlapping projections.
+\end{itemize}
+
+The tests are finite and the counts may include isomorphic inputs.
+The reduction arguments supply the passage to arbitrary size.
+We have no external review of the proofs or of the implementations.
+The questions on whole-part links are taken in the precise sense
+of the cited preprint. We have no priority claim for examples of
+extremal hypergraphs or for consequences implicit in existing work.
+
+There remain three natural problems. Find a direct count of the
+free rank in the odd case comparable to Theorem~\ref{ct:formula}.
+Replace the exponent computation at ten vertices by a structural
+proof. For $r>2$, characterize equality after rounding for each
+nonzero residue of $\nu$ modulo $r$. The incidence budget in such
+a relative presentation allows more than one exceptional part,
+so the confinement proof for graphs does not carry over directly.
