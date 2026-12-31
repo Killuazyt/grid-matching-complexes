@@ -156,3 +156,7 @@
 
 * Extended the equality criterion for the maximal matching bound
   to any number of cyclic factors.
+
+* Listed all simple and multigraph obstructions for second torsion
+  and all minimal examples at fixed odd matching number. Obtained
+  a nonnegative count for the elementary three-torsion multiplicity.

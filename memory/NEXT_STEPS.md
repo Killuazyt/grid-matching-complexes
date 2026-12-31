@@ -50,8 +50,8 @@
    For changes to the manuscript rerun `make paper` and inspect the
    typeset pages. No external submission or outreach is authorized.
 
-8. Determine the ranks and elementary three-torsion multiplicities
-   in the [odd bottom groups](../research/proofs/odd-structure.md).
+8. Determine the free ranks in the [odd bottom groups](../research/proofs/odd-structure.md).
+   The [torsion count](../research/proofs/odd-rank.md) is known.
    The [certificate](../research/proofs/odd-certificate.md) decides
    nonvanishing without these ranks. Seek a direct counting rule and
    a computer-free proof of the exponent in the ten-vertex case.
@@ -66,4 +66,6 @@
     number five. Use [the four-dimensional splitting](../research/proofs/second-homotopy.md)
     to separate this from questions about the Hopf invariant.
     Seek a smaller test of the [second-degree bound](../research/proofs/second-torsion.md)
-    on nine vertices and a structural description for planar graphs.
+    on nine vertices. For planar graphs the [finite list](../research/proofs/second-cores.md)
+    excludes torsion in the first two degrees. Determine the
+    least planar annihilator in degree three.

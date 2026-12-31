@@ -338,3 +338,12 @@ The equality test for the [maximal matching bound](../research/proofs/saturation
 now works with any number of cycle factors, at order divisible by
 three. A single odd cycle obstructs equality unless some cycle
 length is itself divisible by three.
+
+[PROVED, computer-assisted] [The minimal second torsion graphs](../research/proofs/second-cores.md)
+are tabulated. Distinguish the 235 simple minimal cases from the
+227 ten-point cases with a perfect matching. [For fixed odd
+matching number](../research/proofs/odd-obstructions.md) the
+restriction changes the list to 228 at each $k\ge2$. A
+[simultaneous wedge decomposition](../research/proofs/odd-rank.md)
+gives the precise multiplicity as a nonnegative sum. Run
+`make check-cores`. The free rank remains a separate question.

@@ -58,6 +58,8 @@
 | [PROVED, computer-assisted] | Homotopy type up to matching number five, and all first allowed spheres and Moore spaces split off at every larger matching number | [Dimension four](research/proofs/second-homotopy.md), [geometric splitting](research/proofs/odd-splitting.md) |
 | [PROVED, internal review] | Minimum maximal matching bound in all dimensions, with an equality criterion for any number of periodic directions when $3\mid N$ | [Incidence count](research/proofs/saturation.md) |
 | [PROVED, computer-assisted] | Depth of all $2\times(3a+2)\times n$ boxes, including certain closures, and further three- and four-dimensional periodic products | [Two-layer transfer](research/proofs/two-layer.md), [eight](research/proofs/closed.md) and [ten](research/proofs/c5-closed.md) vertices |
+| [PROVED, computer-assisted] | The 235 simple minimal graphs for second torsion. In every odd first degree at matching number at least five there are 228 minimal graphs. | [Table and proof](research/proofs/second-cores.md), [odd obstructions](research/proofs/odd-obstructions.md) |
+| [PROVED, computer-assisted] | A nonnegative formula for the multiplicity of odd first-allowed torsion | [Simultaneous splittings](research/proofs/odd-rank.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

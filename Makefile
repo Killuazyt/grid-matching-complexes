@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -33,6 +33,10 @@ check-second: check-first tmp/second/nine tmp/second/ten
 
 check-second-full: check-second tmp/second/five
 	$(PYTHON) experiments/verification/check_second_five.py tmp/second/five
+
+check-cores: tmp/second/nine tmp/second/ten
+	$(PYTHON) experiments/verification/check_second_cores.py tmp/second/nine tmp/second/ten
+	$(PYTHON) experiments/verification/check_odd_rank.py
 
 check-odd: tmp/second/ten
 	$(PYTHON) experiments/verification/check_odd.py

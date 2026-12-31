@@ -9,6 +9,7 @@
 #include <map>
 #include <set>
 #include <stdexcept>
+#include <string>
 #include <tuple>
 #include <unordered_set>
 #include <vector>
@@ -299,6 +300,7 @@ struct Matrix {
 
 struct Verifier {
     int parent[960], id[960], present[960], ternary[320];
+    bool print_cores = false;
     int count = 0, eligible = 0;
     int distrib[321]{};
     Matrix matrix;
@@ -314,11 +316,11 @@ struct Verifier {
         b = find(b);
         if (a != b) parent[max(a, b)] = min(a, b);
     }
-    void check(const Graph &g) {
-        ++count;
+    // A negative answer to query means there is no perfect matching.
+    // Otherwise the integer returned is the multiplicity of the factor 3.
+    int query(const Graph &g) {
         int p[10];
-        if (!perfect(g, 1023, p)) return;
-        ++eligible;
+        if (!perfect(g, 1023, p)) return -1;
         Mask mask = 0;
         for (int j = 1; j < 10; j++)
             for (int i = 0; i < j; i++)
@@ -356,11 +358,30 @@ struct Verifier {
             cerr << "bad graph " << g.mask << endl;
             throw logic_error("unexpected diagonal factor");
         }
+        return threes;
+    }
+    void check(const Graph &g) {
+        ++count;
+        int threes = query(g);
+        if (threes < 0) return;
+        ++eligible;
         ++distrib[threes];
+        if (!print_cores || !threes) return;
+        // Every positive graph either admits a one-edge deletion
+        // retaining both properties or appears in the output.
+        for (Mask m = g.mask; m; m &= m - 1) {
+            Mask bit = m & -m;
+            if (query(decode(10, g.mask ^ bit)) > 0) return;
+        }
+        cout << "core " << g.mask << ' ' << threes << '\n';
     }
 } verifier;
 
-int main() {
+int main(int argc, char **argv) {
+    if (argc == 2 && std::string(argv[1]) == "--cores")
+        verifier.print_cores = true;
+    else if (argc != 1)
+        throw std::invalid_argument("only --cores is supported");
     Templates().build();
     auto nine = bases9();
     for (auto m : nine)

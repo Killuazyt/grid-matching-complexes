@@ -193,6 +193,16 @@ At every matching number $2k+1\ge5$ the entire first possible
 homology [splits off geometrically](research/proofs/odd-splitting.md)
 as $k$-spheres and Moore spaces of order three.
 
+There are exactly [235 minimal simple graphs](research/proofs/second-cores.md)
+with second torsion, and one more if parallel edges are allowed.
+Each contains a subdivision of $K_{3,3}$ on at most ten vertices.
+In particular every planar graph has torsion-free first and second
+homology for every capacity. At each fixed matching number
+$2k+1\ge5$, there is a related [list of 228 minimal graphs](research/proofs/odd-obstructions.md)
+for torsion in degree $k$. Its [multiplicity](research/proofs/odd-rank.md)
+is a sum of nonnegative terms computed from smaller matchings,
+squares and graphs on seven or ten vertices.
+
 **[PROVED, internal review]** For $p=i+1$ the
 [explicit general bound](research/proofs/annihilator-upper.md)
 is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices

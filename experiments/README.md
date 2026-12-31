@@ -420,3 +420,13 @@ progress by mask or batch. They regenerate the tables in memory.
 The [small maximal matching check](verification/check_saturation.py)
 is part of `make check-grids`. It exhausts a family of finite graphs
 and is supplementary to the proof for all dimensions.
+
+## Minimal graphs and the first allowed torsion rank
+
+`make check-cores` rebuilds the [obstruction table](certificates/second-cores.tsv)
+in memory and compares every byte. It runs both graph extensions
+with `--cores`. For details of the minimal flag, minor witnesses
+and the test modulo nine see [the proof](../research/proofs/second-cores.md).
+The second script compares the [rank formula](../research/proofs/odd-rank.md)
+with full integer boundary calculations for 1,544 choices of a maximum
+matching, including repeated edges, disjoint joins and connected graphs.

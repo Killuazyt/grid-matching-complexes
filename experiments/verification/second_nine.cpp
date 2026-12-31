@@ -9,6 +9,7 @@
 #include <iostream>
 #include <map>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -189,6 +190,8 @@ Mask permute(Mask mask) {
     return out;
 }
 
+// The optional second_cores check requires all positive or undecided masks.
+bool print_cores = false;
 int count8 = 0, count9 = 0, three = 0, pending = 0;
 
 void check_graph(Mask mask) {
@@ -202,6 +205,7 @@ void check_graph(Mask mask) {
             // The next check starts a fresh table, using another order.
         }
         if (result >= 0) {
+            if (print_cores && result) std::cout << "torsion " << mask << '\n';
             three += result;
             return;
         }
@@ -244,7 +248,11 @@ void extend(int n, Mask mask) {
     }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    if (argc == 2 && std::string(argv[1]) == "--cores")
+        print_cores = true;
+    else if (argc != 1)
+        throw std::invalid_argument("only --cores is supported");
     for (int v = 1; v < 9; ++v) {
         for (int u = 0; u < v; ++u) {
             edge_number[u][v] = static_cast<int>(edges.size());
