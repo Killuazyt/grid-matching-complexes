@@ -238,6 +238,12 @@ squares and graphs on seven or ten vertices.
 is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices
 as an upper bound on the least integer. The proof specifies actual
 annihilators by finite products. It uses no computer calculation.
+A [sharper bound](research/proofs/annihilator-rankings.md) uses
+rankings of neighbours at each row. Uniformly in all capacities,
+$$
+ \log_2\log_2\max(2,b_i) \le 2^{28}p^2\log_2(p+1).
+$$
+The proof allows the reducing maps to have overlapping supports.
 
 **[PROVED, internal review]** For the least planar annihilator,
 $\log\log b_i^{\rm pl}=\Theta(i)$. For every finite nontrivial abelian

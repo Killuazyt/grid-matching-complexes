@@ -88,6 +88,8 @@ $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个�
 且包含由 $K_{3,3}$ 与第七点向两侧各连两条边组成的子图。这也是充分条件，
 此时挠子群恰为 $\mathbb Z/3$。运行 `make check-first` 可复核。
 [任意维度的显式上界](research/proofs/annihilator-upper.md)有独立的纯数学证明。
+进一步的[邻点排序论证](research/proofs/annihilator-rankings.md)允许化简映射的作用范围重叠，
+对所有图和容量同时给出 $\log\log\max(2,b_i)=O((i+1)^2\log(i+2))$。
 
 [基本群分类](research/proofs/first-homotopy.md)进一步表明，除了自由群，
 仅可能出现 $\mathbb Z/3 * F_r$ 或 $\mathbb Z^2 * F_r$，其中 $F_r$ 为自由群。

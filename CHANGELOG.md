@@ -180,3 +180,6 @@
 
 * Constructed Hamiltonian regular bipartite graphs of logarithmic
   girth and prescribed even orders with simultaneous Moore summands.
+
+* Reduced the general double logarithm to quadratic times logarithmic
+  growth by simultaneous rankings and a triangular chain action.

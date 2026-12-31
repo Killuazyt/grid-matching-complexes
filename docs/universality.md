@@ -183,3 +183,17 @@ The 31 December 2026 UTC follow-up search for matching complexes,
 high girth, torsion, suspended complexes, Hamiltonian regular
 bipartite graphs and prescribed order included arXiv full-text
 search. No previous joint result was found, with priority uncertain.
+
+## Unrestricted annihilator growth
+
+Rechecked the identifier, author combination, Question 8.1 and
+variants of uniform torsion, annihilator, degree constraint and
+graph minor on 31 December 2026 UTC. The original source is
+[Ai, Ramos and Shi, v2](https://arxiv.org/pdf/2611.27657v2#page=25).
+A [probabilistic choice of ranked neighbours](../research/proofs/annihilator-rankings.md)
+gives a finite family simultaneously for all degree constraints.
+Its conclusion needs a single choice of rankings that works after
+*every* deletion of at most $p$ columns in an arbitrary incomplete
+incidence graph. This is stronger than a random preference result
+on a complete board for a single deletion set. The search did
+not locate an earlier quantitative bound of this form.

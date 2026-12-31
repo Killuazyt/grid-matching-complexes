@@ -391,3 +391,11 @@ bipartite graphs at every sufficiently large even order. The
 arbitrary-input suspension theorem allows a signed offset. Use
 `make check-high-girth`. At girth $\log_{r-1}N-O_r(1)$ the inner
 torsion exponent has size $\Omega_r(N/\log N)$.
+
+[PROVED, internal review] The [rankings proof](../research/proofs/annihilator-rankings.md)
+improves the uniform double logarithm to $O(p^2\log(p+1))$ with
+an explicit constant. It applies to loops, parallel copies and all
+capacities. Keep the binomial bound $(\mathrm e N/p)^p$ in the
+simultaneous probability argument, especially at growing capacity.
+The older [block proof](../research/proofs/annihilator-log.md)
+gives separate information on labelled chain complexes.
