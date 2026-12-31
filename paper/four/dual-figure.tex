@@ -1,0 +1,37 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=.62cm,>=Stealth]
+\foreach \a/\letter in {1/A,3/B,5/C,7/D}{
+  \fill[teal!4,rounded corners=3pt]
+    (\a-.37,-3.53) rectangle (\a+1.37,.5);
+  \node[teal,font=\sffamily\bfseries\small] at (\a+.5,.93) {\letter};
+}
+\foreach \a in {2.5,4.5,6.5}{
+ \draw[slate!50,dashed] (\a,-3.5)--(\a,.5);
+}
+\foreach \a in {1,...,8}{\draw[slate!40,line width=.45pt] (\a,0)--(\a,-3);}
+\foreach \b in {0,-1,-2,-3}{
+ \draw[slate!40,line width=.45pt] (1,\b)--(8,\b);
+ \draw[slate,densely dotted] (.35,\b)--(1,\b) (8,\b)--(8.65,\b);
+}
+\foreach \a/\b in {1/0,1/2,2/1,3/0,4/1,5/1,6/2,7/1,8/0,8/2}{
+ \draw[teal,line width=2pt] (\a,-\b)--(\a,-\b-1);
+}
+\draw[teal,line width=2pt] (3,-3)--(4,-3) (5,0)--(6,0);
+\foreach \a in {1,...,8}{
+ \foreach \b in {0,-1,-2,-3}{\fill[teal] (\a,\b) circle(2.2pt);}
+}
+\foreach \a/\b in {2/0,2/3,3/2,4/0,5/3,6/1,7/0,7/3}{
+ \filldraw[draw=clay,fill=white,line width=.85pt] (\a,-\b) circle(2.4pt);
+}
+\foreach \a/\w in {1/0,2/9,3/4,4/1,5/8,6/2,7/9,8/0}{
+ \node[clay,font=\small] at (\a,-4.07) {$\w$};
+}
+\node[slate,anchor=east,font=\sffamily\scriptsize] at (.65,-4.07) {Free mask};
+\end{tikzpicture}
+\caption{The chosen matching for the composition $2222$.
+Open circles are unused vertices. Their masks in adjacent
+columns are disjoint, and no end vertex is free to meet an
+external edge.}
+\label{fig:dual}
+\end{figure}

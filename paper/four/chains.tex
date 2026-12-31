@@ -1,0 +1,165 @@
+\section[Chains and inputs]{Labelled chains and the open-strip inputs}
+\label{sec:chains}
+
+\subsection{Occupancy, gluing and the seam quotient}
+
+Order the graph edges and use the alternating deletion differential
+on matchings, including the empty matching in size zero. An
+edgeless graph gives the unit complex $\Z$ in size zero. On
+a disjoint union the augmented complex is the graded tensor
+product. We label a matching by the subset of each exposed column
+it occupies. Row $i$ is encoded by bit $2^{i-1}$. The full
+label is $15$ and the empty label is $0$.
+
+More generally, a labelled complex is a bounded complex of finite
+free abelian groups with a homogeneous basis and a subset of
+$[4]$ at each exposed end for every basis vector. Its differential
+can only decrease each label under inclusion. A labelled map or
+homotopy has the same property. Restricting to a downward-closed
+family of labels or taking the quotient by such a family preserves
+labelled chain homotopy equivalences. The translation $A[a]$
+raises sizes by $a$ and keeps the differential unchanged. This
+is isomorphic by degree signs to the signed translation.
+Write $A\boxtimes A'$ for the tensor product retaining the two
+labels separately. Its differential on homogeneous tensors is
+\[
+ \partial(x\otimes y)=\partial x\otimes y+
+                     (-1)^{|x|}x\otimes\partial y.
+\]
+
+Let $B_h$ be the chain complex of an ordinary block of $h\ge2$
+columns, retaining the left and right labels. To a pair of facing
+ends, one can attach a crossing edge by introducing the cone on
+the subcomplex with both endpoints free. Install successive edges
+in the same way. This is functorial for labelled maps and
+homotopies. Write $A*A'$ for gluing the two facing labels by the
+four straight edges, forgetting these labels and keeping all others.
+Write $TA$ for adjoining one physical column at the exposed end
+of $A$, including its vertical edges. Thus $T^h A=A*B_h$ for
+$h\ge2$ up to the usual orientation signs. At length one the
+two sides of the new column must use the same four vertices.
+The expression $G_h(A,A')=(T^h A)*A'$ has $h$ columns between
+the ends, including $G_0(A,A')=A*A'$. Separate gluings associate
+by graded permutations of the edge order. In particular
+\begin{equation}\label{eq:chains:exterior}
+ A*(U\boxtimes V)*A'\simeq(A*U)\otimes(V*A').
+\end{equation}
+We use $\simeq$ on chains for chain homotopy equivalence, with all
+remaining labels respected.
+
+\begin{lemma}[Union of occupied rows]\label{lem:chains:union}
+Let $C$ have two labels and let $S$ be a matching between
+the exposed rows. Write $P_S(C)$ for the subcomplex on generators
+missing both endpoints of at least one edge in $S$, and
+$Q_S(C)=C/P_S(C)$. The chain model obtained by installing $S$
+is chain homotopy equivalent to $Q_S(C)$, with the old inclusion
+corresponding to the projection $C\to Q_S(C)$.
+\end{lemma}
+
+\begin{proof}
+A generator of the model with the new edges installed consists
+of an old generator $x$ and an arbitrary subset of the available
+edges for $x$. Send it to zero if that subset is nonempty and
+otherwise to $[x]$. A term deleting the last new edge leaves
+both of its endpoints uncovered. This proves the chain identity.
+Filter the kernel by the size of $x$. For each fixed $x$ the
+associated graded summand is absent when no new edge is available.
+Otherwise it is the shifted augmented complex of a nonempty
+simplex on the available edges. These summands are contractible,
+so the kernel is acyclic. Bounded acyclic complexes of free
+abelian groups are contractible, which also applies to the
+mapping cone of this projection. The map respects the old
+inclusion as claimed. See also~\cite{Union}.
+\end{proof}
+
+For a full permutation $\sigma$ the quotient retains the condition
+$L\cup\sigma(R)=[4]$ on the left and right labels. We write
+$Q_\sigma$ for it and $Q_R$ for the quotient requiring just the
+full right label. The latter factors through every $Q_S$.
+The analogous assertion holds for the left end. We use that
+factorization repeatedly.
+
+\subsection{Integral states}
+
+The finite certificate of~\cite{Pairs} gives 145 complexes $C_i$
+and 121 identities for the transfers used there. A state is
+stored by sizes, labels and integral boundary columns. After unit
+contractions with equal labels in $TC_i$, each indicated identity
+has the form
+\[
+ TC_i\cong\bigoplus_\nu C_{j_\nu}[s_\nu].
+\]
+Both matrices of the isomorphism are provided. Their grading,
+label conditions, chain identities and two inverse identities
+are checked over $\Z$. Thus these are simultaneous direct sums in
+the labelled chain homotopy category. The finite list need only
+cover the specified short expansions. All longer arguments will
+use explicit recursions or estimates.
+
+The following six states will recur. The labels in the last two
+columns refer to the unshifted sizes zero and one.
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+End & State & Labels in size 0 & Labels in size 1\\
+\midrule
+$J$ & $C_0$ & $15$ & none\\
+$D_+$ & $C_{10}$ & $12$ & $15$\\
+$D_-$ & $C_{11}$ & $3$ & $15$\\
+$E_+$ & $C_{34}$ & $7,11$ & $15$\\
+$E_-$ & $C_{35}$ & $13,14$ & $15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The disc $D_\pm$ has boundary a unit, and the interval $E_\pm$
+has boundary the difference of its two lower cells. These five
+states have no other cells. The sixth state $C=C_2$ has
+18 generators and is specified by the same certificate. Its role
+comes from the identity
+\begin{equation}\label{eq:chains:C}
+ T^2J\simeq J[3]\oplus C[1].
+\end{equation}
+The state $J$ blocks fictitious crossings, so $T^hJ$ gives the
+right-labelled chains of the ordinary $h$-column strip and
+$G_h(J,J)$ its unlabelled chains. The empty strip uses $J$.
+An application of one of these identities before any further
+columns is valid because the column operation respects labelled
+direct sums, maps and homotopies.
+
+\subsection{Open homology and input to the proof}
+
+We record precisely the rank and homotopy input from the
+open-strip calculations~\cite{Support,Top,Odd,TopSpheres}.
+The nonzero reduced homology of $X_n$ over any field occurs
+in the interval of sizes
+\[
+ \left\lfloor(4n+1)/3\right\rfloor
+       \ \le k\le\lfloor3n/2\rfloor.
+\]
+The highest group over $\Z$ is free and represented by a
+wedge summand of spheres. The dimensions over every field
+are the same in this highest group, hence the next integral
+group down is also free by universal coefficients. With
+$F_0=0$, $F_1=1$, $F_{m+2}=F_{m+1}+F_m$ we have
+\begin{align}
+ \beta_{2m}^{\rm top}&=F_{m+1},\notag\\
+ \sum_{m\ge0}\beta_{2m+1}^{\rm top}z^m
+   &=\frac{1+7z+21z^2+64z^3+60z^4+11z^5-2z^6}
+           {(1-z^2)Q(z)^2}.
+          \label{eq:chains:odd}
+\end{align}
+In even length the full rank is detected by projections to
+individual copies of $J$ in top size. For odd lengths we shall
+use the return count of~\cite{Returns} in Section~\ref{sec:boundary}.
+The other geometric input from the open calculation is the
+existence of the map $s$ in Theorem~\ref{thm:survival}. A change
+of basis on the incoming wedge realizes any prescribed integral
+basis by degree maps and pinch maps.
+
+The trace calculation will use the three labelled block splittings
+and one uniform inequality of~\cite{Uniform}, and the initial layer
+of the pair series from~\cite{Denominator}. We state them where
+they enter in Section~\ref{sec:blocks}. These are independent
+inputs. In particular the topological proof in Part~I does not
+require any analytic continuation.

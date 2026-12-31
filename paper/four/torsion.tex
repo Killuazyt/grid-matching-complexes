@@ -1,0 +1,262 @@
+\section[Primary cyclic summands]{Primary cyclic summands and their first exponential term}
+\label{sec:torsion}
+
+Fix a prime power $p^e$ with $e\ge1$. Denote by $M_d^S(z)$
+the series of multiplicities of the elementary divisor $p^e$
+in $\HH_{k-1}(Y_S;\Z)$, with the length variable $z^m$ for
+$n=2m+(d\bmod2)$. The multiplicity counts copies of order
+\emph{exactly} $p^e$. We will also need two first occurrences
+in open graphs.
+\begin{itemize}
+\item Let $D_{\rm op}$ be the least deficit at which this divisor occurs
+in an ordinary open strip, taking $D_{\rm op}=\infty$ if it never occurs.
+\item Let $D_S$ be the least deficit at which it occurs on two
+disjoint ordinary strips joined once by $S$ at the facing ends.
+The total length is the sum of their lengths. Allow either
+length to be zero, in which case take just the other strip.
+Again use $\infty$ for absence.
+\end{itemize}
+Thus $D_S\le D_{\rm op}$. The second family includes $J_\sigma$ of
+Section~\ref{sec:moore} at lengths three and four.
+Its chains are exactly the separated ordinary target calculation
+in \eqref{eq:trace:D}. In particular $D_S\ge3$. Indeed negative
+deficits vanish over every field, and the degree-zero ranks are
+independent of the field by \eqref{eq:residues:separate}.
+Universal coefficients then exclude torsion at deficits zero,
+one and two. For the ordinary strip the open calculations
+give $D_{\rm op}\ge6$~\cite{Propagation}.
+
+\begin{theorem}\label{thm:torsion}
+For each fixed deficit and each partial seam, only finitely
+many primary cyclic types occur in the integral homology as
+the length varies. Their multiplicity series are rational.
+For $d\le2$ the series $M_d^S$ is a polynomial. For $d\ge3$
+its reduced denominator divides
+\begin{equation}\label{eq:torsion:den}
+ Q^{d-2}(1-z^2)^{2d-4}.
+\end{equation}
+More precisely the following hold.
+\begin{enumerate}
+\item If $D_S=\infty$, then $M_d^S$ is a polynomial for every
+fixed $d$.
+\item For $D_S<\infty$ the factor $Q$ is absent when $d<D_S$.
+For $d=D_S+t$ with $t\ge0$ its exponent in the reduced
+denominator is
+\[
+ \begin{cases}
+ t+1,& D_S<D_{\rm op},\\
+ t+2,& D_S=D_{\rm op}.
+ \end{cases}
+\]
+The coefficients are asymptotic to a positive constant times
+$m^t\varphi^m$ or $m^{t+1}\varphi^m$, respectively.
+\end{enumerate}
+\end{theorem}
+
+For example, at the sixteen seams of Theorem~\ref{thm:moore}
+and for the elementary divisor $3$, we have $D_S=3<D_{\rm op}$. Hence
+\begin{equation}\label{eq:torsion:consequence}
+ [z^m]M_d^S(z)\sim C_{S,d}\,m^{d-3}\varphi^m,\qquad
+ C_{S,d}>0\quad(d\ge3).
+\end{equation}
+The lower bound from actual Moore spaces has the same order
+at every fixed such deficit. In fact this example follows
+already from \eqref{eq:torsion:den} and the lower bound of
+Theorem~\ref{thm:moore}. The general first-occurrence argument
+below separates torsion caused by a single modified cut from
+torsion that might occur in the ordinary strip.
+
+\subsection{An integral counting rule}
+
+For a bounded finite free chain complex write $f_k$ for the
+integral free rank in size $k$ and $m_k(p^s)$ for the exact
+multiplicity. Use the count from~\cite[formula~(13)]{Uniform},
+\begin{equation}\label{eq:torsion:count}
+ b_k^{[e]}=f_k+\sum_{s\ge e}
+          \big(m_k(p^s)+m_{k-1}(p^s)\big).
+\end{equation}
+It is additive on direct sums and multiplicative by convolution
+on tensor products. The integral K\"unneth theorem reduces this
+to two cyclic factors. Two finite factors of orders powers of
+$p$ give the smaller order in the tensor size and the following
+size by $\operatorname{Tor}$. Two different primes give zero
+in both. A free line shifts by its size. These rules give
+the asserted convolution directly. Moreover $b_k^{[e]}$ lies
+between the rational rank and the mod-$p$ dimension, including
+both bounds.
+
+Apply this count throughout the trace argument, to the ordinary
+pairings and the targets alike. The zero layer $H$, the open
+series in deficit one, and the two scalar transitions between
+discs and intervals are unchanged by the bounds on the count
+and their field independence. The terminal calculations in
+Part~IV in degree zero agree as well, since their final field
+ranks are independent of characteristic. The support and norm
+estimates hold by the same domination. Thus the trace, the pole
+calculation, and Theorem~\ref{thm:targets} all apply to these
+counts.
+
+For fixed $d$ the inverse $\mathcal S$ and the middle factor
+$\mathcal E$ through degree $2d$ use only finitely many
+coefficients of $\Gamma,D$, uniformly in $p,e$. Indeed their
+Laurent exponents lie in bounded intervals, and inversion starts
+with the fixed Laurent polynomial $H^{-1}$. The products giving
+each required coefficient then have only finitely many lengths
+to consider. The remainder uses only finitely many additional
+short graphs. This shows that if $p$ is absent from those
+finitely many input groups, or $e$ exceeds all its exponents
+there, the resulting series agrees with the rational rank series.
+Here one recovers $\Gamma$ itself from $\mathcal S$ in the trace
+by inversion through the same degree. It follows from
+\eqref{eq:torsion:count} that only finitely many primary cyclic
+types can occur.
+
+Use $\Delta$ in this section for the count at $e$ minus the
+count at $e+1$. For the target series in deficit $b$ we have
+\begin{equation}\label{eq:torsion:difference}
+ \Delta T_b=M_b^S+M_{b+2}^S .
+\end{equation}
+Negative deficits have finite support, and the top group is
+eventually free by Theorem~\ref{thm:odd:upper}. In even length
+the integral group immediately below the top is also eventually
+free by field independence in \eqref{eq:targets:exact}.
+Thus $M_d^S$ is polynomial for $d\le2$. For $b\ge1$ the
+leading terms at each of $r,1,-1$ cancel between the two
+counts in Theorem~\ref{thm:targets}. At $r$ this uses the
+open asymptotic \eqref{eq:estimates:bounded} with its unchanged
+coefficient and slope. The reduced denominator of the difference
+therefore divides $Q^b(1-z^2)^{2b}$. Applying
+\eqref{eq:torsion:difference} inductively from $b=d-2$ down by
+twos proves rationality and \eqref{eq:torsion:den}.
+
+If $D_S=\infty$, the entire matrices $\Delta D$ and
+$\Delta\Gamma$ vanish. Indeed every one of the six ends is a
+translated labelled summand of an ordinary strip at a fixed
+length, by \eqref{eq:chains:C} and the starts $D_\pm[5]$ and
+$E_\pm[8]$ at lengths four and six. Each separated pairing is
+therefore a summand of a separated ordinary pairing, and
+likewise for the ordinary matrix. An exact primary summand
+would persist in the containing group. The trace leaves only
+a Laurent polynomial in each degree for the difference, so
+\eqref{eq:torsion:difference} gives the first assertion.
+
+\subsection{Displacement and insertion}
+
+Suppose $D_S<\infty$, and put $l=D_S-2$ and $L=D_{\rm op}-2$, using
+$L=\infty$ if needed. Write $F_j,a_j,p_j,f_j,b_j$ for the
+functions of Section~\ref{sec:pole} for counts $j=e,e+1$,
+where $b_j(v)$ is the principal coefficient of the target
+series. Thus $f_j(v)=\log(r/p_j(v))$.
+The following facts distinguish the two possible sources of a
+leading difference.
+\begin{enumerate}
+\item If $L<\infty$, then
+\begin{equation}\label{eq:torsion:move}
+ f_e(v)-f_{e+1}(v)=\kappa v^L+O(v^{L+1}),\quad
+ \kappa>0,\qquad
+ a_e(v)-a_{e+1}(v)=O(v^L).
+\end{equation}
+If $L=\infty$, both differences vanish.
+\item We have $b_e-b_{e+1}=O(v^l)$. If $l<L$, then
+\begin{equation}\label{eq:torsion:insert}
+ b_e(v)-b_{e+1}(v)=\eta v^l+O(v^{l+1}),
+ \qquad \eta>0.
+\end{equation}
+\end{enumerate}
+
+For the first statement, the first possible coefficient of
+$\Delta F$ is at $v^L$, by the ordinary version of
+\eqref{eq:torsion:difference}. At this coefficient it counts
+the ordinary elementary divisors at deficit $D_{\rm op}$, up to the
+monomial from the change to $z^Nv^d$. The ordinary propagation
+theorem~\cite[Sections~1--2]{Propagation} gives a pole of
+exact order two at $r$, with positive leading coefficient.
+In a neighbourhood of the pole the reciprocals are analytic,
+and
+\[
+ \frac1{F_{e+1}}-\frac1{F_e}
+       =\frac{\Delta F}{F_e F_{e+1}} .
+\]
+Thus the first nonzero term on the right at $z=r$ is $v^L$
+with strictly positive coefficient, obtained by multiplying
+the indicated coefficient of $\Delta F$ by $Q^2$ and taking
+the limit. The common derivative of the reciprocals at
+$(r,0)$ is $Q'(r)<0$. Solving for their simple zeros proves
+the sign and order in \eqref{eq:torsion:move}. The residue
+formula using the derivative of each reciprocal proves the
+assertion for $a_j$. If ordinary elementary divisors are absent
+the two open series coincide.
+
+To prove the second statement use the analytic germs
+\[
+ \mathcal C_j(x,y,u)=
+ \frac{D^{[j]}_{JJ}(x,y,u)}
+      {\Gamma^{[j]}_{JJ}(x,u)\Gamma^{[j]}_{JJ}(y,u)} .
+\]
+They are regular near $(\sqrt r,\sqrt r,0)$ by
+\eqref{eq:pole:ratio} and are even in $u$.
+The difference of the numerators vanishes below degree
+$2l$ in $u$ by the definition of $D_S$. That of each ordinary
+factor vanishes below $2L$. Hence the difference of the germs
+is $O(u^{2l})$, first off the pole and then by continuation.
+Substitute
+\[
+ x=y=\sqrt{p_j(v)},\qquad u^2=v/\sqrt{p_j(v)}
+\]
+in the respective germs. The outputs are $b_j(v)/a_j(v)$
+by \eqref{eq:pole:ratio}. Since the arguments agree through
+orders below $L$, we get $b_e-b_{e+1}=O(v^l)$.
+
+If $l<L$ the coefficient of $v^l$ in this last difference is
+\begin{equation}\label{eq:torsion:positive}
+ \eta=\frac{r^{-l/2}}q
+   \left.Q(x^2)Q(y^2)[u^{2l}]\Delta D_{JJ}(x,y,u)
+                                    \right|_{x=y=\sqrt r}.
+\end{equation}
+The product is regular there by the germ calculation.
+The unnormalized coefficient has nonnegative integer entries
+and contains a witness at some lengths $i,j$ by definition
+of $D_S$. Extend outward from this witness by $2s$ columns
+on the first strip and $2t$ on the second. Each even extension
+has $F_{s+1}$ or $F_{t+1}$ full-label copies of $J$ at its
+highest size, by~\cite{Top,Returns}. After the two extensions
+the original witness therefore occurs with multiplicity at
+least $F_{s+1}F_{t+1}$ in the same deficit. This gives the
+coefficientwise inequality
+\[
+ [u^{2l}]\Delta D_{JJ}(x,y,u)\ \ge\
+       \frac{x^i y^j}{Q(x^2)Q(y^2)} .
+\]
+The series converge for positive $x,y<\sqrt r$ by
+$D=\Gamma(x,u)\mathcal E\Gamma(y,u)$ in this degree.
+Multiplying and taking the limit gives $\eta>0$.
+
+\subsection{The order of the pole}
+
+For $b\ge0$ the coefficient difference of the two target counts
+at $n=2m+(b\bmod2)$ with $N=m-\lfloor b/2\rfloor$ is,
+by \eqref{eq:estimates:inner},
+\[
+ \varphi^N[v^b]\Big(
+   (b_e-b_{e+1})\exp(N f_e)
+  +b_{e+1}\exp(N f_{e+1})(\exp(N(f_e-f_{e+1}))-1)
+                      \Big)+O_b(R^{-N}).
+\]
+For $b<l$ there is no term from the principal pole.
+For $b=l+t$, if $l<L$ the first term contributes a polynomial
+in $N$ of degree $t$ with leading coefficient $\eta\gamma^t/t!$.
+The second term is absent when $b<L$, and otherwise has degree
+$b-L+1\le t$ with positive leading coefficient. Indeed
+$b_{e+1}(0)>0$, the slope is $\gamma>0$ and the single use of
+$\kappa v^L$ gives the highest degree, since $L\ge4$.
+If $l=L$ the second term instead gives degree $t+1$, strictly
+above the first term. Thus no leading coefficient cancels.
+
+The series in \eqref{eq:torsion:difference} are rational with
+only the possible poles in \eqref{eq:torsion:den}. The absence
+of a contribution from $r$ is equivalent to absence of $Q$ by
+irreducibility. At $b=l+t$, terms two deficits earlier have
+strictly smaller order there, so subtracting $M_b^S$ in
+\eqref{eq:torsion:difference} preserves the leading term for
+$M_{b+2}^S$. Induction proves all the remaining assertions of
+Theorem~\ref{thm:torsion}.

@@ -213,3 +213,7 @@
 * Collected the universality, size, girth and planar minimality
   theorems in one manuscript, with four diagrams and a further
   review of the splitting and regular completion.
+
+* Gave the four-row seam manuscript, the 208-seam target tables,
+  the sixteen-permutation Moore construction and exact growth of
+  the corresponding integral multiplicities. Added five review scripts.

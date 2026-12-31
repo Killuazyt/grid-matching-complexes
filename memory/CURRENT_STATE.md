@@ -444,3 +444,12 @@ The [additional review](../research/reviews/pentagon-girth.md)
 covers the naturality of the maps and the regular completion.
 The final bipartite replacement requires disjoint endpoint sets.
 The graph construction always has this property.
+
+[PROVED, computer-assisted] The [four-row seam paper](../paper/four)
+includes exact first losses and ranks for every partial permutation.
+For [sixteen permutations](../research/proofs/four-row-moore-growth.md)
+both the exhibited Moore summands and the total number of elementary
+divisors of order three have order $m^{d-3}\varphi^m$ at fixed
+$d\ge3$. The small graph here is two open strips joined once.
+The direct and reversed closures are outside this list. Use
+`make check-four-seams check-four-seams-review`.

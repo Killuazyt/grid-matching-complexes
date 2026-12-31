@@ -1,0 +1,144 @@
+\section[Two disjoint strips]{Exact kernels on two disjoint strips}
+\label{sec:separated}
+
+Take two disjoint ordinary strips with $2m+1$ and $2l+1$
+columns, where $m,l\ge0$. Mark one end on each strip and add
+the matching $S$ between the marked ends. In this section
+$K(S),U(S),V(S)$ refer to this construction in the sum of the
+two open top sizes. Define
+\[
+ f_i(m)=\begin{cases}
+ F_{m+1}+2F_m & i=1,4,\\
+ F_m & i=2,3.
+ \end{cases}
+\]
+
+\begin{theorem}[Separated strips]\label{thm:separated}
+In all odd lengths and over every field,
+\begin{align}
+ \dim U(S)&=\sum_{(i,j)\in S} f_i(m)f_j(l)
+            -\mathbf1_{\{g(S)=2\}} F_{m+1}F_{l+1},
+             \label{eq:separated:U}\\
+ \dim K(S)-\dim U(S)&=\delta(S)
+           \big(F_m F_{l+1}+F_{m+1}F_l\big).
+             \label{eq:separated:K}
+\end{align}
+For $|S|\ge2$ we have $V(S)=U(S)$. If either strip has even
+length all these kernels vanish in the sum of the top sizes.
+\end{theorem}
+
+For the even assertion, the full-label projection at each marked
+end factors through the seam quotient. The projection at the even
+end is injective by Proposition~\ref{prop:boundary:one}, giving the
+claim by K\"unneth. This includes length zero with the convention
+that $J$ blocks all crossings.
+
+\subsection{One-edge lines and their span}
+
+For the odd assertion use the terminal decompositions
+$X_m^{\rm term},X_l^{\rm term}$ of
+Section~\ref{ss:boundary:types}. A summand with zero full-end
+kernel in the indicated size contributes nothing by the same
+factorization. On the remaining summands, for a type $(i,a_i)$
+let $A_i$ be the rows for which requiring coverage of just that
+row has nonzero kernel. The following are all nonempty $A_i$.
+Each corresponding kernel has dimension one.
+\begin{center}
+\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+State $i$ & $A_i$ & Multiplicity in $X_m^{\rm term}$\\
+\midrule
+1 & $\{1,4\}$ & $F_{m+1}$\\
+3 & $\{1,4\}$ & $F_m$\\
+4 & $\{4\}$ & $F_m$\\
+5 & $\{1\}$ & $F_m$\\
+6 & $\{2\}$ & $F_m$\\
+7 & $\{3\}$ & $F_m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The short checks give the one-row kernels and the stated
+multiplicities for $0\le m\le4$. None of the six types occurs
+in the two disc multiplicity vectors $\mathfrak D_3,\mathfrak D_5$
+of \eqref{eq:boundary:term}. Thus the displayed
+multiplicities continue by the Fibonacci recurrence.
+
+In state 1 the two outer rows give the same line, since the entire
+top group has rank one. In state 3 they give independent lines
+over every field. To see the latter assertion, use zero-based cell
+indices in the pair certificate and write $e_j$ for the individual
+basis cells. The cycles
+\[
+ e_{10}+e_{19}-e_{22},\qquad e_5+e_{15}-e_{18}
+\]
+avoid rows 1 and 4, respectively. The coordinate cocycles at cells
+10 and 5 pair with them by the identity matrix.
+
+For one edge the deficient subcomplex is the tensor product of the
+two subcomplexes avoiding its endpoints. Its image on homology is
+the tensor product of the two single-row kernels by naturality of
+K\"unneth and the exact sequence of the quotient. In the sum of
+the top sizes only the two individual top groups contribute to the
+image. Thus the nonzero one-edge lines in a terminal pair are
+independent except when two outer--outer edges give the same line
+for the pair $(1,1)$. Indeed each row family just listed is part of
+a basis once repetitions are removed, and distinct edges in a
+matching cannot share a row on either side. Multiplying by the
+multiplicities gives \eqref{eq:separated:U}.
+
+\subsection{The extra term from all four edges}
+
+For an ordered pair of terminal states $i,j$ the additional
+certificate gives the full kernel dimension
+\begin{equation}\label{eq:separated:table}
+ \#\{(a,b)\in S:a\in A_i,\ b\in A_j\}
+  -\mathbf1_{\{i=j=1,\ g(S)=2\}}
+  +\mathbf1_{\{\{i,j\}=\{1,3\}\}}\delta(S)
+\end{equation}
+in size $a_i+a_j$, for the tested representatives of the
+symmetry classes. The finite calculation is as follows.
+Take the tensor product $C=C_i\boxtimes C_j$ and let
+$P=P_S(C)$, $Q=C/P$. Both factors have zero homology above
+their recorded top sizes by the finite check. In size
+$t=a_i+a_j$ we therefore have $H_{t+1}(C)=0$. The exact
+sequence gives
+\begin{equation}\label{eq:separated:windows}
+ \dim\ker(H_t(C)\longrightarrow H_t(Q))
+     =\dim H_t(P)-\dim H_{t+1}(Q).
+\end{equation}
+Keep sizes $t-1,t,t+1$ on $P$ and $t,t+1,t+2$ on $Q$,
+truncating from above and quotienting out the smaller sizes.
+This preserves the two groups used. The verifier constructs the
+direct sum of the two windows with their differentials separately,
+checks the chain identities and reduces by integral unit pivots.
+The resulting differential is zero in every test.
+
+For disjoint ordinary strips we may reflect the rows in either
+factor separately and exchange the two strips. These operations
+preserve the proposed formulas, interchanging $m,l$ where
+necessary. Testing the terminal pairs for one representative
+of each orbit therefore suffices for the numerical formulas on
+ordinary strips. The numbers of orbits for one, two, three and four
+edges are $3,13,16,7$, giving $39\cdot26^2=26{,}364$ ordered tests.
+Multiplying \eqref{eq:separated:table} by the two multiplicities
+and summing proves \eqref{eq:separated:K}. For a proper
+submatching of any $S$ the correction term is zero, so the kernel
+on that submatching equals its sum of one-edge kernels.
+This proves $V(S)=U(S)$ for $|S|\ge2$ and completes the proof
+of Theorem~\ref{thm:separated}.
+
+\begin{remark}\label{rem:separated:disc}
+We will also need the vanishing for a disc of exponent one
+paired with an odd ordinary top group, without reflecting an
+individual terminal state. For a representative seam all ten
+disc types have zero entries in \eqref{eq:separated:table}
+against every ordinary type, in either order. Row reflection on
+a whole disc strip exchanges $D_+$ and $D_-$ and commutes with
+adjoining columns. Both lists of disc types were included, hence
+the vanishing holds for the two whole factors at every seam.
+Equivalently, each type occurs as a direct summand of one of
+these short disc strips and can be tested there. This argument
+does not require that each chosen terminal basis be invariant
+under reflection.
+\end{remark}

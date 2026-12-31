@@ -1,0 +1,301 @@
+\section[The next sphere summand]{Simultaneously splitting the two highest surviving groups}
+\label{sec:survival}
+
+The first-loss calculation has a geometric consequence. For a
+seam $S$ and even $n=2m$, put
+\[
+ D=3m-1,\qquad
+ K_{\Z}(S)=\ker\big(\HH_{D-1}(X_n;\Z)
+                     \longrightarrow\HH_{D-1}(Y_S;\Z)\big).
+\]
+The rank formula alone would not ensure that integral dual
+coordinates extend to $Y_S$. We will prove the extension directly.
+
+\begin{theorem}\label{thm:survival:second}
+For every sufficiently large even $n$ and every seam $S$,
+the kernel $K_{\Z}(S)$ is primitive and has rank given by
+\eqref{eq:first-U}--\eqref{eq:first-K}. Choose a direct complement
+in $\HH_{D-1}(X_n;\Z)$. Let $W$ be a wedge of spheres of dimensions
+$D$ and $D-1$ representing bases of the whole open group in
+dimension $D$ and that complement in dimension $D-1$.
+There exist maps
+\[
+ W\longrightarrow X_n\longrightarrow Y_{S'}
+       \longrightarrow Y_S\longrightarrow W
+\]
+whose composite is homotopic to the identity for every
+$S'\subseteq S$, using the same first and last maps. For each
+such $S'$ the prescribed incoming wedge is a homotopy wedge
+summand of $Y_{S'}$. In dimension $D-1$ its multiplicity is
+$\beta_{n,2}-\dim K(S)$ over every field.
+\end{theorem}
+
+\subsection{An upper bound for all partial seams in even length}
+
+We first show that for sufficiently large even $n$ and any
+partial matching $S$,
+\begin{equation}\label{eq:survival:upper}
+ \HH_j(Y_S;\mathbb F)=0\qquad(j>D)
+\end{equation}
+over every field. In the middle of the open strip, leaving at
+least two unused columns on either side, split the complete
+designated blocks of Section~\ref{sec:blocks} independently.
+Each is the direct sum of its exterior products and its complement
+in the labelled chain homotopy category. This gives a simultaneous
+direct sum before or after applying the quotient $Q_S$.
+The term with all complements has vanishing homology in the range
+in question, including size $3m-1$ on the open strip, once $n$
+is sufficiently large. This follows from \eqref{eq:blocks:drop}
+with bounded exterior pieces. For the closed strip one can first
+install the seam and treat it as part of the bounded exterior
+complex. Filtering by the generator sizes of this exterior piece
+again gives one-generator ends of the complementary string,
+as in Section~\ref{ss:trace:reassembly}.
+
+Each other term is a labelled direct summand of one obtained by
+choosing just one exterior product and leaving all other columns
+ordinary. Indeed one can forget the other splitting choices by
+including their summands into the corresponding ordinary blocks.
+We need only treat these single choices. For one of them the two
+exposed factors, up to order, are
+\[
+ (T^i A)\boxtimes(T^j B)[s],\qquad i,j\ge2,
+ \qquad 3(n-i-j)-2s=p(A)+p(B).
+\]
+A possible tensor size $a+b+s=k$ therefore has total exponent
+$t_A+t_B=2(3n-2k)$, where
+$t_A=2(p(A)+3i-2a)$ and similarly for $B$.
+
+Here is an additional finite inequality. Put
+$\bar p(J)=0$, $\bar p(C)=4$, $\bar p(D_\pm)=2$, $\bar p(E_\pm)=1$.
+For each of these six ends the maximum of
+$2a-\bar p(A)$ on the homology of $A(w)$ is at most $U(w)$
+for all 81 words, where $U$ is the support table of
+Section~\ref{ss:geometry:1}. This is verified by the same profile
+calculation as in Section~\ref{ss:fixed:vanish}. The one-column
+test propagates the inequality with a further offset $-3i$
+on $T^i A$. Thus avoiding $l$ rows at the exposed end forces
+\begin{equation}\label{eq:survival:deletion}
+ t_A\ \ge\ 2\min(l,3)-\mathbf1_{\{A\in\{D_+,D_-\}\}} .
+\end{equation}
+
+Use the \v Cech resolution of the deficient subcomplex in
+Lemma~\ref{lem:fixed:quiet}. For total size at least $3m$ its
+column $l-1$ could contribute only if
+$t_A+t_B\le4l-4$ on vertical homology. For $1\le l\le3$ this is
+impossible by \eqref{eq:survival:deletion}. For $l=4$ the whole
+last column of each factor is deleted. This increases its exponent
+by six from the exponent at length one shorter. Thus $t_A+t_B$
+is at least twelve, and equality requires exponent zero on
+both shortened factors. The initial blocks \eqref{eq:blocks:H}
+leave only $J,C$ at both ends.
+
+The horizontal differential from this fourfold intersection
+is injective on the possible top contribution. Indeed each face
+map restores one row at either end. On each shortened strip this
+adds exactly one pendant edge at the preceding column. Its
+inclusion is injective in exponent zero, by the even boundary
+result for $J$ and by \eqref{eq:chains:C} for $C$.
+Their tensor product is injective. In particular even a single
+component of the outgoing differential suffices. The next page
+of the resolution therefore vanishes in total sizes at least
+$3m$. The open product is already zero in sizes larger than
+$3m$ by nonnegativity of exponents. The exact sequence of the
+union quotient now gives \eqref{eq:survival:upper}.
+
+\input{odd-upper}
+
+\subsection{Integral coordinates in the second size}
+
+For a labelled complex $C$ put $Q=Q_S(C)$, $P=P_S(C)$. In a
+size $k$ where $H_k(C;\Z)$ is free, we seek two properties.
+\begin{enumerate}
+ \item The kernel of the projection to $H_k(Q;\Z)$ is primitive.
+ \item Every integral functional on $H_k(C;\Z)$ vanishing on
+ that kernel is induced by a class of $H^k(Q;\Z)$.
+\end{enumerate}
+These two properties pass to labelled direct sums and direct
+summands. This follows by applying the projection separately
+to the summands and extending a functional by zero on the
+complement. They are also preserved by labelled chain homotopy
+equivalence.
+
+For the second property it suffices that $H^k(P;\Z)$ be free.
+Indeed the functional lifts to $H^k(C;\Z)$ by universal
+coefficients. Its restriction to $P$ pairs trivially with
+$H_k(P;\Z)$ by exactness, and so belongs to the torsion subgroup
+of $H^k(P;\Z)$. If this subgroup is zero the cohomology sequence
+gives the desired lift. We record two cases in which both
+properties follow.
+\begin{itemize}
+\item If $H_k(P;\mathbb F)=0$ for every field, the integral
+kernel and $H^k(P;\Z)$ are both zero by finite generation and
+universal coefficients.
+\item In the three-size window tests of \eqref{eq:separated:windows}
+integral units reduce both windows to zero differential.
+They compute $H_k(P;\Z)$ and $H^k(P;\Z)$ as free groups, and
+the kernel dimension in every field is the same as its rational
+dimension. The map $H_k(P;\Z)\to H_k(C;\Z)$ has the same rank
+after tensoring with any field. Indeed $H_{k-1}(P;\Z)$ is
+torsion-free by the freeness of $H^k(P;\Z)$, and the universal
+coefficient map from the tensor product for $C$ into field
+homology is injective. Hence all nonzero Smith factors of this
+map are one. Its image is the projection kernel, proving
+primitivity. When a full permutation has zero kernel by this test,
+every coordinate lifts for that permutation and hence for all
+its submatchings by quotient factorization.
+\end{itemize}
+
+We apply these criteria with $k=3m-1$ to the single selected
+products above. They are labelled summands of the open strip,
+whose integral homology in that size is free by~\cite{Even}.
+The two end exponents now add to four. We detail the cases to
+ensure that a claim about ranks alone is never used to infer
+a cohomological lift.
+
+\paragraph{The $J,C$ products.}
+First take $J$ at both ends. The lengths have equal parity.
+For even lengths the two possible exponent pairs are $(0,4)$
+and $(4,0)$. Every coordinate on the exponent-zero group comes
+from the full-label quotient. Tensor it with a cohomology class
+representing the desired functional on the other factor.
+The product factors through $Q_S$, even if only one label is
+required to be full. These coordinates give the full dual.
+Indeed in the size one below the product top the integral
+K\"unneth formula has no torsion term, since the contributing
+top and next groups are free, and all groups above top vanish.
+The same follows directly by splitting free homology
+coordinates in the individual chain complexes.
+
+For odd lengths both exponents equal two. Use the terminal
+decompositions of Section~\ref{ss:boundary:types}. A summand whose
+full-label projection has zero kernel has all its coordinates
+lifting through that projection by Proposition~\ref{prop:boundary:one}
+and restriction to a direct summand. Tensor with the other
+factor as before. All remaining pairs are covered by the
+integral window tests in Section~\ref{sec:separated}.
+As in that section, reflect either entire strip and exchange
+them first to use an orbit representative. Thus both properties
+hold for the full product at every seam. The case of $C$ in
+one or both positions follows by taking a labelled direct
+summand in \eqref{eq:chains:C}, which preserves exponents.
+
+\paragraph{The interval products.}
+An interval end has even exponent and has no exponent-zero
+group. Thus only two exponents equal to two can occur.
+At this size, part two of Lemma~\ref{lem:fixed:classification}
+leaves either two interval states or at least one factor
+satisfying the profile bound. In the latter case use the
+vanishing of the deficient group in the proof of
+Lemma~\ref{lem:fixed:quiet}. In the former, the kernel is
+either the entire line or zero with an empty deficient part,
+as in \eqref{eq:fixed:DEE}. In the recursion, discarded initial
+types with injective full-label projection have integral dual
+lifts by the three unit tests from
+Section~\ref{ss:boundary:types}. Indeed both the original and
+quotient groups are free there, and the field ranks coincide in
+all characteristics. Discarded returns to $J$ of exponent zero
+have the same property by the even boundary result. The
+exponent-one disc returns have the property on their discarded
+parts by the next paragraph.
+
+\paragraph{The disc products.}
+One exponent is one and the other is three. A disc of exponent
+one is a labelled summand of an ordinary odd strip at its top
+size, using the four-column disc start. Its discarded parts
+therefore have integral dual lifts under the full-label
+projection by Proposition~\ref{prop:boundary:one}. For its
+remaining ten types follow the recursion on the other disc
+in Lemma~\ref{lem:fixed:classification}. A return to an ordinary
+end of exponent zero has all coordinates lifting. A return to an
+ordinary end of exponent two, or to a disc of exponent one,
+reduces to a summand of the product of two ordinary odd strips.
+The interval returns and the residuals satisfying the profile
+bound use Lemma~\ref{lem:fixed:quiet}, with the preceding
+full-label argument on discarded parts. The exceptional
+residuals and the remaining short pairs use the integral window
+tests in the first-loss verifier. This includes the four marked
+pairs tested on every partial matching. The discarded short
+types are covered by the same three unit tests as for intervals.
+The unique return to a disc of exponent three shortens the
+length by four, completing the induction.
+
+In the odd--odd, interval and disc cases each requested end
+size is the largest possible size of that end. Tensor products
+of the indicated coordinates therefore suffice integrally.
+For example, the individual highest groups of the active
+terminal factors are free by the unit tests. The same freeness
+on the larger selected factors follows from their direct
+occurrences in the first two ordinary groups. A disc uses
+its four-column start, and an interval uses the six-column
+start $E_\pm[8]$ from the return decomposition~\cite{Even}.
+In a tensor product of two such factors, the only possible
+torsion terms in the sum of the highest sizes involve a free
+highest group.
+
+This proves both required properties on every single selected
+product. They pass to the summands of the simultaneous splitting.
+The all-complement term contributes zero in the open size in
+question. Hence the two assertions hold on $B_n$ itself. The
+rational-rank calculation gives the rank of $K_\Z(S)$, and
+Theorem~\ref{thm:firstloss} makes it independent of the field.
+The integral dual lifts detect the whole complementary free
+group also after every change of field.
+
+\subsection{Passage to the wedge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:survival:second}]
+Take sphere representatives in the two open sizes using the
+even second-layer theorem~\cite{Even}. Let $W$ include all top
+spheres and the lower spheres corresponding to a basis of the
+chosen direct complement. For $Y_S$ use the integral dual lifts
+just proved and those of Proposition~\ref{prop:assembly:dual}.
+By \eqref{eq:survival:upper} and universal coefficients
+$\HH_D(Y_S;\Z)$ is free and the higher integral groups vanish.
+Consequently $H^j(Y_S;L)=0$ for all $j\ge D+1$ and all abelian
+groups $L$. The first possible obstruction for the sphere of
+dimension $D-1$ is precisely in degree $D+1$. Thus the
+Postnikov argument of Section~\ref{sec:geometry} applies to
+both dimensions. This argument does not assume torsion-freeness
+of the target below dimension $D$.
+
+The maps to the individual spheres deform jointly into their
+wedge because $2(D-1)>2n-1$ for large $n$. Their composite on
+the incoming wedge is a homology isomorphism. By simple
+connectivity and Whitehead it is a homotopy equivalence.
+Postcompose with its homotopy inverse. This step allows for
+nonzero homotopy components from the higher to the lower
+spheres. The resulting retraction restricts along every
+$Y_{S'}\to Y_S$, $S'\subseteq S$.
+
+The cofiber of $W\to Y_{S'}$ is $(n-2)$-connected by the
+star argument of Section~\ref{sec:geometry} and cell attachment.
+The first cells in its product with $W$ outside the wedge
+have dimension at least $(D-1)+(n-1)>2n-1$ for large $n$.
+The cofiber and retraction together give the claimed wedge
+equivalence, with the same relative cellular approximation
+argument on $W$ as before.
+\end{proof}
+
+\subsection{Combining bottom and top spheres in the straight diagram}
+
+There is a useful additional summand for all submatchings of
+the straight seam. Put $a=\lceil(4n-4)/3\rceil$. For large
+$n$, the incoming wedge of Theorem~\ref{thm:survival}, or that
+of Theorem~\ref{thm:survival:second} for even $n$ with
+$S=1234$, can be enlarged by one sphere $S^a$, and by two
+such spheres when $n\equiv1\pmod3$.
+
+Indeed the planar path and cycle retraction~\cite[Sections~8--9]{Planar}
+uses a subgraph of the ordinary rectangle with a retraction
+from the full straight closure. For $n=3q+1$ use instead the
+two-sphere retraction from~\cite{Straight}. Its six-cycle is in
+the first three columns and its $4q-1$ three-vertex paths are
+also ordinary strip edges, so its inclusion already factors
+through $X_n$. The resulting maps restrict to every submatching.
+For large $n$ the incoming dimensions $a$ and those from the
+upper layers are distinct. Their combined map to the product
+deforms into the wedge because $2a>2n-1$, and its restriction
+to the incoming wedge is a homology isomorphism. Composing with
+a homotopy inverse and using $a+n-1>2n-1$ for the cofiber
+argument proves the enlarged simultaneous splitting.

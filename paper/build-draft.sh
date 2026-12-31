@@ -8,6 +8,7 @@ case "$1" in
     connectivity) output=line-graph-connectivity ;;
     torsion) output=torsion-bounds ;;
     universality) output=planar-and-regular-matching-complexes ;;
+    four) output=four-row-closures ;;
     *) echo "Unknown draft" >&2; exit 2 ;;
 esac
 mkdir -p ../tmp/pdfs ../output/pdf

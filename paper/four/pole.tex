@@ -1,0 +1,137 @@
+\section[The principal pole]{The principal pole and its scalar coefficient}
+\label{sec:pole}
+
+The inversion just proved allows a local analytic calculation.
+We give the details of the part of the moving-pole argument
+of~\cite{Moving} needed for the inclusion maps. These details
+also show why the ordinary pair $J,J$ suffices in the separated
+calculation for the leading asymptotics.
+
+\subsection{Descent to half-length and deficit}
+
+Use the variables
+\[
+ z=x^2,\qquad v=xu^2,\qquad x^nu^{2d}=z^Nv^d .
+\]
+Write $F(z,v)=\Gamma_{JJ}(x,u)$ and denote the series $Y(x,u)$
+in these variables by $\widehat Y(z,v)$. A Laurent expansion in
+$z$ at a nonzero inner circle is allowed. Fix $r<R<1$ and take
+$\delta>0$ sufficiently small. By Lemma~\ref{lem:blocks:bounds}
+the matrix $\mathcal S$ is analytic on a neighbourhood of
+\[
+ \delta\le |x|\le\sqrt R,\qquad |u|\le u_0
+\]
+for a uniform $u_0>0$. At $u=0$ the determinant has only the two
+simple zeros $x=\pm\sqrt r$ on this annulus by
+\eqref{eq:blocks:inverse}. On shrinking $u_0$ the determinant
+stays nonzero outside small discs about these two points.
+Each disc has one simple zero depending analytically on $u$,
+by the argument principle and the implicit function theorem.
+The $JJ$ cofactor is nonzero there, as the corresponding entry
+of $\Gamma$ at $u=0$ is $1/Q$. The identity
+$\Gamma=\mathcal S^{-1}$ continues the original series since it
+holds by the coefficient identities near the inner circle,
+where the chain dimension bound gives absolute convergence.
+
+For a monomial $x^h u^a$ in position $A,B$ of $\Gamma$ we have
+\[
+ a\equiv 2p(A)+2p(B)+6h\pmod4.
+\]
+Thus replacing $(x,u)$ by $(-x,\mathrm i u)$ multiplies
+$\Gamma$ on both sides by the diagonal matrix with entries
+$\mathrm i^{2p(A)}$. The inverse transforms by the inverse
+diagonal matrix. Since $\sum_A p(A)=9$ and $p(J)=0$, both
+$\det\mathcal S$ and its $JJ$ cofactor are invariant. The
+transformation generates all choices of the square roots in
+$(z,v)$. The corresponding Laurent coefficients therefore descend
+to analytic functions in these variables for
+$\delta^2\le|z|\le R$ and $|v|\le v_0$, for a uniform $v_0>0$.
+For $F$ and $\widehat Y$ the same invariance follows first from
+the original series and then by continuation, using
+Theorem~\ref{thm:trace} for the latter.
+
+The two zeros give a single simple zero at $z=p(v)$ in the
+new coordinates. We use $p(v)$ for the pole position, distinct
+from the six constant end weights. We have $p(0)=r$, and $p(v)$
+is real and positive for sufficiently small real $v$ by complex
+conjugation. Write
+\begin{equation}\label{eq:pole:expansion}
+ F(z,v)=\frac{a(v)}{1-z/p(v)}+F_0(z,v),\qquad
+ \widehat Y(z,v)=\frac{b(v)}{1-z/p(v)}+Y_0(z,v).
+\end{equation}
+The two remainders are analytic in the annulus and $a(0)=1/q$.
+The second coefficient $b$ may be zero. All bounds and domains
+can be chosen uniformly over fields and statistics under
+consideration. Indeed the determinant and cofactor are uniformly
+close to their values at zero on fixed boundary circles. Cauchy
+estimates and the contour integrals for the principal terms give
+uniform bounds on smaller discs. For $\widehat Y$ the required
+bound on the boundary circles follows also from the bounds on
+$\mathcal E$ and $\mathcal R$.
+
+\subsection{The first displacement}
+
+Set $f(v)=\log(r/p(v))$, taking $f(0)=0$. The odd series
+\eqref{eq:chains:odd} gives
+\[
+ \frac1{F(z,v)}=Q(z)-vA_1(z)+O(v^2),\qquad
+ A_1(z)=\frac{1+7z+21z^2+64z^3+60z^4+11z^5-2z^6}{1-z^2}.
+\]
+The identity holds first off the pole and then near $(r,0)$ by
+regularity of the reciprocal. Reducing by $r^2=1-r$ gives
+$A_1(r)=q\gamma$, while $-rQ'(r)=q$. Substituting the zero $p(v)$
+therefore yields
+\begin{equation}\label{eq:pole:slope}
+ f(v)=\gamma v+O(v^2),\qquad \gamma=20+11\sqrt5 .
+\end{equation}
+
+\subsection{The ratio from two separated ordinary strips}
+
+Let $\rho(u)$ be the zero of $\det\mathcal S(x,u)$ near
+$\sqrt r$ and put
+\[
+ M(u)=\lim_{x\to\rho(u)}\frac{\Gamma(x,u)}{\Gamma_{JJ}(x,u)} .
+\]
+The determinant has a simple zero and the $JJ$ cofactor is
+nonzero. The adjugate there has rank one, so $M$ is symmetric
+of rank one with $M_{JJ}=1$. For the $J$ coordinate vector $e$
+this gives $M=Mee^{\mathsf t}M$. The trace formula and
+$D=\Gamma(x,u)\mathcal E\Gamma(y,u)$ now imply
+\begin{align}
+ \lim_{x\to\rho}\frac{Y(x,u)}{\Gamma_{JJ}(x,u)}
+  &=\operatorname{tr}\big(\mathcal E(\rho,\rho,u)M\big)\notag\\
+  &=\lim_{x,y\to\rho}
+       \frac{D_{JJ}(x,y,u)}
+            {\Gamma_{JJ}(x,u)\Gamma_{JJ}(y,u)} .
+               \label{eq:pole:ratio}
+\end{align}
+Both quotients on the right are regular after applying the
+indicated normalizations near the evaluation points. The
+left side equals $b(v)/a(v)$ at $v=\rho(u)u^2$, since
+$\rho(u)^2=p(v)$ along that zero. We have therefore proved
+the following scalar rule.
+
+\begin{proposition}\label{prop:pole:rule}
+Suppose $D_{JJ}$ vanishes below $u$-degree $2h$, and put
+\begin{equation}\label{eq:pole:scalar}
+ C=\left.
+   Q(x^2)Q(y^2)[u^{2h}]D_{JJ}(x,y,u)
+   \right|_{x=y=\sqrt r}.
+\end{equation}
+The product before evaluation is regular there, and
+\[
+ \frac{b(v)}{a(v)}=C r^{-h/2}v^h+O(v^{h+1}).
+\]
+\end{proposition}
+
+\begin{proof}
+Division by the two ordinary entries in
+\eqref{eq:pole:ratio} gives an analytic germ at
+$(x,y,u)=(\sqrt r,\sqrt r,0)$. Its coefficients below degree
+$2h$ vanish by continuation from points away from the poles.
+The first possible coefficient is the product in
+\eqref{eq:pole:scalar}, since $\Gamma_{JJ}(x,0)=1/Q(x^2)$.
+Evaluation at $x=y=\rho(u)$ gives that coefficient at $u^{2h}$
+with $\rho(0)=\sqrt r$. The relation $v=\rho(u)u^2$ and the
+analyticity of $b/a$ give the result.
+\end{proof}

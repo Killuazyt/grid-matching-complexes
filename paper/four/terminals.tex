@@ -1,0 +1,381 @@
+\section[The target calculation]{Deletion and restoration at a separated end}
+\label{sec:terminals}
+
+For this section change the disc weight to two, keeping all
+others unchanged. Denote the resulting weights by $\widehat p$
+and an end with the increased weight by $\widehat D_\alpha$.
+A summand $A[s]$ after $h$ columns from $U$ has the parameter
+\[
+ \theta=2\widehat p(U)+6h-4s ,
+ \qquad t(a)=\theta-4a
+\]
+at unshifted size $a$ in $A$. Call these the adjusted exponents.
+They are even. The adjustment adds one to the original exponent
+on a disc. It makes $\widehat D_\alpha$ a summand of an ordinary
+end with exactly the indicated exponent, by $D_\alpha[5]$
+in $T^4J$. The same holds for $C$ by \eqref{eq:chains:C}.
+For an ordered pair with parameters $\theta,\theta'$ consider
+the target size $k$ of total adjusted exponent
+$\tau=\theta+\theta'-4k$.
+
+\subsection{A test for the ordinary block}
+
+We first record the following facts for the adjusted ends
+$J,C,\widehat D_\pm,E_\pm$ after any number of columns and for
+their labelled direct summands.
+\begin{enumerate}
+\item The open homology has nonnegative exponents. Avoiding
+$l$ rows for $1\le l\le3$ forces $t\ge2l$.
+\item Avoiding all four forces $t\ge6$. From this subcomplex
+there are four inclusions restoring one row, into the four
+three-deletion subcomplexes. At exponent six each induces an
+injection on homology. At exponent eight the four maps taken
+together are injective.
+\end{enumerate}
+The first assertion follows from \eqref{eq:blocks:H} and
+\eqref{eq:survival:deletion}. For the second, use the direct
+summand descriptions to reduce to $J,E_\pm$. At length zero
+neither has any cell avoiding all four rows. At positive length
+delete the last column and subtract six from the exponent.
+The restoration maps install single leaves on the preceding
+column. For $J$ their injectivity at zero and joint injectivity
+at two were proved in the upper bounds of
+Section~\ref{sec:survival}. For $E_\pm$ exponent zero is absent.
+At exponent two use Lemma~\ref{lem:fixed:classification}.
+A summand with injective full-label projection already has each
+single-row map injective. In the other summands, the profile
+bound in \eqref{eq:fixed:profile} excludes a one-row avoidance
+class in the tested size, except for the interval itself.
+On that interval at least two of the single-row maps are
+injective. This suffices for joint injectivity on the direct sum.
+
+In the exact sequence for $P_S\to A\boxtimes A'\to Q_S$,
+the open term at size $k$ has exponents adding to $\tau$.
+For $H_{k-1}(P_S)$, the vertical homology in column $l-1$
+of the \v Cech resolution instead requires
+\begin{equation}\label{eq:targets:cech}
+ t+t'=\tau+4l .
+\end{equation}
+Thus all targets with $\tau<0$ vanish. Indeed the only possible
+contributions are at $l=4$ with pairs $(6,6),(6,8),(8,6)$.
+The horizontal differential is injective on each possible
+contribution by the restoration properties. Here we use the
+following elementary observation. If every $f_i$ is injective
+and the $g_i$ are jointly injective, then the $f_i\otimes g_i$
+are jointly injective over a field. Factor the combined map
+through the direct sum of the $\id\otimes g_i$.
+The separate source sizes of the two factors are preserved by
+restoration, so there is no cancellation between different such
+sizes in this first differential.
+
+At $\tau=0$ we can discard an ordinary-end summand if both
+of the following conditions hold.
+\begin{enumerate}
+\item There is no class of exponent $2l$ after avoiding any
+$l$ rows for $0\le l\le3$, including the open case $l=0$.
+\item On avoiding all four rows and for $\theta\equiv0\pmod4$,
+each restoration is injective at exponent eight. For
+$\theta\equiv2\pmod4$ there is no class of exponent six and the
+restorations are jointly injective at exponent ten.
+\end{enumerate}
+In fact at $l=4$ the possible pairs of exponents are
+$(8,8),(6,10),(10,6)$. The second condition and the restoration
+properties of the partner give the same horizontal injection.
+For smaller $l$, including the open term, the first condition
+suffices. This proves the test. In particular a return to an
+adjusted end with an added exponent cost of at least two can
+always be discarded at $\tau=0$, by the already established
+vanishing for negative adjusted exponents.
+
+\subsection{Two profile bounds for the other blocks}
+
+For any even parameter $\theta$, consider the maxima over
+nonzero homology of
+\[
+ 2a-\theta/2 \quad\text{on}\quad A(w)
+\]
+for the words of Section~\ref{ss:fixed:vanish}.
+Call the bound by $B(w)$ on all 81 maxima the full profile
+bound. It persists after adding a column and increasing
+$\theta$ by six. A bound by $B(w)-1$ implies the ordinary
+discard test. Indeed the pure deletions give strict inequalities
+through $l=3$ and exponent at least ten at $l=4$. For the
+possible exponent ten, the word with three deletions and one
+pendant has maximum at most $-4$. This excludes the quotient
+homology one size higher, so each restoration is injective.
+
+The following weaker bounds suffice for a partner of a factor
+satisfying the full profile bound. Each column is indexed by
+the numbers of deletions and pendants in the word. A dash means
+that no bound is required.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$\theta\bmod4$ & $(0,0)$ & $(1,0)$ & $(2,0)$ & $(3,0)$ &
+$(4,0)$ & $(1,1)$ & $(2,1)$\\
+\midrule
+0 & 0 & $-1$ & $-1$ & $-3$ & $-3$ & $-1$ & --\\
+2 & 0 & 0 & $-2$ & $-2$ & $-4$ & -- & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $\theta\equiv0\pmod4$, require also joint injectivity of the
+restorations at exponent eight. We call this collection of
+conditions the weak profile bound. The full profile bound
+implies it. In fact the entry with three deletions and one
+pendant is at most $-3$ in $B$, which makes each restoration
+injective at exponent eight.
+
+\begin{lemma}\label{lem:targets:profile}
+Suppose one factor satisfies the full profile bound and the
+other satisfies the weak profile bound. Then the target homology
+vanishes at $\tau=0$ for every seam.
+\end{lemma}
+
+\begin{proof}
+The open product has zero homology there since the full profile
+bound forces exponent at least two in the open factor. We show
+the deficient group in size $k-1$ vanishes as well.
+The two parameters agree modulo four.
+
+If $\theta=4a+2,\theta'=4a'+2$, the desired deficient size is
+$a+a'$. On the first factor the full bound is
+\eqref{eq:fixed:profile}. On the second, one to four deletions
+give upper sizes $a',a'-1,a'-1,a'-2$ respectively. The bound
+for two deletions and one pendant gives injectivity on restoring
+one of three deleted rows in size $a'-1$. The argument of
+Lemma~\ref{lem:fixed:quiet} therefore applies. Only triples can
+contribute in size $a+a'$, and a nonconsecutive pair in each
+first set of endpoints detects the triple independently of the
+others.
+
+If $\theta=4a,\theta'=4a'$, the desired deficient size is
+$a+a'-1$. On both factors the upper sizes for one to four
+deletions are $a-1,a-1,a-2,a-2$ and the same with $a'$.
+Only pairs and the fourfold intersection can contribute.
+At the latter the horizontal differential is injective by the
+restoration hypotheses. For a pair, the maps into either
+singleton are injective on the tested sizes by the bound for
+one deletion and one pendant in both factors.
+
+On the first factor the only pairs that can reach size $a-1$
+are $12,14,34$, since all other two-deletion entries of $B$ are
+less than $-2$. Each singleton is incident with at most two
+such pairs. If two meet there, their images are independent.
+Their intersection before taking homology is a triple-deletion
+subcomplex with no homology in size $a-1$. The quotient of
+the singleton by the sum of these two pair subcomplexes has
+zero homology in size $a$ by the word with one deletion and
+two pendants, of bound at most $-1$. The two exact sequences,
+as in Lemma~\ref{lem:fixed:quiet}, prove independence. Hence
+no horizontal cycle in the required size has a nonzero pair
+component. This proves the lemma.
+\end{proof}
+
+\subsection{Return costs and the short lengths}
+
+Use the same first returns as in
+Section~\ref{ss:fixed:classification}, now also from $J$.
+The cutoffs for $J,\widehat D_\alpha,E_\alpha$ are respectively
+ten, seven and four columns, including the separate seven-column
+disc return. A return of length $l$ and shift $s$ from $U$ to $V$
+has cost
+\[
+ 2\widehat p(U)+6l-4s-2\widehat p(V).
+\]
+All costs are nonnegative and even. The zero-cost returns are
+listed below, with the multiplicity in the last position of each
+tuple $(l,s,V,m)$. An occurrence of $\pm$ gives one term for each
+sign with the stated multiplicity.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+From & Returns of cost zero\\
+\midrule
+$J$ & $(2,3,J,1),\ (4,6,J,1),\
+ (4,5,\widehat D_\pm,5),\ (6,8,\widehat D_\pm,4)$\\
+$\widehat D_\alpha$ & $(4,6,\widehat D_\alpha,1)$\\
+$E_\alpha$ & $(2,3,E_{-\alpha},1),\
+ (1,1,\widehat D_\alpha,1),\ (3,4,\widehat D_\pm,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every $\widehat D_\alpha$ the full profile bound holds
+already at length zero, hence at all lengths. The same is true
+on every adjusted root after adding a cost of two. These are
+direct evaluations of the 81 words. On the interval residuals
+the full profile bound holds at the cutoff. For $J$ and
+$\widehat D_\alpha$ the residuals satisfy the bound $B-1$
+after at most three more columns from their starting widths.
+Before that bound holds, at every length at least the cutoff,
+the ordinary discard test succeeds directly. In addition the
+disc residuals satisfy the weak profile bound after lowering
+$\theta$ by two at all these intermediate lengths. Once the
+bound $B-1$ holds, lowering $\theta$ by two gives the full
+profile bound, so the latter conclusion persists.
+
+Here are the precise finite procedures for these statements.
+Use the stopped paths in the pair certificate. On a residual
+of shift $s$ at width $l$, form the maxima with offset
+$2s-3l-\widehat p(U)$. For the two exceptional disc states
+use the residual kernel at width seven. Until the required
+bound is reached, perform the indicated tests and add one
+column, decreasing the offset by three. Pure deletion groups
+are calculated on the subcomplex of allowed masks. For the
+restoration test form the cone on the map to a single restored
+subcomplex or the direct sum of all four. Tag the source and
+target separately so that unit cancellations first remove all
+their internal differentials. The remaining cross differential
+is the map on homology, whose rank is checked by integral units.
+Thus all the assertions hold in every characteristic.
+
+For the initial lengths below the cutoffs use the ordinary paths
+of the pair certificate with their shifts. In the $J,\widehat D$
+calculation at total adjusted exponent zero, discarding as above
+leaves 29 distinct types $(i,\theta)$, where $C_i$ is the
+unshifted state. There are eleven with parameter zero modulo
+four and eighteen with parameter two modulo four. Of these,
+only the following four will give nonzero entries on ordinary
+products in the calculation below.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $(0,0)$ & $(2,8)$ & $(1,6)$ & $(3,6)$\\
+\midrule
+$T^{2m}J$     & $F_{m+1}$ & $F_m$ & 0 & 0\\
+$T^{2m+1}J$   & 0 & 0 & $F_{m+1}$ & $F_m$\\
+$T^h\widehat D_\alpha$ & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts are checked directly through length nine from $J$
+and six from a disc. The return table proves the displayed
+counts thereafter. For a disc the only relevant return has
+length four to itself. For $J$ the two ordinary returns give
+the Fibonacci recurrence, and the disc returns contribute
+none of these four types.
+
+On the interval side the lengths zero to three have exactly
+one summand failing the full profile bound at each length. It
+satisfies the weak bound. For $h=2m,2m+1$ set
+$\beta=(-1)^m\alpha$. The exceptions have parameters and states
+\begin{equation}\label{eq:targets:interval}
+ (E_\beta,2)\quad\text{and}\quad (C_{j_\beta},8),
+ \qquad j_+=55,\quad j_-=56,
+\end{equation}
+respectively. The pure return interchanges the signs and every
+other term satisfies the full profile bound, proving
+\eqref{eq:targets:interval} at every length.
+
+
+\subsection{The ordinary and interval products}
+
+For an ordered pair of types form the quotient window centred
+at $k=(\theta+\theta')/4$ whenever this is an integer. Retain
+precisely the basis tensors of sizes $k-1,k,k+1$ covering every
+seam edge at one or both ends. Use the tensor differential
+with terms outside these sets dropped. This computes the
+required target group since its two adjacent differentials are
+unchanged by restricting to the three sizes. For each of the
+208 seams the integral unit reductions of the
+$11^2+18^2=445$ ordinary windows leave zero differentials. The
+only possible nonzero central ranks are
+\begin{equation}\label{eq:targets:ordinary}
+ (0,0)\mapsto1,\qquad (1,1)\mapsto a,\qquad
+ (1,3),(3,1)\mapsto b,\qquad (2,2)\mapsto c ,
+\end{equation}
+where the pairs here give \emph{state indices} and the values
+are those of Table~\ref{tab:targets}. In particular, at adjusted
+exponent zero every product of a $\widehat D$ with $J$ vanishes.
+The same holds with $C$ by \eqref{eq:chains:C}. With an interval
+or another $\widehat D$ it follows from Lemma~\ref{lem:targets:profile}
+and \eqref{eq:targets:interval}, summand by summand.
+
+\begin{proof}[Proof of Proposition~\ref{prop:targets:nonnegative}]
+The adjusted exponent is the original plus the number of disc
+ends. It is even. If the original exponent is negative, the
+adjusted one is either negative, already excluded by
+\eqref{eq:targets:cech}, or zero with at least one disc end.
+The calculation just made excludes the latter case.
+\end{proof}
+
+For two intervals at exponent zero, only pairs of exceptions
+from \eqref{eq:targets:interval} are left by
+Lemma~\ref{lem:targets:profile}. Form two $2\times2$ matrices
+$V_0,V_1$ in sign order $+,-$, using the target ranks on pairs
+of the even exceptions in size one and on pairs of the odd
+exceptions in size four, respectively. An even and an odd
+exception cannot pair by congruence. For a matrix $L$ let
+\[
+ \mathcal T(L)=(\operatorname{tr}L,\operatorname{tr}(PL)).
+\]
+The eight interval windows per seam give
+$\mathcal T(V_i)=v_i$ for $i=0,1$. For example, an entry of
+$V_0$ equals one when the corresponding two-by-two quadrant
+contains two seam edges and zero otherwise. Indeed the
+deficient subcomplex on a pair of intervals consists of
+one size-zero cell for each such edge and the ambient product
+has homology a single line in size zero.
+
+\subsection{The disc products in original degree zero}
+
+To calculate the disc pair at \emph{original} exponent zero,
+raise the weight on one side from $3/2$ to two and lower the
+weight on the other from $3/2$ to one. The sum is unchanged.
+Thus a disc summand on either side can be discarded if it
+satisfies the weak profile bound at the lowered weight, since
+the entire opposite side satisfies the full profile bound at
+the raised weight.
+
+At the lowered weight, every return other than the pure
+four-column loop has cost at least zero relative to the
+adjusted weights on the returned ends. Indeed the costs from
+the return table are lowered by two and the loop is the only
+zero-cost return there. A positive resulting cost gives zero
+by the negative-exponent calculation. A resulting cost of
+zero gives an adjusted product of $J,\widehat D$ or $E$ with
+$\widehat D$, already shown to vanish. The residuals all
+satisfy the weak profile bound at the lowered weight. The
+pure loop thus reduces either length by four without changing
+its sign or its parameter, once that length is at least seven.
+
+For lengths zero to six, removing the summands passing the
+weak test at the lowered weight leaves 25 distinct types.
+For pairing these types use their original parameters
+$3+6h-4s$, thirteen congruent to three and twelve to one
+modulo four. Out of the $2\cdot13\cdot12=312$ ordered windows
+per seam, all nonzero entries are accounted for by the
+following list. Its tuples $(i,\theta_{\rm orig})$ each occur
+once at every indicated length. This last count is checked
+on the initial lengths and then follows from the loop.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$h\bmod4$ & $D_+$ & $D_-$\\
+\midrule
+0 & $(10,3)$ & $(11,3)$\\
+1 & $(24,5)$ & $(25,5)$\\
+2 & $(41,7)$ & $(43,7)$\\
+3 & $(19,5),\ (63,5)$ & $(21,5),\ (65,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $L_{ij}$ be the two-by-two matrix of total target ranks
+between the listed rows $i,j$ for ordered input signs, with
+$i+j$ odd. The windows with $i+j=5$ vanish. Put
+\[
+ W_1=L_{01}+L_{10},\qquad
+ W_3=L_{03}+L_{30}+L_{12}+L_{21}.
+\]
+The same reductions give $\mathcal T(W_i)=w_i$ for $i=1,3$.
+These checks use the original ordered seam on both sides of
+the table. The reversal and exchange rules in
+Section~\ref{sec:targets} are verified on the resulting traces
+and on \eqref{eq:targets:ordinary} for all 208 seams. For the
+empty seam the ordinary open calculation gives the asserted
+zero constants immediately.

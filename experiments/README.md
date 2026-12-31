@@ -461,3 +461,16 @@ distribution of connectivity on the positive entries in the
 took about 14 seconds and 372 MB peak resident memory. No generator
 is needed for this check. The [reproduction guide](../research/proofs/planar-census.md#4-reproduction)
 describes the full generator runs and checkpointing.
+
+## Four rows with closing edges
+
+The [manuscript](../paper/four) gives the detailed input list
+in Section 21. For the checks specific to the closure results use
+`make check-four-seams`. This covers the top retraction, partial
+seams, first loss, closed ranks and Moore summands. It includes
+1,040 integral odd windows, 159,120 target windows over all seams,
+and both edge orders in the seven-column permutation test.
+Run `make check-four-seams-review` for
+[five independent scripts](../research/reviews/four-row-closures.md)
+using Python 3.12 with assertions enabled. They share the raw
+pair states and tables and compute the relevant ranks separately.

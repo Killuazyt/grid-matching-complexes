@@ -401,11 +401,20 @@ $\lceil(N-4)/3\rceil$，其中 $N$ 是顶点数。沿 $n$ 方向直连或半扭�
 
 ### 四行网格的任意接缝
 
+[57 页英文论文](output/pdf/four-row-closures.pdf) · [源码及阅读指引](paper/four) · [独立核对](research/reviews/four-row-closures.md)
+
 **[PROVED，计算机辅助]** 对 $n\ge3$，只要首尾两列之间增加的边两两无公共端点，
 开条带的[全部最高非零维球面](research/proofs/four-row-seam-top.md)都能在闭合后分出。
 闭合后还可能出现更高维同调。对更低维的群，
 [各接缝的损失公式](research/proofs/four-row-partial-seams.md)表明，
 只有排列 2413 和 3142 的全部四条边一起出现时，才会在所有真子集的损失之外产生新的主项。
+
+论文还给出 208 种非空接缝闭合后的秩公式。偶数长度 $2m$ 足够大时，
+上述两种特殊接法的最高维秩恰为 $2F_{m+2}+2$，闭合前为 $F_{m+1}$。
+[十六种排列](research/proofs/four-row-moore-growth.md)下能分出指数多个三阶 Moore 空间。
+固定亏量 $d\ge3$，取 $n=2m+(d\bmod 2)$，所构造的空间数与
+三阶初等因子的总重数都与 $m^{d-3}\varphi^m$ 同阶，$\varphi$ 为黄金比。
+直接接法和倒序接法都不在这十六种排列中。这里也没有假定普通开网格出现挠元。
 
 ### 高围长正则图
 

@@ -1,0 +1,180 @@
+\section[The six ends]{A six-end calculation with a uniform loss of size}
+\label{sec:blocks}
+
+\subsection{Ordinary pair series}
+
+Throughout Part~II work over a field $\mathbb F$. All dimensions
+are ordinary nonnegative integers, also in positive characteristic.
+Matrices of generating series for these integers will be treated
+over $\mathbb Q$ and $\mathbb C$. Put
+\[
+ \mathcal A_0=(J,C,D_+,D_-,E_+,E_-),\qquad
+ p(J)=0,\quad p(C)=4,\quad p(D_\pm)=3/2,\quad p(E_\pm)=1.
+\]
+For $A,B\in\mathcal A_0$ define the symmetric matrix
+\begin{equation}\label{eq:blocks:Gamma}
+ \Gamma_{AB}(x,u)=\sum_{h\ge0}\sum_k
+    \dim H_k(G_h(A,B))\,x^h u^{2(p(A)+p(B)+3h-2k)} .
+\end{equation}
+The factor of two makes all the powers integral. The $JJ$ entry
+counts the open strip. The following initial data are from the
+pair calculation~\cite[Section~1]{Denominator}. The exponents of
+$u$ in \eqref{eq:blocks:Gamma} are nonnegative. With $z=x^2$,
+$Q=1-z-z^2$ and $P$ interchanging the two signs,
+\begin{equation}\label{eq:blocks:H}
+ \begin{aligned}
+ H=\Gamma_0=[u^0]\Gamma&=\operatorname{diag}(H_J,H_D,H_E),\\
+ H_J&=\frac1Q\begin{pmatrix}1&z\\ z&1-z\end{pmatrix},&
+ H_D&=\frac{x^3P}{1-z^2},&
+ H_E&=\frac{I+zP}{1-z^2}.
+ \end{aligned}
+\end{equation}
+Here $H_J$ refers to the pair $J,C$. The nonnegativity and initial
+blocks follow in that calculation from 192 initial pair tests and
+the two-sided return recurrence of~\cite{Even}. The $C$ entries
+are differences by \eqref{eq:chains:C}. In particular $\Gamma$
+is invertible in $\mathbb Q((x))[[u]]$. Write
+$\mathcal S=\Gamma^{-1}$. The three blocks of its constant term
+are the Laurent polynomials
+\begin{equation}\label{eq:blocks:inverse}
+ \begin{pmatrix}1-z&-z\\-z&1\end{pmatrix},\qquad
+ x^{-3}(1-z^2)P,\qquad I-zP .
+\end{equation}
+
+\subsection{Complementary blocks and designated positions}
+
+We use the following independent structural result for two
+labelled ends~\cite[Sections~3--5]{Uniform}. The following
+three exterior products are labelled direct summands of
+$B_{12},B_9,B_{10}$, respectively, up to labelled chain homotopy.
+\begin{align*}
+ \Pi_J={}&(J\boxtimes J)[18]^{\oplus13}
+       \oplus(J\boxtimes C)[16]^{\oplus8}\\
+       &{}\oplus(C\boxtimes J)[16]^{\oplus8}
+       \oplus(C\boxtimes C)[14]^{\oplus5},\\
+ \Pi_D={}&(D_+\boxtimes D_-\oplus D_-\boxtimes D_+)[12],\\
+ \Pi_E={}&(E_+\boxtimes E_-\oplus E_-\boxtimes E_+)[14].
+\end{align*}
+Every displayed term $(U\boxtimes V)[s]$ of width $\ell$ satisfies
+\begin{equation}\label{eq:blocks:weight}
+ 3\ell-2s=p(U)+p(V).
+\end{equation}
+For the respective complements $R_J,R_D,R_E$ take
+\[
+ \mathcal W=R_J*B_{10}*R_D*B_{10}*R_E*B_{10}.
+\]
+This has width 61. For fixed finite labelled ends $A,B$,
+the uniform block theorem gives $\eta>0$ and $C_{A,B}$ such
+that over every field
+\begin{equation}\label{eq:blocks:drop}
+ H_k(A*\mathcal W^{*l}*B)\ne0
+ \quad\Longrightarrow\quad
+ 2k\le183l-\eta l+C_{A,B}.
+\end{equation}
+We need this estimate for only finitely many pairs of ends.
+It also suffices if $A,B$ are individual generators carrying
+fixed labels. Arbitrary end complexes of bounded size can then
+be treated by filtering by the sum of the exterior generator
+sizes. At each associated graded generator the crossing choices
+are determined by the two labels.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.224cm,y=1cm]
+\foreach \a/\b/\lab in {0/12/J,22/31/D,41/51/E}{
+ \filldraw[draw=teal,fill=mist,line width=.55pt]
+   (\a,0) rectangle (\b,.72);
+ \node[teal] at ({(\a+\b)/2},.36) {$R_{\lab}$};
+}
+\foreach \a/\b in {12/22,31/41,51/61}{
+ \filldraw[draw=slate!75,fill=slate!5,line width=.5pt]
+   (\a,0) rectangle (\b,.72);
+ \node[slate] at ({(\a+\b)/2},.36) {$B_{10}$};
+}
+\foreach \a in {0,12,22,31,41,51,61}{
+ \draw[slate] (\a,0)--(\a,-.09);
+ \node[below,font=\sffamily\scriptsize,slate] at (\a,-.08) {\a};
+}
+\draw[clay,very thick] (5,1.16)--(46,1.16);
+\foreach \a in {5,46}{\draw[clay,line width=.8pt] (\a,1.04)--(\a,1.28);}
+\node[clay,above,font=\sffamily\scriptsize] at (25.5,1.16)
+ {An interval containing only one complete designated block};
+\end{tikzpicture}
+\caption{Phases are positions between columns, taken modulo 61.
+In the interval shown above a period, only the nine-column block
+at position 22 is replaced by its complement.}
+\label{fig:period}
+\end{figure}
+
+\subsection{Inversion with phases}
+\label{ss:blocks:phases}
+
+We give the argument of~\cite[Section~2]{Denominator} with the
+bounds needed for taking coefficients in two length variables.
+For a matrix $F$ of series in $x$ define
+\[
+ \mathcal L(F)_{(A,i),(B,j)}
+     =\sum_{h\equiv j-i\bmod61}x^h[x^h]F_{AB},
+ \qquad i,j\in\Z/61\Z.
+\]
+The two indices $i,j$ are phases. This lift is an injective
+unital algebra homomorphism for Laurent series. The first
+length in a product determines the intermediate phase, and
+summing over final phases with the initial phase fixed recovers
+the original entries.
+
+The finite matrix $K_0(x)$ has an entry $x^\ell$ for each
+copy of $(U\boxtimes V)[s]$ at row $(U,a)$, column
+$(V,a+\ell)$, adding multiplicities. The starting phases and
+lengths are
+\[
+ (a,\ell)=(0,12),(22,9),(41,10).
+\]
+Let $G=\mathcal L(\Gamma)$. Form $\Lambda$ from the ordinary
+intervals in $G$, replacing every complete designated block
+contained in the interval by its complement and retaining the
+original length and endpoint weights. Then
+\begin{equation}\label{eq:blocks:lambda}
+ \Lambda=G-GK_0G+GK_0GK_0G-\cdots=(G^{-1}+K_0)^{-1}.
+\end{equation}
+Indeed the designated blocks are disjoint. Inclusion-exclusion
+selects ordered exterior products between ordinary gaps of
+nonnegative length. Each selected term separates the two
+neighbouring gaps by \eqref{eq:chains:exterior}. The exponents
+add by \eqref{eq:blocks:weight}, and the phases force exactly
+the permitted occurrences. Each coefficient of $x$ is a finite
+sum because the selected lengths are positive. Multiplication
+by $I+GK_0$ proves the inverse identity using
+\eqref{eq:blocks:inverse}.
+
+\begin{lemma}[Length and coefficient bounds]\label{lem:blocks:bounds}
+For $a\ge0$ the entries of $[u^a]\Lambda$, $[u^a]\Lambda^{-1}$
+and $[u^a]\mathcal S$ are Laurent polynomials in $x$ supported
+on $|h|\le C(a+1)$. Their coefficient norms are at most
+$C_1^{a+1}$ for constants independent of $\mathbb F$.
+\end{lemma}
+
+\begin{proof}
+For $\Lambda$ every long interval consists of complete periods
+with bounded pieces on both sides. Absorb these pieces into
+the ends and apply \eqref{eq:blocks:drop}. Each term is a
+direct summand of an ordinary interval, of chain dimension at
+most exponential in its length since each column has a bounded
+number of edges. This proves both bounds for $\Lambda$.
+
+Take as norm the sum of the absolute values of all coefficients
+in all entries of a finite matrix polynomial. This norm is
+submultiplicative. At $u=0$ the inverse of $\Lambda$ is
+$\mathcal L(H^{-1})+K_0$ by \eqref{eq:blocks:lambda}, of fixed
+Laurent support. At positive degree $a$ its geometric expansion
+uses products with at most $a$ factors of positive degrees
+summing to $a$, separated and surrounded by at most $a+1$
+copies of the constant inverse. The number of ordered
+compositions of $a$ is at most $2^a$. Both bounds follow for
+$\Lambda^{-1}$. Subtract $K_0$ and sum over final phases to
+obtain them for $\mathcal S$.
+\end{proof}
+
+In particular the Laurent expansions of these matrices converge
+normally on any fixed compact annulus $0<\delta\le|x|\le R_0$
+for sufficiently small $|u|$, uniformly in the field.

@@ -1,0 +1,257 @@
+\section[Moore space summands]{Moore spaces at sixteen permutation seams}
+\label{sec:moore}
+
+The rank calculation above treats one field at a time. In this
+section we give integral homotopy summands, starting with a
+two-ended version of the pattern construction. For $b\ge2$ let
+$M(3,b)$ denote the Moore space obtained by attaching a
+$(b+1)$-cell to $S^b$ by a map of degree three.
+
+\subsection{An attachment theorem at both ends}
+
+\begin{theorem}\label{thm:moore:pattern}
+Let $2m\ge8$. Take the disjoint union of $G_{2m}$ and any
+finite simple graph $H$. Add an arbitrary set $A$ of edges,
+each with at least one endpoint in the first or last column of
+$G_{2m}$. Write $X(A)$ for the matching complex of the resulting
+graph. There are homotopy equivalences
+\begin{equation}\label{eq:moore:both}
+ X(A)\simeq B(A)\vee
+       \bigvee^{F_{m+1}}\Sigma^{3m} M(H).
+\end{equation}
+They can be chosen compatibly with inclusions of the edge sets,
+with identity maps on the displayed copies. For $H$ edgeless
+interpret each copy as $S^{3m-1}$.
+\end{theorem}
+
+We use the integral top basis of~\cite{Top}. Denote the vertical
+edges of column $i$ from top to bottom by $L_i,M_i,N_i$.
+Write $A_i,B_i,C_i,D_i$ for the four horizontal edges from
+column $i$ to $i+1$, in row order. All subscripts in the following
+patterns are local to their blocks. Given a list of eight edges
+numbered from zero, use the oriented chain
+\begin{equation}\label{eq:moore:cycle}
+ 025+156+135+246+147+037-256-035-024-146-047-137 .
+\end{equation}
+A triple denotes the ordered matching of those three edges.
+For a two-column block use this chain with the list
+\[
+ L_1,\ M_1,\ N_1,\ L_2,\ M_2,\ N_2,\ A_1,\ D_1.
+\]
+For a four-column block join two copies, using the lists
+\[
+\begin{array}{cccccccc}
+ A_1&A_2&A_3&B_1&B_2&B_3&L_1&L_4\\
+ C_1&C_2&C_3&D_1&D_2&D_3&N_1&N_4.
+\end{array}
+\]
+Joining the cycles for a composition of $2m$ into twos and fours
+gives one basis element. We choose a particular term of each
+cycle to serve as a dual coordinate. The table gives the numbers
+of the edges in \eqref{eq:moore:cycle}, using a slash for the
+two lists in a four-column block. The two masks in parentheses
+give the \emph{unoccupied} rows at the left and right ends.
+\begin{center}
+\small
+\begin{tabular}{@{}llc@{\qquad}llc@{}}
+\toprule
+Code & Triple & Masks & Code & Triples & Masks\\
+\midrule
+A & 024 & $(0,9)$ & F & 156/156 & $(0,5)$\\
+B & 047 & $(4,1)$ & G & 246/246 & $(0,10)$\\
+C & 156 & $(8,2)$ & H & 047/047 & $(10,0)$\\
+D & 135 & $(9,0)$ & I & 246/137 & $(4,2)$\\
+E & 246 & $(2,8)$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each term is a maximal matching in its own block. For example,
+the free rows of B are row three on the left and row one on
+the right. For the first prefix reaching at least eight columns
+use the following codes. On all subsequent parts use D for a two
+and H for a four.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Prefix & 2222 & 224 & 242 & 422 & 44 & 2224 & 244 & 424\\
+Code & ABCD & ABH & AID & FCD & FH & AEBH & AFH & GBH\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and last free masks are zero. Across every cut the
+two facing masks are disjoint. These facts follow directly from
+the nine pairs above. Hence the chosen matching $\rho$ is
+maximal on the whole strip and occupies both end columns.
+It has coefficient $\pm1$ in its own cycle. It is absent from
+all other basis cycles. Indeed at the first difference of
+compositions, a chosen two has an edge $M_1$ or $M_2$ omitted
+from the four-column lists, and a chosen four has a crossing of
+its middle cut, absent when the first part is a two.
+
+\input{dual-figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moore:pattern}]
+Set $p=3m-1$. Remove the open $p$-simplices of the chosen
+matchings from $X_{2m}$, leaving a subcomplex $B_0$ by maximality.
+For each composition the support of its cycle is a triangulated
+$p$-sphere, since \eqref{eq:moore:cycle} is supported on a
+triangulated two-sphere~\cite{Splitting} and the products are
+simplicial joins. The sphere contains exactly one chosen
+$\rho$. Removing that open simplex leaves a contractible
+subcomplex in $B_0$. Indeed the sphere minus one interior
+point of this simplex deformation retracts onto the deletion
+by radial projection in the simplex. Thus every attaching map
+$\partial\rho\to B_0$ is nullhomotopic. The subcomplex $B_0$
+is connected since it contains the entire one-skeleton.
+
+Let $B(A)$ be the subcomplex of $X(A)$ consisting of the
+matchings containing no chosen $\rho$. It contains
+$B_0*M(H)$, using the simplicial join in this paragraph.
+An extension of any $\rho$ in $X(A)$ can use only edges of
+$H$, because $\rho$ is maximal on the strip and occupies both
+ends. Distinct chosen matchings cannot occur together.
+Consequently $X(A)$ is obtained from $B(A)$ by attaching the
+contractible spaces $\rho*M(H)$ along
+$\partial\rho*M(H)$. The attaching maps factor through
+$B_0*M(H)$ and are nullhomotopic there, by joining the previous
+nullhomotopies with the identity of $M(H)$. A join with a
+constant map on the first factor lands in a cone. For an
+edgeless graph the original attaching maps suffice.
+
+All intersections and attaching maps are simplicial
+cofibrations, so these attachments compute the homotopy
+pushout. Fix one common basepoint in $B_0$ and end all the
+nullhomotopies there, using fixed paths in the join if needed.
+The resulting wedge contains for each $\rho$ a suspension
+of $\partial\rho*M(H)$, homotopy equivalent to
+$\Sigma^{p+1}M(H)$. The nullhomotopies, basepoint and attaching
+pieces are independent of $A$. For example use the double
+mapping cylinder model of the pushout and the same homotopies
+on its attaching cylinders for every $A$. This gives the
+equivalences in \eqref{eq:moore:both} with the asserted
+compatibility.
+\end{proof}
+
+In particular for even lengths at least eight one can choose
+a common projection in Theorem~\ref{thm:survival} on the entire
+graph containing every possible edge between its two ends.
+Its restrictions then work for all permutations at once. Indeed
+the sphere coordinates in \eqref{eq:moore:both} exhaust the
+open top group, so any change of the incoming basis is
+corrected by a self-equivalence of the wedge.
+
+\subsection{A seven-column calculation}
+
+Let $J_\sigma$ be the graph obtained by joining the last
+column of a three-column strip to the first of a disjoint
+four-column strip using the permutation $\sigma$.
+Equivalently start with an ordinary seven-column strip and
+replace the third cut by this permutation. Its matching complex
+has homology only in dimensions eight and nine, with groups
+\[
+ \Z^a\oplus(\Z/3)^e,\qquad \Z^b
+\]
+respectively. The finite calculation gives the following table.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Representative & 1234 & 1243 & 1324 & 1342 & 1432 & 2143 & 2413\\
+\midrule
+Orbit size & 2 & 4 & 2 & 8 & 4 & 2 & 2\\
+$a$ & 15 & 12 & 11 & 11 & 13 & 16 & 14\\
+$b$ & 160 & 159 & 172 & 166 & 160 & 157 & 171\\
+$e$ & 0 & 1 & 1 & 1 & 0 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The orbit convention is that of Table~\ref{tab:targets}.
+Exchanging ends here can exchange the lengths three and four.
+The calculation checks each of the 24 permutations on the
+prescribed lengths and does not presume any symmetry exchanging
+the unequal strips.
+
+For reproducibility start with the empty matching in size zero.
+Order the columns from left to right, adding the four horizontal
+edges into each new column before the three vertical ones.
+At the third cut replace the four horizontal edges by the
+specified four joining edges. For each edge take the cone on the
+subcomplex avoiding its endpoints. Retain the bits of precisely
+those vertices still incident to an unprocessed edge and cancel
+unit pairs with equal remaining masks. This calculates the
+ordinary augmented chains by the functoriality of the cone
+construction in Section~\ref{sec:chains}. After the full list
+of 45 edges apply Smith reduction to the remaining differentials.
+The opposite edge order gives the same table. This computation
+starts from the graph itself, independently of the pair states.
+
+These complexes are 7-connected. Indeed the star argument of
+Section~\ref{sec:geometry} with fourteen vertical edges gives
+simple connectivity, and homology vanishes below dimension
+eight. Hurewicz realizes the generators in dimension eight,
+and those of order three extend across degree-three attachments
+since the Hurewicz map there is an isomorphism. In dimension nine
+Hurewicz is surjective. To see this, map a wedge of eight-spheres
+onto $H_8$ and take the mapping cylinder
+pair. Its relative Hurewicz map in dimension nine is an
+isomorphism. A relative lift of an absolute homology class has
+zero homotopy boundary by injectivity of Hurewicz for the
+eight-spheres. The map to relative homology in degree nine is
+injective, so this gives an absolute lift. Choosing the maps
+together and using integral homological Whitehead gives
+\begin{equation}\label{eq:moore:seed}
+ M(J_\sigma)\simeq
+  \bigvee^a S^8\ \vee\ \bigvee^b S^9\ \vee\ \bigvee^e M(3,8).
+\end{equation}
+
+\subsection{Exponentially many simultaneous summands}
+
+Let $\mathcal P$ consist of the sixteen permutations in the four
+orbits with $e=1$ in the table. For $l\ge1$ use $c_{l,t}$ from
+the one-sided return theorem~\cite[formula~(2)]{Returns}.
+A strip of length $l$ with any graph $H$ attached at its last
+column has $c_{l,t}$ simultaneous wedge summands
+$\Sigma^{(3l-t)/2}M(H)$ for every $t\ge0$. These counts
+vanish if the shift is not integral.
+
+\begin{theorem}\label{thm:moore}
+For $\sigma\in\mathcal P$ and $n\ge16$, the closed complex
+$Y_\sigma$ has a homotopy wedge summand
+\begin{equation}\label{eq:moore:all}
+ \bigvee_{d\ge3}\ \bigvee^{5c_{n-15,d-3}}
+       M\left(3,\frac{3n-d}{2}-1\right),
+\end{equation}
+omitting zero counts. For $n=2m+1\ge15$ one can obtain at least
+$F_{m-2}$ Moore spaces in dimension $3m-1$ by a separate
+splitting. At each fixed $d\ge3$, as $n=2m+(d\bmod2)$ tends to
+infinity the multiplicity in \eqref{eq:moore:all} is
+$\Theta_d(m^{d-3}\varphi^m)$. Summed over all $d$ it is
+asymptotic to $C\lambda^n$ for a constant $C>0$ and
+$2.28499<\lambda<2.28501$.
+\end{theorem}
+
+\begin{proof}
+Take $J_\sigma$ on the last three and first four columns,
+with the prescribed seam between them. The remaining $n-7$
+columns form an ordinary strip. For odd $n$ use
+Theorem~\ref{thm:moore:pattern} directly on this strip with
+$H=J_\sigma$. It gives $F_{m-2}$ copies of
+$\Sigma^{3(m-3)}M(J_\sigma)$, proving the separate assertion.
+
+For \eqref{eq:moore:all} take the first eight of the remaining
+columns as the two-ended block. The rest of the graph after
+removing this block is $J_\sigma$ with a strip of $l=n-15$
+ordinary columns attached at a single end of that strip.
+Theorem~\ref{thm:moore:pattern} supplies five copies of the
+twelfth suspension of its matching complex. Apply the
+one-sided return theorem to this complex and then use
+\eqref{eq:moore:seed}. The dimension of each resulting Moore
+space is
+\[
+ 8+12+\frac{3(n-15)-(d-3)}2=\frac{3n-d}{2}-1 .
+\]
+All these are ordinary homotopy wedge summands.
+The estimates follow from the fixed-deficit and total growth
+formulas for $c_{l,t}$ in~\cite{ReturnGrowth}.
+\end{proof}

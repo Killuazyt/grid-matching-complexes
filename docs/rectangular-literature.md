@@ -189,3 +189,16 @@ The 31 December 2026 UTC check used sphere retract, path partition,
 integral planar matching homology, Jonsson and grid variants in web
 and arXiv full-text search. We did not identify an earlier retraction
 of this generality. We have no assurance of priority.
+
+## Nonstandard seams in four rows
+
+A renewed web search on 31 December 2026 UTC combined matching
+complexes with strips, four rows, cylindrical closure, Moore spaces,
+Möbius identification and torsion. It returned earlier works on
+small grids, including [Braun and Hough](https://doi.org/10.37236/6212)
+and the three-row references above. We found no equivalent of
+the [208-seam formulas](../paper/four) or the geometric
+[sixteen-permutation result](../research/proofs/four-row-moore-growth.md).
+The query can miss different terminology and unpublished work.
+The construction joins a matching of the last and first columns.
+It does not identify or merge vertices.

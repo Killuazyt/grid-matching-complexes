@@ -60,3 +60,8 @@ referee script has its own optional dependency, listed in the audit.
   gives the eight-vertex construction, size and girth estimates,
   and the separate proof of planar minimality. See the
   [39-page PDF](../output/pdf/planar-and-regular-matching-complexes.pdf).
+
+* [Matching complexes of four-row strips with closing edges](four)
+  treats top sphere maps, ranks at all partial permutations
+  and exponential Moore multiplicities.
+  See the [57-page PDF](../output/pdf/four-row-closures.pdf).

@@ -1,0 +1,179 @@
+\section[The ranks after closure]{The homology ranks after a partial closure}
+\label{sec:targets}
+
+The image of the open strip accounts for only part of the
+homology of $Y_S$. For example, at the highest even size the
+map for a single edge eventually becomes an isomorphism. For the
+two full permutations $2413,3142$ the same size eventually has
+rank $2F_{m+2}+2$, compared with $F_{m+1}$ before closure.
+This part gives the ranks and their asymptotics for all partial
+seams. We include the straight and reversed seams, whose ranks
+are known by a direct trace argument~\cite{Trace,Moving}.
+
+\subsection{Reading the constants}
+
+Write $u_1\cdots u_l\to y_1\cdots y_l$ for the seam of edges
+$(u_i,y_i)$, with the first coordinates in increasing order.
+Take the lexicographically least sorted list of pairs under
+independent reversals of the two row orders and exchange of the
+ends. The resulting representative is in Table~\ref{tab:targets}
+or has all constants zero. Read the triple $a,b,c$ and the
+four ordered pairs $w_1,w_3,v_0,v_1$ from its row. Each digit is
+one entry. If exactly one row order was reversed, interchange the
+two entries in \emph{each} ordered pair. The triple never changes.
+The verification checks consistency of this rule for all choices
+of the transformations.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Representative seam & $abc$ & $w_1$ & $w_3$ & $v_0$ & $v_1$\\
+\midrule
+$12\to12,\ 12\to21$                         &000&00&02&10&00\\
+$12\to13,\ 123\to231$                       &000&01&10&00&00\\
+$12\to14,\ 123\to143$                       &000&11&00&00&00\\
+$14\to14$                                    &100&00&00&00&00\\
+$12\to24$                                    &000&10&01&00&00\\
+\midrule
+$123\to123,\ 123\to124$                     &000&00&02&10&00\\
+$123\to213,\ 123\to214$                     &000&00&02&10&00\\
+$124\to124,\ 134\to143$                     &100&00&02&10&00\\
+$123\to132$                                  &000&02&20&00&00\\
+$123\to134$                                  &100&01&10&00&00\\
+$124\to132$                                  &000&12&10&00&00\\
+$124\to134$                                  &200&02&20&00&00\\
+$124\to142$                                  &000&22&00&00&00\\
+$124\to143$                                  &100&12&10&00&00\\
+$123\to241$                                  &100&11&11&00&00\\
+\midrule
+$1234,\ 1243$                                &111&00&08&20&02\\
+$1324$                                       &300&04&40&00&00\\
+$1342$                                       &200&13&20&00&00\\
+$1432$                                       &100&22&00&00&00\\
+$2143$                                       &112&00&08&20&02\\
+$2413$                                       &301&22&22&00&00\\
+\bottomrule
+\end{tabular}
+\caption{Constants for the target homology. A four-digit seam
+on its own denotes a full permutation. All omitted representatives,
+including the empty seam, have zero entries.}
+\label{tab:targets}
+\end{table}
+
+For $w=(w_0,w_1)$ write $\sigma(w)=w_0+w_1$ and
+$\Delta(w)=w_0-w_1$. Number the entries of the ordered pairs in
+the table starting at zero, so $w_{3,1}$ is the second entry of
+$w_3$. Put
+\begin{align*}
+ R_0 &= w_{3,1}+v_{0,0}+v_{1,1},&
+ R_1 &= w_{1,1}+v_{0,1}+v_{1,0},\\
+ G_+ &=\tfrac14\sigma(w_1+w_3)+\tfrac12\sigma(v_0+v_1),&
+ G_- &=\tfrac14\Delta(w_1-w_3)+\tfrac12\Delta(v_0-v_1).
+\end{align*}
+
+\begin{theorem}[Target ranks]\label{thm:targets}
+Let $T_{n,d}(S)$ be the dimension of $\HH_{k-1}(Y_S;\mathbb F)$
+for $d=3n-2k$. The following hold over every field.
+\begin{enumerate}
+\item Uniformly for $0\le d=o(N)$ as $N=(n-d)/2\to\infty$,
+\begin{equation}\label{eq:targets:ratio}
+ \frac{T_{n,d}(S)}{\beta_{n,d}}
+    =1+a r+(2b+c)r^2+o(1).
+\end{equation}
+\item For $n=2m$ sufficiently large, the rank of the free
+highest integral group is
+\begin{equation}\label{eq:targets:exact}
+ T_{2m,0}(S)=(1+c)F_{m+1}+(a-c)F_m+2b F_{m-1}
+                           +R_{m\bmod2}.
+\end{equation}
+\item For fixed $d\ge1$, set $\epsilon=d\bmod 2$ and
+\[
+ T_d(z)=\sum_{2m+\epsilon\ge3} T_{2m+\epsilon,d}(S)z^m.
+\]
+This series is rational with reduced denominator
+\[
+ Q^{d+1}(1-z)^{j_+}(1+z)^{j_-},\qquad 0\le j_\pm\le2d+1.
+\]
+The leading unit-root coefficients are
+\begin{align}
+ \lim_{z\to1}(1-z)^{2d+1}T_d(z)&=8^d G_+,
+       \label{eq:targets:plus}\\
+ \lim_{z\to-1}(1+z)^{2d+1}T_d(z)
+       &=\frac{(-2\mathrm i)^d}{\mathrm i^\epsilon}G_-.
+       \label{eq:targets:minus}
+\end{align}
+Thus $j_\pm=2d+1$ precisely when the corresponding $G_\pm$
+is nonzero.
+\end{enumerate}
+The asymptotic estimate and the threshold in the exact formula
+are uniform over fields and partial seams.
+\end{theorem}
+
+In particular the limiting ratio in \eqref{eq:targets:ratio} for
+a full seam ranges from $\varphi$ to $2\varphi$. The maximum is
+attained just by $2413,3142$. These are also the two seams with
+a leading loss beyond the sum of the proper-submatching kernels
+in Theorem~\ref{thm:asymptotic}. By that theorem and
+Theorem~\ref{thm:survival}, the cokernel dimension divided by
+$\beta_{n,d}$ tends to $a r+(2b+c)r^2$ throughout the same
+range. For a single edge the even top ranks agree exactly for all
+large lengths. The split inclusion of Theorem~\ref{thm:survival}
+and freeness from Theorem~\ref{thm:odd:upper} then give an
+integral isomorphism in that dimension.
+
+As a second check, the straight and reversed seams have
+$(a,b,c)=(1,1,1)$ and $(R_0,R_1)=(12,0),(0,4)$ respectively.
+The Fibonacci part of \eqref{eq:targets:exact} is twice the Lucas
+number $L_m=F_{m-1}+F_{m+1}$. Both unit-root orders are attained
+for $d\ge1$. The same orders occur for $2143$, with a different
+Fibonacci part. For $2413$ we have $G_-=0$.
+
+\subsection{Extending the trace to the target}
+
+Use
+\[
+ b_k(C)=\dim H_k(Q_S(C);\mathbb F)
+\]
+in the separated matrix $D$ of \eqref{eq:trace:D}. This statistic
+has the additivity and tensor properties of
+Section~\ref{sec:trace}. Its value can exceed the open Betti
+number. We supply the two extra bounds required for the trace.
+
+\begin{proposition}\label{prop:targets:nonnegative}
+The separated target matrix has no negative powers of $u$.
+\end{proposition}
+
+The proof is in Section~\ref{sec:terminals}. Assuming this
+proposition, every complemented term of the lifted calculation
+also has nonnegative exponents, since it is a labelled direct
+summand of the corresponding ordinary separated product.
+To see the uniform support bound for $\mathcal B$, keep a
+central string of complete periods $\mathcal W$ in each long
+interval, absorbing the first and last complete periods and any
+incomplete periods into bounded exterior pieces. A short
+interval can be absorbed in its entirety. The seam operation
+now involves only exterior labels. One can form the deficient
+quotient there or install the seam by successive cones.
+Filter by the total exterior generator size, excluding crossings
+from the exterior to the retained strings. At each associated
+graded generator every retained string has one-generator ends
+with fixed labels. The two strings contribute by the field
+tensor formula. Applying \eqref{eq:blocks:drop} to each gives
+$i+j\le C(a+1)$ at degree $a$ in $u$. The ordinary separated
+quotient has dimension at most exponential in $i+j$, so the
+coefficient bound follows too.
+
+For reassembly, the central all-complement term vanishes in
+the required range by the same exterior filtration with one
+retained string and $O(b+1)$ outside columns. Thus
+\eqref{eq:trace:inside} and the trace formula still hold.
+By Theorem~\ref{thm:odd:upper} the original series counting
+$T_{n,d}(S)$ has at most finitely many negative-deficit terms.
+Remove these terms, which changes only the finite remainder.
+All the bounds in Theorem~\ref{thm:trace} now hold for the target
+series starting at $d=0$. In particular the moving-pole
+calculation of Sections~\ref{sec:pole}--\ref{sec:estimates}
+applies to it.

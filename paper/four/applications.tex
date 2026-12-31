@@ -1,0 +1,184 @@
+\section[Losses at a seam]{Losses under closure and under arbitrary attachments}
+\label{sec:applications}
+
+\subsection{The 208 nonempty seams}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+Use the trace calculation separately for $\dim U(S)$, $\dim K(S)$
+and, where defined, $\dim V(S)$. On separated ordinary strips
+each seam kernel is contained in the intersection of the two
+full-end kernels, since both full-end projections factor through
+the seam quotient. On a tensor product this intersection is the
+tensor product of the two individual kernels. At deficit zero
+a single-end kernel vanishes. Thus the first possible term in
+$D_{JJ}$ is at $u^4$, and it comes entirely from the top groups
+of two odd strips. Theorem~\ref{thm:separated} gives this coefficient
+exactly.
+
+The generating functions of $F_{m+1}$ and $F_m$ are $1/Q(z)$
+and $z/Q(z)$. Hence multiplying by $Q(x^2)Q(y^2)$ and taking
+$x=y=\sqrt r$ in \eqref{eq:pole:scalar} substitutes $1$ for
+$F_{m+1}$ and $r$ for $F_m$, and similarly for $l$, with a
+common factor $xy=r$ from the two odd lengths. The outer
+row factor becomes $1+2r=\sqrt5$, the inner one $r$.
+The correction for two outer--outer edges is one and the extra
+term for either exceptional permutation is $2r$. The common
+factor cancels $r^{-1}$ in Proposition~\ref{prop:pole:rule}.
+Thus the coefficients $B$ in Proposition~\ref{prop:estimates:ratio}
+at $h=2$ are $c(S)$ for $\dim U,\dim V$ and
+$c(S)+2r\delta(S)$ for $\dim K$. All are positive for nonempty
+$S$, proving \eqref{eq:intro:U} and \eqref{eq:intro:K}.
+\end{proof}
+
+The argument identifies the leading term of the difference
+$\dim K(S)-\dim V(S)$ when $\delta(S)=1$. In the remaining
+cases the two separate asymptotic equivalents do not give
+the next term of their difference. Section~\ref{sec:fixed}
+resolves the case $d=2$ by retaining all singular blocks of
+the six-end matrix.
+
+\subsection{Independent leaves at one or both ends}
+
+Let $L_R,L_L$ be the kernels on the open strip of requiring all
+rows at the right or left end, respectively. Let $L_{LR}$ be the
+kernel of the simultaneous test at both ends. These kernels
+refer to actual inclusions obtained by adding independent leaves
+by Proposition~\ref{prop:boundary:leaves}. Put
+\[
+ \lambda=\frac{33+29\sqrt5}{2}.
+\]
+\begin{theorem}[Maximum loss at the ends]\label{thm:applications:leaves}
+Uniformly over fields for $N\to\infty$ and $1\le d=o(N)$,
+\[
+ \frac{\dim L_R}{\beta}
+  =\frac{\dim L_L}{\beta}\sim\lambda\frac{d}{\gamma N},
+ \qquad
+ \frac{\dim L_{LR}}{\beta}\sim2\lambda\frac{d}{\gamma N}.
+\]
+For $2\le d=o(N)$,
+\[
+ \frac{\dim(L_R\cap L_L)}{\beta}
+       \sim\lambda^2\frac{d(d-1)}{(\gamma N)^2}.
+\]
+We have $L_{LR}=L_R+L_L$ whenever $n>C(d+1)$ for a uniform
+constant $C$. At deficit zero the two individual kernels vanish at every
+even length, while
+\[
+ \dim L_{LR}=
+ \begin{cases}
+   1& n=2,\\
+   2& n=4,6,\\
+   0& n\ge8\text{ even}.
+ \end{cases}
+\]
+Here the leaf test also makes sense at length two.
+\end{theorem}
+
+\begin{proof}
+Let $L(x,u)$ be the one-end loss series on ordinary strips,
+including length zero with loss zero. The first possible term is
+$[u^2]L=x B_\ell(x^2)$ by Proposition~\ref{prop:boundary:one},
+and $Q(r)B_\ell(r)$ interpreted by cancellation is $\lambda$.
+For $L_R$ the separated series is
+$L(x,u)\Gamma_{JJ}(y,u)$. Thus the first term in
+\eqref{eq:pole:ratio} is $\sqrt r\,\lambda u^2$, giving the
+one-end assertion. On a separated product the intersection
+contributes $L(x,u)L(y,u)$ and the simultaneous kernel contributes
+\[
+ L(x,u)\Gamma_{JJ}(y,u)+\Gamma_{JJ}(x,u)L(y,u)-L(x,u)L(y,u).
+\]
+Indeed the simultaneous projection is the tensor product of the
+individual projections. Its kernel is the sum of their extended
+kernels, whose intersection is the tensor product of those
+kernels. Use Propositions~\ref{prop:pole:rule} and
+\ref{prop:estimates:ratio} again.
+
+On the original strip $L_R+L_L$ is contained in $L_{LR}$ and
+the difference of dimensions is a nonnegative statistic with
+property \eqref{eq:trace:tensor}. It vanishes on every exterior
+product by the same tensor calculation. Thus
+Corollary~\ref{cor:trace:zero} gives the asserted equality.
+It remains to check the simultaneous projection in deficit
+zero. At length eight use the five summands
+$(J\boxtimes J)[12]$ in~\cite[Section~2]{Uniform}. For $n=2m\ge10$
+start with the simultaneous labelled splitting at ten columns
+in~\cite[Section~3]{Uniform}. Its selected terms are
+\[
+ (J\boxtimes J)[15]^{\oplus8}\oplus
+ (J\boxtimes C)[13]^{\oplus5}.
+\]
+Both left labels are full. After appending $2(m-5)$ columns,
+the right full-label projection is injective on the relevant
+sizes by the even case of Proposition~\ref{prop:boundary:one}
+and the two-column identity \eqref{eq:chains:C}. In fact the
+contribution from an ordinary right end is $F_{m-4}$, and
+from $C$ it is $F_{m-3}-F_{m-4}=F_{m-5}$.
+Their total $8F_{m-4}+5F_{m-5}=F_{m+1}$ exhausts the open
+top group, proving injectivity.
+
+For $n=2,4,6$ take the subcomplex $P$ of the two-ended block
+with at least one label not full and its quotient $Q$.
+The exact sequence at $k=3n/2$ gives the loss as
+$\dim H_k(P)-\dim H_{k+1}(Q)$. The two dimensions in order
+are $(6,5),(18,16),(98,96)$. The integral diagonalizations
+in the additional certificate have no nonunit factors, so
+these three differences apply in every characteristic.
+\end{proof}
+
+\subsection{A prescribed subset of one end}
+
+For any nonempty set $I$ of rows at the right end, the maximum
+relative loss under attachments there has the same form
+$\lambda_I d/(\gamma N)$ to leading order as the one-end bound.
+The nine constants, indexed by bit masks up to row reflection,
+are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}rc@{\hspace{24pt}}rc@{\hspace{24pt}}rc@{}}
+\toprule
+$I$ & $\lambda_I$ & $I$ & $\lambda_I$ & $I$ & $\lambda_I$\\
+\midrule
+$1$ & $\sqrt5$ & $5$ & $9+2\sqrt5$ & $9$ & $7+3\sqrt5$\\
+$2$ & $r$ & $6$ & $5$ & $11$ & $16+6\sqrt5$\\
+$3$ & $4+2\sqrt5$ & $7$ & $(27+5\sqrt5)/2$ & $15$ & $\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain these values, the kernel of the test on $I$ is
+contained in the full right kernel. Thus in the first possible
+degree we need only the terminal vectors from
+\eqref{eq:boundary:term}. If
+$X(z)=\sum_{m\ge0}X_m^{\rm term}z^m$, that recurrence gives
+\[
+ (QX)(r)=(r^5+r^6)X_4^{\rm term}+r^5 X_3^{\rm term}
+   +\frac{r^5(5\mathfrak D_3+4\mathfrak D_5)+r^6(4\mathfrak D_3+5\mathfrak D_5)}{1-r^2}.
+\]
+Pair this vector with the 26 kernel dimensions for the
+projection requiring coverage of $I$. For each mask the same
+three unit reductions as in Section~\ref{ss:boundary:types}
+give the input. Arithmetic in $\mathbb Q[r]$ gives the table.
+For a single joining edge $(i,j)$ the product of the constants
+for the two individual rows agrees with $c(\{(i,j)\})$.
+
+\subsection{A varying external graph}
+
+Let $H$ be disjoint from $G_n$, with nonzero reduced homology
+over the chosen field and highest homology size $t$. This includes
+an edgeless graph in the augmented convention. In the homology of
+$M(G_n\sqcup H)$ let $L$ be the sum of the kernels over all choices
+of edges from the last column to $H$. For $j=o(n)$ sizes below the
+top put $d=2j+(n\bmod 2)$ and $N=(n-d)/2$. At $d\ge1$ we have
+\[
+ \dim L\le (1+o(1))\frac{\lambda d}{\gamma N}
+    \dim H_{\lfloor3n/2\rfloor+t-j}(C(G_n\sqcup H)).
+\]
+Indeed every joining kernel lies in the single common leaf kernel
+on the strip side. The latter is the convolution of one-end
+losses with the homology dimensions of $H$. All contributing
+strip deficits are at most $d$. The maximal ratio $d'/N'$ occurs
+at the largest deficit, and the asymptotic estimate is uniform
+along all these choices, as is seen by taking any sequence of
+maximizers. At deficit zero the kernel vanishes. This bound
+is sharp even when $H$ consists of four isolated vertices,
+since the four independent leaves are then available. If $H$
+has zero reduced homology the source is zero in all sizes.

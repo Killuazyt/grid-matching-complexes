@@ -1,0 +1,145 @@
+\section[Recurrences for the losses]{Recurrences for the losses at every fixed deficit}
+\label{sec:periods}
+
+We now use the same terminal matrices to determine the leading
+terms at the two unit roots. In this section $S$ is nonempty.
+For a statistic $T=\dim K(S),\dim U(S)$ or $\dim V(S)$ define
+\[
+ L_{d,T}(z)=\sum_{2m+\epsilon\ge3}T_{2m+\epsilon,d}\,z^m,
+ \qquad \epsilon=d\bmod2 .
+\]
+Again take $|S|\ge2$ in the last case. As in
+\eqref{eq:fixed:Z}, set $Z_S=0$ for the latter two statistics.
+Use the four integers
+\[
+ b_0=\operatorname{tr} B_S,\qquad b_1=\operatorname{tr}(P B_S),
+ \qquad h_0=\operatorname{tr} Z_S,\qquad h_1=\operatorname{tr}(P Z_S).
+\]
+For $T=\dim K(S)$, $h_1=\tau(S)$ and $h_0$ is obtained by
+reversing the row order at one end before evaluating $\tau$.
+
+\begin{theorem}[Fixed deficits]\label{thm:periods}
+For $d\ge2$ the rational function $L_{d,T}$ has reduced denominator
+\begin{equation}\label{eq:periods:den}
+ Q(z)^{d-1}(1-z)^{2d-3}(1+z)^j,\qquad 0\le j\le2d-3.
+\end{equation}
+For $d=2$ the limits of $(1-z)L_{2,T}$ at $1$ and
+$(1+z)L_{2,T}$ at $-1$ are respectively
+$(b_0+b_1+h_1)/2$ and $(b_0-b_1+h_1)/2$. For $d\ge3$ we have
+\begin{align}
+ \lim_{z\to1}(1-z)^{2d-3}L_{d,T}(z)
+   &= 8^{d-2}\left(\frac{b_0+b_1}{2}+\frac{h_0+h_1}{4}\right),
+      \label{eq:periods:pos}\\
+ \lim_{z\to-1}(1+z)^{2d-3}L_{d,T}(z)
+   &=\frac{(-2\mathrm i)^{d-2}}{\mathrm i^\epsilon}
+       \left(\frac{b_0-b_1}{2}+\frac{h_1-h_0}{4}\right).
+      \label{eq:periods:neg}
+\end{align}
+In particular for either the straight or the reversed seam, all
+three statistics have reduced denominator
+\[
+ \boxed{(1-z-z^2)^{d-1}(1-z^2)^{2d-3}}.
+\]
+Their shortest eventual linear recurrence with constant rational
+coefficients has order $6d-8$.
+\end{theorem}
+
+\begin{proof}
+Let $H=\Gamma_0$, $\Psi=H^{-1}-\Gamma^{-1}$. We have
+\[
+ \Gamma=H+H\Psi H+H\Psi H\Psi H+\cdots .
+\]
+Every coefficient of $\Psi$ and $\mathcal E$ is Laurent polynomial
+in the length variable. The constant term of $\Psi$ vanishes
+and \eqref{eq:fixed:Dvanish} gives $\mathcal E=O(u^4)$. By the
+reassembly formula, $x^\epsilon L_{d,T}(x^2)$ differs by a Laurent
+polynomial from
+\begin{equation}\label{eq:periods:walk}
+ [u^{2d}]\operatorname{tr}(\mathcal E(x,x,u)\Gamma(x,u)).
+\end{equation}
+Thus a product contributing here has at most $2d-3$ factors $H$.
+Each such factor has only simple poles at the zeros of $Q$ or at
+$\pm1$ in $z$. In the block order $(J,C),D,E$, an odd-degree
+coefficient of $\Psi$ can connect only $D$ to one of the other
+two blocks or conversely. This follows from the parity of the
+weights and is preserved on inversion since $H$ is block diagonal.
+Only the first block has poles at the zeros of $Q$, and successive
+visits to that block cost at least two in $u$-degree. At most
+$d-1$ visits are possible. Multiplying by
+$Q^{d-1}(1-z^2)^{2d-3}$ therefore leaves a polynomial in $z$ for
+$L_{d,T}$. Indeed the Laurent powers in $x$ after division by
+$x^\epsilon$ must be even and nonnegative by the original series.
+The asymptotic loss formula and the open rank estimate at fixed $d$
+give a positive constant times $m^{d-2}\varphi^m$. The pole order
+at $r$ is therefore exactly $d-1$, proving the same exponent for
+the irreducible rational factor $Q$.
+
+At $d=2$ the unit-root limits follow directly from
+\eqref{eq:fixed:answer}. Suppose $d\ge3$. To reach order $2d-3$
+at either unit root, the contribution from $\mathcal E$ must
+have degree four. Every step through $\Psi$ then has degree one,
+and the singular factors must alternate between $D$ and $E$.
+There are $2d-4$ steps, so the first and last blocks are the same.
+We need only the diagonal disc and interval entries of
+\[
+ \mathcal E_4=[u^4]\mathcal E(x,x,u)=H^{-1}D_4H^{-1}.
+\]
+By \eqref{eq:fixed:DEE} and \eqref{eq:fixed:DDD} these are
+$x^{-3}P Z_S P$ on $D$ and $B_S$ on $E$.
+
+The reflection interchanging the signs commutes with $\Gamma$
+and $\Psi$. We use the two eigenspaces over $\mathbb Q$ for the
+matrices of integer dimensions, in every original characteristic.
+No invariance of $S$ or $\mathcal E_4$ is required, since only the
+two diagonal restrictions of $\mathcal E_4$ enter a trace against
+a reflection-invariant matrix. On either two-dimensional sign pair
+the corresponding projections are $\Pi_\pm=(I\pm P)/2$.
+For clarity we record the transition calculation used in
+\cite[Section~4]{Trace}. In the two sign spaces the entries of
+$[u]\Gamma^{DE}$ are
+\[
+ g_+=\frac{2}{(1-z)^2},\qquad
+ g_-=\frac{-2}{(1-z^2)(1+z)} .
+\]
+These are independent input from the ordinary pair calculation.
+They follow from the two-sided first-return recurrence at auxiliary
+deficit two. Since $\Psi_1=H^{-1}([u]\Gamma)H^{-1}$, the
+$D,E$ and $E,D$ entries of $\Psi_1$ are $2(1+z)/x^3$ on the
+positive space and $2/x^3$ on the negative one.
+
+At $z=1$ use $x=1$. Only the positive sign has both $D$ and $E$
+singular. Multiplying each factor by $1-z$ gives the respective
+limits $1/2,1$. Each pair of alternating steps, with their two
+new factors, contributes $8$. The first factor, paired with
+$\mathcal E_4$, contributes in total
+\[
+ \tfrac12\operatorname{tr}(\Pi_+ Z_S)
+   +\operatorname{tr}(\Pi_+ B_S)
+   =\frac{h_0+h_1}{4}+\frac{b_0+b_1}{2}.
+\]
+This is positive since $S$ is nonempty. At $z=-1$, take
+$x=\mathrm i$. Only the negative sign has both singular blocks.
+Multiplication by $1+z$ gives the respective limits
+$\mathrm i/2,1$. Each pair of steps contributes $-2\mathrm i$.
+The first factor contributes
+\[
+ -\tfrac12\operatorname{tr}(\Pi_- Z_S)
+   +\operatorname{tr}(\Pi_- B_S)
+   =\frac{h_1-h_0}{4}+\frac{b_0-b_1}{2},
+\]
+where the minus sign uses $\mathrm i^{-3}=\mathrm i$ in the disc
+entry of $\mathcal E_4$. Finally divide by $\mathrm i^\epsilon$.
+This gives \eqref{eq:periods:pos} and \eqref{eq:periods:neg}.
+For the two specified seams $Z_S=0$ and $b_0-b_1=\pm2$,
+so the highest orders are all attained. A polynomial multiplying
+a power series to a polynomial must be divisible by its reduced
+denominator. This gives the asserted minimum order.
+\end{proof}
+
+\begin{remark}
+When the expression in \eqref{eq:periods:neg} is zero we do not
+determine the lower pole order by this argument. Even for a full
+seam the two unit roots need not behave alike. The use of the
+entire sign matrix $Z_S$ for $d\ge3$ matters, although only
+$\operatorname{tr}(PZ_S)$ occurs at $d=2$.
+\end{remark}

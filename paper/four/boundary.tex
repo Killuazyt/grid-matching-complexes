@@ -1,0 +1,178 @@
+\section[The one-end kernel]{The one-end kernel and its terminal coordinates}
+\label{sec:boundary}
+
+\subsection{The extremal attachment}
+
+Let $G$ be a graph, $A\subseteq V(G)$ and $C(G)$ its augmented
+matching chains. Let $Q_A$ be the quotient retaining matchings
+covering every vertex of $A$. In this subsection the index of $Q$
+is a set of vertices. We use the following observation from
+the boundary calculation~\cite{Boundary}.
+
+\begin{proposition}\label{prop:boundary:leaves}
+For every set of new edges incident to $A$, allowing additional
+vertices, the kernel in each size of the map induced by inclusion
+is contained in the kernel of $H_*(C(G))\to H_*(Q_A)$. Equality
+holds simultaneously in all sizes when a separate new leaf is
+attached at each vertex of $A$. This holds with arbitrary constant
+coefficients.
+\end{proposition}
+
+\begin{proof}
+Send a matching using a new edge to zero and project the old
+terms to $Q_A$. Deleting the last new edge leaves an endpoint
+of $A$ uncovered, proving the chain identity. This factors the
+projection through every inclusion. For separate new leaves the
+map is an equivalence by Lemma~\ref{lem:chains:union}, using
+empty labels at the fresh vertices.
+\end{proof}
+
+Over a field, a complement of the kernel of this projection
+therefore injects into every target. A fixed retraction from
+$H_*(Q_A)$ onto the image gives retractions compatible with
+the inclusions among all these targets.
+
+\subsection{The top loss at one end}
+
+For a complex $L$ with its right label retained, write
+\[
+ \mathcal L_j(L)=\ker(H_j(L)\longrightarrow H_j(Q_RL)).
+\]
+In the proof of the next proposition we use ranks over $\Z$ or
+dimensions over a field. The argument is included to retain the
+labelled summands needed below. Let $\ell_h$ be the dimension of
+$\mathcal L_{\lfloor3h/2\rfloor}(T^hJ)$.
+
+\begin{proposition}[One end, cf.~\cite{Boundary}]
+\label{prop:boundary:one}
+The loss is zero at even length. At odd length its series is
+\begin{equation}\label{eq:boundary:odd}
+ B_\ell(z)=\sum_{m\ge0}\ell_{2m+1} z^m
+       =\frac{1+8z+24z^2+47z^3+27z^4+z^5}{(1-z^2)Q(z)} .
+\end{equation}
+The same numbers give the integral ranks. The quotient projection
+has primitive image on the top integral group, and the kernel
+has a direct complement detected by full-label sphere projections.
+\end{proposition}
+
+\begin{proof}
+The even assertion follows from the full-label top summands.
+For odd lengths take the full-label summands of the return
+calculation~\cite[formula~(2)]{Returns}. In the top size the
+series of their multiplicities is
+\[
+ \frac{6z^2+49z^3+104z^4+84z^5+26z^6+z^7}
+      {(1-z^2)Q(z)^2}.
+\]
+This is obtained by extracting the coefficient of one unit of
+deficit in that calculation, whose three-state return matrix
+counts precisely the selected full-label outputs. The coefficient
+extraction is also checked by the boundary verifier. Each such
+projection factors through $Q_R$. Subtracting this series from
+\eqref{eq:chains:odd} gives the right side of
+\eqref{eq:boundary:odd} as an upper bound, coefficient by
+coefficient.
+
+For a lower bound, the five short tests at lengths $1,3,5,7,9$
+give $1,9,35,99,186$. For either disc $D_\pm$ the kernel in size
+$(3h+1)/2$ of $T^hD_\pm$ has dimension four at $h=3$ and two at
+$h=5$. The four-column return $D_\pm[6]$ propagates these
+dimensions as lower bounds for odd $h\ge3$. Put
+\[
+ e_h=\begin{cases}
+       4&h\equiv3\pmod4,\\
+       2&h\equiv1\pmod4 .
+     \end{cases}
+\]
+In the expansion of the ordinary strip from the left, take the
+pure returns $J[3]$ at two columns and $J[6]$ at four, and also
+the disc starts of widths four and six. These are disjoint
+branches of the labelled expansion by the exclusions
+in~\cite[Section~3]{TopSpheres}. At width four there are five
+copies of each sign with shift five, at width six four of each
+with shift eight. All summands preserve the right label under
+subsequent transfers. Thus for odd $n\ge11$
+\begin{equation}\label{eq:boundary:lower}
+ \ell_n-\ell_{n-2}-\ell_{n-4}\ \ge\
+     10e_{n-4}+8e_{n-6}.
+\end{equation}
+Writing $n=2m+1$, the right side is $56$ for odd $m$ and $52$
+for even $m$. Multiplying the candidate upper series by $Q$ gives
+\[
+ 1+8z+25z^2+55z^3+\frac{52z^4+56z^5}{1-z^2}.
+\]
+The initial cases and induction prove equality. In particular
+the actual disc kernel ranks are $e_h$ for all odd $h\ge3$.
+Any improvement at $h\ge5$ would improve \eqref{eq:boundary:lower}
+at $n=h+6$, and the case $h=3$ is computed directly. Equivalently
+\begin{equation}\label{eq:boundary:rec}
+ \ell_{h+4}=\ell_{h+2}+\ell_h+10e_h+8e_{h-2}
+     \qquad(h\ge5\text{ odd}).
+\end{equation}
+For $h=5$ this uses the initial values $35,99,186$.
+
+For the integral assertion each short test has free homology
+on the whole, the proper-label subcomplex and the full-label
+quotient. Indeed cancelling integral units leaves zero differential
+in each. The short kernels are primitive since the targets are
+free. Their propagated copies are primitive in the whole group by
+the labelled direct sums. The latter group is free for the open
+top size, and also for a disc in the stated sizes by its occurrence
+after a four-column start from $J$. The selected kernels thus
+form a primitive subgroup of the full kernel and have its rank.
+On the other hand, the full-label projections giving the upper
+bound vanish on this kernel and split on their selected copies.
+Their common kernel has the same rank and is free. Primitivity
+therefore identifies it with the selected subgroup. This also
+exhibits a retraction from the target onto the image, as the
+detecting projections factor through that target.
+\end{proof}
+
+\subsection{Short terminal types and their multiplicities}
+\label{ss:boundary:types}
+
+A terminal type $(i,a)$ records the summand $C_i$ and the
+unshifted size $a$. In the full short expansions of $T^3D_\pm$
+and $T^5D_\pm$ keep the terminal types with nonzero right kernel
+in the stated size, obtaining the ten-element set $\mathcal D$.
+Enlarge it with the odd ordinary lengths through nine to get
+the set $\mathcal J$ of 26 types. The finite tests verify that
+each index occurs in just one recorded size $a_i$, the highest
+homology size of the state. For an individual type write
+$h_a,p_a,q_a$ for the homology dimensions of the whole complex,
+the proper-label part and the full-label quotient. The exact
+sequence gives its kernel dimensions by
+\[
+ \ell_a^{\rm state}+\ell_{a-1}^{\rm state}=h_a-q_a+p_{a-1},
+\]
+starting with zero below size zero. All three calculations reduce
+by integral units to zero differential. This gives the same
+kernel dimensions in every characteristic.
+
+The copies already used for the lower bound in
+Proposition~\ref{prop:boundary:one} exhaust the kernel. Thus we
+may use $\mathcal D$ for all odd disc lengths at least three and
+$\mathcal J$ for all positive odd ordinary lengths. The homology
+coordinates on these selected summands restrict to generators
+of the integral dual of the corresponding kernel. In fact each
+short kernel is a direct summand of the free group of its state.
+Neither a canonical choice nor uniqueness of the entire labelled
+decomposition is required.
+
+For later use let $X_m^{\rm term}$ be the vector of multiplicities
+of the selected types in $T^{2m+1}J$. Denote by $\mathfrak D_3,\mathfrak D_5$ the two
+vectors for the disc calculations at lengths three and five,
+each summed over the two signs. Use the full expansions to define
+$X_m^{\rm term}$ for $m\le4$. The same returns give, for $m\ge5$,
+\begin{equation}\label{eq:boundary:term}
+ X_m^{\rm term}-X_{m-1}^{\rm term}-X_{m-2}^{\rm term}
+    =\begin{cases}
+       5\mathfrak D_3+4\mathfrak D_5& m\text{ odd},\\
+       4\mathfrak D_3+5\mathfrak D_5& m\text{ even}.
+     \end{cases}
+\end{equation}
+Indeed at odd $m$ the disc starts of width four leave a length
+congruent to three modulo four, while those of width six leave
+a length congruent to one. The two roles exchange at even $m$.
+Any residual summand has zero right kernel at the requested
+size by equality of the rank bounds.

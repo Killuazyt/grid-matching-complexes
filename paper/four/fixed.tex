@@ -1,0 +1,404 @@
+\section[Exact first loss]{The exact loss one degree below the even top}
+\label{sec:fixed}
+
+The principal pole detects the exponential part of the answer. To
+recover the bounded terms, we must distinguish the two signs on each
+of the disc and interval ends. All the formulas in this section hold
+over every field.
+
+\subsection{The formula}
+
+Write $g,b,c$ for the numbers of edges of $S$ of outer--outer,
+mixed and inner--inner type, respectively. A second partition, into
+consecutive pairs of rows, is needed for the periodic terms. Put
+$R_+=\{3,4\}$ and $R_-=\{1,2\}$, and define
+\[
+ B_S(\alpha,\beta)=\mathbf1_{\{S\cap(R_\alpha\times R_\beta)
+                    \ne\varnothing\}},\qquad
+ P=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The sign order is $+,-$. Thus $\operatorname{tr}(P^m B_S)$ counts
+the occupied diagonal quadrants if $m$ is even and the occupied
+off-diagonal quadrants if $m$ is odd. Let
+\[
+ \tau(S)=
+ \begin{cases}
+  4 & S=4231,\\
+  1 & S\in\{2431,4213,4132,3241\},\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+The four-digit strings denote full permutations throughout.
+
+\begin{theorem}[Exact first loss]\label{thm:firstloss}
+Let $n=2m$ and $k=3m-1$, so $d=2$. For all sufficiently large $m$,
+uniformly in $S$ and the field,
+\begin{align}
+ \dim U(S)
+   &=\big(5g+2b+c-\mathbf1_{\{g=2\}}\big)F_m
+        -(b+c)F_{m-1}+\operatorname{tr}(P^m B_S),
+          \label{eq:first-U}\\
+ \dim K(S)-\dim U(S)
+   &=2\delta(S) F_{m-1}+\mathbf1_{\{2\mid m\}}\tau(S).
+          \label{eq:first-K}
+\end{align}
+If $|S|\ge2$, then $V(S)=U(S)$ in this range.
+\end{theorem}
+
+For instance, the straight and reversed seams both give
+$11F_m-2F_{m-1}$, with an additional two in even and odd $m$,
+respectively. For $4231$ the four edges together eventually kill
+four more classes than all their proper subsets combined whenever
+$4\mid n$. These four classes are invisible in the leading
+asymptotic formula. The proof gives an eventual identity and makes
+no claim on the least threshold.
+
+\subsection{A vanishing test on the two exposed ends}
+\label{ss:fixed:vanish}
+
+For a one-ended labelled complex $A$ and $I\subseteq[4]$, write
+$A_I$ for the subcomplex avoiding every row of $I$. A terminal
+word $w$ has four letters $\mathrm R,\mathrm D,\mathrm P$.
+Apply the $\mathrm D$ deletions, install a fresh leaf at each
+$\mathrm P$ row and forget the labels, obtaining $A(w)$. Equivalently,
+the leaves take the quotient of the deletion subcomplex by the sum
+of its subcomplexes missing one of the required rows. The proof
+of the leaf rule in Section~\ref{sec:boundary} applies to labelled
+chains. Use $B(w)$ from the odd top calculation~\cite[Section~2]{Odd},
+with rows and columns indexed respectively by the first and last
+two letters, both ordered
+$\mathrm{RR},\mathrm{RD},\mathrm{RP},\mathrm{DR},\mathrm{DD},
+ \mathrm{DP},\mathrm{PR},\mathrm{PD},\mathrm{PP}$. Explicitly,
+\[
+ B=\begin{pmatrix}
+ -1&-2&0&-2&-2&-1&0&-1&0\\
+ -2&-3&-1&-3&-3&-2&-1&-2&-1\\
+ 0&-1&0&-1&-2&-1&0&-1&1\\
+ -2&-2&-1&-3&-3&-2&-1&-2&-1\\
+ -2&-3&-2&-3&-4&-3&-2&-3&-1\\
+ -1&-2&-1&-2&-3&-2&-1&-2&0\\
+ 0&-1&0&-1&-2&-1&0&-1&1\\
+ -1&-2&-1&-2&-3&-1&-1&-2&0\\
+ 0&-1&1&-1&-1&0&1&0&1
+ \end{pmatrix}.
+\]
+For a target size $a$ consider the following profile bound, for
+every word and every nonzero homology size $q$ of $A(w)$,
+\begin{equation}\label{eq:fixed:profile}
+ 2q-2a-2\le B(w)-1 .
+\end{equation}
+The one-column test of~\cite[Section~3]{Even} implies that this bound
+persists under $A\mapsto TA$, $a\mapsto a+3/2$. A half-integer
+target is permitted here. In fact one cuts the four crossings to
+the new column by the two seam rules or the reflection of the
+second, taking the maximum allowed size on each branch. This
+is a finite comparison of the 81 local forests with the same
+table. It is rechecked in the certificate for this section.
+
+\begin{lemma}\label{lem:fixed:quiet}
+Suppose $A$ satisfies \eqref{eq:fixed:profile} at an integer $a$
+and $A'$ does so at an integer $a'$. The seam kernel on
+$A\boxtimes A'$ in size $a+a'$ vanishes for every partial matching.
+The same conclusion holds if the second factor is one of $E_\pm$
+at size zero.
+\end{lemma}
+
+\begin{proof}
+For $1\le |I|\le3$ the homology of $A_I$ stops at size $a-1$ or
+earlier. For $|I|=4$ it stops at $a-2$ or earlier. Indeed the
+corresponding upper bounds on $B(w)-1$ are $-3$ and $-5$.
+Two consequences of the words with pendants are useful.
+\begin{enumerate}
+\item If $|I|=2$ and $i\notin I$, then
+$H_{a-1}(A_{I\cup\{i\}})\to H_{a-1}(A_I)$ is injective.
+The quotient has zero $H_a$ by the bound $B(w)-1\le-3$ with
+two deletions and one pendant.
+\item If the two rows in $I$ are nonconsecutive and
+$\{i,j\}=[4]\setminus I$, then the two images in the preceding
+assertion are independent. The two subcomplexes have intersection
+$A_{[4]}$, with zero $H_{a-1}$. By the exact sequence for their
+sum, the two groups inject jointly into the homology of that sum.
+Its inclusion in $A_I$ is still injective there, since the
+quotient has zero $H_a$ by the word with deletions at $I$ and
+pendants in the two remaining rows.
+\end{enumerate}
+
+Let $P_S$ be the subcomplex of the tensor product spanned by
+terms missing both endpoints of some edge of $S$. Resolve it
+by the alternating \v Cech complex on the individual missing-edge
+conditions. Its column $s-1$ is the direct sum over $s$-element
+subsets of edges of
+\[
+ A_I\otimes A'_{I'},
+\]
+where $I,I'$ are the sets of their endpoints. The horizontal
+differential is the alternating sum of the inclusions on deleting
+one edge. The augmented rows are exact on each basis generator by
+the simplex on its missed edges, so the total complex computes
+$H_*(P_S)$.
+
+Take vertical homology first. In total size $a+a'$ the only possible
+terms have $s=3$, and are products of the two groups in sizes
+$a-1,a'-1$. Indeed $|I|=|I'|=s$, the column contributes $s-1$,
+and four deletions cost at least two in each factor. For each
+triple, choose a nonconsecutive pair in its first set of endpoints.
+In the target for this pair the horizontal map from the triple
+is injective by the first assertion in both factors. The images
+from different triples reaching this pair are independent by
+the second assertion in the first factor. Consequently every
+component of a horizontal cycle in the indicated total size is
+zero. The next page vanishes there, whence $H_{a+a'}(P_S)=0$.
+The assertion follows by the exact sequence of the quotient.
+
+For the end $E_\pm$, no basis cell misses two rows. Its one-row
+avoidance subcomplex has homology at most in size zero. Thus the
+same resolution has only its first column, of homology size at
+most $a-1$.
+\end{proof}
+
+\subsection{The first two sizes of a disc and the first size of an interval}
+\label{ss:fixed:classification}
+
+For an exposed end $A$ followed by $h$ columns, call
+$t=2(p(A)+3h-2k)$ its exponent at size $k$. Only exponents of
+the two separated factors are being added here. A factor on
+which the full-label projection is injective cannot contribute to
+a kernel on the product in those sizes. More precisely, for the
+kernel calculation we can discard a direct summand whose group
+in the relevant size maps injectively to its full-label quotient,
+provided no higher size can enter the product. In the uses below
+each tested size is the last possible size of that factor, since
+decreasing $t$ by four would make it negative.
+
+We need the following information on direct summands that can
+contribute. All statements allow an overall translation in size.
+For each occurrence of a terminal $C_i$ the notation $(i,a)$
+specifies the unshifted size. We call the types
+\[
+ L_+=(24,1),\quad L_-=(25,1),\qquad
+ M_+=(41,1),\quad M_-=(43,1)
+\]
+by these names only in this section.
+
+\begin{lemma}\label{lem:fixed:classification}
+The following decompositions suffice for the indicated kernel
+calculations.
+\begin{enumerate}
+\item At exponent one for $D_\alpha$ the length $h$ is odd.
+Every contributing type satisfies \eqref{eq:fixed:profile} and
+belongs to the ten types $\mathcal D$ of Section~\ref{sec:boundary}.
+Among the two types $L_\pm$ there is one $L_\alpha$ if
+$h\equiv1\pmod4$, and neither otherwise.
+\item At exponent two for $E_\alpha$ the length $h$ is even.
+There is one copy of $E_{(-1)^{h/2}\alpha}$ in unshifted size zero.
+All other contributing summands satisfy \eqref{eq:fixed:profile}.
+\item At exponent three for $D_\alpha$ the length $h$ is even.
+When paired with a factor from the first assertion, the only
+possible contribution requires a type $L_\beta$ there and a type
+$M_\alpha$ here. We may retain one $M_\alpha$ if
+$h\equiv2\pmod4$ and none otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion use the disc loops and base cases from
+Section~\ref{sec:boundary}, including the direct calculation
+at $h=1$. On the three lists at lengths $1,3,5$, the profile
+and the counts of the $L_\pm$ are finite checks. All further
+terms in the kernel come from the four-column loop. For the
+second assertion the initial lengths are $0,2$. For the third
+they are $0,2,4,6$. The certificate expands these lengths using
+the pair matrices. It discards summands with zero full-label
+kernel, checks the indicated multiplicities and tests
+\eqref{eq:fixed:profile} on the remaining summands. In the third
+assertion any other required vanishing with one of the ten
+disc types is checked directly on the product, as described below.
+
+For longer lengths we use the first-return decomposition
+of~\cite[Section~2]{Even}. To make the degree conventions explicit,
+put $p'_J=0$ and $p'_D=p'_E=2$. The auxiliary quantity
+$e=p'_A+3h-2k$ equals two in both the second and third assertions.
+A return of length $l$ and shift $s$ to $A'$ changes this to
+$e'=p'_{A'}-3l+2s$. Its new exponent is
+$2e'+2(p(A')-p'_{A'})$. The list below gives all possible
+target families and exponents, separating the unique return
+to the same family at the original exponent.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Initial end & Range & Unique return $(l,s,A')$ & Other $(A',t')$\\
+\midrule
+$E_\alpha$ & $h\ge4$ even & $(2,3,E_{-\alpha})$
+ & $(D_\pm,1),\ (J,0)$\\
+$D_\alpha$ & $h\ge8$ even & $(4,6,D_\alpha)$
+ & $(E_\pm,2),\ (D_\pm,1),\ (J,2),\ (J,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table follows by stopping at the first return to a root, or
+at $C_1=TJ$ after at least two columns, through widths four and
+six respectively. For a disc include the additional seven-column
+$J[11]$ of~\cite[Section~2]{Even}. The certificate checks these
+stops and the two unique returns directly. Here and below the
+additional seven-column term is counted in the list of returns
+and removed from the residual complex.
+
+We detail the verification on each residual branch. At width $w$
+with shift $s$ and residual end $A_0$ use the profile maxima of
+$2q+2s-3w-2$ for $A_0$ on each of the 81 words. This compares
+\eqref{eq:fixed:profile} at the unshifted target $3w/2-s$ with
+the table $B-1$. Until it passes, advance one column and decrease
+the offset by three. All branches pass after at most three further
+columns. At even total lengths in the displayed ranges the only
+earlier exceptions are the four entries in the following table.
+Here $A_{134},A_{136}$ are the complementary kernels of the extra
+seven-column return.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Source & Unshifted residual at $h=8$ & Shift & Target size\\
+\midrule
+$D_+$ & $T^2 C_{38}$ & 8 & 4\\
+$D_-$ & $T^2 C_{39}$ & 8 & 4\\
+$D_+$ & $T A_{134}$  & 8 & 4\\
+$D_-$ & $T A_{136}$  & 8 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the unshifted target. Once the bound holds
+it continues by the one-column test. Each exceptional entry is
+tested directly against all ten types from the first assertion.
+The direct tests, including those in the initial lengths, use all
+24 full permutations whenever vanishing is required. Every partial
+matching extends to one of these permutations, and its kernel is
+contained in the kernel for the extension. We compute the kernels
+by the two three-size windows of Section~\ref{sec:separated},
+checking the upper sizes first.
+
+To finish the induction for $E_\alpha$, the returns to $J$ have
+injective full-label projection and the returns to a disc are
+covered by the first assertion. The pure return changes the sign,
+giving the claimed multiplicity. For $D_\alpha$, the returns of
+exponents one on a disc and two on an interval contribute nothing
+against a disc of exponent one by Lemma~\ref{lem:fixed:quiet}
+and the first two assertions. A return to $J$ of exponent two
+contributes nothing either. Remark~\ref{rem:separated:disc} gives zero for every pair with one
+type in $\mathcal D$. At exponent zero use the even boundary
+injection. The only recursion still needed is the four-column
+return to the same disc, which gives the third assertion.
+\end{proof}
+
+\subsection{The three diagonal blocks}
+
+For $S^{\mathsf t}=\{(j,i):(i,j)\in S\}$ form the matrix $A_S$
+whose entry $(\alpha,\beta)$ is the kernel dimension on the
+ordered pair $(L_\alpha,M_\beta)$. Its entries are all zero
+or one. The table specifies exactly the permutations giving one.
+All proper partial matchings give zero.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $M_+$ & $M_-$\\
+\midrule
+$L_+$ & $1324,\ 3124$ & $2431,\ 4231$\\
+$L_-$ & $4213,\ 4231$ & $1324,\ 1342$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These four entries are checked on all 208 nonempty partial
+matchings. Define
+\begin{equation}\label{eq:fixed:Z}
+ Z_S=A_S+A_{S^{\mathsf t}}^{\mathsf t}.
+\end{equation}
+For the statistics $\dim U$ and $\dim V$ take $Z_S=0$ in the
+calculation instead. Indeed the full kernel on every proper
+submatching of the pairs in the table is zero.
+
+Let $D(x,y,u)$ be the separated matrix of Section~\ref{sec:trace}
+for one of $\dim K,\dim U,\dim V$. We take $|S|\ge2$ in the last
+case. Then
+\begin{equation}\label{eq:fixed:Dvanish}
+ D(x,y,u)=O(u^4)
+\end{equation}
+as a formal series. At exponent zero the $J$ projection has zero
+kernel. The same holds for $C$ by $T^2J\simeq J[3]\oplus C[1]$,
+while $E_\pm$ have no group there against $J$. Only a disc can
+have exponent one. It contributes zero with another such disc
+or with an interval at exponent two by
+Lemmas~\ref{lem:fixed:quiet} and~\ref{lem:fixed:classification}.
+It also contributes zero with $J$ at exponent two by the
+separated terminal table, hence with $C$ at exponent two by
+the same two-column identity. This accounts for every total
+exponent below four.
+
+Write $D_4=[u^4]D(x,x,u)$ and $z=x^2$. Use the three diagonal
+blocks $H_J,H_D,H_E$ of $\Gamma_0$ in Section~\ref{sec:blocks}.
+For the interval block we have
+\begin{equation}\label{eq:fixed:DEE}
+ (D_4)_{EE}=H_E B_S H_E .
+\end{equation}
+Indeed the only contribution is from the two signed intervals
+of Lemma~\ref{lem:fixed:classification}. Their homology groups
+are lines. A pair of these intervals has nonzero kernel exactly
+when some seam edge joins their two sets of missing rows. In this
+case an uncovered pair of size-zero cells generates the product
+homology, and a single edge already kills it. If there is no such
+edge, the deficient subcomplex has no cells. The alternating
+signs along each even length give the two factors
+$H_E=(I-zP)^{-1}$.
+
+In the disc block the two exponents must be one and three in
+one order or the other. The marked output lengths in
+Lemma~\ref{lem:fixed:classification} give
+\begin{equation}\label{eq:fixed:DDD}
+ (D_4)_{DD}=\frac{x^3}{(1-z^2)^2}\,Z_S .
+\end{equation}
+The transposition in \eqref{eq:fixed:Z} records the other order.
+For the $J,C$ block, put
+\[
+ v_i=\binom{a_i}{1+a_i},\qquad
+ a_i=\mathbf1_{\{i\in\{1,4\}\}},\qquad
+ e_1=\binom10,\quad e_2=\binom01,
+\]
+and let $\delta_*=\delta(S)$ for $\dim K$, zero for the other
+two statistics. Then
+\begin{align}
+ L_S&=\sum_{(i,j)\in S}v_i v_j^{\mathsf t}
+     -\mathbf1_{\{g=2\}}e_1 e_1^{\mathsf t}
+     +\delta_*(e_1 e_2^{\mathsf t}+e_2 e_1^{\mathsf t}),\notag\\
+ (D_4)_{JC,JC}&=z H_J L_S H_J . \label{eq:fixed:DJ}
+\end{align}
+Indeed $F_{m+1},F_m$ have generating functions $1/Q,z/Q$.
+Replacing an end $J$ by $C$ takes the difference between the
+next value and the current value in $m$, by the two-column
+identity and the weights. The two new generating functions
+are $z/Q,(1-z)/Q$. Together these are the two rows of $H_J$.
+The two odd lengths supply the factor $x^2=z$. Applying the
+separated formula of Section~\ref{sec:separated} gives
+\eqref{eq:fixed:DJ}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:firstloss}]
+By trace cyclicity the term
+$\operatorname{tr}(\mathcal E(x,x,u)\Gamma(x,u))$ in the
+reassembly formula is $\operatorname{tr}(\Gamma^{-1}D(x,x,u))$.
+By \eqref{eq:fixed:Dvanish}, at exponent four we need just
+$\operatorname{tr}(\Gamma_0^{-1}D_4)$. The series in $z$ of the
+selected statistic differs by a Laurent polynomial from
+\begin{equation}\label{eq:fixed:answer}
+ z\operatorname{tr}(L_S H_J)+\operatorname{tr}(B_S H_E)
+     +\frac{\operatorname{tr}(P Z_S)}{1-z^2}.
+\end{equation}
+The Laurent polynomial is the finite remainder from the
+reassembly formula, whose support bound is independent of the
+field. The numerators of $v_j^{\mathsf t} H_J v_i$ over $Q$
+are $5,2-z,1-z$ in the three row types, respectively.
+The correction terms in $L_S$ have combined numerator
+$-\mathbf1_{\{g=2\}}+2\delta_* z$. The matrix table gives
+$\operatorname{tr}(PZ_S)=\tau(S)$ for $\dim K$. Taking the
+coefficient of $z^m$ proves both formulas. The formulas for
+$\dim V$ and $\dim U$ agree and $U\subseteq V$, giving
+the equality of subspaces.
+\end{proof}

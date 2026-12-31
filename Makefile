@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
+.PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-seams-review check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-four paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -115,6 +115,15 @@ check-four-seams:
 	$(PYTHON) -B experiments/verification/check_four_row_seam_top.py
 	$(PYTHON) -B experiments/verification/check_four_row_partial_seams.py
 	$(PYTHON) -B experiments/verification/check_four_row_first_loss.py
+	$(PYTHON) -B experiments/verification/check_four_row_seam_targets.py
+	$(PYTHON) -B experiments/verification/check_four_row_seam_moore.py
+
+check-four-seams-review:
+	$(PYTHON) -B research/reviews/seam_signs.py
+	$(PYTHON) -B research/reviews/seam_integral.py
+	$(PYTHON) -B research/reviews/seam_upper.py
+	$(PYTHON) -B research/reviews/seam_targets.py
+	$(PYTHON) -B research/reviews/seam_moore.py
 
 check-four-lower:
 	$(PYTHON) experiments/verification/check_four_row_support.py
@@ -227,6 +236,9 @@ paper-torsion:
 
 paper-universality:
 	./paper/build-draft.sh universality
+
+paper-four:
+	./paper/build-draft.sh four
 
 paper-cylinders:
 	./paper/build-draft.sh cylinders

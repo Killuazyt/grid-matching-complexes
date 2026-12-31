@@ -1,0 +1,174 @@
+\section[Three prefix lengths]{Combining three prefix lengths}\label{sec:assembly}
+We retain $Q=Q_\sigma$ and the size grading from
+Section~\ref{sec:comparison}. The prefix lengths four, six and
+eight serve different subgroups of the right kernel. They can
+be used together because each change leaves the other coordinate
+projections fixed.
+
+\subsection{Projection changes in a labelled direct sum}\label{ss:assembly:1}
+
+Work in right-labelled chains up to labelled chain homotopy.
+In the expansion of $T^hJ$ at even $h$, call the following
+specified terms roots,
+\[
+J[3h/2],\qquad D_+[3h/2-1],\qquad D_-[3h/2-1].
+\]
+At four columns we use only the first kind. At six and eight
+columns we use all three kinds. The respective multiplicities of
+the selected kinds are $2$, then $(3,9,9)$, then $(5,19,19)$.
+
+At any of these stages we can replace the given coordinate
+projections onto the selected roots by the ones just constructed,
+keeping all other coordinate projections fixed. Indeed each
+diagonal family on the given copies is invertible by Section~\ref{ss:comparison:3}. For eight-column $J$ this follows also from the
+ordinary top group of rank five. There are no maps from a selected
+$J$ to either selected disc, since a full cell of a disc in the
+required size has nonzero boundary. Nor are there maps between
+the two different discs, since the low labels are incomparable.
+Thus the matrix on the selected copies is block triangular with
+invertible diagonal. Adjoining the unchanged coordinates gives
+an isomorphism. All statements about replacing projections are
+in the right-labelled category. The maps of Section~\ref{sec:comparison} separately ensure
+the indicated cohomology classes lift over the seam.
+
+\subsection{Accounting for the kernel}\label{ss:assembly:2}
+
+Let $n=m+8$ with odd $m\ge3$. First make the change at length four.
+Use the two further columns of the certified expansion. The two
+four-column $J[6]$ terms each give $J[9]\oplus C[7]$ since
+$T^2J\simeq J[3]\oplus C[1]$. At length six the resulting splitting
+therefore has the form
+\begin{equation}\label{eq:assembly:5}
+A\oplus C[7]^{\oplus2}\oplus R,\qquad
+A=J[9]^{\oplus3}\oplus
+(D_+[8]\oplus D_-[8])^{\oplus9}.
+\end{equation}
+Choose the two displayed $C$ coordinates specifically from those
+two four-column terms. Replace just the projections to $A$ at
+length six. In particular the two chosen $C$ projections still
+factor through the four-column projections.
+
+Append two more columns and use the certified expansions in \eqref{eq:assembly:5}.
+The counts of the three eight-column roots are as follows.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Six-column source & $J[12]$ & $D_+[11]$ & $D_-[11]$ \\
+\midrule
+$A$ & 3 & 0 & 0 \\
+$C[7]^{\oplus2}$ & 2 & 10 & 10 \\
+$R$ & 0 & 9 & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table uses only the transitions in the pair certificate.
+For each $C$ use the notation
+\begin{equation}\label{eq:assembly:6}
+T^2 C=J[5]\oplus(D_+[4]\oplus D_-[4])^{\oplus5}\oplus C_*.
+\end{equation}
+This is a named complement in the certified expansion.
+
+The right kernel in the top size of the entire length $n$ is
+exhausted by the following three groups of coordinates, all read
+in this splitting before replacing the projections at length
+eight.
+
+\begin{enumerate}
+\item All the right kernels from $A$, of total rank
+   $3\ell_{m+2}+18e_{m+2}$.
+\item The two copies arising from $C_*$, of total rank
+   $2(\ell_{m+4}-\ell_{m+2}-\ell_m-10e_m)$.
+\item All the eight-column roots outside $T^2 A$, of total rank
+   $2\ell_m+38e_m$.
+
+\end{enumerate}
+Indeed the expression for a single $C_*$ follows from \eqref{eq:assembly:6} and the
+two-column identity for $J$, keeping the stated shifts.
+The sum is $\ell_{m+2}+2\ell_{m+4}+18(e_{m+2}+e_m)=\ell_{m+8}$,
+by \eqref{eq:boundary:rec} twice and $e_{m+4}=e_m$. All the terms are kernels on actual
+right-labelled direct summands. The remaining kernel is a subgroup
+of a free group and has rank zero, proving exhaustion integrally.
+
+For group 2 the terminal coordinates in $\mathcal A$ suffice.
+When $m\ge5$, \eqref{eq:boundary:rec} gives rank $8e_{m-2}$ per copy. In $T^2C_*$
+the verifier finds four copies of each $D_\pm[7]$. With the
+remaining $m-2$ columns these account for the stated rank, with
+all kernel types in $\mathcal D$. When $m=3$ the rank per copy
+is 15. The direct expansion of $T^3 C_*$ in size nine gives the
+following types with nonzero kernel,
+\[
+4(24,1),\quad4(25,1),\quad
+(50,2),\quad(58,2),\quad(61,2),\quad(67,2),\quad(68,2).
+\]
+Here the first two coefficients denote multiplicities.
+The kernel ranks add to 15. The same integral argument as in Section~\ref{sec:boundary}
+applies since the entire shifted summand occurs in the ordinary
+open top group.
+
+\paragraph{Detecting the three groups.}
+
+We now verify that the cohomology restrictions from $Q$ generate
+the dual of this right kernel.
+
+\begin{itemize}
+\item For group 1 take the projections of Section~\ref{ss:comparison:4} at six columns and then
+  the terminal projections on $T^{m+2}J$ or $T^{m+2}D_\pm$.
+  They give all dual coordinates on group 1 and vanish on the
+  other two groups.
+\item For group 2 start at four columns and follow the two chosen $C$
+  projections in \eqref{eq:assembly:5}, then the $C_*$ projections of \eqref{eq:assembly:6}, and finally
+  the terminal projections just listed or supplied by the disc
+  starts. These form allowed right-labelled continuation maps in
+  Section~\ref{sec:comparison}. They detect the full dual of group 2 and vanish on the
+  other groups.
+\item For group 3 use the new projections to all eight-column roots.
+  They induce an integral isomorphism on those root copies. After
+  appending $m$ columns this remains an isomorphism on their right
+  kernels, since both the map and its inverse preserve the label.
+  The terminal coordinates on the targets detect the full dual
+  of these kernels. Their restrictions therefore detect the dual
+  of group 3. Any values on groups 1 and 2 can be subtracted using
+  the preceding two families.
+
+\end{itemize}
+This proves the required surjectivity onto the dual of the right
+kernel. The full right-label projections of Section~\ref{sec:boundary} detect the
+complement and vanish on that kernel. Consequently all integral
+coordinates on the open top group extend over the closed graph.
+
+\subsection{The short odd lengths}\label{ss:assembly:3}
+
+For $n=3,5,7,9$ take the open model with both end labels and form
+the subcomplex $P$ of nonfull union. For $H^k(P;\mathbb Z)$ only
+sizes $k-1,k,k+1$ enter. Restrict to sizes at most $k+1$ and
+quotient out sizes below $k-1$. These steps preserve the cohomology
+group in size $k$. For every permutation integral unit reductions
+leave no generator in size $k$, with one exception.
+
+The exception is $n=5$ with the identity permutation. There
+$H^k(P;\mathbb Z)=\mathbb Z^5$. The closed calculation gives
+$H^{k+1}(Q;\mathbb Z)=\mathbb Z^5$, and the open complex has
+zero cohomology in size $k+1$. The connecting homomorphism from
+$H^k(P;\Z)$ to $H^{k+1}(Q;\Z)$ in the sequence of
+$P\to B_n\to Q$ is therefore onto, hence an
+isomorphism. Thus the restriction of the open cohomology in
+size $k$ to $P$ is zero in every case. Exactness shows that it
+lifts through $Q$, as required.
+
+
+Combining the odd lengths with the even case proves the
+following integral extension property.
+
+\begin{proposition}\label{prop:assembly:dual}
+For every $n\ge3$ the pairing of $\HH^{D_n}(Y_\sigma;\Z)$
+with the incoming open group maps onto
+$\operatorname{Hom}(\HH_{D_n}(X_n;\Z),\Z)$.
+\end{proposition}
+
+Indeed the full union quotient represents the inclusion by
+Lemma~\ref{lem:chains:union}, and the size-$k_0$ cohomology
+of the open complex is its integral dual in that size since
+the group one degree lower is free.

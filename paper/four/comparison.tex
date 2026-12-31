@@ -1,0 +1,220 @@
+\section[Extending coordinates]{Testing whether integral coordinates extend across the seam}\label{sec:comparison}
+Fix a full permutation $\sigma$. For this part put $Q=Q_\sigma$
+and $k=k_0$. On cohomology we seek integral lifts along $Q$ of
+all coordinates on the open top homology. The full right-label
+projections already lift by factorization through $Q$. By
+Proposition~\ref{prop:boundary:one}, it remains to span the dual
+of the right kernel. We need only odd lengths.
+
+\subsection{Incoming and outgoing maps}\label{ss:comparison:1}
+
+Choose $U=J$ or $D_\pm$ and a prefix length $h$. Apply the
+comparison of labelled maps from~\cite[Section~2]{Uniform}
+to $B_h$ at the right label only. Retain the left label on
+the resulting complexes $I,O$. In $U^\vee\otimes B_h$, with
+sizes negated and differential transposed on $U^\vee$, $I$ is
+the subcomplex on $(u^\vee,x)$ with $R(x)\subseteq\lambda(u)$.
+The quotient $O$ retains $R(x)\supseteq\lambda(u)$. The comparison
+$f:I\to O$ retains just the size-zero generator $u_0$ of $U$
+with $R(x)=\lambda(u_0)$. In size $a$ the image
+\[
+F=\operatorname{im}\big(H_a(I)\xrightarrow{f_*}H_a(O)\big)
+\]
+pairs the incoming maps $U[a]\to B_h$ with outgoing maps
+$B_h\to U[a]$, forgetting the left label. Their composite is the
+scalar given by evaluating the outgoing cocycle on the image of
+the incoming cycle. Here $\lambda(u)$ denotes the right label in $U$.
+The subcomplex and quotient follow from the two monotonicities
+in the tensor differential. The first factor can only increase
+the original label, strictly on a nonzero boundary, while the
+second can only decrease $R(x)$. In particular the equality part
+retained by $f$ is a chain map.
+
+For clarity, a cycle in $I$ with components $z_u$ gives the
+coefficient $(-1)^{r(r-1)/2}z_u$ as the image of $u$,
+where $r=|u|$. A cocycle $w$ on $O$ gives the coefficient
+$(-1)^{r(r+1)/2}w_{ux}$ at $u$ in the image of $x$. Indeed
+the two equations are
+\[
+\partial z_u=(-1)^{r+1}\sum_v(\partial_U)_{v,u}z_v,
+\qquad
+w_{u,\partial x}=(-1)^{r+1}\sum_v(\partial_U)_{u,v}w_{vx}.
+\]
+Both signs at $u_0$ are positive. Endomorphisms of $U$ preserving
+labels are scalar, since for a disc the two diagonal coefficients
+must agree. Thus evaluation at $u_0$ proves the asserted formula
+for the composite.
+
+\subsection{Keeping track of the other end}\label{ss:comparison:2}
+
+Here is the reason for keeping the left label on $O$. There is
+a two-label chain map
+\begin{equation}\label{eq:comparison:3}
+B_h\longrightarrow U\otimes O,\qquad
+x\longmapsto\sum_{u}(-1)^{r(r+1)/2}u\otimes[u^\vee\otimes x],
+\qquad r=|u|.
+\end{equation}
+For an incidence $u\to v$ of sizes $r,r-1$, the two
+coefficients have signs $(-1)^{r(r+1)/2}$ and
+$(-1)^{(r-1)r/2+r-1}$, so they cancel. The part from $\partial x$ has sign $(-1)^{r-r}=1$.
+The quotient defining $O$ ensures the right label can only decrease.
+The left label remains on $O$. Composing with a size-$a$ cocycle
+$w$ of $O$ gives the ordinary comparison projection $p_w$ to
+$U[a]$. We use the unsigned translation convention, equivalently
+the signed one after changing degree signs.
+
+Append $m$ columns at the right and use any right-labelled map
+$T^mU\to C_i[t]$. Formula \eqref{eq:comparison:3} gives a two-label map to
+$O\boxtimes C_i[t]$ after permuting the factors with the graded sign. This follows from the edge-cone construction since the
+external factor $O$ is unchanged and the right label controls all
+the new choices. The same holds for maps specified up to labelled
+chain homotopy. Thus for a terminal cocycle $\theta$ in size $b$,
+if the class of $w\otimes\theta$ comes from the union quotient of
+$O\boxtimes C_i$, the corresponding coordinate after the projection
+$T^m p_w$ comes from $Q$ on the original strip. Here the target
+size is $a+t+b$. Only an overall orientation sign can change. For example, order all
+new cone edges before the old generators. Then $O$ can remain the
+last tensor factor throughout, and moving it to the front at the
+end contributes the constant sign $(-1)^{a(b+t)}$ on the tested
+coordinates.
+
+\subsection{A finite extension test}\label{ss:comparison:3}
+
+We describe a finite sufficient test for many such coordinates at
+once. In the cases used below the unlabelled homologies of $O$ and
+the terminal $C_i$ are free, with coordinate projections obtained
+by cancelling units. For each terminal type $(i,b)$ consider the
+subcomplex
+\[
+P_i\subset O\otimes C_i,\qquad L\cup\sigma(R)\ne\{1,2,3,4\}.
+\]
+Reduce $P_i$ by integral unit cancellations. Take the chain inclusion
+of its reduced model back into $P_i$ and then project to the tensor
+product of the homology coordinates in sizes $a,b$. For every
+surviving generator take all its coordinate vectors in $H_a(O)$,
+one per basis element of $H_b(C_i)$. Let $W_0$ be the subgroup they
+generate as the prescribed types vary. This definition permits a
+nonzero differential in the reduced $P_i$.
+
+For any $w$ annihilating $W_0$, and every coordinate $\theta$ in
+this test, the restriction of $w\otimes\theta$ to $P_i$ is zero
+on the reduced model. It is therefore a coboundary on $P_i$.
+The exact sequence of cohomology shows that the product cocycle
+class comes from the union quotient. This is the hypothesis needed
+after \eqref{eq:comparison:3}.
+
+\paragraph{Saturation and primitivity.}
+
+For a subgroup $V$ of a finite free group let $e(V)$ denote the
+index of $V$ in its saturation, with $e(0)=1$. It equals the
+product of the nonzero Smith factors of a generating matrix. We check
+\begin{equation}\label{eq:comparison:4}
+\operatorname{rank}(W_0+F)=\operatorname{rank} W_0+
+\operatorname{rank}F,\qquad
+e(W_0+F)=e(W_0).
+\end{equation}
+Indeed these conditions allow any integral functional on $F$ to
+extend to an integral functional on $H_a(O)$ annihilating $W_0$.
+To see this, the rank condition gives
+$(W_0+F)\cap\operatorname{sat}(W_0)=W_0$. The torsion subgroup of
+$H_a(O)/W_0$ therefore injects into that of $H_a(O)/(W_0+F)$.
+Equality of their orders makes the injection onto. The image of
+$F$ in $H_a(O)/\operatorname{sat}(W_0)$ is now primitive and has
+the full rank of $F$. This proves the extension assertion.
+
+Choose cocycles $w$ dual to a basis of $F$. Whenever a
+right-labelled splitting already exhibits $r=\operatorname{rank}F$
+copies of $U[a]$, their incoming maps give a basis of $F$. Indeed
+evaluation against their retractions gives the identity matrix,
+so their span splits in $F$ and has full rank. This remains
+true for retractions given up to labelled chain homotopy. The
+scalar on $U$ is detected on the sublevel at the label of $u_0$,
+where $U$ consists of that generator alone. Hence the new
+projections restrict to an integral isomorphism on those copies.
+This works even when earlier projections have changed the particular
+splitting.
+
+\subsection{The comparison data}\label{ss:comparison:4}
+
+For even $h$ use $a=3h/2$ for $J$ and $a=3h/2-1$ for the discs.
+At four columns use the set $\mathcal A$ consisting of $\mathcal D$
+together with the types
+\[
+(50,2),\ (58,2),\ (61,2),\ (67,2),\ (68,2).
+\]
+The verifier for the top seam
+checks \eqref{eq:comparison:4} for each of the 24 permutations. A pair $(r,e)$ in the
+last column gives the rank and index of $W_0$ with its frequency
+among the permutations.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$h$ & $U$ & Types & Rank of $F$ & $(r,e)$ and frequency \\
+\midrule
+4 & $J$ & $\mathcal A$ & 2 & $(0,1)$ 18, $(1,1)$ 4, $(2,1)$ 2 \\
+6 & $J$ & $\mathcal J$ & 3 & $(62,1)$ 16, $(67,9)$ 4, $(68,9)$ 2, $(68,27)$ 2 \\
+6 & each $D_\pm$ & $\mathcal D$ & 9 & \begin{tabular}[t]{@{}l@{}}$(3,1)$ 2, $(10,3)$ 2, $(15,1)$ 14,\\
+$(21,3)$ 2, $(22,3)$ 2, $(25,27)$ 2\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the cone $O\oplus I[1]$ with the negative differential
+on the shifted input and off-diagonal $f$.
+In the comparison cone of~\cite[Section~2]{Uniform} the input bit has
+value 16, with the low four bits available for the other end.
+The routine $\mathtt{half}$ computes this cone, starting from the tested
+end. It may read the prefix backwards, since reflection of columns
+does not permute the rows. Cancel units preserving the input bit
+after dropping the other labels. The internal differentials in
+the two parts vanish, so the differential dropping the bit gives
+$f_*$ with the input size raised by one. Indeed this is the
+connecting map of the two-step filtration. All cancellations
+preserving the bit induce equivalences on both subquotients.
+
+To compute $W_0$, first use the output part of the cone while it
+still retains its other label. An integral unit pivot in row $i$,
+column $j$, with sign $s$, sends the upper element $j$ to zero.
+It expresses $i$ as $-s$ times the rest of that column. Backward
+substitution gives the required homology coordinate projections.
+For the inclusion of the reduced defective subcomplex, its surviving
+upper element $t$ maps to the old $t-s d_{it}j$ in one such step.
+The verifier updates the tensor coordinates by this rule at every
+pivot, discarding the two eliminated elements. This computes the columns generating $W_0$. The integral diagonalization of the
+short closure calculation~\cite{Closures} checks their ranks
+and indices, also after adjoining the comparison columns.
+
+\subsection{Eight-column projections}\label{ss:comparison:5}
+
+At eight columns the five $J[12]$ projections of~\cite[Section~2]{Uniform}
+have both labels full. They come from the seam quotient for
+every continuation by \eqref{eq:comparison:3}, or directly from the full left label.
+These are all the ordinary top classes in eight columns.
+For each disc the unrestricted comparison has rank 19 at $a=11$.
+The verifier repeats the comparison requiring one specified row of
+the left label in its output. For each of the four rows the rank
+is still 19 by integral unit pivots, with zero internal differentials.
+Consequently dual coordinates on $F$ can be chosen to come from
+the left quotient requiring that row. Indeed the image of $F$
+after the further quotient is primitive of rank 19, and the map on
+$F$ is injective.
+
+For the continuation $T^mD_+$ with odd $m\ge3$, the terminal types
+accounting for its right kernel admit an injective projection
+on their stated homology groups when all right rows except the
+following bit are required,
+\[
+b_0=4\quad(m\equiv3\bmod4),\qquad
+b_0=8\quad(m\equiv1\bmod4).
+\]
+For $D_-$ reflect the bits. This is verified on the two short
+lists in lengths three and five. The three integral unit reductions
+of the boundary check give zero kernel over every field and free
+quotient homology. Thus all integral coordinates of the stated
+groups lift through this projection, by primitivity and universal
+coefficients. Use on the left the row paired with $b_0$. Requiring
+that row on the left and the other three on the right factors
+through the union test. This gives the eight-column disc projections
+needed for \eqref{eq:comparison:3}, using the same left row throughout each continuation.

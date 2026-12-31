@@ -1,0 +1,102 @@
+\subsection{The upper bound for odd lengths}
+
+The argument also determines the highest size of every sufficiently
+long partial closure in odd length. We give the details because an
+extra term at odd lengths cannot be excluded by the general
+support bound alone.
+
+\begin{theorem}\label{thm:odd:upper}
+For every sufficiently large $n$, the largest size with
+nonzero homology in $Y_S$ is $\lfloor3n/2\rfloor$, for every
+partial matching $S$, over every field and over the integers.
+The integral group in this size is free.
+\end{theorem}
+
+\begin{proof}
+Nonvanishing follows from Theorem~\ref{thm:survival}. For upper
+vanishing it remains to treat $n$ odd. Use the same simultaneous
+splitting and single selected products as above. For the deficient
+subcomplex $P_S$, in total size at least $k_0=(3n-1)/2$, the
+\v Cech column $l-1$ now requires
+\begin{equation}\label{eq:odd:loss}
+ t_A+t_B\le4l-2 .
+\end{equation}
+For $l\le3$ this forces two discs and equality
+$t_A=t_B=2l-1$ in \eqref{eq:survival:deletion}. For $l=4$ the
+two shortened ends must have exponents summing to two, since
+their sum is nonnegative and congruent to two modulo four.
+The selected products use ends in the same family. We have
+either $J,C$ with shortened exponents zero and two in some
+order, or two discs of shortened exponent one. The interval
+family has no exponent-zero group.
+
+The horizontal differential out of this possible fourfold
+intersection is injective. For discs, every single-row leaf
+map at exponent one is injective by the single-row table of
+Section~\ref{sec:separated}. Indeed its ten types have no
+single-row kernel, and the remaining parts inject under the
+full-label projection. For $J,C$ the factor at exponent zero
+has the same property. On the other factor the intersection
+of the four single-row kernels is zero. This follows on an odd
+ordinary strip because each terminal type in that table misses
+at least one of the four kernels, and passes to $C$ by
+\eqref{eq:chains:C}. Thus the four face maps taken together
+are injective by the field tensor formula. This assertion
+persists on any labelled direct summand.
+
+We need only handle the possible equality for $l\le3$ on two
+opposite discs. Call a branch of $T^hD_\alpha$ relevant if,
+after avoiding some $l=1,2,3$ rows, it has a homology class
+of exponent $2l-1$. For $h\ge7$ all relevant branches come
+from the pure four-column return. Indeed every other return
+in the disc row of the table in
+Section~\ref{ss:fixed:classification} has positive normalized
+cost. Its shorter end satisfies \eqref{eq:survival:deletion},
+and a cost of at least one makes the bound strict. For the
+residuals one uses the profile bound $U-1$ at their original
+offsets from~\cite[Section~3]{Even}, including the exceptional
+seven-column residual. That bound persists under further
+columns. It improves \eqref{eq:survival:deletion} by two
+units of exponent for these branches.
+
+At lengths zero through six the finite deletion tests give
+the following possible state indices with equality. A dash
+denotes the empty list.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$h$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$D_+$ & 10 & 24 & -- & 63 & 10 & 24 & --\\
+$D_-$ & 11 & 25 & -- & 65 & 11 & 25 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+With size $a$ inside a listed state, the exponent after restoring
+its translation is $3-4a$ at an even length and $5-4a$ at
+an odd length. This is preserved by the pure return.
+
+For an odd total length and the selected width-nine product,
+the two outer lengths have equal parity. If at least one branch
+is absent from the table, columns one through three of the
+cover, indexed here by the sizes of the selected subsets,
+cannot contribute in the desired range. The joint injection
+already proved on the fourfold term therefore suffices.
+Otherwise, after exchange of the factors, the only ordered
+pairs still needing a check are
+\[
+ (10,11),\qquad (24,25),\qquad (24,65),\qquad
+ (63,25),\qquad (63,65).
+\]
+The required total unshifted size for $P_S$ is one in the
+first case and two in the other four. In each pair and for
+all 208 nonempty matchings, the verifier forms the three-size
+window centred at this size in $P_S$. Integral unit cancellations
+leave no generator in the centre in all 1,040 tests. Higher
+sizes are already excluded by \eqref{eq:odd:loss} and the
+fourfold calculation. This proves vanishing on the whole
+deficient subcomplex in sizes at least $k_0$. The quotient
+sequence gives the upper bound, and universal coefficients
+give the integral assertion.
+\end{proof}

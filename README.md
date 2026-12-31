@@ -416,6 +416,8 @@ The first five odd-length losses are $1,9,35,99,186$.
 
 ### Which spheres persist across the seam?
 
+[57-page manuscript](output/pdf/four-row-closures.pdf) · [Source and guide](paper/four) · [Independent checks](research/reviews/four-row-closures.md)
+
 **[PROVED, computer-assisted]** For $n\ge3$ every top-dimensional
 homology generator of the open four-row strip
 [splits off as a sphere](research/proofs/four-row-seam-top.md)
@@ -426,9 +428,23 @@ can also have higher homology.
 At deficit $2\le d=o(N)$ there is a [formula for the fraction lost](research/proofs/four-row-partial-seams.md)
 for every such matching. Only 2413 and 3142 kill a further leading
 term beyond the classes killed by all proper subsets of their edges.
-Run `make check-four-seams`.
+The closed ranks for all 208 nonempty seams have their own
+formula. For example, at even length $2m$ the two exceptional
+permutations have eventual top rank $2F_{m+2}+2$, compared with
+$F_{m+1}$ before closure. For straight and reversed seams the
+loss at fixed $d\ge2$ has shortest eventual recurrence of order
+$6d-8$. Run `make check-four-seams check-four-seams-review`.
 
 ### Torsion after closing the strip
+
+**[PROVED, computer-assisted]** At sixteen permutations there
+are exponentially many actual Moore summands of order three.
+At each fixed deficit $d\ge3$ the number constructed and the
+entire multiplicity of the elementary divisor $3$ both have order
+$m^{d-3}\varphi^m$, for $n=2m+(d\bmod2)$ and
+$\varphi=(1+\sqrt5)/2$. See
+[the list, counts and range of uniformity](research/proofs/four-row-moore-growth.md).
+The ordinary open strip remains a separate question.
 
 **[PROVED, computer-assisted]** For $n=3q+1$ with $q\ge1$, add the
 four edges $(i,n)(5-i,1)$. Then $\pi_{4q}=\widetilde H_{4q}=\mathbb Z/3$

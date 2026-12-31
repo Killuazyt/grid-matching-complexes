@@ -1,0 +1,110 @@
+\section[From homology to spheres]{Realizing the retraction and the wedge summands}\label{sec:geometry}
+Write $D=D_n$ in this section. We now use the ordinary dimension
+grading for reduced homology and cohomology.
+
+\subsection{An upper bound after adding a seam}\label{ss:geometry:1}
+
+\begin{lemma}\label{lem:geometry:upper}
+Over every field and for every partial seam we have
+\begin{equation}\label{eq:geometry:7}
+\widetilde H_j(Y_S)=0\qquad(j>D+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the upper weights $U$ of the support proof~\cite[Section~2]{Support}.
+A word $w$ in $\mathrm R,\mathrm D,\mathrm P$ keeps a vertex,
+deletes it, or keeps it with a fresh pendant.
+For a word with $s$ deletions and no pendant the weight is
+$-\min(s,3)$.
+Placing a word $w$ at the first column gives the bound
+$2t-3n\le U(w)$ in matching size $t$. This same bound holds with
+arbitrary deletions in the last column. For one column this follows
+because replacing any letter by $\mathrm D$ never increases $U$, checked on
+the given table. For longer strips carry the deletions through
+the induction there.
+For clarity, the two rules used when cutting an edge $vw$ have
+the following branches. The third coordinate denotes the increase
+in matching size.
+\[
+\begin{array}{c|cc}
+& \text{First branch} &\text{Second branch}\\ \hline
+0&(\mathrm R,\mathrm R,0)&(\mathrm D,\mathrm D,1)\\
+1&(\mathrm D,\mathrm P,0)&(\mathrm P,\mathrm R,0)
+\end{array}
+\]
+Rule 0 is the filtration by use of the edge. In Rule 1 take first
+the subcomplex whose old choices avoid $v$, allowing $vw$ to act
+as a pendant at $w$. Its quotient leaves the terms with $vw$
+absent, modulo those avoiding $v$. This is chain equivalent to
+putting a new leaf at $v$. When a suffix vertex is missing
+only the first branch of Rule 0 is used. For Rule 1 the deletion
+branch has no pendant at the missing vertex, and the other branch
+attaches a cone on the deletion by the new pendant. Its exact
+sequence gives the same upper bound in size grading, including
+the empty matching.
+
+Filter by the number $s$ of new edges in the matching. A fixed
+choice of $s$ edges deletes $s$ vertices in each end column and
+shifts the size by $s$. For $s\le2$ the first-column word has
+weight $-s$, so $2t-3n\le s$ after the shift. If $s=3$ the last
+column now has at most one incident edge. Separate the cases of
+using or omitting that edge. The strip of length $n-1$ has weight
+at most $-3$, including the possible further deletion at its
+far end. The total bound is $-3-3+2+6=2$. For $s=4$ delete both
+end columns, giving the bound $-6+8=2$. The filtration therefore
+gives $2t-3n\le2$ in all cases, which proves \eqref{eq:geometry:7}.
+\end{proof}
+
+\subsection{Sphere projections}\label{ss:geometry:2}
+
+Integral homology is finitely generated. By universal coefficients,
+\eqref{eq:geometry:7} gives integral vanishing above $D+1$ and freeness in dimension
+$D+1$. Hence $H^j(Y_\sigma;G)=0$ for every abelian group $G$ and $j\ge D+2$.
+The integral detecting classes in degree $D$ from the preceding
+sections are represented by maps to $S^D$. Indeed start with the
+map to $K(\mathbb Z,D)$ and lift through the Postnikov tower of
+the sphere. The first possible obstruction has degree $D+2$.
+All coefficient systems are constant and the complex is finite.
+This is the same lifting argument as in the
+return construction~\cite{Returns}. See also~\cite[Section~4.3]{Hatcher}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:survival}]
+Choose detecting classes on $Y=Y_\sigma$ dual to the given
+basis using Proposition~\ref{prop:assembly:dual}. The product of the
+resulting sphere maps deforms into $W$ by cellular approximation
+because $\dim Y\le2n-1<2D$ for $n\ge3$. Its restriction along $s$
+induces the identity in degree $D$, hence is homotopic to the
+identity by Hurewicz. This defines $p_\sigma$ and proves \eqref{eq:intro:split}.
+
+\paragraph{Splitting the cofiber.}
+
+For the wedge conclusion note that $Y_S$ is at least
+$(n-2)$-connected. The $2n$ vertical edges in the two disjoint pairs
+of rows give a simplex. The closed stars of its vertices have contractible union
+by the flag property and the nerve lemma. Indeed every
+nonempty intersection is the closed star of the corresponding
+submatching and is contractible. Every matching of size
+less than $n$ misses both endpoints of some member of this set of $2n$ edges,
+so the union contains the entire $(n-2)$-skeleton. Cellular
+approximation gives the stated connectivity. For $n=3$ the verifier
+also checks that every partial closure has homology concentrated
+in dimension three. Thus it is 2-connected by Hurewicz.
+
+Let $Z_S'$ be the homotopy cofiber of $W\to Y_S$. It has the same
+connectivity lower bounds by the cell attachments. Use a CW model
+with a point below dimension $n-1$, or below dimension three at
+$n=3$. The product of the restriction of $p_\sigma$ and the cofiber map
+deforms into $W\vee Z_S'$. The first product cells off this wedge
+have dimension at least $D+n-1>2n-1$ for $n\ge4$, and at least
+six for $n=3$. The resulting map induces an integral homology
+isomorphism by \eqref{eq:intro:split} and the cofiber exact sequence. Both spaces are
+simply connected, so Whitehead proves the claimed equivalence.
+Its restriction to the incoming $W$ is homotopic to the standard
+inclusion. In the product this follows from \eqref{eq:intro:split} and the defining
+nullhomotopy of the cofiber map on $W$. The homotopy deforms into
+the wedge relative to its ends, since the off-wedge product cells
+have dimension greater than $D+1$. The incoming spheres represent the entire top
+group over every coefficient ring by universal coefficients,
+since the next lower integral group is free.
+\end{proof}

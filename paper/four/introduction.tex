@@ -1,0 +1,255 @@
+\begingroup
+\leftskip=0.65em\rightskip=0.65em\small
+\noindent\textbf{Abstract.}
+We study the map on matching complexes obtained by joining the
+ends of a four-row grid by a matching. Every sphere of the highest
+open homology group splits off after every such closure, for every
+length $n\ge3$. One retraction works for all submatchings of a
+fixed permutation. In size $k$ put $d=3n-2k$ and $N=(n-d)/2$.
+For $2\le d=o(N)$ we compute the asymptotic fraction of the open
+group killed by each of the 208 nonempty matchings, uniformly
+over fields. Only $2413$ and $3142$ kill a further leading term
+beyond the sum of the single-edge kernels. In the first affected
+degree for even lengths we obtain eventual exact formulas, including
+a bounded correction for five other permutations. All surviving
+free generators in these two highest open sizes simultaneously
+split as spheres in sufficiently large even lengths. For the straight
+and reversed seams the shortest eventual recurrence for the loss
+at each fixed $d\ge2$ has order $6d-8$. We also determine the
+eventual even top ranks and the leading near-top ranks after
+every partial closure. At sixteen permutation seams we construct
+exponentially many Moore spaces of order three as homotopy wedge
+summands. At every fixed $d\ge3$ their number has the same growth
+order as the full multiplicity of that elementary divisor.
+\par\endgroup
+
+\section[Main results]{How does closing a strip change its homology?}
+\label{sec:intro}
+The matching complex $M(G)$ of a finite simple graph $G$ has the
+edges of $G$ as its vertices. A face is a matching, including the empty
+matching. Put
+\[
+ G_n=P_4\square P_n,\qquad X_n=M(G_n),
+\]
+where $P_j$ is the path on $j$ vertices and $\square$ is the
+Cartesian product. We number the rows $1,2,3,4$ from top to
+bottom. For $n\ge3$, let $S\subseteq[4]\times[4]$ be a partial
+matching, so no two pairs agree in either coordinate. Add the
+edge $(i,n)(j,1)$ for each $(i,j)\in S$, obtaining a matching
+complex $Y_S$. We call $S$ the \emph{seam}. A full seam is a
+permutation, written in one-line notation. The examples $1234$
+and $4321$ give the cylinder $P_4\square C_n$ and the strip with
+the row order reversed at the join.
+
+We ask which classes of $X_n$ survive under the inclusion into
+$Y_S$. The two groups can behave quite differently. At length five,
+for example, the open group in dimension seven vanishes while the
+straight cylinder has rank five there~\cite{Closures}. All the
+open classes in dimension six survive. We will see how to make the
+last assertion geometric and how to measure losses in lower degrees.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+\markboth{1\enspace Main results}{}
+
+\subsection{Top spheres for a whole diagram}
+
+We grade augmented chains by matching size $k$. Thus $H_k$ of
+these chains means reduced homology in dimension $k-1$. Write
+\[
+ k_0=\lfloor3n/2\rfloor,\qquad D_n=k_0-1,\qquad
+ \beta_n^{\rm top}=\rank\HH_{D_n}(X_n;\Z).
+\]
+For the open grid the highest nonzero homology is in dimension
+$D_n$, and a wedge of spheres representing an integral basis
+splits off~\cite{Support,TopSpheres}. The following result is
+about the prescribed incoming spheres.
+
+\begin{theorem}[Simultaneous survival]\label{thm:survival}
+Let $n\ge3$ and let
+$s:W=\bigvee^{\beta_n^{\rm top}} S^{D_n}\to X_n$
+represent any integral basis in dimension $D_n$. For each
+permutation $\sigma$ there exists $p_\sigma:Y_\sigma\to W$
+such that, for every $S\subseteq\sigma$, the composite
+\begin{equation}\label{eq:intro:split}
+ W\xrightarrow{s} X_n\longrightarrow Y_S
+      \longrightarrow Y_\sigma\xrightarrow{p_\sigma} W
+ \quad\text{is homotopic to the identity}.
+\end{equation}
+For every such $S$ there is a homotopy equivalence
+$Y_S\simeq W\vee Z_S'$ carrying the prescribed map from $W$
+to the inclusion of the first summand. The map
+$\HH_{D_n}(X_n)\to\HH_{D_n}(Y_S)$ is a split injection over
+every coefficient ring.
+\end{theorem}
+
+The incoming map $s$ works for all permutations. The projection
+may depend on the full permutation. Theorem~\ref{thm:odd:upper}
+further shows that in sufficiently large lengths no partial
+seam creates homology above this size. Part~I proves the theorem,
+including the passage from cohomology to maps of spaces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+\foreach \shift/\perm/\captiontext/\edges in {
+0/1234/Straight/{1,2,3,4},
+3.8/4321/Reversed/{4,3,2,1},
+7.6/2413/Extra growing term/{2,4,1,3},
+11.4/4231/Extra bounded term/{4,2,3,1}}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[slate,line width=.65pt] (0,0)--(0,-2.1) (2.15,0)--(2.15,-2.1);
+\foreach \dest [count=\row] in \edges {
+\pgfmathsetmacro{\aa}{-.70*(\row-1)}
+\pgfmathsetmacro{\bb}{-.70*(\dest-1)}
+\draw[slate!45] (-.28,\aa)--(0,\aa) (2.15,\aa)--(2.43,\aa);
+\ifnum\row=1\def\linecolor{clay}\else
+\ifnum\row=4\def\linecolor{clay}\else\def\linecolor{teal}\fi\fi
+\draw[\linecolor,line width=1pt,preaction={draw=white,line width=2.5pt}]
+(0,\aa)--(2.15,\bb);
+}
+\foreach \row in {0,1,2,3}{
+\fill[ink] (0,-.70*\row) circle(1.7pt) (2.15,-.70*\row) circle(1.7pt);
+}
+\node[ink,font=\sffamily\bfseries] at (1.075,.39) {\perm};
+\node[slate,font=\sffamily\scriptsize] at (1.075,-2.52) {\captiontext};
+\end{scope}
+}
+\end{tikzpicture}
+\caption{Read each seam from the last column on the left to the
+first column on the right. Rust marks edges starting in an outer
+row. Geometric crossings create no vertices. The extra terms in
+the last two examples refer to the loss beyond all proper
+submatchings in Theorem~\ref{thm:firstloss}.}
+\label{fig:seams}
+\end{figure}
+
+\subsection{The size of the kernel}
+
+Fix a field $\mathbb F$. Let $\beta=\beta_{n,d}$ denote the
+dimension of $\HH_{k-1}(X_n;\mathbb F)$, where
+\[
+ d=3n-2k,\quad N=\frac{n-d}{2},\quad
+ n=2N+d,\quad k=3N+d.
+\]
+We call $d$ the \emph{deficit}. It is zero in the top open group
+for even $n$ and one there for odd $n$. For a fixed size write
+\begin{align*}
+ K(S)&=\ker\big(\HH_{k-1}(X_n;\mathbb F)
+                 \longrightarrow\HH_{k-1}(Y_S;\mathbb F)\big),\\
+ U(S)&=\sum_{e\in S}K(\{e\}),\qquad
+ V(S)=\sum_{A\subsetneq S}K(A).
+\end{align*}
+These sums are taken inside a single open group. In particular
+$K(\varnothing)=0$ and $U(S)\subseteq V(S)\subseteq K(S)$
+when $|S|\ge2$. Put
+\[
+ r=\frac{\sqrt5-1}{2},\quad \varphi=1/r,\quad
+ q=1+r^2,\quad \gamma=20+11\sqrt5,\qquad Q(z)=1-z-z^2 .
+\]
+Rows $1,4$ are outer and $2,3$ inner. Write $g(S)$ for the number
+of outer--outer edges and let $\delta(S)$ be the indicator of
+the two permutations $2413,3142$. Define
+\[
+ \lambda_1=\lambda_4=\sqrt5,\qquad
+ \lambda_2=\lambda_3=r,\qquad
+ c(S)=\sum_{(i,j)\in S}\lambda_i\lambda_j
+                   -\mathbf1_{\{g(S)=2\}}.
+\]
+
+\begin{theorem}[First asymptotic losses]\label{thm:asymptotic}
+For every nonempty $S$, uniformly over fields as $N\to\infty$
+and $2\le d=o(N)$,
+\begin{align}
+ \frac{\dim U(S)}{\beta}
+   &\sim c(S)\frac{d(d-1)}{(\gamma N)^2},\label{eq:intro:U}\\
+ \frac{\dim K(S)}{\beta}
+   &\sim \big(c(S)+2r\delta(S)\big)\frac{d(d-1)}{(\gamma N)^2}.
+       \label{eq:intro:K}
+\end{align}
+For $|S|\ge2$ the first equivalence also holds for $\dim V(S)/\beta$.
+\end{theorem}
+
+For the two permutations with $\delta(S)=1$, closing all four edges
+therefore kills a further
+$\sim 2r\beta d(d-1)/(\gamma N)^2$ independent classes modulo
+everything killed by proper submatchings. Among the
+$\sum_{j=1}^4\binom4j^2j!=208$ nonempty seams, these are the only
+ones with an additional leading term. For a full permutation
+the four possible constants in \eqref{eq:intro:K} are
+\begin{center}
+\begin{tabular}{@{}lc@{\hspace{22pt}}lc@{}}
+\toprule
+Condition & Constant & Condition & Constant\\
+\midrule
+$g=2$ & $12-\sqrt5$ & $g=0,\ \delta=0$ & $10-2\sqrt5$\\
+$g=1$ & $(23-3\sqrt5)/2$ & $g=0,\ \delta=1$ & $9-\sqrt5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{thm:firstloss} determines the loss exactly for
+$d=2$ and all sufficiently large even lengths. Five more
+permutations then give a nonzero bounded value of
+$\dim K(S)-\dim U(S)$ for lengths divisible by four.
+Theorem~\ref{thm:periods} gives rational series and bounds
+on recurrence orders at every fixed $d\ge2$, sharp for the
+straight and reversed seams.
+
+\subsection{Why two ends matter}
+
+If we allow arbitrary extra edges incident to one prescribed
+end, the maximum relative loss for $1\le d=o(N)$ is asymptotic to
+\[
+ \frac{33+29\sqrt5}{2}\frac{d}{\gamma N}.
+\]
+Independent new leaves attain it. A seam uses both ends of the strip,
+so every class lost under closure must die in both single-end tests.
+A computation of this intersection gives the correct order but a
+much larger constant. The leading term for a seam instead comes from
+joining two \emph{disjoint} odd strips in their highest sizes.
+We prove the resulting two-variable trace formula in Part~II and
+apply it to the finite terminal calculations in Part~III.
+
+The same method counts all classes after closure. In Part~IV,
+Theorem~\ref{thm:targets} gives the limiting ratio of the target
+rank to the open rank, the exact eventual even top rank and the
+leading unit-root contributions at each fixed deficit. Among full
+seams the limiting ratio is largest for the same two permutations
+$2413,3142$ that have an extra leading loss. For them the ratio
+is $2\varphi$ and the even top rank eventually equals
+$2F_{m+2}+2$ at $n=2m$.
+
+The distinction between a map and a rank already matters for short
+strips. At four columns, the reversed closure has integral homology
+$\Z/3$ in dimension four and $\Z^{39}$ in dimension five, whereas
+the open complex has free homology~\cite{Closures,Pairs}. Theorem
+\ref{thm:survival} identifies the incoming sphere summand in
+dimension five. We make no general assertion that a closure is a
+wedge of spheres. The asymptotic loss formulas concern homology over fields.
+For sufficiently large even lengths, Theorem~\ref{thm:survival:second}
+also splits all surviving free generators one degree below the
+top as actual spheres, simultaneously with the top spheres.
+
+Part~V gives a second topological application. A direct choice
+of maximal matchings proves an attachment theorem at both ends
+of any even strip of length at least eight. At sixteen permutation
+seams, including $2413,3142$, this gives exponentially many copies
+of a Moore space with homology $\Z/3$ one dimension below the
+odd top. Theorems~\ref{thm:moore} and~\ref{thm:torsion} extend
+the result to every fixed $d\ge3$. For these seams,
+Theorem~\ref{thm:density} also measures the multiplicity of
+$\Z/3$ as $d$ grows. Relative to the mod-three open rank,
+it is asymptotic to a positive constant times
+$d(d-1)(d-2)/N^3$ for $3\le d=o(N^{2/3})$.
+
+The open support question goes back to Jonsson's study of grid
+matching complexes~\cite{Jonsson}. We use several computer-assisted
+open-strip theorems and a uniform estimate for a string of blocks
+from the project proofs. Section~\ref{sec:verification} lists
+the dependencies and the finite tests. The proofs here distinguish
+the input on open strips from the conclusions about inclusions
+under closure.

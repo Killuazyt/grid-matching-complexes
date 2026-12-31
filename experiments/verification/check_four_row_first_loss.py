@@ -16,9 +16,12 @@ from check_four_row_cyclic_bottom import transfer
 from check_four_row_uniform import two_columns
 from check_four_row_even_second import (
     BOUND,
+    Cell,
+    check,
     D_EXCEPTION,
     POTENTIAL,
     WIDTH,
+    UPPER,
     Verification,
     below,
     copy,
@@ -70,10 +73,76 @@ def simultaneous_leaves():
     print("Both-end leaf losses in lengths 2, 4, 6 checked.")
 
 
+def odd_upper(v):
+    """Critical deletions at the odd open top, in a selected disc pair."""
+    expected = {
+        10: [{10: 3}, {24: 5}, {}, {63: 5}, {10: 3}, {24: 5}, {}],
+        11: [{11: 3}, {25: 5}, {}, {65: 5}, {11: 3}, {25: 5}, {}],
+    }
+    for i in DISCS:
+        for h in range(7):
+            found = {}
+            for (s, j) in v.paths(i, h):
+                t = 3 + 6 * h - 4 * s
+                for mask in range(1, 15):
+                    target = 2 * bin(mask).count("1") - 1
+                    if (t - target) % 4:
+                        continue
+                    a = keep(v.states[j], lambda m: not m & mask)
+                    if exact_sizes(a).get((t - target) // 4, 0):
+                        require(j not in found or found[j] == t, "disc offset", i, j)
+                        found[j] = t
+            require(found == expected[i][h], "critical deletions", i, h, found)
+
+    def window(i, j, k, seam):
+        a, b = v.states[i], v.states[j]
+        cells, pos = [], {}
+        for p, x in enumerate(a):
+            for q, y in enumerate(b):
+                if abs(x.size + y.size - k) > 1:
+                    continue
+                if any(
+                    not (x.used & (1 << (r - 1)) or y.used & (1 << (s - 1)))
+                    for r, s in seam
+                ):
+                    pos[p, q] = len(cells)
+                    cells.append(Cell(x.size + y.size, 0, {}))
+        for (p, q), u in pos.items():
+            x, y = a[p], b[q]
+            d = cells[u].boundary
+            d.update(
+                {pos[z, q]: t for z, t in x.boundary.items() if (z, q) in pos}
+            )
+            d.update(
+                {pos[p, z]: (-1) ** x.size * t for z, t in y.boundary.items()
+                 if (p, z) in pos}
+            )
+        check(cells)
+        reduced = eliminate(cells, 0)
+        require(not any(g.size == k for g in reduced), "odd upper", i, j, seam)
+
+    count = 0
+    for i, j, k in [(10, 11, 1), (24, 25, 2), (24, 65, 2), (63, 25, 2), (63, 65, 2)]:
+        for size in range(1, 5):
+            for u in combinations(ROWS, size):
+                for w in permutations(ROWS, size):
+                    window(i, j, k, tuple(zip(u, w)))
+                    count += 1
+    require(count == 1040, "odd upper total")
+    print(count, "odd critical deficient-subcomplex windows checked.")
+
+
 def verify():
     simultaneous_leaves()
     verify_profile()
     v = Verification()
+    verify_future(UPPER)
+    for i, p in [(0, 0), (2, 4), (10, 2), (11, 2), (34, 1), (35, 1)]:
+        require(below(profile(v.states[i], -p), UPPER), "initial deletion profile", i)
+    for w, b in UPPER.items():
+        if "P" not in w:
+            require(b == -min(3, w.count("D")), "upper deletion bound", w)
+    print("Six initial profiles and the deletion-weight propagation checked.")
 
     @lru_cache(None)
     def at(i):
@@ -94,6 +163,7 @@ def verify():
                 types[j, k - s] += m
         return types
 
+    odd_upper(v)
     first = set()
     for i in DISCS:
         for h in (1, 3, 5):

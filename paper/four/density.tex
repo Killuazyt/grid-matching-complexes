@@ -1,0 +1,149 @@
+\subsection{The proportion of order-three summands for growing deficits}
+\label{ss:torsion:density}
+
+For $\sigma\in\mathcal P$ let $\mu_{n,d}$ count the elementary
+divisors of order exactly three in the closed group at deficit
+$d$. Take $p=3,e=1$ in the preceding calculation, so $l=1$.
+Write
+\[
+ h_\sigma=q\varphi\eta,\qquad
+ A_\sigma^{\rm top}=1+ar+(2b+c)r^2,\qquad
+ \alpha=\frac{d}{\gamma N}.
+\]
+Here $\eta$ is the positive number in
+\eqref{eq:torsion:positive}. The seven-column witness at
+$i=3,j=4$ gives $h_\sigma\ge r^2$.
+Let $(d)_j=d(d-1)\cdots(d-j+1)$.
+
+\begin{theorem}\label{thm:density}
+Uniformly as $N\to\infty$ for $3\le d=o(N^{2/3})$,
+\begin{equation}\label{eq:density:main}
+ \boxed{\displaystyle
+ \frac{\mu_{n,d}}{\beta_{n,d}(\mathbb F_3)}
+       \sim h_\sigma\,\frac{(d)_3}{(\gamma N)^3}.}
+\end{equation}
+For the wider range $3\le d=o(N)$, put
+\[
+ J_{N,d}=
+ \begin{cases}
+  1-\exp(-\kappa N\alpha^L),& L<\infty,\\
+  0,& L=\infty ,
+ \end{cases}
+\]
+where $L,\kappa$ refer to the ordinary strip in
+\eqref{eq:torsion:move}. Then
+\begin{equation}\label{eq:density:full}
+ \frac{\mu_{n,d}}{\beta_{n,d}(\mathbb F_3)}
+  \sim h_\sigma\frac{(d)_3}{(\gamma N)^3}
+       +\varphi A_\sigma^{\rm top}
+              \frac{(d)_2}{(\gamma N)^2}J_{N,d}.
+\end{equation}
+In particular the first formula requires no decision on the
+existence of torsion in ordinary strips of unbounded length.
+\end{theorem}
+
+\begin{proof}
+At bounded $d$ apply the last calculation with $b=d-2$.
+Since $L\ge4$ the leading term comes solely from
+\eqref{eq:torsion:insert}. In the target difference the
+half-length index for $b$ is $N+1$, giving
+\[
+ \mu_{n,d}\sim
+   \varphi^{N+1}\eta\,\frac{(\gamma N)^{d-3}}{(d-3)!}.
+\]
+Divide by \eqref{eq:estimates:bounded} for the open series.
+The second term of \eqref{eq:density:full} is of smaller order.
+
+Let $d\to\infty$ with $d=o(N)$. Use the saddle $s$ of
+Section~\ref{sec:estimates} for $f_1$, so $s\sim\alpha$.
+Set $g=f_1-f_2$, where the subscripts now denote counts
+$[1],[2]$ at the prime three. In particular the open series for
+$[1]$ counts dimensions over $\mathbb F_3$. By
+\eqref{eq:torsion:difference}, taking the target difference at
+deficit $d-2$ gives $\mu_{n,d}+\mu_{n,d-2}$. By
+\eqref{eq:estimates:inner}, up to an exponentially small error
+relative to the open coefficient, this sum equals
+\begin{equation}\label{eq:density:integral}
+ \varphi^{N+1}[v^d]\,v^2 e^{N f_1(v)} e^{f_1(v)} B_N(v),\qquad
+ B_N(v)=b_1(v)-b_2(v)+b_2(v)(1-e^{-(N+1)g(v)}).
+\end{equation}
+The shift by two in the deficit accounts for $v^2$ and the
+extra unit in the exponent of $\varphi$. As before the contour
+error is exponentially small even after division by any fixed
+power of $s$, since $s\gg N^{-1}$ and $d=o(N)$.
+
+Suppose first that $Ns^L$ stays bounded, including $g=0$ with
+$s^L$ interpreted as zero. On $v=s e^{\mathrm i t}$ we have
+\[
+ |B_N(v)|\le C(s+Ns^L),\qquad
+ |B_N(v)-B_N(s)|\le C(s+Ns^L)|t|.
+\]
+The first estimate follows from $g=O(v^L)$ and
+$b_1-b_2=O(v)$. For the second, differentiate in $t$, using
+$v g'(v)=O(s^L)$ when $L$ is finite.
+At the positive saddle,
+\[
+ B_N(s)\sim \eta s+\frac{A_\sigma^{\rm top}}{q}J_{N,d}
+       \ \gg\ s+Ns^L .
+\]
+Indeed $g(s)\sim\kappa s^L$ when nonzero and
+$s/\alpha\to1$. Replacing a bounded nonnegative argument $x$
+of $1-e^{-x}$ by $x(1+o(1))$ changes this expression by
+$o(1-e^{-x})$ for $x>0$. The two displayed bounds give precisely
+the uniform relative $O(|t|)$ variation of the amplitude used
+in \eqref{eq:estimates:saddle}. Dividing by the open coefficient
+in that formula, the ratio for the sum in
+\eqref{eq:density:integral} is therefore asymptotic to
+\[
+  \varphi q\,s^2\left(\eta s+
+                 \frac{A_\sigma^{\rm top}}q J_{N,d}\right).
+\]
+
+If $Ns^L\to\infty$, use \eqref{eq:density:integral} before
+factoring out the first exponential. The term with
+$b_1 e^{(N+1)f_1}$ has the same saddle estimate as before.
+For the other term integrate on the same circle of radius $s$.
+The bound $\Re(f_2(se^{\mathrm i t})-f_2(s))\le-cst^2$
+holds there as in Section~\ref{sec:estimates}, whether or not
+$s$ is its saddle. Its absolute contribution relative to the
+first is $O(\exp(-(N+1)g(s)))=o(1)$. The same ratio formula
+thus holds since $J_{N,d}\to1$. These two cases suffice by
+passing to subsequences.
+
+Finally $\mu_{n,d-2}$ is bounded by the mod-three target count
+at deficit $d-4$ when $d$ is large. Relative to the open count
+at $d$ this is $O(s^4)$, by the same circle estimate with
+$v^4e^{2 f_1(v)}$ in place of $v^2e^{f_1(v)}$. It is negligible
+against the term of order at least $s^3$. Since
+$(d)_j\sim d^j$ here, this proves \eqref{eq:density:full}.
+For $d=o(N^{2/3})$ we have $J_{N,d}=O(N\alpha^4)=o(\alpha)$,
+which proves \eqref{eq:density:main}.
+\end{proof}
+
+\begin{corollary}\label{cor:density:all}
+For any partial seam and prime $p$, let $\nu_{n,d}(p)$ be the
+number of primary cyclic summands of $p$-power order in the
+integral target at deficit $d$, counted with multiplicity.
+Uniformly over these seams and primes, for $3\le d=O(N^{2/3})$,
+\[
+  \frac{\nu_{n,d}(p)}{\beta_{n,d}(\mathbb F_p)}
+             =O\big((d/N)^3\big).
+\]
+\end{corollary}
+\begin{proof}
+Use the mod-$p$ and rational counts in place of $[1],[2]$.
+Their target difference at $d-2$ bounds $\nu_{n,d}(p)$ by
+universal coefficients. The open coefficients agree through
+$v^3$ by freeness through ordinary deficit five. Thus
+$f_p-f_{\mathbb Q}=O(v^4)$, and the two target amplitudes
+agree at zero by \eqref{eq:targets:ratio}. The analytic bounds
+are uniform. On the mod-$p$ saddle circle the analogue of $B_N$
+is bounded by $C(s+Ns^4)=O(s)$ in the stated range. The
+absolute Gaussian bound in \eqref{eq:density:integral} gives
+$O(s^3)$ after division by the mod-$p$ open coefficient.
+For bounded $d$ use the Taylor expansion directly, as in
+\eqref{eq:estimates:bounded}. The first amplitude difference
+starts in degree one and a difference of exponents costs at
+least four degrees for one power of $N$. This gives the same
+bound in that case.
+\end{proof}

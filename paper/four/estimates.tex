@@ -1,0 +1,103 @@
+\section[Uniform coefficients]{Uniform coefficient estimates for a varying deficit}
+\label{sec:estimates}
+
+We include the coefficient estimate because a loss can have a
+vanishing principal coefficient at $v=0$. The falling factorial
+in the result is essential at bounded deficits.
+
+\begin{proposition}\label{prop:estimates:ratio}
+Suppose the ratio in \eqref{eq:pole:expansion} satisfies
+$b(v)/a(v)=B v^h+O(v^{h+1})$ for a fixed nonnegative integer
+$h$ and $B>0$, with uniform analytic bounds as above. Then
+\begin{equation}\label{eq:estimates:ratio}
+ \frac{[z^Nv^d]\widehat Y}{[z^Nv^d]F}
+     \ \sim\ B\frac{d(d-1)\cdots(d-h+1)}{(\gamma N)^h}
+     \qquad (N\to\infty,\ h\le d=o(N)).
+\end{equation}
+The empty product is one. For every fixed $d\ge0$ we also have
+\begin{equation}\label{eq:estimates:fixed}
+ \beta_{n,d}=\frac{\varphi^N}{q}\frac{(\gamma N)^d}{d!}
+                  (1+O_d(N^{-1})).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider either function in \eqref{eq:pole:expansion}, writing
+$Z$ for it and $A(v)=A_h v^h+O(v^{h+1})$ for its principal
+coefficient, with $A_h>0$. For the open series use $h=0$ and
+$A_0=1/q$. Integrating in $z$ on the inner circle and moving to
+$|z|=R$ gives
+\begin{equation}\label{eq:estimates:inner}
+ [z^N]Z(z,v)=A(v)\varphi^N\exp(N f(v))+O(R^{-N}).
+\end{equation}
+The remainder is analytic in $v$ and bounded as indicated on a
+smaller closed disc. For bounded $d\ge h$, use
+$f(v)=\gamma v+O(v^2)$ and expand the exponential. The highest
+power of $N$ comes from $d-h$ linear factors, giving
+\begin{equation}\label{eq:estimates:bounded}
+ [z^Nv^d]Z=A_h\varphi^N\frac{(\gamma N)^{d-h}}{(d-h)!}
+                     (1+O_d(N^{-1})).
+\end{equation}
+For $d<h$ the pole gives zero and the remainder is $O_d(R^{-N})$.
+
+Now let $d$ grow with $0<\alpha=d/N\le\alpha_0$ for a sufficiently
+small constant $\alpha_0$. There is a unique small positive $s$
+such that
+\[
+ sf'(s)=\alpha,\qquad
+ V(s)=sf'(s)+s^2f''(s).
+\]
+We have $s=\alpha/\gamma+O(\alpha^2)$ and
+$V(s)=\alpha+O(\alpha^2)$. We claim that, uniformly as
+$N,d\to\infty$ in this range,
+\begin{equation}\label{eq:estimates:saddle}
+ [z^Nv^d]Z=
+ \frac{A(s)\varphi^N\exp(Nf(s))s^{-d}}{\sqrt{2\pi N V(s)}}
+       (1+O(d^{-1/2})).
+\end{equation}
+
+Integrate on $v=s e^{\mathrm i t}$ for $-\pi\le t\le\pi$.
+The coefficients $f_j$ of $f$ are real. From
+$1-\cos(jt)\le j^2(1-\cos t)$ we have
+\begin{align*}
+ \Re\big(f(se^{\mathrm i t})-f(s)\big)
+ &\le-\left(\gamma s-\sum_{j\ge2}j^2|f_j|s^j\right)(1-\cos t)\\
+ &\le-c s t^2
+\end{align*}
+for some uniform $c>0$. The centred exponent is
+\[
+ N\big(f(se^{\mathrm i t})-f(s)\big)-\mathrm i d t
+      =-N V(s)t^2/2+O(Ns|t|^3).
+\]
+Also $A(se^{\mathrm i t})/A(s)=1+O(|t|)$ uniformly, by factoring
+out the zero of order $h$. Interpolate along the line between
+the two exponents when replacing the exponential by the Gaussian.
+Their real parts are both at most $-c'dt^2$. The resulting
+integrated error is bounded by a constant times
+\[
+ \int_{\mathbb R}(|t|+d|t|^3)e^{-c'dt^2}\,dt=O(d^{-1}).
+\]
+The Gaussian integral has order $d^{-1/2}$ and extending its
+limits costs exponentially little. The error from
+\eqref{eq:estimates:inner} is $O(R^{-N}s^{-d})$, negligible
+relative to the main term since $s\gg N^{-1}$, $A(s)\gg s^h$,
+$f(s)>0$ and $r<R$. This proves \eqref{eq:estimates:saddle}.
+
+Take the ratio for the two functions. For growing $d=o(N)$,
+the common pole gives the same saddle and $b(s)/a(s)\sim
+B(d/(\gamma N))^h$. For bounded $d$ apply
+\eqref{eq:estimates:bounded}, which also proves
+\eqref{eq:estimates:fixed}. These two estimates give
+\eqref{eq:estimates:ratio} on every sequence in the stated
+range. The constants were uniform throughout.
+\end{proof}
+
+\begin{remark}
+One can compare the source rank to the total rank of the closed
+strip independently of the kernel. For the straight and reversed
+seams the latter divided by $\beta_{n,d}$ tends to $2q$ when
+$d=o(N)$, by the trace calculation for the closed graph
+and the moving-pole estimate~\cite{Trace,Moving}. The surviving
+spheres of Theorem~\ref{thm:survival} describe the prescribed
+image in the top open size.
+\end{remark}

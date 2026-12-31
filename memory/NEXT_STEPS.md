@@ -22,6 +22,11 @@
    [straight-cylinder retraction](../research/proofs/four-row-straight-integral.md)
    to larger planar products. Investigate sphere retractions
    on tori, whose drawings need not admit the planar sweep.
+   The [seam calculation](../paper/four) now gives the first
+   growth term for a given primary type as soon as one finds
+   its first appearance on the separated pair or ordinary strip.
+   Compute more values of the separated minimum, including
+   the eight full seams outside the [sixteen examples](../research/proofs/four-row-moore-growth.md).
    For reversed seams, explain the order-nine classes at length
    nine by a smaller presentation and test their propagation.
    At length 24 all groups

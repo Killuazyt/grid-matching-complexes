@@ -1,0 +1,86 @@
+\section[The target formulas]{From the three target blocks to the rank formulas}
+\label{sec:residues}
+
+Let $D_0=[u^0]D(x,x,u)$ for the target statistic. In the same
+three diagonal blocks as \eqref{eq:blocks:H} we have
+\begin{align}
+ (D_0)_{JC,JC}
+ &=H_J\begin{pmatrix}1+az&bz\\bz&c\end{pmatrix}H_J ,
+               \label{eq:residues:ordinary}\\
+ (D_0)_{DD}
+ &=\frac{x W_1+x^3 W_3}{(1-z^2)^2},
+               \label{eq:residues:disc}\\
+ (D_0)_{EE}
+ &=H_E(V_0+zV_1)H_E .
+               \label{eq:residues:interval}
+\end{align}
+Indeed the two even ordinary counts have generating functions
+$1/Q,z/Q$, and the two odd counts have the same generating
+functions with one extra $x$. Replacing either ordinary end by
+$C$ takes differences of successive terms by \eqref{eq:chains:C}.
+This gives the rows of $H_J$ and \eqref{eq:targets:ordinary} gives
+the middle matrix. For the disc block use the two independent
+periods of length four. For intervals the two series of signs
+are $H_E$ on even lengths and $xH_E$ on odd lengths.
+Keeping the lengths separate in the ordinary entry gives
+\begin{equation}\label{eq:residues:separate}
+ [u^0]D_{JJ}(x,y,u)=
+ \frac{1+cx^2y^2+xy\big(a+b(x^2+y^2)\big)}
+      {Q(x^2)Q(y^2)} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:targets}]
+For \eqref{eq:targets:ratio} apply Proposition~\ref{prop:pole:rule}
+with $h=0$ and \eqref{eq:residues:separate}. The constant there
+is $1+ar+(2b+c)r^2$, which is positive. The coefficient
+estimate in Section~\ref{sec:estimates} gives the claim,
+including $d=0$.
+
+For the exact even formula the trace contribution in degree
+zero is $\operatorname{tr}(H^{-1}D_0)$ by
+Proposition~\ref{prop:targets:nonnegative}. The three displayed
+blocks give
+\[
+ \frac{1+az+2bz^2+c(1-z)}{Q}
+ +\frac{\operatorname{tr}\big(P(z^{-1}W_1+W_3)\big)
+       +\operatorname{tr}\big((V_0+zV_1)(I+zP)\big)}{1-z^2}.
+\]
+The second summand differs from $(R_0+zR_1)/(1-z^2)$ by a
+Laurent polynomial. The finite remainder in the trace formula
+also has bounded length in this degree. Taking the coefficient
+of $z^m$ proves \eqref{eq:targets:exact}.
+
+For fixed $d\ge1$ repeat the expansion of
+Section~\ref{sec:periods}. The least possible degree of
+$\mathcal E$ is now zero, so at most $2d+1$ factors $H$ occur,
+with at most $d+1$ visits to the ordinary block. This gives
+the denominator bound, and \eqref{eq:targets:ratio} with the
+open asymptotic gives a pole of order exactly $d+1$ at $r$.
+The rational irreducible factor $Q$ must therefore occur to
+that power.
+
+For order $2d+1$ at a unit root, the term of $\mathcal E$
+has to be of degree zero and all $2d$ transitions of degree
+one, alternating between disc and interval. By
+\eqref{eq:residues:disc}--\eqref{eq:residues:interval} the
+two required restrictions of $[u^0]\mathcal E(x,x,u)$ are
+\[
+ x^{-3}P(z^{-1}W_1+W_3)P,\qquad V_0+zV_1 .
+\]
+At $z=1$ the first singular factor and the positive sign
+projection give
+\[
+ \tfrac12\operatorname{tr}\big(\Pi_+(W_1+W_3)\big)
+    +\operatorname{tr}\big(\Pi_+(V_0+V_1)\big)=G_+ .
+\]
+At $z=-1$, $x=\mathrm i$, the corresponding negative sign
+projection gives
+\[
+ -\tfrac12\operatorname{tr}\big(\Pi_-(-W_1+W_3)\big)
+    +\operatorname{tr}\big(\Pi_-(V_0-V_1)\big)=G_- .
+\]
+The remaining $d$ pairs of transitions contribute $8^d$ and
+$(-2\mathrm i)^d$ respectively, as calculated in
+Section~\ref{sec:periods}. Division by $x^\epsilon$ completes
+\eqref{eq:targets:plus} and \eqref{eq:targets:minus}.
+\end{proof}

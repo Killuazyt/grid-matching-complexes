@@ -1,0 +1,132 @@
+\section[Reproducibility]{Finite verification and proof dependencies}
+\label{sec:verification}
+
+\subsection{Which computations enter the proof?}
+
+The package is organized around the labelled basis certificate
+\href{\repo/blob/main/experiments/certificates/four-row-pairs.json}
+{\texttt{four-row-pairs.json}}. A state contains sizes, masks
+and signed differential columns. A transition records the ordered
+summands, a map from the direct sum to the transferred basis and
+its inverse. The checker builds the transfers independently and
+verifies both inverse identities and the chain and label conditions
+on every basis vector~\cite{Pairs}. A unit cancellation in a
+labelled computation requires identical retained masks. It is a
+change of basis splitting off a contractible pair, and hence
+restricts to all the relevant sublevels. When one forgets the
+labels further pivots become available.
+
+The following list separates external inputs from the finite
+claims specific to this paper.
+\begin{itemize}
+\item Sections~\ref{sec:chains} and~\ref{sec:boundary} use the
+ordinary support bound, highest groups and geometric representatives
+from~\cite{Support,Top,Odd,TopSpheres}, and the selected full-label
+return count of~\cite{Returns}. The proof of the exact one-sided
+kernel is included here. The pair certificate and the independent
+short-closure calculation~\cite{Closures} supply the small models.
+\item Sections~\ref{sec:comparison}--\ref{sec:geometry} use the
+two-label $J\boxtimes J$ splitting in width eight from
+\cite[Section~2]{Uniform}. The remaining prefix comparisons,
+saturation indices, three short branch tables and small odd
+exceptions are checked by the top seam program. These checks
+use genuine integral pivots or Smith factors. A rank computation
+over one field would not establish the coordinate extensions.
+\item Sections~\ref{sec:blocks}--\ref{sec:estimates} use the
+three exterior products, uniform size drop and zero layer of
+\cite{Uniform,Denominator}. The double phase calculation, coefficient
+bounds and contour argument are given above. The open slope
+requires only \eqref{eq:chains:odd}. The finite arithmetic
+check also covers the leading one-end constant.
+\item Sections~\ref{sec:separated} and~\ref{sec:applications}
+use the terminal multiplicities, the single-row lines and the two
+windows \eqref{eq:separated:windows}. The partial seam verifier
+tests all 26 terminal indices in both positions, with all
+39 representative matchings. The one-end mask test includes
+the empty mask.
+\item Sections~\ref{sec:fixed} and~\ref{sec:periods} use also
+the short first-return decomposition of~\cite[Section~2]{Even}
+and the two scalar transitions from~\cite[Section~4]{Trace}.
+The first-loss verifier checks the table inequalities, the
+returns, the residual delays and the four exceptional residuals.
+There are 5,184 ordered vanishing tests and $4\cdot208$ tests
+of the four marked matrix entries. The same program checks the
+six initial deletion profiles for Section~\ref{sec:survival},
+the 1,040 three-size windows of Theorem~\ref{thm:odd:upper},
+and the two-end leaf exceptions of Theorem~\ref{thm:applications:leaves}.
+It uses integral diagonalization for those short leaf groups.
+\item Sections~\ref{sec:targets}--\ref{sec:residues} use the same
+return decomposition, now with the adjusted disc weight. The
+target verifier checks both profile bounds, all restoration maps
+needed in the short calculations, the marked multiplicities
+and all entries of Table~\ref{tab:targets}. It tests every
+nonempty seam separately, giving $208(445+312+8)=159{,}120$
+three-size windows. Every differential in the final reduced
+windows is zero.
+\item Section~\ref{sec:moore} uses the two pattern spheres
+of~\cite{Splitting}, the one-sided returns and their
+growth~\cite{Returns,ReturnGrowth}. Its verifier checks the
+nine maximal patterns, the eight prefixes and both direct
+integral computations of all 24 seven-column graphs.
+Section~\ref{sec:torsion} uses the counting rule of~\cite{Uniform}
+and the conditional propagation theorem for ordinary
+strips~\cite{Propagation}.
+\end{itemize}
+
+The geometric lifting and the all-length recursions are
+mathematical arguments. The programs check their finite hypotheses.
+The estimates for varying deficits do not rely on fitting a
+recurrence to an initial list of dimensions.
+
+\clearpage
+\subsection{Reproducing the finite tests}
+
+Run from the root of the
+\href{\repo}{Grid Matching Complexes Project} with Python 3.9 or
+later. The verifiers use the standard library, the project
+modules and the checked-in certificate. For the independent
+open-strip and block inputs follow the
+\href{\repo/blob/main/research/proofs/four-row-guide.md}
+{four-row verification guide}. With those inputs in place, the
+following commands reproduce the additional seam tests and their
+immediate boundary and coefficient checks.
+{\small
+\begin{verbatim}
+python3 -B experiments/verification/check_four_row_boundary.py
+python3 -B experiments/verification/check_four_row_scaling.py
+python3 -B experiments/verification/check_four_row_seam.py
+python3 -B experiments/verification/check_four_row_seam_top.py
+python3 -B experiments/verification/check_four_row_partial_seams.py
+python3 -B experiments/verification/check_four_row_first_loss.py
+python3 -B experiments/verification/check_four_row_seam_targets.py
+python3 -B experiments/verification/check_four_row_seam_moore.py
+\end{verbatim}
+}
+A sequential run in separate CPython 3.12.14 processes on macOS
+gave the following indicative measurements. The times exclude the
+independent inputs in the verification guide.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Script suffix & Wall time (seconds) & Peak resident size (MiB)\\
+\midrule
+\texttt{boundary} & 0.08 & 23.5\\
+\texttt{scaling} & 0.02 & 20.6\\
+\texttt{seam} & 0.86 & 37.8\\
+\texttt{seam\_top} & 42.92 & 260.8\\
+\texttt{partial\_seams} & 6.73 & 27.7\\
+\texttt{first\_loss} & 3.46 & 28.7\\
+\texttt{seam\_targets} & 16.06 & 35.5\\
+\texttt{seam\_moore} & 0.68 & 19.8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The project also provides working proofs of the
+\href{\repo/blob/main/research/proofs/four-row-seam-top.md}
+{simultaneous top splitting}, the
+\href{\repo/blob/main/research/proofs/four-row-seam-loss.md}
+{two-end trace calculation} and the
+\href{\repo/blob/main/research/proofs/four-row-partial-seams.md}
+{partial seam constants}. These versions and the present manuscript
+share calculations and are not independent corroboration.

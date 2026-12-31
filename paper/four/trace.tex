@@ -1,0 +1,237 @@
+\section[Separated ends]{Two separated ends and a trace formula for the open map}
+\label{sec:trace}
+
+\subsection{Which dimensions can be counted?}
+
+Let $b_k(C)$ be a nonnegative integer statistic of the homology
+of a complex with two exposed labels, invariant under labelled
+chain homotopy equivalences. Assume it is additive under direct
+sums, bounded by $\dim H_k(C)$ and satisfies, for an unlabelled
+factor $L$,
+\begin{equation}\label{eq:trace:tensor}
+ b_k(C\otimes L)=\sum_i b_i(C)\dim H_{k-i}(L).
+\end{equation}
+In particular a translation merely translates $b$. These
+properties hold for all the following statistics.
+\begin{itemize}
+\item The dimension of the whole homology group.
+\item The kernel dimension of a projection requiring selected
+rows to be covered at one end or at both ends. We also use the
+dimension of the intersection of the two single-end kernels.
+\item The dimensions of $K(S),U(S),V(S)$ from
+Section~\ref{sec:intro}, using the projection to $Q_S$ of
+Lemma~\ref{lem:chains:union} for every submatching.
+\end{itemize}
+All the projections are taken on chains before passing to
+homology. For \eqref{eq:trace:tensor} choose a graded basis
+of $H_*(L)$ and use naturality of the field K\"unneth formula.
+In that basis all maps at once are direct sums of translated
+copies of the original maps, so sums and intersections of their
+kernels have the same property.
+
+For $n\ge3$ write
+\[
+ Y_n(u)=\sum_k b_k(B_n)u^{2(3n-2k)},\qquad
+ Y(x,u)=\sum_{n\ge3}Y_n(u)x^n .
+\]
+The symbol $Y(x,u)$ is a counting series, distinguished by its
+arguments from the space $Y_S$. The difficulty is to compute the
+statistic on \emph{one} strip with both labels. We introduce the
+matrix of the same statistic on \emph{two disjoint} strips,
+\begin{equation}\label{eq:trace:D}
+ D_{AB}(x,y,u)=\sum_{i,j\ge0}\sum_k
+    b_k\big((T^iA)\boxtimes(T^jB)\big)
+       x^iy^j u^{2(p(A)+p(B)+3(i+j)-2k)} .
+\end{equation}
+The exposed label of the first factor is the right end and
+that of the second factor the left end. A length-zero factor
+is its specified end. We can reflect the columns in the second
+factor without changing the row labels. The exponents of $u$
+are nonnegative by the bounds for $G_i(A,J)$ and $G_j(B,J)$.
+
+\begin{theorem}[Trace for a boundary statistic]\label{thm:trace}
+Put
+\[
+ \mathcal E(x,y,u)=
+    \mathcal S(x,u)D(x,y,u)\mathcal S(y,u),\qquad
+ \mathcal S=\Gamma^{-1}.
+\]
+Then
+\begin{equation}\label{eq:trace:identity}
+ Y(x,u)=\operatorname{tr}(\mathcal E(x,x,u)\Gamma(x,u))
+                        +\mathcal R(x,u).
+\end{equation}
+For each $a\ge0$, the coefficients $[u^a]\mathcal E$ and
+$[u^a]\mathcal R$ are Laurent polynomials in the length
+variables with absolute exponents at most $C(a+1)$ and
+coefficient norms at most $C_1^{a+1}$. The constants may be
+chosen independently of the field and of the statistic.
+\end{theorem}
+
+The calculations below extend the trace argument of~\cite{Trace}
+to maps and to several maps tested simultaneously. The bounded
+length support of the remainder is important for exact statements
+at a fixed deficit. The accompanying norm estimate also controls
+the regime of growing deficits.
+
+\subsection{Two phase indices at each end}
+\label{ss:trace:lift}
+
+Apply the lift of Section~\ref{ss:blocks:phases} independently
+to the $x$ and $y$ lengths in \eqref{eq:trace:D}. Read the first
+interval from $A$ toward its exposed label. Read the second
+from its exposed label toward $B$. Fix the phase at each exposed
+label. Keep the initial phase at $A$ as part of the row and the
+final phase at $B$ as part of the column. Thus the lifted matrix
+$\mathcal D$ keeps, in each entry, exactly the two length residues
+specified by these four phases. Multiplication by a lifted matrix
+on its left in $x$ or on its right in $y$ uses the unique
+intermediate phase for that variable.
+
+Now replace the complete designated blocks in the two intervals
+by their respective complements. Call the resulting lifted matrix
+$\mathcal B$ and write $G_x=\mathcal L(\Gamma(x,u))$,
+$K_x=K_0(x)$, $\Lambda_x=\Lambda(x,u)$, with analogous notation
+for $y$. Inclusion-exclusion yields
+\[
+ \mathcal B=(I+G_x K_x)^{-1}\mathcal D(I+K_yG_y)^{-1}.
+\]
+Indeed each selected exterior product cuts off an ordinary
+pairing toward $A$ or $B$. Only the two pieces carrying the
+exposed labels require the statistic. They give the middle entry
+of $\mathcal D$, while all other pieces use homology dimensions
+by \eqref{eq:trace:tensor}. The shifts add by
+\eqref{eq:blocks:weight}, including when a selected block reaches
+the exposed end. The lift of $\mathcal E$ with these phases is
+therefore
+\begin{equation}\label{eq:trace:lift}
+ \mathcal L(\mathcal S(x,u))\mathcal D\,
+       \mathcal L(\mathcal S(y,u))
+   =\Lambda_x^{-1}\mathcal B\Lambda_y^{-1},
+ \qquad \Lambda_x^{-1}=G_x^{-1}+K_x .
+\end{equation}
+
+The coefficient of $u^a$ in $\mathcal B$ has support on
+$i+j\le C(a+1)$. Each complemented factor is a direct summand
+of an ordinary factor and has nonnegative exponents. The bound
+\eqref{eq:blocks:drop} applies to the complete periods of each
+factor with bounded pieces at either end. Ordinary chain dimensions
+bound the counts exponentially in $i+j$. Multiplying the estimates
+in Lemma~\ref{lem:blocks:bounds} and summing in
+\eqref{eq:trace:lift} proves the required bounds on $\mathcal E$.
+To recover the unlifted entries one can fix the two phases at
+$A,B$ and sum over the two exposed phases. These are finite sums
+independent of the lengths.
+
+\subsection{Reassembling a central interval}
+\label{ss:trace:reassembly}
+
+Work through degree $a$ in $u$ and choose $b=O(a+1)$ larger
+than every absolute length exponent in $\mathcal E$ through this
+degree. We may and do take $b\ge2$. In $n$ columns place a
+central interval of length $m_0=n-2b$ between two pieces of
+length $b$. Use the three designated blocks in each complete
+period of this central interval. For $n>C'(a+1)$, replacing all
+of them by their complements gives zero homology through degree
+$a$, and therefore zero statistic. This also holds for ordinary
+pairings with up to $4b$ total outside columns.
+Indeed keep the complete string of $\mathcal W$ and filter by
+the sum of the remaining generator sizes before adding the
+crossings to that string. On each graded generator the two
+labels are fixed and the outside size is $O(b+1)$, absorbing
+the final incomplete period as well. Only finitely many
+one-generator label choices occur at the two ends of the string.
+By \eqref{eq:blocks:drop}, for $l$ complete periods we have
+$2k\le183l-\eta l+O(b+1)$. The homology exact sequence of the
+filtration preserves this estimate. Increasing $C'$ makes it
+strict enough for the whole indicated range.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[slate!70,line width=.6pt] (0,0) rectangle (13.4,.7);
+\foreach \a in {2.15,11.25}{
+ \draw[slate,densely dashed] (\a,-.15)--(\a,.95);
+}
+\foreach \a/\b in {3.7/5.15,8.05/9.5}{
+ \filldraw[draw=teal,fill=mist] (\a,0) rectangle (\b,.7);
+ \draw[teal,dashed] ({(\a+\b)/2},0)--({(\a+\b)/2},.7);
+}
+\foreach \a/\b/\lab in {0/2.15/b,2.15/3.7/l,9.5/11.25/r',11.25/13.4/b}{
+ \node[ink] at ({(\a+\b)/2},.35) {$\lab$};
+}
+\node[teal] at (4.0625,.35) {$U$};
+\node[teal] at (9.1375,.35) {$V$};
+\node[slate] at (6.6,.35) {interior pairings};
+\draw[<->,slate] (2.15,1.07)--node[above]{$m_0$}(11.25,1.07);
+\draw[clay,thick] (0,-.28)--(0,-.48)--(4.42,-.48)--(4.42,-.28);
+\draw[clay,thick] (8.78,-.28)--(8.78,-.48)--(13.4,-.48)--(13.4,-.28);
+\node[below,clay] at (2.21,-.48) {$T^{b+l}U$};
+\node[below,clay] at (11.09,-.48) {$T^{b+r'}V$};
+\draw[clay,->,line width=.7pt] (13.4,-.65)--(13.4,-1.29)--(0,-1.29)--(0,-.65);
+\node[clay,below,font=\sffamily\scriptsize] at (6.7,-1.29)
+ {Only the two outer labels enter the seam statistic};
+\end{tikzpicture}
+\caption{Two selected exterior products in the central interval.
+The outside lengths are $b+r'$ in $x$ and $b+l$ in $y$. The first
+and last selected blocks may also coincide.}
+\label{fig:reassembly}
+\end{figure}
+
+For each nonempty selection of designated blocks choose the
+exterior-product terms on them and keep ordinary columns
+elsewhere. Use the inclusion-exclusion sign $(-1)^{s+1}$ for
+$s$ selected blocks. Write $l,r'$ for the numbers of columns
+of the interval before the first and after the last selected
+block. Put the signed sum of middle factors into a matrix
+$V_{l,r'}$, indexed by the exposed left end of the first
+selected product and the exposed right end of the last.
+A single selected product contributes its multiplicity. For
+several products the intermediate pairings contribute their
+ordinary homology dimensions with the prescribed weights. All
+exponents of $u$ are nonnegative by \eqref{eq:blocks:weight}.
+Write $\Gamma\langle h\rangle=[x^h]\Gamma$.
+The preceding vanishing, additivity and \eqref{eq:trace:tensor}
+give, through the chosen degree,
+\begin{align}
+ \Gamma\langle i+m_0+j\rangle
+   &=\sum_{l,r'}\Gamma\langle i+l\rangle V_{l,r'}
+        \Gamma\langle r'+j\rangle,\qquad i+j\le4b,\quad i,j\ge0,
+             \label{eq:trace:ordinary}\\
+ Y_n &=\sum_{l,r'}\operatorname{tr}
+    \big(V_{l,r'}[x^{b+r'}y^{b+l}]D(x,y,u)\big).
+             \label{eq:trace:inside}
+\end{align}
+The same $V_{l,r'}$ works in both lines. The trace in the
+second line pairs the right outside strip first with the left
+outside strip second, as in Figure~\ref{fig:reassembly}.
+
+Insert $D=\Gamma(x,u)\mathcal E(x,y,u)\Gamma(y,u)$ and write
+$\mathcal E_{t,s}=[x^t y^s]\mathcal E$. Moving the trace
+cyclically in \eqref{eq:trace:inside} gives
+\begin{align*}
+ Y_n
+ &=\sum_{t,s}\operatorname{tr}\left(
+   \mathcal E_{t,s}\sum_{l,r'}
+      \Gamma\langle b-s+l\rangle V_{l,r'}
+                 \Gamma\langle r'+b-t\rangle\right)\\
+ &=\sum_{t,s}\operatorname{tr}
+      \big(\mathcal E_{t,s}\Gamma\langle n-t-s\rangle\big).
+\end{align*}
+Indeed $b-s,b-t$ are nonnegative and sum to at most $4b$, so
+\eqref{eq:trace:ordinary} applies. This proves the desired trace
+identity for these lengths. At each degree $a$ the remaining
+coefficients have length support $O(a+1)$, including possible
+negative powers by the bound on $\mathcal E$. In that range all
+ordinary chain dimensions are at most exponential in $a+1$,
+and the same estimate holds for the trace by the bound on
+$\mathcal E$. This proves Theorem~\ref{thm:trace}.
+
+\begin{corollary}\label{cor:trace:zero}
+If $b$ vanishes on every exterior product, then $b_k(B_n)=0$
+for $n>C(d+1)$.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:trace:inside} with $a=2d$. Equivalently $D=0$
+in Theorem~\ref{thm:trace}.
+\end{proof}
