@@ -377,3 +377,10 @@ $4\times(3q+1)$ the [straight cylinder](../research/proofs/four-row-straight-int
 has **both** bottom generators as integral sphere summands. The
 retraction argument itself uses no finite tables. The [review](../research/reviews/planar-sweep.md)
 explains compatibility at the six-cycle.
+
+[PROVED, computer-assisted] At four rows the
+[open top sphere factors](../research/proofs/four-row-seam-top.md)
+survive any partial permutation seam. The
+[loss coefficients](../research/proofs/four-row-partial-seams.md)
+distinguish 2413 and 3142. Run `make check-four-seams`.
+The next problem is the exact eventual rank loss at fixed deficit.

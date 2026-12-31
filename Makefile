@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -103,6 +103,10 @@ check-four-boundary:
 check-four-scaling:
 	$(PYTHON) experiments/verification/check_four_row_scaling.py
 	$(PYTHON) experiments/verification/check_four_row_seam.py
+
+check-four-seams:
+	$(PYTHON) -B experiments/verification/check_four_row_seam_top.py
+	$(PYTHON) -B experiments/verification/check_four_row_partial_seams.py
 
 check-four-lower:
 	$(PYTHON) experiments/verification/check_four_row_support.py

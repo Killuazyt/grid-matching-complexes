@@ -173,3 +173,7 @@
 * Built integral planar sphere retractions with a diagram of spectra.
   Obtained a common lowest sphere for rectangles and either cylinder
   and both bottom spheres on the straight four-row closure.
+
+* Proved that all four-row open top spheres persist across partial
+  permutation seams and evaluated the leading rank loss at lower
+  degrees for each seam.

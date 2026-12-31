@@ -375,6 +375,20 @@ vertex of the last column a fresh leaf. The [exact answer](research/proofs/four-
 in the top degree agrees with the guaranteed count for all $n$.
 The first five odd-length losses are $1,9,35,99,186$.
 
+### Which spheres persist across the seam?
+
+**[PROVED, computer-assisted]** For $n\ge3$ every top-dimensional
+homology generator of the open four-row strip
+[splits off as a sphere](research/proofs/four-row-seam-top.md)
+after adding **any matching** between the end columns. One choice of
+incoming spheres works for all seam permutations. The closed graph
+can also have higher homology.
+
+At deficit $2\le d=o(N)$ there is a [formula for the fraction lost](research/proofs/four-row-partial-seams.md)
+for every such matching. Only 2413 and 3142 kill a further leading
+term beyond the classes killed by all proper subsets of their edges.
+Run `make check-four-seams`.
+
 ### Torsion after closing the strip
 
 **[PROVED, computer-assisted]** For $n=3q+1$ with $q\ge1$, add the
