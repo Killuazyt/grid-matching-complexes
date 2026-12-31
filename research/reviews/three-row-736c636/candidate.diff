@@ -1,0 +1,32 @@
+--- a/continuations.tex
++++ b/continuations.tex
+@@ -1 +0,0 @@
+-\newpage
+--- a/introduction.tex
++++ b/introduction.tex
+@@ -124 +124 @@
+-attaching maps. Two other SCOPE records~\cite{ScopeHalf,ScopeReflections},
++attaching maps. Two other SCOPE records~\cite{ScopeReflections,ScopeHalf},
+--- a/series.tex
++++ b/series.tex
+@@ -12,3 +12 @@
+-The reduced homology of $M_n$ is free abelian and nonzero
+-exactly in degrees $n-1,\ldots,n-1+\lfloor n/10\rfloor$.
+-With the polynomials of \eqref{eq:pqr},
++Every reduced homology group of $M_n$ is free abelian, and
+@@ -16 +14 @@
+- F(x,t)=\frac{P(x)}{Q(x)-tR(x)}.
++ F(x,t)=\frac{P(x)}{Q(x)-tR(x)}
+@@ -17,0 +16,2 @@
++with the polynomials of \eqref{eq:pqr}. In particular the nonzero
++degrees are exactly $n-1,\ldots,n-1+\lfloor n/10\rfloor$.
+--- a/verification.tex
++++ b/verification.tex
+@@ -14 +14 @@
+-python3 experiments/verification/check\_transitions.py -{}-through 100\\
++python3 experiments/verification/check\_transitions.py --through 100\\
+@@ -43,2 +43,2 @@
+-python3 experiments/verification/check\_edges.py -{}-through 22\\
+-python3 experiments/verification/check\_components.py -{}-through 150
++python3 experiments/verification/check\_edges.py --through 22\\
++python3 experiments/verification/check\_components.py --through 150

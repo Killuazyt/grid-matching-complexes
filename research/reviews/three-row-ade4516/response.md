@@ -51,6 +51,7 @@ preserved in the final text extraction. All 22 pages were inspected.
 See also the [Lean coverage](../../../formalization/lean) and the
 [review of the geometric proof](../witness-dcec81f).
 
+[Two new independent readings](../three-row-736c636) cover the revised arguments.
 The referees and the additional checks were internal to this AI-assisted
 project. The general topological proof remains a written argument. Its
 conclusion cannot be inferred from matching tables or software tests.

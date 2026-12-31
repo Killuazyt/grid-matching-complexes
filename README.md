@@ -12,7 +12,9 @@ of $(n-1)$-spheres? This is [Chauhan, Sharma and Shukla, Conjecture 4.1
 There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
 dimensions. [Three AI referee reports](research/reviews/three-row-ade4516) check the original
 draft line by line. The [revision](research/reviews/three-row-ade4516/response.md)
-addresses their requests. No external human peer review has taken place.
+addresses their requests. [Two additional readers](research/reviews/three-row-736c636)
+checked the revision. All five are AI reviews. There has been no independent
+human peer review.
 
 **An earlier solution exists.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
 explicitly refutes Conjecture 4.1 at ten columns over $\mathbb F_2$.

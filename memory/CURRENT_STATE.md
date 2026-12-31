@@ -36,6 +36,12 @@ command lines extracted from the revised PDF ran in a clean export
 of `bcd78cd`. The two long calculations reproduced the stored CSVs
 byte for byte.
 
+The [two new revision reviews](../research/reviews/three-row-736c636)
+locate their candidate by a reproducible patch against `736c636`.
+No mathematical blocker. The second edge calculation used Euclidean
+reduction in masks 0 and 2 at 22. A distinct CW search obtained the
+ten-column model with 402 internal nodes. Run `make check-three-revision`.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),

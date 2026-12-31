@@ -1,0 +1,26 @@
+Normalized signed counts from 0 to 20: [1, 1, 2, 5, 9, 16, 31, 55, 94, 163, 271, 432, 673, 993, 1346, 1605, 1369, -320, -5473, -18313, -47298]
+Smallest dimension margins on the 40 base cases: (2, 4, 0)
+M(K7) has H1 of order 3 and the displayed cycle maps to 1.
+Signed join chains have zero boundary, each with 6912 terms. Pairing [[1, 0], [0, 1]]
+Maximality, ordering, and multiplicity checked for 1642 words through n=30.
+The eight 3-column links agree in order and are connected.
+n= 1  internal nodes=  1  U={1: 1}
+n= 2  internal nodes=  6  U={2: 2}
+n= 3  internal nodes= 22  U={3: 5}
+n= 4  internal nodes= 50  U={4: 9}
+n= 5  internal nodes= 62  U={5: 16}
+n= 6  internal nodes=108  U={6: 31}
+n= 7  internal nodes=134  U={7: 55}
+n= 8  internal nodes=153  U={8: 94}
+n= 9  internal nodes=166  U={9: 163}
+n=10  internal nodes=402  U={10: 273, 11: 2}
+308 transitions through k=100. Raw cells 288721, output cells 69411.
+115 extra tests in other horizontal orders. All filtered cones contracted.
+Signed determinant, six-state transfer and matching polynomials through n=40 agree.
+State paths, support, terminal counts, first and repeated returns through n=150 agree.
+Both oriented 6912-facet chains close. Facets are maximal with diagonal unit pairings.
+K7 has 84 unit pivots after a spanning tree, final gcd 3, probe class a generator.
+The eight n=3 link lists and tail dimension inequalities pass.
+n=22, mask=0, size degree 22: 4 further primitive pivots.
+n=22, mask=2, size degree 22: 4 further primitive pivots.
+Independent edge-cone reductions through n=22 agree. All terminal sublevels free.

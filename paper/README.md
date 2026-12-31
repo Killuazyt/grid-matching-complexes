@@ -2,7 +2,7 @@
 
 [Read the 22-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
 [Source](main.tex) · [Bibliography](references.bib) ·
-[Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md)
+[Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636)
 
 Revised draft, 31 December 2026. The mathematical proof is
 self-contained apart from the cited general results. There has been

@@ -307,3 +307,13 @@ check-threshold-review:
 	$(PYTHON) -B research/reviews/witness-dcec81f/audit.py \
 	    research/proofs/ten-column-witness.md \
 	    formalization/lean/StripWitness.lean "$$d/Checked.lean"
+
+REVISED_PATH = research/reviews/three-row-736c636
+.PHONY: check-three-revision
+check-three-revision:
+	$(PYTHON) -B -c 'import sys; __debug__ or sys.exit("Run with assertions enabled")'
+	$(PYTHON) -B $(REVISED_PATH)/geometry/arithmetic.py
+	$(PYTHON) -B $(REVISED_PATH)/geometry/markers.py
+	$(PYTHON) -B $(REVISED_PATH)/geometry/deletion.py
+	$(PYTHON) -B $(REVISED_PATH)/algebra/check_lifts.py --through 100
+	$(PYTHON) -B $(REVISED_PATH)/algebra/check_counts.py --direct 22 --paths 150

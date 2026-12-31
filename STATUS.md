@@ -6,6 +6,8 @@ See the [replay and prior work](docs/three-row-literature.md) and
 [three source reviews](docs/three-row-audit).
 The project makes no priority claim for the disproof or the threshold.
 The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
+A [second round](research/reviews/three-row-736c636) checked the revised
+arguments and an alternative finite derivation of the exact wedge at ten.
 
 | Tag | Statement | Evidence |
 |---|---|---|
