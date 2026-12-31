@@ -56,6 +56,9 @@ class survives in the full complex. The
 applies to an arbitrary subgraph of a line graph. The base matching
 must still consist of geometrically disjoint hyperedges.
 
+For a guide to all nine research drafts, start at the [reading guide](../README.md#reading-guide).
+The [Euler sign extension](../research/proofs/sign-runs.md) is a separate proof note.
+
 The [odd-primary manuscript](../paper/complete) uses $t$ for
 matching size and $t-1$ for homology degree. Keep $h=n-2t$ fixed
 when shifting ordinary complete graphs, or $x=m-t$, $y=n-t$ on

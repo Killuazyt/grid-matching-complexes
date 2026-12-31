@@ -232,3 +232,6 @@
 * Proved nonvanishing of the Euler characteristic in three rows and
   determined the sharp sign window, sign densities and run frequencies.
   Added exact rational verification to `make check`.
+
+* Added a bilingual reading guide and `make check-papers`. Rebuilt all
+  nine manuscripts from a clean archive and recorded final checks.

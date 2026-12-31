@@ -1,5 +1,23 @@
 # State · 2026-12-31 UTC
 
+## Resume here
+
+The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),
+[full classification](../paper/README.md) and [sign distribution](../research/proofs/sign-runs.md)
+are logically distinct. The last mathematical commits were `58b7f42`
+(complete graphs and boards) and `f0ac428` (signs). The [bilingual
+guide](../README.md#reading-guide) and `make check-papers` were added in
+`23fed90`. Use `git log -1` for the current snapshot.
+
+No computation needs resuming. The [next steps](NEXT_STEPS.md) give
+independent continuations. For the original grid theme, start with
+item 1 and inspect the middle-vertex obstruction. For the last long
+manuscript, start with item 2 and §18.4. The nine PDFs were independently
+rebuilt from the tracked sources, with identical bytes. No external
+human review, submission or outreach has occurred.
+
+## Research record
+
 [REFUTED] CSS Conjecture 4.1. The [elementary sign test](../research/proofs/euler.md)
 gives length 17, and the stronger [propagation theorem](../research/proofs/propagation.md)
 gives the exact threshold 10. The key pair is the matching complex of the
