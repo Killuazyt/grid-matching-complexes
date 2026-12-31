@@ -41,6 +41,8 @@ check-four-second:
 check-four-boundary:
 	$(PYTHON) experiments/verification/check_four_row_boundary.py
 	$(PYTHON) experiments/verification/check_four_row_closures.py
+	$(PYTHON) experiments/verification/check_four_row_trace.py
+	$(PYTHON) research/reviews/four_trace.py .
 
 check-four-uniform:
 	$(PYTHON) experiments/verification/check_four_row_uniform.py

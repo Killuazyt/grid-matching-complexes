@@ -213,6 +213,12 @@ $(i,n)(5-i,1)$ to the open strip. At $n=4,7$ the [bottom groups](research/proofs
 in dimensions $4,8$ respectively are both $\mathbb Z/3$.
 These twisted examples cannot be wedges of spheres.
 
+**[PROVED, computer-assisted]** For either seam, straight or twisted,
+the [trace formula](research/proofs/four-row-trace.md) gives the exact
+denominator $(1-z-z^2)^{d+1}(1-z^2)^{2d+1}$ at fixed deficit $d\ge1$.
+The shortest eventual recurrence has order $6d+4$. At sufficiently
+long lengths the two highest groups are torsion-free.
+
 ## How much survives adding edges?
 
 **[PROVED, internal review]** In any product of paths on $N$ vertices with

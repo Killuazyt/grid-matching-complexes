@@ -15,8 +15,8 @@
    Bound the length of a nonzero term in its complementary series
    linearly in the deficit. Compare the displaced pole with that of
    the [explicit spheres](../research/proofs/four-row-growth.md).
-   Use the [twisted examples](../research/proofs/four-row-closures.md) to test
-   a periodic trace argument. Check possible three-torsion at $3q+1$.
+   Use the [trace formula](../research/proofs/four-row-trace.md) for growing deficits.
+   Check bottom three-torsion at all twisted lengths $3q+1$.
    At length 24 all groups
    are free. Find sphere representatives in dimension 33 by studying
    maps at a cut. Unrestricted simultaneous reversal of all pivots

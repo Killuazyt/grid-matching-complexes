@@ -104,3 +104,7 @@
 * Identified the maximal kernel for additions at a boundary. Computed
   the exact top loss for all four-row lengths. Found three-torsion
   in two twisted closures by two different integer calculations.
+
+* Derived the trace formula for the four-row cylinder and half twist.
+  Proved the exact eventual recurrence order. Checked the short inputs
+  independently without basis files.

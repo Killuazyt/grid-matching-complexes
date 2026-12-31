@@ -203,3 +203,10 @@ is sharp at every size and gives explicit top losses in four rows.
 The [closed-strip table](../research/proofs/four-row-closures.md)
 contains three-torsion for the reversed seam at lengths 4 and 7.
 Run `make check-four-boundary`. No calculation needs to be resumed.
+
+After b747570, [the four-row trace](../research/proofs/four-row-trace.md)
+uses the full six-end matrix. It gives both straight and reversed
+seams, including a linear length threshold in the deficit. The
+[review](../research/reviews/four-trace.md) checks the placements
+and the noncancellation at both unit roots. Run `make check-four-boundary`.
+No long computation needs to be resumed.
