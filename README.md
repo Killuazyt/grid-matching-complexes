@@ -172,6 +172,16 @@ copies of $\Sigma^{14} M(H)$. The [number of guaranteed factors](research/proofs
 grows exponentially, with factor about 2.285 per column. If $H$
 has no edges, each indicated $k$-fold suspension is $S^{k-1}$.
 
+**[PROVED, computer-assisted]** At every fixed distance $j$ below
+the top, [two asymptotic terms](research/proofs/four-row-asymptotic.md)
+of the rank hold uniformly over all fields. For $n=2m+\epsilon$,
+$\epsilon=0,1$, it grows as a constant times
+$m^{2j+\epsilon}\varphi^m$, where $\varphi$ is the golden ratio.
+The guaranteed spheres account for a proportion tending to one.
+In the disjoint union with $H$, [adding joining edges](research/proofs/four-row-attachments.md)
+kills at most an $O_j(1/n)$ fraction of the homology $j$ degrees
+below the top of the disjoint union, even when $H$ varies with $n$.
+
 ## How much survives adding edges?
 
 **[PROVED, internal review]** In any product of paths on $N$ vertices with

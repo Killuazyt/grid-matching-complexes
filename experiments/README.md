@@ -155,6 +155,13 @@ The latter includes the main odd verifier and a full-union matrix
 comparison. It took about 43 seconds and 141 MiB in a CPython
 3.12.14 run. See [the review](../research/reviews/four-second.md).
 
+The same Make target checks [geometric returns](../research/proofs/four-row-returns.md)
+and [the two-term estimate](../research/proofs/four-row-asymptotic.md).
+The latter reconstructs both finite graphs, including the 265 states
+entered after a loss. A [second implementation](../research/reviews/four_asymptotic.py)
+uses SymPy to check the component determinants and the second coefficients.
+Run it separately as described in [the audit](../research/reviews/four-asymptotic.md).
+
 ## Five covers for area-zero graph flows
 
 Run `make check-grids`. The [script](verification/check_grid_area.py)

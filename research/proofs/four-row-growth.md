@@ -103,5 +103,6 @@ $(1-z/r)^{-d-1}$ in each true series is as follows.
 
 Each is $r^{\lfloor d/2\rfloor}\gamma^d/q$. Thus the explicit
 summands account for the full leading term in all four of these
-degrees. A bound on the remaining terms is needed to conclude this
-for larger fixed deficits.
+degrees. The [residual bound](four-row-asymptotic.md) proves the same
+agreement at every fixed deficit and gives the next term of each
+true rank.

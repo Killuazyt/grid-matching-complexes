@@ -36,6 +36,7 @@ check-four-second:
 	$(PYTHON) experiments/verification/check_four_row_even_second.py
 	$(PYTHON) experiments/verification/check_four_row_odd_second.py
 	$(PYTHON) experiments/verification/check_four_row_returns.py
+	$(PYTHON) experiments/verification/check_four_row_asymptotic.py
 
 check-four-square:
 	$(PYTHON) experiments/verification/check_four_row_sq2.py

@@ -165,3 +165,13 @@ handles the two exceptional transitions. The [growth calculation](../research/pr
 gives an exponential total and a lower bound with the correct
 leading coefficient in deficits zero to three. Run
 `python3 experiments/verification/check_four_row_returns.py`.
+
+After a1dfef5 the [two-term estimate](../research/proofs/four-row-asymptotic.md)
+works for every fixed deficit over all fields. One four-state strongly
+connected component accounts for the exponential term of the lost
+cube bound. The [audit](../research/reviews/four-asymptotic.md)
+recomputes the graphs. The [inclusion estimate](../research/proofs/four-row-attachments.md)
+uses a single labelled equivalence before any joining edges and a
+fixed order of cone steps. The projection onto the common diagram
+summand bounds even the sum of the kernels. No long-running process
+needs to be resumed.

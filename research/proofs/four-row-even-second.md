@@ -1,6 +1,6 @@
 # Second highest homology for every even four-row strip
 
-**[PROOF-CANDIDATE, finite certificate]** Let $X_n=M(P_4\square P_n)$.
+**[PROVED, computer-assisted]** Let $X_n=M(P_4\square P_n)$.
 For $m\ge1$ put $b_m=\operatorname{rank}\widetilde H_{3m-2}
 (X_{2m};\mathbb Z)$. Then
 $$

@@ -84,3 +84,7 @@
 * Constructed simultaneous wedge factors after arbitrary graph
   attachments in four rows and proved a rational counting formula.
   Their number grows by a factor of about 2.285 per column.
+
+* Computed two asymptotic terms in every fixed four-row deficit.
+  Proved a uniform bound on the kernel after adding joining edges
+  and checked both transfer graphs by independent constructions.

@@ -98,6 +98,14 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 8 份 $\Sigma^{15}M(H)$ 和 339 份 $\Sigma^{14}M(H)$。
 [保证保留的分量数](research/proofs/four-row-growth.md)按约 $2.285$ 的底数随列数指数增长。
 
+**[PROVED，计算机辅助]** 取 $n=2m+\epsilon$，其中 $\epsilon=0,1$。
+固定距最高维的层数 $j$，各域上的秩都按常数倍的
+$m^{2j+\epsilon}\varphi^m$ 增长，$\varphi$ 为黄金比。
+[前两项渐近公式](research/proofs/four-row-asymptotic.md)还说明，能明确分裂出的球面
+所占比例趋于 1。把四行条带与 $H$ 作不交并，再从末列任意加边到 $H$，
+[包含映射的核](research/proofs/four-row-attachments.md)在距原最高维 $j$ 层处
+至多占原同调的 $O_j(1/n)$，即使 $H$ 随 $n$ 改变也成立。
+
 ## 加边后仍然存在的同调类
 
 **[PROVED，内部核查]** 对有 $N$ 个顶点、至少两个方向长度大于一的任意维长方体网格，

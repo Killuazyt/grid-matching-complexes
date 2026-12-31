@@ -1,6 +1,6 @@
 # All top classes of the four-row grids split off as spheres
 
-**[PROOF-CANDIDATE, finite certificate]** Let $X_n=M(P_4\square P_n)$,
+**[PROVED, computer-assisted]** Let $X_n=M(P_4\square P_n)$,
 $d_n=\lfloor3n/2\rfloor-1$ and $r_n=\operatorname{rank}\widetilde
 H_{d_n}(X_n;\mathbb Z)$. For every $n\ge1$,
 

@@ -17,7 +17,8 @@
 - [x] Realize all those classes and prove wedge decompositions through twenty columns.
 - [x] Determine all ranks one degree below the top in four rows.
 - [x] Use the return maps to produce sphere counts in all deficits.
-- [ ] Determine the leading terms of all four-row ranks at a fixed distance from the top.
+- [x] Determine the leading terms of all four-row ranks at a fixed distance from the top.
+- [ ] Decide rationality at each fixed distance and bound possible torsion.
 - [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [ ] Extend the lower bound to general products of paths.
