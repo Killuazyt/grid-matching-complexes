@@ -9,8 +9,12 @@ from heapq import heappop, heappush
 from edge_cones import Cell, attach, check, ranks
 
 
-def eliminate(cells, keep):
-    """Erase inactive bits and contract integral units in equal labels."""
+def eliminate(cells, keep, on_pivot=None):
+    """Erase inactive bits and contract integral units in equal labels.
+
+    The optional observer reads a pivot before substitution. Its arguments
+    are the row, source, remaining boundary of the source and incident sources.
+    """
     alive = bytearray([1])*len(cells)
     for g in cells:
         g.used &= keep
@@ -64,6 +68,8 @@ def eliminate(cells, keep):
                 raise ArithmeticError("unit in incompatible labels")
             alive[i] = alive[j] = 0
             sign = pivot.pop(i)
+            if on_pivot is not None:
+                on_pivot(i, j, pivot, rows[i])
             for row in pivot:
                 rows[row].remove(j)
             for other in rows.pop(i):

@@ -118,6 +118,27 @@ The algorithm uses sparse unit cancellation. It fails if any terminal
 differential survives, and checks the alternating sum against a signed
 transfer that does not use the chain calculation.
 
+### Two-ended cuts and sphere representatives
+
+~~~sh
+make check-four-pairs
+make check-four-compare
+make check-four-square
+~~~
+
+The first command checks 121 unimodular transitions, the signed
+[rank table](results/four-row-pair-ranks.csv) through twenty,
+the disc and cube hypotheses and the geometric pair widths.
+The second compares all 10,585 integral pair results against
+the [full-union quotient](../research/lemmas/union-seam.md).
+Both write intermediate CSV files in `tmp/four`.
+The third uses temporary pivot files and both chain maps of the
+one-sided reduction. The full square computation took 85 seconds
+and about 472 MiB in a CPython 3.12.14 run. The quick control is
+`python3 experiments/verification/check_four_row_sq2.py --control-only`.
+See [the geometric review](../research/reviews/four-geometry.md)
+for the two additional standard-library checks using Python 3.10+.
+
 ## Five covers for area-zero graph flows
 
 Run `make check-grids`. The [script](verification/check_grid_area.py)

@@ -10,11 +10,11 @@
    and [their modules](../research/proofs/complete-modules.md) into a
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
    Test the flow model one degree higher and on grid inclusions.
-3. Four rows. Realize the remaining bottom classes at lengths one
-   modulo three, and all top classes at odd lengths. A further
-   obstruction to a wedge proof is realizing
-   generators in three or more consecutive degrees. Keep estimates for every link
-   separate from results on the empty face.
+3. Four rows. Extend the pair method to longer lengths. Look for
+   families of returns in place of successively longer lists of
+   signed matrices. Compute the rank one degree below the top.
+   The obstruction to a geometric realization is a gap of two
+   or more from the lowest homology of a target sublevel.
 4. Classify the one-sided boundary modifications. Determine which
    inclusions are coordinate maps after choices of sphere bases.
    For periodic strips, test actual seam edges independently of any

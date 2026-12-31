@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-square check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -17,6 +17,23 @@ check-four:
 	$(PYTHON) experiments/verification/check_four_row_bottom.py
 	$(PYTHON) experiments/verification/check_four_row_odd.py
 	$(PYTHON) experiments/verification/check_four_row_bottom_spheres.py
+
+check-four-pairs:
+	mkdir -p tmp/four
+	$(PYTHON) experiments/verification/check_four_row_pairs.py > tmp/four/pairs.csv
+	cmp tmp/four/pairs.csv experiments/results/four-row-pair-ranks.csv
+	$(PYTHON) experiments/verification/check_four_row_top_spheres.py
+	$(PYTHON) experiments/verification/check_four_row_bottom_lift.py
+	$(PYTHON) experiments/verification/check_four_row_geometric_pairs.py
+
+check-four-compare:
+	mkdir -p tmp/four
+	$(PYTHON) experiments/verification/check_four_row_pairs.py --pairs > tmp/four/cone.csv
+	$(PYTHON) research/reviews/four_pairs.py --pairs > tmp/four/quotient.csv
+	cmp tmp/four/cone.csv tmp/four/quotient.csv
+
+check-four-square:
+	$(PYTHON) experiments/verification/check_four_row_sq2.py
 
 check-grids:
 	$(PYTHON) experiments/verification/check_rectangle_depth.py

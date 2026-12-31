@@ -140,8 +140,19 @@ At $n=3q+1$ with $q\ge2$, the [bottom group](research/proofs/four-row-bottom.md)
 is free of rank $2q^2+2q+3$. A [block construction](research/proofs/four-row-bottom-spheres.md)
 splits off all but two of these spheres explicitly.
 Two [independent transfers](research/reviews/four-endpoints.md) agree on
-both formulas. We have [wedge decompositions through twelve columns](research/proofs/four-row-short.md).
-The homotopy type of the remainder for general lengths is open here.
+both formulas. A [stable projection](research/proofs/four-row-bottom-lift.md)
+accounts for the last two as well. At every length the
+[whole top group](research/proofs/four-row-top-spheres.md) splits off as spheres.
+
+**[PROVED, computer-assisted]** We have
+[wedge decompositions through twenty columns](research/proofs/four-row-geometric-pairs.md).
+For example, the [ranks at twenty](experiments/results/four-row-pair-ranks.csv)
+are 257,916, 25,485,879, 1,212,899 and 89 in dimensions 26 to 29.
+The [geometric argument](research/reviews/four-geometry.md)
+checks how to attach the cells. The ranks alone leave that question
+open. A separate [Steenrod square computation](research/proofs/four-row-sq2.md)
+gives another proof at thirteen columns. A wedge theorem for all
+four-row lengths remains open here.
 
 ## How much survives adding edges?
 

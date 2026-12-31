@@ -70,3 +70,8 @@
   rank at lengths one modulo three. Added two independent transfers
   and explicit sphere maps representing all but at most two of
   these bottom classes.
+
+* Split off all four-row top classes and all bottom classes at lengths
+  one modulo three. Proved the wedge classification through twenty,
+  compared two integral gluing algorithms on all 10,585 pairs and
+  computed the second Steenrod square separately at thirteen.

@@ -132,3 +132,16 @@ chain checks. Run `make check-four` to verify the main arithmetic.
 The [explicit bottom spheres](../research/proofs/four-row-bottom-spheres.md)
 require only local pairings and the support estimate. No jobs need
 to be resumed.
+
+After 4a5f51d all [top classes](../research/proofs/four-row-top-spheres.md)
+and the whole [bottom line at lengths one modulo three](../research/proofs/four-row-bottom-lift.md)
+split off geometrically. The [geometric pair criterion](../research/proofs/four-row-geometric-pairs.md)
+gives the four-row wedge classification through twenty columns.
+Only length 19 needs the bottom projection in this proof. The
+[review](../research/reviews/four-geometry.md) has the dependency
+order and commands. `make check-four-compare` compares two integral
+algorithms on every state pair. The [union quotient](../research/lemmas/union-seam.md)
+is especially convenient for low-degree obstructions.
+At thirteen columns [the square test](../research/proofs/four-row-sq2.md)
+is a further check independent of two-sided gluing. No computation
+needs to stay running.

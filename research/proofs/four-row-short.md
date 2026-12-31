@@ -39,6 +39,8 @@ $17$ respectively. They account for the whole top group by the
 simply connected since it is a homotopy retract, and has free homology
 in the two lower dimensions. Apply the same argument to it. $\square$
 
-The same reasoning would work at length 13 if all its top homology
-were represented by sphere maps. A table with three consecutive
-nonzero dimensions alone is insufficient for that inference.
+Length 13 requires additional information. We now have both
+[the top sphere maps](four-row-top-spheres.md) and a separate
+[Steenrod square test](four-row-sq2.md) there. The
+[geometric pair argument](four-row-geometric-pairs.md) extends
+the classification to twenty columns.

@@ -14,7 +14,8 @@
 - [ ] Investigate modified boundaries and periodic ends.
 - [x] Determine support, depth and the even top rank for four rows.
 - [x] Determine odd top ranks and the bottom ranks at $n=3q+1$ in four rows.
-- [ ] Determine the remaining endpoint ranks and geometric splittings for four rows.
+- [x] Realize all those classes and prove wedge decompositions through twenty columns.
+- [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [ ] Extend the lower bound to general products of paths.
 

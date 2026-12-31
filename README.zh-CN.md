@@ -80,7 +80,14 @@ $$
 $2q^2+2q+3$。用[显式分块](research/proofs/four-row-bottom-spheres.md)可直接分裂出其中的
 $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](research/reviews/four-endpoints.md)。
 
-[前十二列的完整同伦型](research/proofs/four-row-short.md)已经确定，任意长度的余项仍需研究。
+[稳定投影](research/proofs/four-row-bottom-lift.md)补齐了余下的最低维球面。
+[最高维球面分裂](research/proofs/four-row-top-spheres.md)则对每个长度成立。
+
+**[PROVED，计算机辅助]** 已证明[前二十列全部是球面楔和](research/proofs/four-row-geometric-pairs.md)。
+例如，20 列在第 26 至 29 维的[球面重数](experiments/results/four-row-pair-ranks.csv)依次是
+257,916、25,485,879、1,212,899、89。13 列还单独计算了
+[Steenrod 平方](research/proofs/four-row-sq2.md)，得到另一条证明。
+四行任意长度的完整同伦型仍需研究。
 
 ## 加边后仍然存在的同调类
 
