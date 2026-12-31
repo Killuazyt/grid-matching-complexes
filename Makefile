@@ -110,6 +110,7 @@ check-four-scaling:
 check-four-seams:
 	$(PYTHON) -B experiments/verification/check_four_row_seam_top.py
 	$(PYTHON) -B experiments/verification/check_four_row_partial_seams.py
+	$(PYTHON) -B experiments/verification/check_four_row_first_loss.py
 
 check-four-lower:
 	$(PYTHON) experiments/verification/check_four_row_support.py

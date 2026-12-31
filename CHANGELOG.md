@@ -183,3 +183,6 @@
 
 * Reduced the general double logarithm to quadratic times logarithmic
   growth by simultaneous rankings and a triangular chain action.
+
+* Corrected the simultaneous two-end leaf statement at zero deficit.
+  The short exceptions have lengths two, four and six.

@@ -29,14 +29,50 @@ the following hold.
   At $d=1$ this loss is eventually zero.
 * The intersection of the kernels of the two separate end leaf tests
   has relative dimension asymptotic to
-  $\lambda^2 d(d-1)/(\gamma N)^2$ for $d\ge2$. For $d=0$ all losses
-  here are zero.
+  $\lambda^2 d(d-1)/(\gamma N)^2$ for $d\ge2$. At $d=0$ all losses
+  here are zero **for even $n\ge8$**. The simultaneous leaf
+  test at both ends has exceptions at $n=2,4,6$, with losses
+  $1,2,2$. The single-end, intersection and seam losses at zero
+  deficit always vanish in their respective domains.
 
 Thus the map for a closing seam loses much less than the map for
 disjoint leaves. Formula (2) is about the map, and permits the
 target to have many additional classes. In fact its dimension is
 asymptotic to $2(1+r^2)\beta$ by [the moving pole theorem](four-row-moving-pole.md),
 where $r=(\sqrt5-1)/2$.
+
+## The short even exceptions
+
+At $d=0$ a single-end kernel vanishes by the
+[boundary calculation](four-row-boundary.md). The same follows
+for the intersection of those two kernels and the seam kernel.
+This alone does not show that simultaneous leaves on both ends
+give zero kernel. The quotient requiring all eight end vertices
+to be covered is a further quotient of either single-end test.
+
+For the latter quotient in lengths two, four and six the function
+`simultaneous_leaves` in the [verifier](../../experiments/verification/check_four_row_first_loss.py)
+computes the three stated losses. It retains both four-bit labels,
+marking only 255 as full, and applies the three reductions for
+the exact sequence in the boundary calculation. They all use
+integral unit pivots, so the same ranks work over every field.
+Run `python3 -B experiments/verification/check_four_row_first_loss.py`.
+
+At length eight the five top copies of $J\boxtimes J$ in the
+[uniform proof](four-row-uniform.md) already have both labels full.
+For $n=2m\ge10$ use the simultaneous splitting at ten in §3 of
+that proof, with eight copies of $(J\boxtimes J)[15]$ and five
+of $(J\boxtimes C)[13]$. Extend to the right by $2(m-5)$ columns.
+The resulting contribution in size $3m$ has dimension
+$$
+ 8F_{m-4}+5F_{m-5}=F_{m+1}.
+$$
+Indeed $T^2J=J[3]\oplus C[1]$ gives the second contribution by
+subtracting the $J$ term from the top in a strip two columns
+longer. These summands exhaust the open top group. Their left
+label is full throughout, so on these summands the simultaneous
+leaf projection is just the right-end projection. This is
+injective by the even boundary result.
 
 ## 1. A calculation with two independent boundaries
 

@@ -399,3 +399,9 @@ capacities. Keep the binomial bound $(\mathrm e N/p)^p$ in the
 simultaneous probability argument, especially at growing capacity.
 The older [block proof](../research/proofs/annihilator-log.md)
 gives separate information on labelled chain complexes.
+
+**Correction at zero deficit.** The two *simultaneous* end leaf
+test has losses 1, 2, 2 at lengths 2, 4, 6 and zero from eight on.
+This leaves the single-end, intersection and permutation seam
+claims unchanged. See [the short proof](../research/proofs/four-row-seam-loss.md#the-short-even-exceptions).
+The extra verifier now runs with `make check-four-seams`.
