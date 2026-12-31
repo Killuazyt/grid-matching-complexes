@@ -157,8 +157,8 @@ allow periodic boundaries.
 **[PROVED, internal review]** Every maximal matching in a product
 of paths and cycles on $N$ vertices with at least two nontrivial
 factors has [at least $\lceil N/3\rceil$ edges](research/proofs/saturation.md).
-With one cycle and $3\mid N$, equality is possible precisely when
-the cycle length is even or divisible by three. This bounds the
+When $3\mid N$, equality is possible precisely when all cycles
+are even or some cycle length is divisible by three. This bounds the
 smallest facet in all dimensions. The full link bound in arbitrary
 dimension remains open.
 

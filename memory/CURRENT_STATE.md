@@ -333,3 +333,8 @@ the equality criterion for one cycle at order divisible by three.
 depth at $2\times(3a+2)\times n$ and certain closures with computer
 assistance. `make check-tubes` also verifies the other new closures.
 Both strip-depth verifiers passed all sixteen inputs.
+
+The equality test for the [maximal matching bound](../research/proofs/saturation.md)
+now works with any number of cycle factors, at order divisible by
+three. A single odd cycle obstructs equality unless some cycle
+length is itself divisible by three.

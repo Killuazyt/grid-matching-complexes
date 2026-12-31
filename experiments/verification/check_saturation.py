@@ -65,7 +65,7 @@ def test(sides):
         if n % 3 == 0:
             if any(c % 3 == 0 for c in cycles) or all(c % 2 == 0 for c in cycles):
                 ok &= n == 3 * s
-            elif len(cycles) == 1:
+            else:
                 ok &= n < 3 * s
     if not ok:
         raise ArithmeticError((sides, n, s))

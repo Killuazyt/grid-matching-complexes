@@ -153,3 +153,6 @@
 * Proved a lower bound for all maximal matchings in products of
   paths and cycles. Extended the depth formula to an unbounded
   family of three-dimensional boxes and several cyclic products.
+
+* Extended the equality criterion for the maximal matching bound
+  to any number of cyclic factors.

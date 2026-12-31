@@ -141,6 +141,7 @@ check-grids:
 	$(PYTHON) experiments/verification/check_periodic_depth.py
 	$(PYTHON) experiments/verification/check_grid_area.py
 	$(PYTHON) experiments/verification/check_saturation.py
+	$(PYTHON) research/reviews/periodic_saturation.py
 
 DEPTH_LAYERS := 01 02 03 04 05 06 07 08 09 10 11 2x2 2x4 2x5 2x2x2 2xC5
 check-depth:
