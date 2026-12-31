@@ -8,7 +8,8 @@
 | [PROVED, computer-assisted] | The prediction holds exactly for $1\le n\le9$. Each ten columns carry two shifted copies of the remaining strip as wedge summands. | [Propagation proof](research/proofs/propagation.md) with finite input |
 | [PROVED, computer-assisted] | Over the integers or any field, all and only degrees $n-1$ through $n-1+\lfloor n/10\rfloor$ occur. At $n=10q$ the highest rank is $2^q$. | [Support](research/proofs/support.md) and [top rank](research/proofs/top-rank.md) |
 | [COMPUTATIONAL] | Signed counts through 40, uncompressed integral homology through 22 and compressed integral homology through 150 | [Reproduction](experiments/README.md) |
-| [OPEN] | Full rank formula, torsion, and the general wedge question allowing mixed dimensions | [Next steps](memory/NEXT_STEPS.md) |
+| [PROOF-CANDIDATE] | A rational formula for every rank, integral freeness, and the full wedge type for three rows | [Integral calculation](research/proofs/graded-series.md) and [geometric realization](research/proofs/homotopy-type.md) |
+| [OPEN] | The analogous statement for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
 finite integer arithmetic and a mathematical argument for arbitrary length.

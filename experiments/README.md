@@ -56,3 +56,16 @@ reuses labelled summands and finishes through 150 in seconds on the same
 machine. Both drivers write complete lengths incrementally to standard
 output. Each run can simply be repeated. Change the temporary paths above
 if in use. No generated data is required for any of the three checks.
+
+## Series check
+
+~~~sh
+python3 experiments/verification/check_graded_series.py
+~~~
+
+This short check compares three calculations. One expands the rational
+function, one iterates the direct sum rules and one uses the saved
+integral table from edge attachments. Exact polynomial identities also
+check the series elimination and its signed specialization. The
+[proof for symbolic indices](../research/proofs/graded-series.md) has a
+separate [geometric step](../research/proofs/homotopy-type.md).

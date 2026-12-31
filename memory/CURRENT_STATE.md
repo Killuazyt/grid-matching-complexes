@@ -17,3 +17,10 @@ No long-running computations are required.
 
 First two commits `2b36c41` and `6b28870`. Read the latest version with
 `git log -1 --format='%h %cs %s'`, then [the journal](../journal/daily).
+
+[PROOF-CANDIDATE] After bf9edb7 the [integral series](../research/proofs/graded-series.md)
+and [homotopy type](../research/proofs/homotopy-type.md) have full
+arguments for arbitrary length, including a geometric realization lemma.
+The signed specialization is exact and all 1,215 nonzero ranks through
+150 agree. The final topological argument uses the simple connectivity
+paragraph of the propagation note. It has no dependence on the computed pair.

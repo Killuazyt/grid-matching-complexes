@@ -44,6 +44,23 @@ a [seven-column cut](research/proofs/top-rank.md) controls the highest
 rank. Both arguments give inequalities without assuming that all the
 attaching maps vanish.
 
+## A formula for the entire homotopy type
+
+**[PROOF-CANDIDATE]** We have a [uniform integral chain calculation](research/proofs/graded-series.md)
+and a [geometric realization argument](research/proofs/homotopy-type.md).
+Together they predict a wedge of spheres, with the number of spheres of
+dimension $n+j-1$ equal to
+
+$$
+[x^n]\frac{P(x)R(x)^j}{Q_0(x)^{j+1}}.
+$$
+
+The three explicit polynomials are at the start of the chain calculation.
+For example, at length 17 this gives 6,352 spheres of dimension 16 and
+6,672 spheres of dimension 17. The difference is the sign obstruction above.
+The rank formula agrees with every computed entry through length 150.
+Its proof and the separate geometric step are under review.
+
 ## Reproduce in a few seconds
 
 ~~~sh
@@ -51,6 +68,7 @@ python3 experiments/verification/check_euler.py
 python3 experiments/verification/check_strip.py
 python3 experiments/verification/check_morse.py
 python3 experiments/verification/check_support.py
+python3 experiments/verification/check_graded_series.py
 ~~~
 
 Python 3.9+ with the standard library suffices. The first check compares two

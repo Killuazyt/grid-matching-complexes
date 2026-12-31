@@ -11,3 +11,6 @@
 * Proved the exact interval of nonzero degrees and the top rank at
   multiples of ten. Added two edge orders, a small-graph audit, and a
   compression algorithm computing integral ranks through length 150.
+* Recorded a candidate for the full integral series and homotopy type.
+  The proof uses three infinite families of chain complexes and a
+  sublevel-by-sublevel application of the relative Hurewicz theorem.
