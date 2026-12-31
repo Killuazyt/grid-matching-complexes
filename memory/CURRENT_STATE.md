@@ -23,6 +23,10 @@ faces gives actual wedge summands for all lengths from ten onward.
 [Lean](../formalization/lean) checks the integral cocycles and the
 deletion derivations through ten. Use `make check-threshold-lean`.
 The interpretation as CW models is a separate written argument.
+A [separate witness review](../research/reviews/witness-dcec81f)
+also checked the converse exclusion of markers. All combinations
+of marked products in each dimension have a diagonal pairing.
+`make check-threshold-review` gives the independent finite audit.
 
 ## Earlier handoff
 

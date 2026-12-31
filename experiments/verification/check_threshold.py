@@ -156,6 +156,7 @@ def lean_check(declarations):
         seen.add(name)
     required = {f"ThreeStripTree.length_{n}" for n in range(1, 11)}
     required.add("ThreeStripTree.grid_spec")
+    required.add("ThreeStripTree.Cells.valid_mask")
     for thm in ("two_maximal", "alternating_cocycles", "pairing_matrix", "independent"):
         required.add("StripWitness." + thm)
     require(required <= seen, ("missing theorem reports", required - seen))

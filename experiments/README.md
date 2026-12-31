@@ -27,6 +27,9 @@ has an independent calculation with 147 grouped inputs at length ten.
 Use `make check-threshold` for the ten cell polynomials or
 `make check-threshold-lean` to generate and kernel-check all derivations.
 The [cochain part](../formalization/lean) runs by itself without Python.
+The [separate set-based audit](../research/reviews/witness-dcec81f)
+runs with `make check-threshold-review` and parses the generated steps
+without invoking Lean.
 
 Run `make check-three-reviews` for the seven [referee checks](../research/reviews/three-row-ade4516).
 The [integer replay](../research/reviews/three-row-ade4516/integer-replay.md) of SCOPE's two orders

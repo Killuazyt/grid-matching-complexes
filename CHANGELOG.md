@@ -253,3 +253,6 @@
 * Added a hand proof at ten using two embedded spheres, an explicit
   lower bound at every length and Lean checks of the integral
   obstruction and the finite deletion certificates.
+
+* Recorded the independent ten-column review, mutual exclusion,
+  the 47-bit support lemma and the set-based replay of every rule.

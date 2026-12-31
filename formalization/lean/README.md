@@ -50,7 +50,8 @@ using a new file outside the source tree. Its declared targets
 are the ten fixed lists of coefficients in the script. Lean checks
 the masks and the value at each internal node by the constructors
 of `Cells` and definitional equality, including the final grid masks.
-All numerical decisions use kernel reduction. No Python-produced
+The `Cells.valid_mask` theorem certifies that every derivation
+uses only the 47 grid bits. All numerical decisions use kernel reduction. No Python-produced
 answer is an axiom. An alternative program can supply different
 proof terms for these same statements.
 

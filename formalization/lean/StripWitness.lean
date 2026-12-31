@@ -45,18 +45,28 @@ def add : List Nat → List Nat → List Nat
 
 def attach (d l : List Nat) := add d (if l.isEmpty then [] else 0 :: l)
 
-/-- Formal derivations. A legal deletion always leaves another edge.
+/-- Formal derivations. All masks use valid edges only.
+A legal deletion always leaves another edge.
 In the third rule the right premise discards the chosen edge and its
 whole closed neighborhood. No rule refers to an expected answer. -/
 inductive Cells : Nat → List Nat → Prop where
   | empty : Cells 0 [1]
   | cone (s i : Nat)
-      (h : i < edgeList.length ∧ s &&& closed i = bit i) : Cells s []
+      (h : s < bit edgeList.length ∧ i < edgeList.length ∧ s &&& closed i = bit i) : Cells s []
   | split (s i : Nat) {d l : List Nat}
-      (h : i < edgeList.length ∧ s &&& bit i = bit i ∧ s ≠ bit i)
+      (h : s < bit edgeList.length ∧ i < edgeList.length ∧ s &&& bit i = bit i ∧ s ≠ bit i)
       (hd : Cells (s ^^^ bit i) d)
       (hl : Cells (s ^^^ (s &&& closed i)) l) :
       Cells s (attach d l)
+
+theorem Cells.valid_mask {s : Nat} {p : List Nat} (deriv : Cells s p) :
+    s < bit edgeList.length := by
+  cases deriv with
+  | empty => decide +kernel
+  | cone _ _ h => exact h.1
+  | split _ _ h _ _ => exact h.1
+
+#print axioms Cells.valid_mask
 end ThreeStripTree
 
 namespace StripWitness

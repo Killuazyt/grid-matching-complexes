@@ -154,6 +154,22 @@ There are $n-9j$ letters of which $j$ are large, each with two signs.
 This proves failure for every $n\ge10$. The numbers are lower bounds.
 The general classification is needed to count all spheres.
 
+**Extra check from the [independent review](../reviews/witness-dcec81f).**
+The exclusions work in both directions, so any deletion order would do.
+For opposite signs this follows by reflection. At a difference between
+a single column and a large piece, count consecutive single columns
+starting at that location. If there are at least four, look at local
+columns three and four. The single columns mark opposite verticals
+there, whereas the large piece uses only the lower verticals in those
+columns for $+$, or only the upper ones for $-$. If the run has
+length $r=1,2,3$, another large piece must follow since at least ten
+columns remain at the first difference. In that next piece the seam
+after local column $10-r$ carries a marked horizontal edge. This is
+visible at seams 9, 8 and 7 in the table and also after reflection.
+It crosses the end of the other word's first large piece and cannot
+belong to that sphere. Thus in each dimension the marked cocycles
+and product cycles give a diagonal pairing with entries $\pm1$.
+
 ## An arbitrary right-hand graph
 
 For $\ell\ge10$ join the last column of $G_\ell$ to a disjoint
@@ -178,7 +194,8 @@ $\{\varnothing\}$ leaves its other factor unchanged and gives
 $S^{k-1}$ after suspension. Again the one-skeleton stays connected.
 
 This proves directly the two $\Sigma^{11}T$ summands for $\ell=10$
-and the displayed lower counts for longer strips. The general
+(two $S^{10}$ when $H$ is edgeless) and the stated lower counts for
+longer strips. The general
 [attachment theorem](../../paper/continuations.tex) has larger
 multiplicities in general.
 
@@ -203,9 +220,9 @@ For rule 3 the complex is a mapping cone of the inclusion from the
 link to the deletion. With nonempty link, transfer this map up to
 homotopy to the two CW models and use cellular approximation. This
 may be an unbased map. Its mapping cone has the same homotopy type
-by homotopy invariance of the homotopy pushout. The arc from the
-chosen vertex of the link to the apex ends at a vertex in the
-deletion. Collapse that contractible subcomplex. The deletion retains
+by homotopy invariance of the homotopy pushout. The cone contains an arc joining the image of the chosen
+link vertex in the deletion to the cone apex. Collapse that
+contractible subcomplex. The deletion retains
 its own basepoint, and exactly the other cells of the link give
 new cells, shifted up by one. This works even for disconnected
 models. An empty link instead adds an isolated vertex, as encoded
@@ -277,6 +294,8 @@ and the [reproduction guide](../../formalization/lean/README.md).
 * `ThreeStripTree.length_1` through `length_10` are generated proofs of
   the entries of the table in the inductive judgement `Cells`. Each
   step checks a cone or split predicate on an explicit live set.
+  The rule premises require all masks to use only bits 0 through 46.
+  `Cells.valid_mask` proves this bound for every derivation.
   The generator emits 656 splits and 417 cones in total, sharing
   subproblems, and the ten-column run alone visits 147 grouped inputs
   including the empty one. The fixed target statements are checked

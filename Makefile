@@ -299,3 +299,11 @@ check-threshold:
 
 check-threshold-lean:
 	$(PYTHON) -B experiments/verification/check_threshold.py --lean
+
+.PHONY: check-threshold-review
+check-threshold-review:
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	$(PYTHON) -B experiments/verification/check_threshold.py --emit "$$d/Checked.lean"; \
+	$(PYTHON) -B research/reviews/witness-dcec81f/audit.py \
+	    research/proofs/ten-column-witness.md \
+	    formalization/lean/StripWitness.lean "$$d/Checked.lean"
