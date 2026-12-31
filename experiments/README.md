@@ -443,6 +443,13 @@ ranks on 300 further inputs over each of two fields, and checks the
 padding spheres through capacity five. These are supplementary
 tests of [the general argument](../research/proofs/annihilator-lex.md).
 
+The same target runs [an all-face calculation](verification/check_capacity_transition.py)
+for each $K_n$ minus a matching, $4\le n\le7$, at capacity $n-3$.
+It compares the reduced integral groups with Theorem 5.1 of the
+[torsion manuscript](../paper/torsion). The largest complex has
+1,052,793 faces including the empty face. It checks the sizes of
+the proposed witnesses through capacity 4,999 separately.
+
 ## Quartic polyhedra
 
 `make check-quartic` uses the standard library and the C++17 scanner

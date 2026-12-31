@@ -43,7 +43,10 @@
    The [logarithmic upper bound](../research/proofs/logarithmic-torsion.md)
    is sharp in order for almost all primes. Close the remaining linear versus quadratic gap for the
    [general annihilator](../research/proofs/annihilator-lex.md).
-   Both [planar orders](../research/proofs/capacity-realization.md)
+   Determine the first torsion size for the small uniform
+   capacities excluded by the [threshold proof](../research/proofs/capacity-threshold.md).
+   Use the near-complete graph formula for the range of primes
+   possible at equality. Both [planar orders](../research/proofs/capacity-realization.md)
    are already sharp up to constants.
    Extend the [planar reduction](../research/proofs/planar-reduction.md)
    to test the first appearance of planar two-torsion. See the

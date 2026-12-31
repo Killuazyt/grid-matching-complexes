@@ -77,7 +77,9 @@ $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
 $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个链环的下界。
 可用 C++17 编译器运行 `make check-depth` 复核。
 
-## 所有图的第一同调挠子群
+## 所有图的同调挠子群
+
+[35 页英文论文](output/pdf/torsion-bounds.pdf) · [源码与复核](paper/torsion)
 
 [Ai、Ramos 和 Shi 的问题 8.1](https://arxiv.org/pdf/2611.27657v2#page=25)
 问统一消去挠元的最小正整数 $b_1$，以及所有维度的显式上界。范围包括环、
@@ -94,6 +96,13 @@ $\log_2\log_2\max(2,b_i)\le600(i+1)^2$，并给出计算最小值的有限算法
 容量恒为 $d$ 时，允许重边的平面图与简单平面图分别有
 [同阶上下界](research/proofs/capacity-realization.md)
 $\Theta(p/d)$ 和 $\Theta(p/d^2)$，取各自的比值趋于无穷。
+
+**[PROVED，内部复核]** 对简单图和统一容量 $d\ge3$，出现挠元至少需要
+$d+3$ 个顶点，且 $p\ge\lfloor d(d+2)/2\rfloor$。
+奇数 $d\ge7$、偶数 $d\ge10$ 时，从完全图删去一个匹配即可同时取等。
+[临界情形分类](research/proofs/capacity-threshold.md)还给出了任意顶点数下
+恰在此次数出现挠元的所有图。奇数 $d\ge15$、偶数 $d\ge18$ 时，
+每个更大的 $p$ 也都有例子，图可以随 $p$ 改变。
 
 [基本群分类](research/proofs/first-homotopy.md)进一步表明，除了自由群，
 仅可能出现 $\mathbb Z/3 * F_r$ 或 $\mathbb Z^2 * F_r$，其中 $F_r$ 为自由群。

@@ -209,3 +209,19 @@ and bounded degree complexes. It returned the categorical minor
 paper, work on special graph classes and generalized chessboard
 complexes. No independent proof of these bounds was located.
 The literature check is incomplete.
+
+## First torsion as the capacity varies
+
+On 31 December 2026 UTC we checked the source statements and
+searched the arXiv text index and web for bounded degree complexes,
+higher matching complexes, degree $n-3$, simple graphs, Alexander
+duality, torsion and threshold variants. In
+[Jonsson (2013)](https://doi.org/10.4153/CJM-2013-008-4)
+the underlying complete graph has a loop at each vertex.
+[Singh, Theorem 1.1](https://arxiv.org/abs/2006.13632)
+deals with capacity $n-2$ for a complete simple graph.
+[Jonsson, Theorem 3](https://arxiv.org/pdf/1203.5641#page=3)
+on ordinary complete graph matching complexes supplies the
+three-torsion range used in the equality criterion.
+We did not locate the [minimum-order and threshold formulas](../research/proofs/capacity-threshold.md)
+in these searches. This does not establish novelty.

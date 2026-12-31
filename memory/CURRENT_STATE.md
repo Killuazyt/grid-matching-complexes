@@ -428,3 +428,11 @@ itself is computable by bounded graph enumeration. The
 [matching planar lower bounds](../research/proofs/capacity-realization.md)
 use a suspension on the original matching complex. Recheck with
 `make check-capacity`. The older ranking lemma remains valid.
+
+[PROVED, internal review] The [torsion manuscript](../paper/torsion)
+gives the sharp minimum size $P(d)=\lfloor d(d+2)/2\rfloor$ for
+simple graphs at uniform capacity $d$ for odd $d\ge7$ and even
+$d\ge10$. The [classification at equality](../research/proofs/capacity-threshold.md)
+covers $d\ge3$, even with unbounded graph order. The degree
+is $P(d)-1$. Part III gives the separate [PROVED, computer-assisted]
+proofs of $b_1=b_2=3$. Run `make paper-torsion` and `make check-capacity`.

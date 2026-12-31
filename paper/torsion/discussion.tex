@@ -1,0 +1,31 @@
+\section[Checks and scope]{Additional checks and open cases}\label{sec:scope}
+
+The \href{\repo}{project repository} provides Make targets from
+its root. Use \texttt{make check-capacity} for the ordered maps,
+the quotient in Lemma~\ref{up:force} and the padding examples.
+The code constructs 7,317 individual maps on 90 boards, checking
+each earlier face, and compares the leaf calculation with 600
+full boundary calculations over two fields. The near-complete
+graph formulas are checked on all fourteen inputs of orders four
+through seven obtained by deleting a matching. The program uses
+integral chains on all faces, independently of the covering resolution. These tests
+are supplementary. Parts I and II have no computational premises.
+For Part III use \texttt{make check-first}, \texttt{make check-second},
+\texttt{make check-cores} and, for the independent computation
+with external vertices, \texttt{make check-second-full}.
+
+The linear lower and quadratic upper bounds for the double logarithm
+in the unrestricted multigraph case leave a gap. At capacity one
+the present lower bound already holds on planar graphs of bounded
+pathwidth. It would be useful to understand whether allowing dense
+graphs increases the order of growth. For simple graphs the
+threshold proof leaves small capacities outside its sharpness
+range. A related problem is to determine which primes can occur
+in the first size at a given capacity. In small homological degrees
+the remaining problems include eliminating the enumerations at
+nine and ten vertices and determining the least planar annihilator
+in degree three.
+
+The results are internal research drafts. The proofs use the
+numbered source versions listed below. The source searches and
+tests do not establish priority or constitute external peer review.

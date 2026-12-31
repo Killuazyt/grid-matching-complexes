@@ -1,0 +1,520 @@
+\section[The torsion threshold]{The first possible torsion at large capacity}
+\label{sec:threshold}
+Throughout Part II $G$ is simple, in particular loopless, and the
+capacity is constant. Put
+\[
+                           P(d)=\left\lfloor\frac{d(d+2)}2\right\rfloor .
+\]
+
+\begin{theorem}\label{th:main}
+Integral torsion in $\widetilde H_{p-1}(M_d(G))$ requires
+$p\ge P(d)$ and $|V(G)|\ge d+3$ for $d\ge3$. Both bounds are
+attained simultaneously for odd $d\ge7$ and even $d\ge10$, by
+a complete graph with a matching deleted. In fact for odd
+$d\ge15$ and even $d\ge18$ every $p\ge P(d)$ is attained by
+a simple graph with an element of order three in this group.
+\end{theorem}
+
+Here the graph can vary with $d,p$. The proof below will also
+relate the torsion groups at order $d+3$ to ordinary complete
+graph matching complexes. Jonsson \cite{Jon} studies bounded
+degree complexes with a loop available at each vertex.
+Singh \cite{Singh} gives a homotopy formula at capacity $n-2$
+on $K_n$. The order $d+3$ here corresponds to capacity $n-3$.
+
+\subsection{The covering resolution}
+Write $H$ for the set of vertices of degree greater than $d$.
+If each vertex of $H$ has a neighbour outside $H$, use
+Lemma~\ref{up:force} on all of $H$. The remaining complex
+has no constrained vertices, so we obtain only spheres or
+contractible summands. We may therefore assume that some
+vertex of $H$ has no neighbour outside $H$. It has at least
+$d+1$ distinct neighbours in $H$, so $|H|\ge d+2$.
+Every vertex cover $S\subseteq H$ has size at least $d+1$,
+since any omitted vertex of $H$ must have all its neighbours
+in $S$.
+
+Let $C$ be the augmented chains of the simplex on $E=E(G)$.
+For $v\in H$ let $C_v$ be the subcomplex imposing only the
+degree bound at $v$. Then $C_K=\widetilde C(M_d(G))$ is their
+intersection. Put $Q_S=C/\sum_{v\in S}C_v$ for
+$\varnothing\ne S\subseteq H$. There is an exact sequence
+of chain complexes
+\[
+ 0\longrightarrow C/C_K\longrightarrow\bigoplus_{|S|=1}Q_S
+ \longrightarrow\bigoplus_{|S|=2}Q_S\longrightarrow\cdots ,
+\]
+with alternating quotient maps in a fixed order of $H$.
+On an oriented set $F$ of edges this is the augmented simplicial
+cochain complex of the simplex on the vertices where $\deg_F>d$,
+with no terms when that set is empty.
+
+Totalize the terms for $|S|\ge1$ with total size $|F|-|S|+1$
+and differential the chain boundary plus the alternating map
+with sign $(-1)^{|F|}$. Taking horizontal homology first
+computes $H_*(C/C_K)$. As $C$ is acyclic, total size $p+1$
+gives the desired group in size $p$. All filtrations are finite.
+In vertical homology only vertex covers contribute, since
+wedging with any edge avoiding $S$ contracts $Q_S$. Each
+potential contributing $F$ must satisfy
+\begin{equation}\label{th:budget}
+ \deg_F(v)\ge d+1\quad(v\in S),\qquad p=|F|-|S|,
+ \quad
+ p\ge\max\left\{\frac{(d-1)|S|}2,\ d|S|-\binom{|S|}2\right\}.
+\end{equation}
+Indeed the sum of the degrees on $S$ is at most both $2|F|$
+and $|F|+\binom{|S|}2$. In the spectral sequence with vertical
+homology first the differential $d_j$ increases $|S|$ by $j$
+and decreases total size by one. The filtration subcomplexes
+consist of the terms with $|S|$ at least a specified number.
+
+Complementation identifies $Q_S$ with the augmented cochains
+of the edge set complex with bounds
+\begin{equation}\label{th:cap}
+                    b_a=\deg_G(a)-d-1\qquad(a\in S)
+\end{equation}
+and no other bounds, in cochain size $|E|-|F|$. Order the
+edges starting at one and multiply the cochain of $E\setminus F$
+by $(-1)^{\sum_{e\in F}(\operatorname{index}(e)-1)}$.
+The earlier edges in $F$ and its complement partition all earlier
+edges, so deletion corresponds to coboundary. The horizontal maps
+become cochain restrictions up to the totalization signs.
+
+\subsection{External edges and the two smallest columns}
+For $|S|=d+1,d+2$, each $a\in S$ with $b_a>0$ has an external
+edge, since $\deg_G(a)\ge d+2>|S|-1$. Edges to the outside
+act as private leaves in the complementary complex, since their
+other ends are unconstrained. The following calculation applies
+whenever every positive-capacity vertex has such a leaf.
+
+Filter the complementary \emph{chains} by the number of edges
+internal to $S$. Fix a legal internal set $I$. At row $a$ put
+$r_a=b_a-\deg_I(a)$ and let $L_a$ be its external edges. The
+remaining chains are a tensor product of augmented simplices
+on $L_a$ truncated in size $r_a$. For $r_a>0$ the factor has
+homology only in size $r_a$, naturally
+\[
+        \bigwedge^{r_a}\ker(\Z^{L_a}\longrightarrow\Z),
+\]
+where every basis element augments to one. Indeed split off
+one basis element of augmentation one. For $r_a=0$ use $\Z$
+in size zero even if $L_a$ is empty. These groups are free.
+For a given $I$ their tensor occurs in total complementary size
+$\sum_a b_a-|I|$. Lowering $|I|$ cannot decrease this total size,
+so the filtration collapses with a unique surviving filtration
+degree per total size. The calculation is natural under changes
+of external edge sets with the same internal edges and capacities.
+Rows of capacity zero may simply be omitted. The cohomology is
+the integral dual by freeness.
+
+\subsection{Primitivity in the first horizontal differential}
+We need an integral observation. For a finite set $X$ of $h\ge1$
+shared labels, let the external labels at row $a$ be
+$D_a\sqcup X$. With $A\subseteq X$ write
+\[
+ V(A)=\bigotimes_a\bigwedge^{r_a}
+       \ker\big(\Z^{D_a\sqcup A}\longrightarrow\Z\big).
+\]
+Use exterior power zero equal to $\Z$, also for an empty set of
+labels.
+
+\begin{lemma}\label{th:primitive}
+The sum of the inclusions
+\[
+             \bigoplus_{x\in X}V(X\setminus\{x\})
+                         \longrightarrow V(X)
+\]
+has primitive image, that is, its cokernel is free abelian.
+\end{lemma}
+\begin{proof}
+Let $P(A)$ be the corresponding tensor of truncated simplex
+chain complexes, and $R=\sum_a r_a$. Make a double chain
+complex with column $j$ the direct sum of the $P(A)$ for
+$|X\setminus A|=j$. The horizontal differential includes one
+additional label with alternating signs. Use total size the
+vertical size plus $j$, inserting the usual sign on one
+differential. Taking horizontal homology first retains the
+basis tensors in $P(X)$ using every label in $X$, modulo
+tensors missing a label. Indeed each tensor gives the augmented
+simplex on its missing labels. This quotient complex is free
+with no terms above size $R$. Thus total homology vanishes
+above $R$ and is free in size $R$.
+
+Taking vertical homology first, every nonempty $A$ gives
+only $V(A)$ in size $R$. At $A=\varnothing$ the homology
+is free and concentrated in at most one size $R'\le R$.
+An empty row contributes only size zero, so if this homology
+is nonzero then $R'=\sum_{a:D_a\ne\varnothing}r_a$. In
+particular the size-$R$ term is always $V(\varnothing)$.
+At bidegree $(0,R)$ the second page is therefore the stated
+cokernel. Its limiting term is a subgroup of the free top
+homology. The only possible later incoming differential is
+from $(h,R')$ when $h\ge2$ and $R'=R-h+1$. In that case the
+source has suffered no earlier differential, is free, and must
+inject since its total size is $R+1$ and no further differential
+can leave it. Thus the kernel of passage from the second page
+to the limit at $(0,R)$ is free too. This proves the lemma.
+\end{proof}
+
+Put $h=|H|-d-1\ge1$. For a cover $S$ of size $d+1$ each omitted
+active vertex $x\in H\setminus S$ has exactly $d+1$ neighbours,
+namely $S$, so $b_x=0$. Adding $x$ to $S$ drops all exterior
+edges to $x$ from the complementary complex and otherwise
+keeps capacities and internal edges unchanged. By the preceding
+naturality calculation, on the dual of the first vertical
+cohomology page the maps to the summand for $S$, at each $I$,
+are precisely the inclusions of Lemma~\ref{th:primitive}, up to
+signs, with $X=H\setminus S$ and $D_a$ the edges to vertices
+outside $H$.
+
+If $h\ge2$ different source covers have disjoint target lists.
+Their omitted sets are disjoint since a common omitted vertex
+would determine the cover as its neighbourhood. Thus the union
+of different source covers has size $d+1+h>d+2$. By the lemma
+and Smith normal form the first cohomology differential has
+free cokernel. For $h=1$ all targets are the single cover $H$.
+The dual of each component is an inclusion with free cokernel.
+Thus each cohomology component is surjective if a source exists.
+With no source freeness follows immediately.
+
+Consequently the second page is free in columns $|S|=d+1,d+2$,
+including the kernel of the next differential at $d+2$.
+No later incoming differential reaches either column, so the
+limiting terms there are free in all total sizes. In particular
+if these are the only columns contributing in some total size,
+the total group there is free.
+
+\subsection{Removing the last size below the threshold}
+Set $q=d+3$. For $p<P(d)$ one has
+\[
+                           \delta=2p-(d-1)q\le1 .
+\]
+By \eqref{th:budget} and $d\ge3$ no cover with more than $q$
+vertices can contribute. In column $q$ we need only consider
+$\delta=0,1$. Fix such a cover $S$. In its complementary
+complex call a vertex of $S$ marked if it has a neighbour
+outside $S$. At each marked vertex with positive $b_a$ designate
+one external edge. The union of their closed stars is contractible
+if nonempty, as in Lemma~\ref{up:force}. Passing to relative
+cochains gives representatives supported on faces $B$ avoiding
+the designated edges and saturating all marked vertices, since
+zero-capacity rows are saturated automatically. In the absence
+of designations use the original complex.
+
+Write $F=E\setminus B$ and let $F_{\rm out}$ be the edges in
+$F$ with exactly one endpoint in $S$. Counting endpoints gives
+\[
+             \delta=|F_{\rm out}|
+                  +\sum_{a\in S}(b_a-\deg_B(a)).
+\]
+Each marked vertex requires an edge of $F_{\rm out}$, either
+its designated edge or, at capacity zero, any external edge.
+Thus at most one vertex is marked. This forces $S=H$, as an
+omitted vertex of $H$ would have at least $d+1$ neighbours in
+$S$, all marked.
+
+There is at most one unsaturated vertex in $B$. Use it as $x$
+if it exists and otherwise take any unmarked vertex. Then $x$
+has no external neighbour, so $S\setminus\{x\}$ remains a cover.
+In the complementary complex imposing only the bounds on that
+smaller cover, the individual cochain dual to $B$ is a cocycle.
+Indeed every edge touches a remaining vertex, and these vertices
+are saturated. Restriction gives the cochain dual to $B$ for $S$.
+Since $S=H$ this is the only target of size $q$. Thus $d_1$ is
+onto the indicated vertical group, even allowing $x$ to vary
+with $B$. The two smaller columns have free limiting terms,
+proving the lower bound on $p$ in Theorem~\ref{th:main}.
+
+The order bound follows as well, since for $|V(G)|\le d+2$
+there is no column $q$ in any size. The same argument proves
+freeness for all sizes whenever $|H|\le d+2$.
+
+\section[Near-complete graphs]{Cohomology of ordinary matching complexes at order
+\texorpdfstring{$d+3$}{d+3}}\label{sec:dual}
+At order $n=d+3$ the only remaining case has every vertex
+constrained. Equivalently
+\[
+          G=K_n\setminus L,\quad L\text{ a matching},\quad
+          l=|L|,\quad m=n-2l,\quad e=|E(G)|.
+\]
+There are $m$ universal vertices, and all other vertices miss just
+their partner. The calculation below holds in all sizes for any $d\ge1$. Denote by
+$u_j(m)=m!/(2^j j!(m-2j)!)$ the number of $j$-edge matchings on
+$m$ vertices, with $u_0(0)=1$.
+
+\begin{theorem}\label{th:dual}
+Put $a=e-n$, $r=\lfloor m/2\rfloor$. For $m\ge2$ start with
+the augmented integral cochains of $M(K_m)$ in size grading.
+For $m$ odd delete their entire top group in size $r$, with
+the incident differential. Denote the resulting complex by
+$D$ in either parity. Then $\widetilde H_{p-1}(M_d(G))$ is
+the direct sum of the cohomology of $D$ in size $a-p$ and
+the following free contributions, added when their sizes agree.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Size $p$ & Rank\\
+\midrule
+$m$ odd, $0\le j\le r$ & $a+2-m+j$ & $l\,u_j(m)$\\
+$m$ even, $0\le j<r$ & $a+2-m+j$ & $l\,u_j(m)$\\
+$m$ even & $a+1-r$ & $l\,u_r(m)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=0,1$ the only contribution is free in size $a+1$, of
+rank $l-1$ or $l$ respectively. In particular when $n$ is even,
+\[
+ \widetilde H_{p-1}(M_{n-3}(K_n);\Z)
+    \cong\widetilde H^{\binom n2-n-p-1}(M(K_n);\Z).
+\]
+For odd $n$ the same formula uses the truncated cochains.
+\end{theorem}
+
+\begin{proof}
+In the covering resolution only the full set, single omissions
+and two omissions forming a deleted edge contribute. Write $s$
+for the number of omissions. Complementary cochain size $c$
+contributes at
+\begin{equation}\label{th:total}
+                         p=a+s-c .
+\end{equation}
+At the full set the complementary complex has capacity one on
+the universal vertices and zero elsewhere, so is $M(K_m)$.
+
+Omitting one vertex gives the complete graph on the remaining
+$m'$ universal vertices with one external leaf at each, since
+bounds on all other remaining vertices are zero. The external
+edge calculation in Section~\ref{sec:threshold} gives cohomology
+only for even $m'$, in size $m'/2$, free with the perfect matchings
+as basis. Indeed a row with one label and positive remaining
+demand has zero exterior-power group. The cochains dual to the
+perfect matchings themselves represent the basis, also seen by
+collapsing the stars of the leaves.
+
+Omitting a deleted pair gives two labels at every one of the
+$m$ universal vertices. The same calculation gives a free group
+of rank $u_j(m)$ in size $c=m-j$ for each $0\le j\le r$. Here
+the augmentation kernel of each two-label row has rank one.
+
+Suppose first that $m$ is odd. The only single omissions giving
+a group are omissions of universal vertices. The pair columns
+therefore have zero first differential. Each maximum matching
+on $m$ vertices misses a unique vertex. Accordingly the sum over
+the single omissions in cochain size $r$ is the full cochain
+group of $M(K_m)$ in size $r$, and restriction to the last
+column is exactly projection onto its cohomology up to signs.
+It is surjective. The kernel is free, of rank equal to the
+rank of the image of the coboundary into size $r$. By
+\eqref{th:total} this contributes at $p=a+1-r$, together with
+the original cohomology in size $r-1$. This is precisely the
+effect of truncation, since the extra quotient on deleting
+that coboundary is its free image. A second differential from
+two omissions would land at cochain size $c-1\ge r$ in the
+last column, already zero. This proves the odd case.
+
+For even $m\ge2$, only single omissions of nonuniversal vertices
+give a group. Its restriction to size $r$ cohomology of $M(K_m)$
+is zero since that cohomology vanishes. Indeed every perfect
+matching has a codimension-one face admitting it as unique
+completion. From a pair of omissions in cochain size $r$,
+reinstating either end gives an isomorphism on the bases of
+perfect matchings. This is again restriction of their dual
+cochains. The deleted pairs are disjoint, so these maps give
+a split injection with cokernel of rank $l\,u_r(m)$.
+All pair terms remaining have $c\ge r+1$, and their second
+differentials land at $c-1\ge r$, hence vanish. There are
+no higher differentials.
+
+In both cases the full-set term is a subgroup of total homology
+by the filtration, and the other successive quotients are free.
+This proves the asserted direct sums. For $m=1$ the full
+term in cochain size zero is hit isomorphically from omitting
+the universal vertex. Its pair terms, one per deleted edge, have
+$c=1$ and survive in size $a+1$. For $m=0$ every cover contributes a
+single copy of $\Z$ at cochain size zero. Each omitted pair
+maps to its two singleton omissions by coefficients of absolute
+value one. Modulo these independent identifications one obtains
+one copy per pair mapping surjectively to the full term by unit
+coefficients. The kernel has rank $l-1$ in size $a+1$.
+\end{proof}
+
+\subsection{Attaining the lower bounds}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+For odd $d\ge7$ use $m=10$, and for even $d\ge10$ use $m=13$.
+In both cases $n=d+3$, $m=3k+1$ and $n-m$ is even. Bouc's
+theorem, as recorded in \cite[Theorem~4.2]{Bouc}, gives a
+bottom group $\Z/3$ of $M(K_m)$ in size $k$. By universal
+coefficients there is order-three torsion in cochain size
+$c_0=k+1$. In the odd-$m$ case $c_0<\lfloor m/2\rfloor$.
+Deleting the top cochain group preserves torsion in this size,
+even if it changes the free rank, since the quotient of the new
+cohomology by the old is a free image. Theorem~\ref{th:dual}
+now gives torsion at
+\[
+ p=e-n-c_0=\frac{(d-1)(d+3)}2+\frac{k-1}2=P(d) .
+\]
+This also proves simultaneous attainment of the order bound.
+
+To obtain $P(d)+1$ in the stated larger ranges use $m=16,19$
+respectively, increasing $k$ by two. For each even $t\ge4$
+with $d-t\ge7$ in the odd case or $d-t\ge10$ in the even case,
+start with the first-size example for capacity $d-t$. It has
+$d-t+3$ vertices. Add $t$ auxiliary vertices adjacent to all old
+ones. Add $f$ edges among the auxiliary vertices with maximum
+degree at most $t-3$. Every $0\le f\le t(t-3)/2$ is available
+by deleting edges from the complement of a cycle on $t$ vertices.
+Complete degrees to $d$ with ordinary leaves, then add one
+designated leaf per auxiliary vertex. The construction in
+Section~\ref{sec:lower} gives torsion in size
+\[
+         P(d-t)+dt-f=P(d)+t(t-2)/2-f .
+\]
+Thus the offsets include $[t/2,t(t-2)/2]$ in integers. Successive
+even $t$ give touching or overlapping intervals. At $t=d-7$
+or $d-10$ the upper endpoint is at least $d-1$ for odd $d\ge15$
+or even $d\ge18$, respectively. Disjoint unions with stars of
+degree $d+1$ add multiples of $d$, proving the result for every
+larger size.
+\end{proof}
+
+In particular the largest capacity at which some simple graph
+can have torsion in size $p$ is, for all sufficiently large $p$,
+the largest integer $d$ satisfying $d(d+2)<2p+2$. This conclusion
+does not require monotonicity of the homology of a fixed graph
+in its capacity.
+
+\section[Equality at the threshold]{All graphs contributing at the threshold}
+\label{sec:classify}
+There is also a classification at the single size $P(d)$, with
+no restriction on the order of a simple graph. Write $T_j$ for
+the torsion subgroup of
+$\widetilde H_{\lfloor j/2\rfloor-3}(M(K_j);\Z)$, using zero
+for degrees below $-1$. The lower connectivity bound for the
+ordinary complete graph and Jonsson's three-torsion theorem
+\cite[Theorem~3]{Bouc} give
+\begin{equation}\label{th:tj}
+ T_j\ne0\quad\Longleftrightarrow\quad
+ \begin{cases}
+ j\ge10 & \text{for even }j,\\
+ j\ge13 & \text{for odd }j .
+ \end{cases}
+\end{equation}
+Indeed compare $\lfloor j/2\rfloor-3$ with
+$\lceil(j-4)/3\rceil$ and $\lfloor(j-6)/2\rfloor$.
+The smallest values with negative degree are immediate.
+
+\begin{theorem}\label{th:equal}
+Let $d\ge3$, $q=d+3$, $p=P(d)$, and discard graph isolates.
+The torsion in size $p$ of a simple graph is zero except possibly
+in the two cases below. In the cases it is as specified.
+\begin{enumerate}
+\item The graph is $K_q$ minus a matching with $m$ universal
+vertices. The torsion is $T_m$.
+\item The capacity $d$ is even. There are $q$ vertices of degree
+greater than $d$, forming $H$. All other vertices are leaves at
+one vertex $z\in H$, with at least one such leaf.
+Let $w$ count the nonneighbours of $z$ in $H\setminus\{z\}$,
+and let $m$ count the other vertices universal within $H$.
+Require also $0\le w\le2$. Put $j=2-w$ and $u=m-j$. If $m<j$ the
+group is zero. Otherwise the torsion is
+\[
+                         \bigoplus^{\binom mj} T_u .
+\]
+\end{enumerate}
+\end{theorem}
+In particular the bound on the first size is strict for
+$d=3,4,5,6,8$. At $d=10$ both kinds of graph can contribute.
+
+\begin{proof}
+As before discard the cone case of an edge outside $H$ and the
+free case where every vertex of $H$ has an external neighbour.
+For the current $p$ one has
+$\delta=2p-(d-1)q=2$ for odd $d$ and $3$ for even $d$.
+By \eqref{th:budget} every contributing column of size $s\ge q$
+has $0\le 2p-(d-1)s\le\delta$. The marked vertex estimate in
+Section~\ref{sec:threshold} applies with $s$ in place of $q$.
+In particular a contributing cover of size $s$ must be $H$
+itself, since $\delta<d+1$ and any omitted vertex of $H$
+forces at least $d+1$ marks. For $d\ge5$ we have $d-1>\delta$,
+so $s=q$. For $d=3,4$ the additional possibility $s=q+1$
+has $2p-(d-1)s=0$. Then all rows are saturated, no vertex is
+marked, and the individual cocycle lifting of
+Section~\ref{sec:threshold} kills this group on the second page.
+
+All columns below $q$ have free limiting groups. In the remaining
+case $s=q$, if at least $\delta-1$ vertices are marked, each
+support face of a relative cochain has at most one unsaturated
+vertex, necessarily unmarked. Exactly the same individual
+cocycle lifting there proves surjectivity of $d_1$ onto the full
+column in this size.
+
+With no marked vertex the graph is $K_q$ minus a matching. At
+cochain size $c=e-q-p=(m-\delta)/2=\lfloor m/2\rfloor-1$,
+Theorem~\ref{th:dual} gives the asserted torsion by universal
+coefficients. Truncation at the next size leaves this torsion
+unchanged. For $m\le1$ use the last part of that theorem.
+
+It remains to consider even $d$ and exactly one marked vertex
+$z$. The vertices outside $H$ must be leaves at $z$. Put $l$
+equal to their number, so $b_z=l+1-w$. All vertices of
+$H\setminus\{z\}$ miss at most one neighbour within $H$ and
+have complementary bound zero or one, the latter exactly at
+the $m$ specified universal vertices.
+
+Every cover contains $z$. We may work in the subcomplex of the
+resolution consisting of columns indexed by sets containing
+$z$, since the omitted quotients have zero vertical homology.
+If $b_z>0$ designate the same original leaf at $z$ in all these
+complementary complexes. Cochains relative to its closed star
+compute the same cohomology and restrictions preserve these
+subcomplexes, as each smaller space takes that star into the
+corresponding star. If $b_z=0$ no designation is needed.
+The resulting complexes split simultaneously by the fixed set
+of edges $P$ at $z$, of cardinality $b_z$, omitting the designated
+edge when there is one. Indeed these are exactly the surviving
+faces at $z$, and no coboundary or restriction can change $P$
+except by killing a term. This replacement is a vertical
+quasi-isomorphism and thus gives the same spectral sequence from
+the first page.
+
+If at least two original leaf edges are absent from $P$, the
+same one-unsaturated-vertex argument kills its last-column group:
+each individual supporting face is a cocycle on dropping a
+suitable unmarked vertex. Thus we need only $P$ containing all
+but one leaf edge. The missing one is prescribed when $b_z>0$,
+and for $b_z=0$ this requires $l=1$. The number of further
+edges at $z$ must be $j=2-w$. At the full cover these must go
+to distinct universal vertices. This gives exactly the indicated
+$\binom mj$ choices when $0\le j\le m$, and none otherwise.
+After fixing $P$ there are $u=m-j$ universal vertices of capacity
+one untouched by $P$. The other vertices have residual
+capacity zero. Here $u$ is even, since the missing edges away
+from $z$ are a matching on the nonuniversal vertices adjacent
+to $z$. The remaining cochain complex is that of $M(K_u)$ in
+size $c'=u/2-1$. Indeed one outgoing edge of $F$ has already
+been counted in $\delta=3$, so $u-2c'=2$.
+
+No differential hits the last term for these choices. For one
+omission there are at least $u-1$ remaining capacity-one
+vertices with an external edge to the omitted vertex at each.
+The calculation with external edges gives minimum size
+$\lceil(u-1)/2\rceil>c'$ after removing the common shift.
+For two omissions the omitted pair must be a nonedge away from
+$z$, so all $u$ vertices remain. The only possible source of a
+second differential has residual cochain size $c'+1=u/2$, by
+\eqref{th:total}. Its basis is the set of perfect matchings on
+those $u$ vertices. Restoring either omission preserves these
+bases under the first differential, since there is still a
+leaf at every such vertex. Distinct pairs have disjoint lists
+of targets because nonedges away from $z$ are a matching.
+The first differential is therefore injective on this source.
+Larger omission sets give no covers. For $u=0$ the required
+cochain size is negative, giving zero directly.
+
+The full column is deepest in the filtration and all other
+limiting quotients in this total size are free. This proves the
+formula. Finally $u=m-(2-w)\le q-3=d$. Using
+\eqref{th:tj} now gives the stated exclusions. At $d=10$
+one may use $K_{13}$, or $K_{13}$ with a single leaf attached.
+\end{proof}

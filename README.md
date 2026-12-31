@@ -196,6 +196,8 @@ dimension remains open.
 
 ## Common annihilators in homology
 
+[35-page manuscript on torsion bounds](output/pdf/torsion-bounds.pdf) · [Source and verification](paper/torsion)
+
 [Ai, Ramos and Shi, Question 8.1 (December 2026)](https://arxiv.org/pdf/2611.27657v2#page=25)
 ask for the least integer $b_1$ killing all first-homology torsion in
 $M_d(G)$, and an explicit upper bound in every degree. Here $d$ is
@@ -252,6 +254,14 @@ $d$ the [planar orders of growth](research/proofs/capacity-realization.md)
 for this double logarithm are $\Theta(p/d)$ for multigraphs and
 $\Theta(p/d^2)$ for simple graphs as the respective ratios grow.
 Use `make check-capacity` for supplemental tests.
+
+**[PROVED, internal review]** In the opposite direction, how
+early can torsion occur? For simple graphs at constant capacity
+$d\ge3$ it requires $p\ge\lfloor d(d+2)/2\rfloor$ and at least
+$d+3$ vertices. [Both bounds are sharp](research/proofs/capacity-threshold.md)
+simultaneously for odd $d\ge7$ and even $d\ge10$. The proof
+classifies the graphs giving torsion at this size. For odd
+$d\ge15$ and even $d\ge18$, every larger size also occurs.
 
 **[PROVED, internal review]** For the least planar annihilator,
 $\log\log b_i^{\rm pl}=\Theta(i)$. For every finite nontrivial abelian

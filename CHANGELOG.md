@@ -205,3 +205,7 @@
 * Completed the cubic polyhedron census through order 26 and the
   quartic one through 22. Isolated and independently checked the
   four smallest quartic examples with orders four, five and seven.
+
+* Added the torsion manuscript, a sharp first-size theorem at large
+  uniform capacity, all groups for complete graphs minus a matching
+  at capacity $n-3$ and the full equality classification for $d\ge3$.

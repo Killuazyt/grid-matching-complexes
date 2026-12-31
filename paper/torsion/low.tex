@@ -1,0 +1,1573 @@
+\section[Degrees one and two]{The two lowest positive degrees}\label{low:statements}
+
+Throughout these sections a graph is finite and undirected.
+Loops count twice at their vertex, and parallel edges are distinct.
+A face of $M_d(G)$ is a set of edges with all vertex degrees at most
+$d$. We put $M(G)=M_1(G)$ and let $G_0$ be the simple graph obtained
+by ignoring loops, identifying parallel copies and deleting isolated
+vertices. We write $\nu(G)$ for the ordinary matching number of $G_0$.
+Where an order is specified after a vertex deletion we again discard
+isolated vertices unless stated otherwise. Homology has integral
+coefficients unless another coefficient group is displayed.
+
+Let $J$ be $K_{3,3}$ with a seventh vertex adjacent to two vertices in
+each shore. Write $h(G)=1$ if $G_0$ has seven vertices and contains
+$J$ as a subgraph, and $h(G)=0$ otherwise. Subgraphs throughout may
+omit edges between retained vertices.
+
+\begin{theorem}\label{low:tors}
+For all $G$ and all $d\ge2$, the first and second homology of $M_d(G)$
+are free abelian. At capacity one we have
+\[
+  \operatorname{Tors} H_1(M(G))\cong(\mathbb Z/3)^{h(G)},\qquad
+  \operatorname{Tors} H_2(M(G))\cong(\mathbb Z/3)^{t(G)}
+\]
+for a nonnegative integer $t(G)$, which vanishes unless
+$\nu(G)\in\{4,5\}$. In the notation of
+\cite[Theorem~1.6(ii) and Question~8.1]{ARS}, the least positive
+annihilators are
+\[
+                   b_1=b_2=3.
+\]
+The corresponding least annihilators for planar graphs are both one.
+\end{theorem}
+
+Karasuma \cite[Remark~5.6 and Proposition~5.7]{Karasuma} identified $J$
+and computed its matching complex homology, including the uniqueness
+test up to seven graph vertices and thirteen edges. The function $h$
+above applies to arbitrary graph orders and numbers of edges.
+In degree two, the exponent bound leaves room for unbounded
+multiplicity. For instance $M(J\sqcup K_{1,s+1})$ is a join with
+$s+1$ points and has $s$ copies of $\mathbb Z/3$ in degree two.
+
+Here is a second description of the result in terms of small graphs.
+Let $J^-$ be obtained from $J$ by deleting one edge incident to its
+extra vertex. Let $E$ be the line graph of the graph obtained by
+subdividing one edge of $K_{3,3}$ once.
+
+\begin{theorem}\label{low:obstructions}
+The subgraph-minimal simple graphs with $t(G)>0$ are exactly $235$
+graphs, ten on nine vertices and $225$ on ten vertices. They are
+also the minor-minimal simple graphs with this property. For
+multigraphs retaining parallel copies, both lists acquire one further
+graph, $J$ disjoint from two parallel edges. Every listed graph
+has $t=1$.
+\begin{enumerate}
+\item For a simple graph of order at most ten, $t(G)>0$ holds if and
+only if it contains one of the listed simple graphs.
+\item For a simple connected graph of minimum degree at least two
+and order at least eleven, $t(G)>0$ holds if and only if
+$\nu(G)=5$ and $h(G-V(e))=1$ for some edge $e$. Here $V(e)$
+denotes its two endpoints. In the positive case $t(G)=1$.
+\item For arbitrary $G$ with $t(G)>0$, either $G$ has a $J^-$ minor
+or it contains $E$ as a subgraph. The graph $E$ has no $J^-$ minor.
+Every such $G$ contains a subdivision of $K_{3,3}$ with at most four
+additional vertices. The upper bound four is attained by $E$.
+\end{enumerate}
+\end{theorem}
+
+The lists are tabulated as edge sets in the supplementary file
+\texttt{second-cores.tsv}. Thus on a class closed under subgraphs,
+or on a class closed under minors, freeness in degree two for the
+entire class is equivalent to exclusion of the corresponding list.
+In the first assertion the order restriction matters for an
+individual graph. Adjoining a disjoint edge makes the complex
+contractible.
+
+We also determine the fundamental groups. Let $T_j$ be $K_{3,4}$
+with $j$ extra edges within its three-vertex shore, $0\le j\le3$,
+and let $B$ be the pentagonal bipyramid, obtained from a five-cycle
+by adding two nonadjacent vertices each adjacent to the whole cycle.
+Write $P(a,i)=S^i\cup_a D^{i+1}$ for a Moore space with $a>1$
+and $F_r$ for a free group of rank $r$.
+
+\begin{theorem}\label{low:type}
+The following assertions are componentwise. An empty wedge denotes
+a point.
+\begin{enumerate}
+\item For $d\ge2$ every fundamental group of $M_d(G)$ is free.
+\item For $d=1$ the only exceptions to freeness occur in the
+following two cases, both connected.
+\begin{itemize}
+\item If $h(G)=1$, the complex is a wedge of $P(3,1)$, circles
+and two-spheres. Its fundamental group is $\mathbb Z/3*F_r$.
+\item If $G_0$ is one of $T_0,T_1,T_2,T_3,B$, the complex is a
+wedge of one torus, circles and two-spheres. Its fundamental group
+is $\mathbb Z^2*F_r$. For the simple graph $T_j$ there are exactly
+$3j$ additional circles and no additional spheres. For $B$ the torus
+is the whole homotopy type.
+\end{itemize}
+\item For $\nu(G)\le3$ all remaining ordinary matching complexes
+are wedges of circles and two-spheres on each component.
+For $\nu(G)=4$ the possible wedge summands are
+$S^1,S^2,P(3,2),S^3$. For $\nu(G)=5$ they are
+\[
+                  S^2,\quad P(3,2),\quad S^3,\quad P(a,3),
+                  \quad S^4.
+\]
+The last notation allows the invariant factors of $H_3$.
+For every $\nu(G)\ge5$ the complex is simply connected.
+\end{enumerate}
+\end{theorem}
+
+The torus in the planar case $B$ was obtained by Xu
+\cite[Theorem~1.1]{Xu} by simplicial collapses.
+In the proof below, the fundamental group calculation precedes
+the assertion about second homology. The latter then specifies
+the Moore groups for matching number four and is used once more
+in the four-dimensional argument for matching number five.
+The only external structural input specific to odd matching number
+is stated in Section~\ref{low:five}. We also give an independent
+calculation of the degree-two exponent there.
+
+\section{Fundamental groups}\label{low:pi}
+
+\subsection{Some elementary reductions}\label{low:basic}
+
+Adding a vertex to a simplicial complex attaches the cone on its
+link. If that link already lies in a cone in the deletion, the
+attachment splits up to homotopy as a wedge with the suspension of
+the link. An empty link adds an isolated point. For a nonempty link
+with $c$ components its unreduced suspension is a wedge of the
+suspensions of the components and $c-1$ circles. These are homotopy
+pushout descriptions. They apply to a specified component in a
+disconnected complex.
+
+For capacities specified separately at each graph vertex, ignore
+edges forbidden individually. Restoring a duplicate of any allowed
+edge is such a cone attachment. Each face of its link either
+contains the original edge or can be augmented by that edge in
+place of the duplicate. Thus the link lies in the original edge's
+closed star. In particular restoring copies contributes only free
+factors to fundamental groups. For ordinary matchings the link
+at $e$ is $M(G-V(e))$, of matching number at most $\nu(G)-1$.
+For the small homotopy classifications we can therefore treat simple
+graphs first, using
+\[
+ \Sigma P(3,1)\simeq P(3,2),\qquad
+ \Sigma(S^1\times S^1)\simeq S^2\vee S^2\vee S^3 .
+\]
+The second equivalence follows by suspending the commutator
+attachment, which has degree zero on both suspended circles.
+
+There is a related decomposition for an ordinary graph with a
+leaf $v$ and its neighbour $u$. Start with the cone on $M(G-u)$
+having apex $uv$. For each $w\in N(u)\setminus\{v\}$ attach
+the cone on $M(G-\{u,w\})$ with apex $uw$. The bases lie in the
+first cone and no two new apices occur together. Collapsing the
+first cone gives the asserted suspensions, with the same convention
+for empty links.
+
+We use two basic CW facts. A simply connected complex of dimension at
+most two is a wedge of two-spheres up to homotopy. Indeed $H_2$ is
+free, Hurewicz provides representing spheres for a basis and
+homological Whitehead gives the equivalence. A simply connected
+complex of dimension at most three has simply connected two-skeleton.
+Replace that skeleton by its wedge of two-spheres.
+By Hurewicz the three-cell attachments are classified by their
+degree columns. Unimodular basis changes on either side are
+realized by homotopy equivalences of wedges of two-spheres.
+The cofiber of the Smith diagonal therefore gives a wedge of
+two-spheres, three-spheres and $P(a,2)$.
+
+For a simple graph we use the Tutte--Berge formula in the form
+\begin{equation}\label{low:berge}
+ \nu(G)=\min_{S\subseteq V(G)}
+ \left(|S|+\sum_{C\ \mathrm{component\ of}\ G-S}
+                   \left\lfloor\frac{|V(C)|}{2}\right\rfloor\right).
+\end{equation}
+
+\subsection{Four or more disjoint edges}\label{low:fourpi}
+
+For an ordinary matching $F$, the union $U_F$ of the closed stars
+of its members in $M(G)$ is contractible if $F$ is nonempty.
+Each intersection is the star of the corresponding subset, since
+disjoint edges can be added simultaneously. The nerve is a simplex.
+A face outside $U_F$ contains no member of $F$ and meets every member.
+Hence such a face has size at least $\lceil |F|/2\rceil$.
+In particular $U_F$ contains the whole one-skeleton for $|F|\ge5$,
+proving simple connectivity.
+
+Take $F=\{e_1,\ldots,e_4\}$ and collapse $U_F$. Every vertex of the
+matching complex lies in $U_F$. For a graph edge $x$ write
+$\sigma(x)$ for the indices of the $e_i$ it meets.
+The one-cells of the quotient are pairs $x,y$ with complementary
+two-element supports. Orient each from the side of its partition
+containing $1$ to the other side. A triangle has at most two such
+pairs, since three two-element sets cannot be pairwise complementary.
+When there are two, they have the same partition, and at their
+common end both orientations point in or both point out. The
+attaching word therefore kills a generator or identifies two
+generators with the same sign, unless it is trivial. The fundamental
+group is free.
+
+For the splitting suppose $G$ simple. A surviving pair $x,y$ with
+supports $12,34$ has the following property, after renumbering
+within the four indices. Any third edge disjoint from the pair has
+support $12$ or $34$, since otherwise its triangle kills the pair.
+There can be at most one further edge $x'$ joining the unused
+endpoints for $12$, and similarly at most one $y'$ for $34$.
+Put $A=\{x\}$ with $x'$ adjoined when present, and define $D$
+similarly using $y$. The class consists precisely of the pairs in
+$A\times D$. They are identified by the triangles in the simplex
+on $A\cup D$. At each of them the same argument prevents any
+further identification. All cofaces of every such pair lie in
+this simplex.
+
+Remove the surviving pairs and their cofaces, retaining a subcomplex
+$X_0$ containing $U_F$. Every remaining generator is killed, since
+a triangle removed can have relative pairs only in a single
+surviving class. Hence $X_0$ is simply connected. For each class
+the original simplex is restored along the two disjoint faces on
+$A$ and $D$, and different restored simplices meet inside $X_0$.
+Each attachment adds a wedge circle. When $\nu(G)=4$ the
+three-dimensional observation applies to $X_0$. At this point
+the orders in the summands $P(a,2)$ remain to be determined.
+
+\subsection{Matching number three in order at least eight}\label{low:three}
+
+For $\nu(G)\le2$ the matching complex is at most a graph. Suppose
+$\nu(G)=3$. If several graph components contain edges, the complex
+is their join and at least one factor is discrete. Joining with a
+nonempty discrete set gives a wedge of suspensions by collapsing one
+cone. The remaining factor has dimension at most one. A leaf is
+likewise covered by the splitting in Section~\ref{low:basic}.
+
+We may assume $G$ simple and connected, of minimum degree at least
+two. For order at least eight take $S$ attaining \eqref{low:berge}.
+Neither the empty set nor a singleton is possible. In the singleton
+case all components outside $S$ have order at least two, so a sum of
+floors equal to two permits at most six vertices outside $S$.
+
+\paragraph{Two vertices in the minimizing set.}
+Write $S=\{a,b\}$. One component $C$ of $G-S$ has two or three
+vertices. All other vertices outside $S$ are $s\ge3$ singletons
+adjacent to both $a,b$. Their edges give the connected graph
+$L=M(K_{2,s})$, with vertices $A_i,B_j$ and edges $A_iB_j$
+for $i\ne j$. The internal edges of $C$ give a nonempty discrete
+complex $D$. These pieces together give $L*D$, a wedge of
+two-spheres.
+
+For $c\in C$, a new complex vertex $ac$ has link in $L*D$ equal
+to the discrete set of $B_i$, possibly coned by the unique internal
+edge of $C$ avoiding $c$. The case $bc$ interchanges the two rows.
+Attach all these cones over the old subcomplex. The only remaining
+simplices on two new vertices are graph edges, since a disjoint
+pair of new edges leaves no third edge. The possible edge $ab$
+is adjacent in the complex only to the discrete set $D$.
+Thus all remaining attachments add only circles.
+
+\paragraph{Three vertices in the minimizing set.}
+All $s\ge5$ vertices outside $S$ are independent, each with at least
+two neighbours in $S$. Call them columns and the vertices of $S$
+rows. Some row $A$ contains at least four entries. On the other
+two rows the matching complex is a graph $L$ with vertices $B_i,C_j$
+for available entries and edges $B_iC_j$ for unequal column indices.
+Each available $A_i$ attaches a cone on $L_i=L-\{B_i,C_i\}$, omitting
+a listed vertex if absent.
+
+First attach separate cones on the connected components of each
+$L_i$. The resulting components are simply connected. Indeed
+chords split cycles and every closed walk is generated up to
+conjugacy by simple cycles, so it suffices to contract each
+chordless cycle in $L$. On a chordless cycle of length $2r$ every
+vertex misses $r-2$ opposite vertices, whereas in $L$ it can miss
+at most one. Thus $r\le3$. A six-cycle uses three columns because
+its opposite nonedges must have identical column indices.
+It lies in some $L_i$ with $A_i$ available. A four-cycle uses four
+distinct columns. Only when these exhaust row $A$ do we need
+another argument. A fifth column $j$ then contains both $B_j,C_j$.
+The path through $B_j$ between the two $C$ vertices splits the
+cycle into two four-cycles, each omitting an original $B$ column.
+These lie in the appropriate $L_i$. Coning connected subcomplexes
+introduces no generators, proving the assertion by van Kampen.
+
+Each component so far is a wedge of two-spheres. Joining cone tips
+for the same $A_i$ by a tree and contracting that tree realizes
+their identification up to homotopy, adding only graph attachments.
+Edges inside $S$ are adjacent in the matching complex only to a
+discrete set in the opposite row. This proves the desired wedge
+description.
+
+\subsection{The seven-vertex calculation}\label{low:seven}
+
+Pad smaller graphs by isolated vertices. Index the 21 possible edges
+on $0,\ldots,6$ in lexicographic order of increasing endpoint pairs.
+The program \texttt{check\_first\_homotopy.py} takes the least bit
+mask in each orbit under all $7!$ permutations, marking its entire
+orbit. It checks disjointness and coverage of all $2^{21}$ masks.
+There are $1044$ orbits.
+
+For each graph collapse a spanning forest in the one-skeleton of
+its matching complex. A triangle now attaches by a cyclic word.
+If there is any triangle the complex is connected, as every
+graph edge misses one of three disjoint edges. Otherwise all
+components are graphs. Free and cyclic reduction preserve the
+homotopy class of an attaching loop. If a letter occurs once up to
+sign in a word, solve for it and substitute in the other words.
+This preserves the two-dimensional homotopy type. First attach
+that disk and retract the disk together with the indicated generator
+onto the remaining one-skeleton, pushing the arc for that generator
+to the complementary path. The remaining attachments are transported
+along this retraction. Retain every disk whose word becomes empty.
+
+To specify all choices, list graph edges in reverse lexicographic
+order. Process disjoint pairs by increasing second index and then
+first index for the forest. Use triangle words
+$[i,j][j,k][i,k]^{-1}$ for $i<j<k$, in lexicographic order.
+At each elimination minimize, in order, word length, total
+occurrences of the letter up to sign, word index and position in
+the word. For a word $u x v$ substitute $x=(vu)^{-1}$ with the
+displayed sign. The final tests give
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Nonempty words & Orbits\\
+\midrule
+None & 999\\
+Powers of one letter, all multiples of three, including a cube & 40\\
+One commutator of two distinct letters & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+A cube up to inverse gives $P(3,1)$ and makes every other listed
+power nullhomotopic. A commutator gives the torus. Unused letters
+give circles and remaining empty or nullhomotopic words give
+two-spheres. The program independently tests subgraph containment
+against all labellings of $J$ and equality against the five torus
+types. The first test agrees exactly with the 40 power cases,
+and the second gives the five commutators and verifies the extra
+summands in Theorem~\ref{low:type}. The 40 cases by edge count are
+\[
+\begin{array}{c|rrrrrrrrr}
+ |E(G)|&13&14&15&16&17&18&19&20&21\\ \hline
+ \text{types}&1&3&9&10&8&5&2&1&1 .
+\end{array}
+\]
+The independent abelian check \texttt{check\_first\_torsion.py}
+generates the orbits by vertex extension with degree-class
+permutations. It checks that the orbit sizes sum to the number
+of labelled graphs. It computes torsion both on all faces and
+from the triangle matrix in reversed edge order. For the latter,
+after unit pivots the remainder has rank at most one, verified by
+proportionality, and its only possible nonzero factor is the gcd
+of its entries. This gives the same 40 types. The attaching-word
+calculation alone proves the required ordinary first-degree results.
+
+\section{Capacities greater than one}\label{low:capacity}
+
+We treat loops and multiple edges explicitly. In a chain complex
+of free abelian groups the torsion of $H_i$ is the torsion of the
+cokernel of $\partial_{i+1}$, since the subsequent boundary has
+free image. We use this observation for both absolute and relative
+chains. We call a face on three edges a triple and a face on four
+edges a quadruple.
+
+\subsection{Fundamental groups and the links of duplicates}
+
+We temporarily allow a capacity $d_v$ at each vertex and suppress
+duplicates in the calculation of first homology and fundamental
+groups, as in Section~\ref{low:basic}. Let $L$ be the subcomplex on
+the nonloop edges. The union $U$ of the closed stars of all allowed
+loops, if nonempty, is contractible. Each intersection is the star
+of the corresponding set of loops, since their vertices are distinct
+and simultaneous addition is then possible whenever separate
+addition is possible. The whole complex is $L\cup U$.
+
+Suppose first that every capacity is at least two.
+The one-skeleton of $L$ is complete. A missing triangle consists
+of three edges meeting a common graph vertex of capacity two.
+Any two share only that vertex. A nonloop edge avoiding it cones
+off the whole boundary by three legal triangles. Thus either
+all triangle boundaries are nullhomotopic or all nonloop edges
+share an endpoint of capacity two. In the former case $L$ is simply
+connected if nonempty, since triangles through one fixed point
+generate the edge loops. In the latter case it is at most a graph.
+
+Collapsing $U$ when present takes $L$ modulo $U\cap L$.
+For a graph this is again a graph. When $L$ is simply connected,
+collapsing each connected component of $U\cap L$ separately
+preserves simple connectivity by van Kampen. Identifying the
+resulting points with one another adds only free generators, as
+one sees by joining them by a tree and then collapsing that tree.
+Disjoint or empty subcomplexes are treated componentwise.
+This proves the fundamental group assertion for all $d\ge2$,
+including after restoring copies.
+
+For second homology a duplicate contributes first homology of
+its link. The link reduces capacities at the endpoints by their
+multiplicities in the selected edge. We check that its $H_1$ is
+free in every required case. Suppress further duplicates when
+computing that group.
+
+For a duplicated loop, capacity two merely deletes that vertex
+from the link and capacities at least four leave all capacities
+at least two. At capacity three a single vertex $v$ has capacity
+one and all others have capacity three. The two-skeleton of $L$
+coincides with that of the join of the discrete set of nonloop
+edges at $v$ and the simplex on the others. Thus $L$ is simply
+connected if there is an edge avoiding $v$, and discrete otherwise.
+The same quotient argument applies.
+
+For a duplicated nonloop only $d=2$ remains. Its ends $u,v$
+now have capacity one and all other capacities are two. The edge
+$e=uv$ remains in the link. Collapse the union of the closed
+stars of $e$ and all allowed loops. This union is contractible
+since the loops avoid $u,v$ and have distinct vertices.
+Write $A_i=ui$, $B_j=vj$ for the other edges through $u,v$,
+respectively, and let $D$ be the nonloop edges avoiding $u,v$.
+The possible relative one-cells are
+\[
+ a_{i,h}=[A_i,h],\qquad b_{j,h}=[B_j,h]\quad(h\in D),
+ \qquad z_{ij}=[A_i,B_j].
+\]
+A pair already collapsed denotes zero. A triangle $A_i,h,k$
+identifies $a_{i,h}$ and $a_{i,k}$, and exists for distinct
+$h,k\in D$ unless both meet $i$. The same holds for $B_j$.
+A triangle $A_i,B_j,h$ gives
+\begin{equation}\label{low:link}
+                z_{ij}+b_{j,h}-a_{i,h}=0.
+\end{equation}
+For $i\ne j$ all these triangles exist, and for $i=j$ they exist
+exactly when $h$ avoids $i$. This exhausts the relations, including
+zero relations for triangles in the collapsed subcomplex.
+
+If $D$ is empty there is nothing to check. A member of $D$ avoiding
+$i$ makes all $a_{i,h}$ equal, possibly zero. Equality also holds
+when $D$ is a singleton. Otherwise there is at most one point
+$i$ common to every edge of $D$. For this exceptional $i$ any
+available $B_j$ with $j\ne i$ makes all $a_{i,h}$ equal by
+\eqref{low:link}, since the $b_{j,h}$ are already equal. Without
+such a $B_j$ the exceptional $a$'s occur in no equations. Apply
+the same argument to an exceptional $b$ family. Now each $z_{ij}$
+has at most one distinct equation. Eliminate it when present.
+For $z_{ij}=0$ the equation just identifies or kills a generator.
+The cokernel is free. Consequently throughout the rest of this
+section we may assume there are no duplicates, including duplicate
+loops.
+
+\subsection{Second homology at capacity at least three}
+
+If $d\ge5$ all quadruples are allowed, giving zero second homology.
+For $d=4$ all triples are allowed. A missing quadruple has a loop
+and three nonloop edges at one vertex. An edge avoiding that vertex
+cones off the boundary, since the other endpoints of the three
+nonloop edges are distinct. The quadruple boundaries generate the
+two-cycles of the complete two-skeleton. Thus the only remaining
+case has all edges incident to that one vertex. The nonloops contain
+the full three-skeleton of their simplex, and the loop cones off
+their one-skeleton. The cone sequence gives free second homology.
+
+For $d=3$ with no loops a missing quadruple consists of four edges
+of a star. The same coning works unless all edges share the centre,
+in which case the complex has dimension at most two. With loops
+present, collapse $U$. A relative face consists of nonloops with
+at least two incidences at each looped vertex. More than three
+looped vertices preclude relative triples. For three such vertices
+only the graph triangle on those vertices is possible. Its
+presentation has at most one generator with coefficients $0,\pm1$.
+
+For two looped vertices $u,v$, every relative triple can be
+oriented as $[uv,ux,vy]$. A quadruple has at most two such faces.
+Two arise only by varying the second or the third edge and have
+opposite signs. This gives just identifications and zero equations.
+
+For a single looped vertex $u$ let $A$ be the nonloops through
+$u$ and $D$ the nonloops elsewhere. If $D$ is empty there are no
+relative quadruples. Otherwise triples use three members of $A$
+or two of $A$ and one of $D$. For each fixed pair from $A$, all
+choices in $D$ are identified by a quadruple with two edges of
+each kind. It is legal since distinct members of $A$ have distinct
+other endpoints. A triple in $A$ can be eliminated with its
+quadruple using any edge in $D$. The equations from the other
+choices are identical after the preceding identifications.
+These are all the relations.
+
+\subsection{Capacity two and three disjoint nonloop edges}
+
+Suppose $d=2$ and choose three disjoint nonloop edges. Their union
+of closed stars is contractible by independence of additions on
+disjoint endpoint sets. A relative triple avoids each chosen edge
+and saturates at least one endpoint of each. Its six incidences
+give degree exactly two at one point of each chosen pair and
+nowhere else. Thus it is a graph triangle on these points or
+consists of three loops, as the other possibility needs parallel
+edges. A quadruple contains at most one such graph triangle, since
+two of its edges determine the third, and cannot contain both types
+of relative subface. Two surviving triples of loops can differ only
+in the choice between opposite endpoints of one selected pair.
+Ordering loops by these pairs gives opposite signs in that relation.
+Again the cokernel is free.
+
+\subsection{Capacity two and a two-vertex cover}\label{low:cover}
+
+Collapse $U$ if present. This keeps exactly the nonloop faces meeting
+every looped vertex. Suppose the nonloop edges have a vertex cover
+$\{u,v\}$. Let $A$ consist of the edges at $u$ other than $uv$, and
+define $B'$ at $v$ similarly. No legal nonloop quadruple contains
+$uv$, since it leaves at most one further incidence at each of $u,v$.
+Thus rows with $uv$ are zero. A remaining triple uses both sides,
+and a quadruple uses exactly two edges on each side. No point outside
+$u,v$ has nonloop degree greater than two.
+
+Let $T$ be the looped vertices outside $\{u,v\}$. The row condition
+is precisely coverage of $T$, since $u,v$ are already met. Columns
+not covering $T$ can be left as zero columns. For $|T|>3$ no rows
+remain. If $|T|=3$ orient triple rows by the order of the three
+points covered. A quadruple either contributes at most one entry
+or covers one point twice and the other two once each. In the
+latter case the two surviving entries have opposite signs.
+
+Suppose $|T|\le2$ with both sides nonempty. For a set $P$ let
+$K_P$ be the one-dimensional complete graph on $P$. Put
+\[
+ X=K_A\times K_{B'},\qquad
+ Y=\bigcup_{x\in T} K_{A-x}\times K_{B'-x},
+\]
+where $A-x$ removes the edge to $x$ if present, and similarly
+on the other side. The matrix is the cellular boundary
+$C_2(X,Y)\to C_1(X,Y)$ up to signs and unused rows or columns.
+Indeed a square is a pair from each side. Ordering $A$ before $B'$
+gives the sum of the two factor boundaries. Negating the triple
+rows with two entries in $A$ gives the minus sign for the second
+term in the product boundary. The relative cells are exactly
+those covering $T$.
+
+It suffices by exactness to show that the image of
+$H_1(Y)\to H_1(X)$ is primitive. Each nonempty product in $Y$ is
+connected and two such products have connected or empty
+intersection. Hence their first homology groups generate the
+image by Mayer--Vietoris. In
+$H_1(X)=H_1(K_A)\oplus H_1(K_{B'})$ the images split by factor.
+Each factor gives the sum of the cycle groups of at most two
+induced complete subgraphs. Their intersection is connected or
+empty, so this is the cycle group of their union. The cycle group
+of a subgraph is primitive, since the quotient embeds in the free
+group on the omitted edges.
+
+\subsection{The remaining capacity-two graphs}\label{low:cap-check}
+
+For two graph components with edges the integral join formula
+gives free second homology, using freeness in degrees zero and one.
+A component consisting of a loop alone gives a cone. We may thus
+assume the nonloop graph connected. We may also suppose it has
+matching number at most two.
+
+At order at least six take a minimizing set in \eqref{low:berge}
+for the nonloop graph. It is nonempty. Size two gives the cover
+case. For $S=\{u\}$ there are only singleton components outside
+$S$, apart from at most an edge or one connected three-vertex
+graph. A single edge or a three-vertex path is covered by one
+point. The remaining possibility is a triangle, some edges from
+$u$ to its vertices, and leaves at $u$.
+
+At most two of those leaves need carry loops. With more than
+two, no relative triple can meet all looped leaves. Reduce also
+to at most three unlooped leaves. Given four, fix one of their
+edges and map each of the other three separately to that edge,
+fixing everything else. These three maps $f_j$ are simplicial,
+since the new leaf is unlooped and the degree at $u$ cannot
+increase. They commute, and every simplex omits at least one of
+the moved edges. The corresponding simplicial chain maps satisfy
+\[
+                     \prod_{j=1}^3(1-f_{j\#})=0 .
+\]
+Indeed the factor for an omitted edge kills the simplex and
+can be applied first. Expanding on homology expresses the identity
+as a sum with signs of maps through graphs with fewer leaves.
+Each summand annihilates torsion if the corresponding smaller group
+is free. This proves the induction step.
+
+It remains to check two families. The first consists of all
+$2^{10}$ simple nonloop graphs on five vertices, with every
+choice of loops. Pad smaller graphs with isolated vertices.
+The second consists of a triangle, a vertex $u$ with any of
+the eight neighbourhoods on the triangle, and $s=0,\ldots,5$
+leaves at $u$, again with all loop sets. It has
+$8\sum_{s=0}^5 2^{4+s}=8064$ cases. The program
+\texttt{check\_second\_capacity.py} generates triples and quadruples
+on the nonloops with maximum degree at most two. It restricts
+the signed boundary to triples meeting all looped vertices.
+The two families give respectively $27216$ and $4920$ tests with
+at least one surviving triple. Treat each column as a relation,
+solve for a generator with coefficient $\pm1$ and substitute in
+the remaining columns. Revisit any pending relations after a pass.
+In every case the relations reduce to zero using only these
+integral substitutions. This proves the higher-capacity parts of
+Theorems~\ref{low:tors} and~\ref{low:type}.
+
+\section[Matching number four]{The ordinary second homology at matching number four}
+\label{low:four}
+
+For the rest of the proof take capacity one. The dimension bound
+settles freeness in degree two for $\nu(G)\le3$.
+At matching number at least seven the subcomplex $U_F$ for a
+maximum matching contains every triple. At matching number six
+a relative triple pairs up the six members of $F$, its edges
+joining the corresponding pairs. Order the triple by the least
+member of each pair in a fixed ordering of $F$. When a fourth
+edge is added it can replace an old edge precisely when it touches
+the same pair. Hence the relative boundary relations kill one
+generator or identify two with the same sign. This proves freeness
+at six as well.
+
+The duplicate splitting and the degree-one calculation reduce
+both remaining matching numbers to simple graphs for the exponent
+claim. More precisely, if $m_e$ denotes the multiplicity of an
+edge of $G_0$, each additional copy contributes one order-three
+factor exactly when $h(G_0-V(e))=1$. Thus once the simple case is
+proved the formula for arbitrary graphs is
+\begin{equation}\label{low:dup}
+   t(G)=t(G_0)+\sum_{e\in E(G_0)}(m_e-1)h(G_0-V(e)).
+\end{equation}
+
+\subsection{The boundary of maximum matchings}\label{low:barrier}
+
+Take a simple graph and let $r=\nu(G)$. The torsion in degree $r-2$
+is the torsion of the cokernel of the boundary on $r$-matchings.
+Transposing the matrix preserves all nonzero Smith entries.
+Choose $S$ attaining \eqref{low:berge}. A maximum matching has at
+most $|S|$ edges meeting $S$, and at most $\lfloor |V(C)|/2\rfloor$
+internal edges in each component $C$ of $G-S$. Equality forces
+each point of $S$ to be matched to a distinct odd component.
+Indeed each odd component has exactly one vertex left by its
+internal matching and each even component has none.
+
+If an even component exists, remove one of its matched internal
+edges. The resulting $(r-1)$-matching extends uniquely to a
+maximum matching. Its only possible extension is on the two
+newly exposed vertices, because all points of $S$ remain covered
+and every other component has at most one exposed vertex.
+The same holds if a member of $S$ is matched to a nonsingleton
+odd component, by removing an internal matching edge of that
+component. In either case the column of that maximum matching has
+a private row with entry $\pm1$. These columns may be eliminated
+without changing any remaining column.
+
+If there is an even component this eliminates everything.
+Otherwise the remaining columns use only the disjoint pieces
+\begin{itemize}
+\item the bipartite graph from $S$ to the singleton components,
+\item the individual nonsingleton odd components.
+\end{itemize}
+When there is a remaining column, the matching numbers of these
+pieces sum to $r$ and the matrix left is the top boundary of their
+join, up to unused zero rows. This follows by taking all the
+codimension-one faces of the remaining maximum matchings.
+Ignore pieces with no edges, using augmented chains for joins.
+One degree below the top the integral join formula has exactly
+one factor a degree below its own top and all other factors in
+top degree. Any Tor term would use only top groups, which are
+free.
+
+Now take $r=4$. If every piece has matching number at most three,
+the only possible torsion comes from a first homology group of
+a piece with matching number three. It is killed by three by
+Section~\ref{low:pi}. If some piece has matching number four,
+either $S$ is empty and the sole edge-containing component has
+order nine, or $|S|=4$ and every component outside it is a
+singleton. Edges inside $S$ do not affect the remaining columns.
+The latter case is a bipartite board with four rows.
+
+\subsection{Boards with four rows}\label{low:boards}
+
+In a bipartite graph call the vertices in one shore rows, the
+others columns and the edges entries of the board. We also use
+the same letter for a board and its matching complex.
+We claim that for a board with four rows the second homology
+is free. Isolates can be removed. A leaf reduces to first
+homology of smaller bipartite graphs by the leaf splitting,
+and $J$ cannot occur there. We assume minimum degree at least
+two and at least four columns.
+
+Deleting a row $v$ leaves a three-row board $K$. Each entry of $v$
+at column $j$ attaches a cone on $K-j$, the deletion of that
+column. Since two such apices cannot occur together, the relative
+degree-two group is a direct sum of first homology groups of
+the $K-j$, all free. If $H_2(K)$ is generated by cycles using
+at most six columns each and $v$ has at least seven entries,
+then every generator belongs to one of the bases. Exactness
+proves the claim in that case.
+
+Here are two sufficient conditions for this generation statement.
+On two rows the matching complex $L$ is the graph of Section~\ref{low:three}.
+Its integral cycle group is generated by chordless cycles, by
+splitting along chords. Each uses at most four columns.
+Take $A$ as the third row of $K$. With row $A$ first in the
+orientation of a face, each two-cycle is of the form
+\begin{equation}\label{low:board}
+ z=\sum_{i\in A} A_i*u_i,\qquad
+ \partial u_i=0,\qquad \sum_{i\in A} u_i=0 ,
+\end{equation}
+where $u_i$ is a one-cycle in $L-i$ and $i\in A$ means that
+$A_i$ is available. These equations follow by separating the
+boundary terms containing $A_i$.
+
+\paragraph{A column with a single entry.}
+Take $A$ to contain this entry, say $A_j$. Column $j$ is absent
+from $L$. Decompose each $u_i$ into chordless cycles of $L-i$.
+By \eqref{low:board}, the required generators are
+$(A_i-A_j)*w$ with $w$ one such cycle. They use at most six
+columns.
+
+\paragraph{A row with at least eight entries.}
+Use this row for $A$. Choose a spanning forest of $L$ in which
+all internal vertices of all paths belong to at most three
+fixed columns. If $B_pC_q$ is an edge, take it and all edges
+incident to either endpoint. This is a tree covering every
+vertex except possibly $B_q,C_p$. Join one of the omitted vertices
+to the tree by a single edge if possible. If both are present
+include $B_qC_p$, even when they form a separate component.
+Any remaining isolated vertex stands alone. Thus besides $p,q$
+at most one further column supplies an internal vertex. If $L$
+has no edge there is no cycle to consider.
+
+Work in the group of two-chains modulo the subgroup generated
+by two-cycles supported on at most six columns. For each chordless
+cycle $w$ in a decomposition of $u_i$ choose $j\in A$ avoiding
+both its columns and the three forest columns. The choice exists
+since $|A|\ge8$. We may replace $A_i*w$ by $A_j*w$. Expand $w$
+in the integral fundamental-cycle basis for the forest. Each
+basis cycle $f$ used in the expansion lies on the two endpoint
+columns of a nontree edge of $w$ together with the forest columns.
+It uses at most five columns and avoids $j$. For each basis cycle
+fix $j(f)\in A$ avoiding its support. Replace $A_j*f$ by
+$A_{j(f)}*f$. Indeed $f$ splits by chords into cycles on at most
+four of its columns, so the difference is a sum of cycles on
+at most six columns. The representative for each basis cycle is
+now independent of $i$. Their total sum is zero by the last
+equality of \eqref{low:board}. This proves the generation statement.
+
+Choose $v$ of maximum degree. With at least thirteen columns the
+total number of entries is at least $26$, so $v$ has at least
+seven. On removing $v$, either a singleton column occurs or at
+least $26$ entries remain on three rows. One of the two conditions
+just proved applies.
+
+For four through twelve columns the program
+\texttt{check\_second\_small.py} enumerates multisets of subsets
+of the four rows of size at least two. Sort rows by decreasing
+degree and require minimum degree two. Within equal-degree classes
+keep a lexicographically least sorted list of column masks.
+Cases already proved for the first row are omitted. The numbers
+of boards left are
+\[
+\begin{array}{c|rrrrrrrrr}
+ \text{columns}&4&5&6&7&8&9&10&11&12\\ \hline
+ \text{boards}&42&140&391&707&786&530&217&47&7 .
+\end{array}
+\]
+In the transposed top boundary each generator specifies a choice
+of distinct available columns, one per row. A relation groups
+all tuples agreeing away from one omitted row. Its coefficients
+have the same sign by row order. All $2867$ matrices reduce to
+zero by the unit substitutions of Section~\ref{low:cap-check}.
+This proves the board assertion.
+
+\subsection{The nine-vertex computation}\label{low:nine}
+
+On eight vertices a three-edge matching has at most one extension
+of size four, so every top column has a private row. On nine
+vertices a leaf gives torsion-free second homology. In each graph
+producing a suspended link in the leaf splitting, the old leaf
+is isolated and at most six nonisolated vertices remain. Hence
+for nine vertices it suffices to examine simple graphs of minimum
+degree at least two.
+
+Starting with the seven-vertex orbit representatives, add an
+eighth vertex of minimum degree in the resulting graph and
+require this degree to be at least one. Add a ninth vertex in
+the same way requiring degree at least two. Use every neighbourhood
+allowed by these conditions. Deleting minimum-degree vertices in
+reverse order proves coverage, since each deletion lowers every
+remaining degree by at most one. The counts at orders seven, eight
+and nine are $1044$, $28711$ and $1631170$ respectively, allowing
+repeated isomorphism types.
+
+The program \texttt{second\_nine.cpp} uses the transpose of the
+top boundary of $M(K_9)$, with $945$ generators and $1260$ possible
+relations. Order edges $uv$, $u<v$, by $v$ and then $u$. The three
+possible extensions of a triple give coefficients $(-1)^j$,
+where $j$ counts earlier edges in that matching. Restrict each
+relation to available extensions of an available triple.
+Retaining unused generators just adds free summands.
+
+Order relations by support size and then by the triple of edge
+indices. Solve for a generator with a unit coefficient and
+substitute in subsequent relations. A stored rule depends only
+on generators eliminated later or still free. Normalize pending
+relations repeatedly until no unit remains. A zero remainder
+proves freeness. If all remaining coefficients are divisible by
+three, divide the remainder by three and repeat unit elimination.
+Success certifies that the nonzero Smith factors of the undivided
+remainder were all three. Products and sums use signed 64-bit
+arithmetic with a checked bound $10^6$ before storing a coefficient.
+
+For an inconclusive order or a bound failure restart, applying
+the vertex permutation $(8,3,0,6,7,1,4,5,2)$ in one-line notation
+at each retry, with at most six orders in total. There are
+$7335$ positive certificates of elementary three-torsion and
+$136$ undecided tests. The latter are recomputed over the
+integers on all faces by the Python driver. All their nonunit
+factors in degree two are three. The multiplicities $5,6,7,8$
+occur in $57,70,8,1$ tests respectively, with the last case
+being $K_9$. In particular the summands $P(a,2)$ in
+Section~\ref{low:fourpi} only require $a=3$.
+
+The all-face routine in \texttt{plane\_faces.py} lists all matchings
+and uses unit cancellations over the integers.
+Process graph edges in order. Among unpaired faces pair each
+$\sigma$ avoiding the current edge with its enlargement by that
+edge whenever both are available. In projecting a lower face
+substitute the other terms of its paired upper boundary with the
+sign obtained by solving for that face. Project upper faces to
+zero and retain unpaired faces as generators. To justify this
+elimination, orient paired incidences upwards and all others
+downwards. In two consecutive dimensions there is no directed
+cycle. Choose the earliest graph edge used in an upward step of
+a proposed cycle. A downward step deletes that same edge. Both
+faces of this incidence belong to pairs processed no earlier than
+the chosen edge, so both were available at that step. This incidence
+would have been paired upward, a contradiction. Thus between any
+two consecutive dimensions the submatrix with paired upper columns
+and their paired lower rows has a triangular ordering with unit
+diagonal. The upper faces together with their boundaries consequently
+span a contractible direct summand degreewise, with the unpaired
+faces giving bases of the quotient. The substitutions compute
+this quotient differential. The remaining matrices are reduced
+by Euclidean row and column operations.
+
+\section[Matching number five]{Ordinary matching number five}\label{low:five}
+
+\subsection{The structural reduction}
+
+We use the following special case of the integral splitting into
+smaller tests in \cite{odd}. It precedes, and is independent of,
+the finite torsion calculations in the present paper.
+
+\begin{lemma}[Odd matching number reduction]\label{low:odd}
+Let $G$ be connected after isolated vertices are discarded, with
+$\nu(G)=5$ and more than ten nonisolated vertices. For any maximum
+matching $F$ there is a split injection
+\[
+ H_2(M(G)) \longrightarrow
+ \mathbb Z^a\oplus\bigoplus_{e\notin F} H_1(M(G-V(e)))
+\]
+for some finite $a$. In the component indexed by $e$, the map
+$q_e$ is induced, up to suspension orientation, by collapsing
+the deletion of the complex vertex $e$.
+\end{lemma}
+
+The quotient in the lemma is the cone on $M(G-V(e))$ with its
+base collapsed. The description by $q_e$ can also be read on
+relative chains. A list starting with $e$ is sent to the list
+with that first entry removed, and lists avoiding $e$ go to zero.
+Use the surviving members of $F$ as the matching for the relative
+complex downstairs.
+
+By Lemma~\ref{low:odd} all torsion in this range is killed by
+three. In fact for simple $G$ of minimum degree at least two
+the lemma gives part~2 of Theorem~\ref{low:obstructions}.
+If $e=ab$ has $h(G-V(e))=1$, the seven nonisolated vertices
+support a graph $C$ containing $J$. The other vertices of $G-V(e)$
+form a set $T$ of size at least two. Each has precisely $a,b$
+as neighbours in $G$. No different edge $f$ can also have
+$h(G-V(f))=1$. If disjoint from $e$, it belongs to $C$ and
+leaves the points of $T$ at degree two. If it meets $e$, some
+point of $T$ remains at degree one. Both are impossible since $J$
+has minimum degree three. This bounds $t(G)$ by one.
+For a lower bound choose $x\in T$ and use the subgraph consisting
+of $C$ and the disjoint two-edge path with edges $ab,ax$.
+Its matching complex is $\Sigma M(C)$. The quotient collapsing
+the deletion of $ab$ restricts here to collapsing one of the two
+cones of this suspension. It is a homotopy equivalence onto
+$\Sigma M(G-V(e))=\Sigma M(C)$, so the order-three class survives.
+
+For later use we record two formulas valid for simple graphs
+at any matching number. Put
+$c(D)=\operatorname{rank}\widetilde H_0(M(D))$. For a disjoint
+union of two graphs each having an edge, and for a leaf $v$
+of a graph with neighbour $u$, respectively, one has
+\begin{align}
+ t(G_1\sqcup G_2)&=h(G_1)c(G_2)+c(G_1)h(G_2), \label{low:join}\\
+ t(G)&=\sum_{w\in N(u)\setminus\{v\}}h(G-\{u,w\}). \label{low:leaf}
+\end{align}
+These follow from the integral join formula and the leaf splitting.
+The only potential Tor term in degree two of the join uses free
+degree-zero groups. Thus the only case of the exponent assertion
+still required is a graph of order ten with a perfect matching.
+
+\subsection{Ten vertices and a perfect matching}\label{low:ten}
+
+\begin{proposition}\label{low:tenprop}
+Let $G$ be a simple graph on ten vertices admitting a perfect
+matching. Then $\operatorname{Tors}H_2(M(G))\cong(\mathbb Z/3)^s$
+for $0\le s\le8$. Both endpoints occur.
+\end{proposition}
+
+\begin{proof}
+Number the vertices so that the five edges of a perfect matching
+$F$ are the blocks $2i,2i+1$, $0\le i\le4$. Use relative chains
+modulo $U_F$ as in Section~\ref{low:fourpi}. There are no relative
+one-cells, so the full group in degree two is the cokernel of
+the relative boundary on four-edge matchings.
+
+In the complete graph use the forty edges between distinct blocks.
+A relative triple meets all five blocks. After contracting the
+blocks its edges form a two-edge path and a separate edge.
+There are $960$ such triples. To a triple one can adjoin an edge
+between any two of the four unused vertices. One of the six choices
+closes the two-edge path on the blocks to a triangle and gives a
+three-term relation. The other five choices give two-term relations.
+The numbers of equations are therefore $960/3=320$ and
+$5\cdot960/2=2400$ respectively.
+
+For an orientation check order edges by larger endpoint and then
+smaller endpoint. In deleting the edge with index $j$ starting at
+zero use $(-1)^j$. Along each two-term relation $a x+b y=0$,
+$a,b\in\{\pm1\}$, propagate orientation signs by
+$\epsilon_y=-ab\epsilon_x$. Start each connected component with
+sign one. The program \texttt{second\_ten.cpp} verifies every
+consistency condition and that in these signs the coefficients
+of each three-term relation all agree. Thus we have ordinary
+identifications and relations $x+y+z=0$. For any subgraph
+containing $F$ keep only the available triples and the equations
+of the available quadruples. An equation can be recorded at its
+largest-indexed triple with the one additional edge required to
+activate it.
+
+To generate the graph inputs, extend the seven-point orbit list
+one vertex at a time. Test every neighbourhood for which the added
+vertex minimizes the following code in the resulting graph,
+\begin{equation}\label{low:code}
+        2^{44}\deg(v)+\sum_{x\sim v}2^{4\deg(x)} .
+\end{equation}
+This orders first by degree on at most ten vertices. Deleting a
+minimizer proves coverage in reverse. If the new degree exceeds
+the old minimum it must exceed it by just one and every old
+minimum-degree vertex must be a neighbour. These preliminary
+tests can therefore precede the full code test.
+
+At orders eight and nine the program refines vertex colours,
+starting with degrees and then using neighbour-colour
+multiplicities, breaking ties by old index. It merges graphs
+only upon equality of the entire relabelled adjacency masks.
+Repetition is harmless. The counts at orders seven through nine
+are $1044,12478,278059$. In the last extension require minimum
+degree at least one. Recursively pair the least remaining vertex
+with each available neighbour until a perfect matching is found
+or all choices fail. This gives $15345026$ extensions and
+$15135731$ successful matching tests. Relabel according to one
+perfect matching found.
+
+For each graph merge the equal generators and form the matrix of
+the remaining ternary equations, allowing repetitions of variables.
+Move a smallest nonzero coefficient to the corner. Perform Euclidean
+steps down the column and, once it is clear, across the row.
+Restart when a smaller nonzero remainder appears. A unit permits
+immediate elimination after clearing the column. Otherwise column
+operations reduce all other entries in the row modulo the corner
+without affecting the rest of the matrix. An isolated entry
+separates a cyclic factor. Reject any magnitude other than one
+or three. Divisibility ordering of these factors is unnecessary.
+Coefficients must stay within $10^6$ in absolute value, with
+intermediate products and differences using signed 64-bit arithmetic.
+
+The distribution by the number of nonunit factors, including
+repeated graph tests, is
+\[
+\begin{array}{c|rrrrr}
+ s&0&1&2&3&4\\ \hline
+ \text{tests}&7006237&7949301&160174&9887&5321\\[2pt]
+ s&5&6&7&8&\\ \hline
+ \text{tests}&2563&1464&619&165&
+\end{array}
+\]
+and all nonunit factors are three.
+\end{proof}
+
+The same bound $t(G)\le8$ holds for every \emph{connected simple}
+graph with matching number five. In order above ten the only
+remaining case is a leaf. In \eqref{low:leaf} fix four disjoint
+edges of $G-u$. Any $w$ contributing to the sum has to be one
+of their eight endpoints, as otherwise four disjoint edges remain.
+The bound is attained in arbitrarily large order by adding a vertex
+adjacent to all of $K_8$ and giving it at least two private leaves.
+
+\subsection{The sharp lower bound}
+
+Already $J$ gives $b_1\ge3$, and $J\sqcup P_3$ gives $b_2\ge3$,
+where $P_3$ is a path on three vertices. In fact the latter lower
+bound holds for bipartite simple graphs. Here is a direct check on
+$K_{5,5}$. Use the diagonal matching and write $ab$ for the edge
+from row $a$ to column $b$. The relative generators are the lists
+\[
+                  (ab,bc,de)
+\]
+up to orientation, where $a,b,c,d,e$ is a permutation of the five
+indices. Adding $ed$ interchanges $d,e$ without changing the value.
+Adding $cd$ and dropping $bc$ gives the equal generator
+$(cd,de,ab)$, since the reordering is even. Thus the two
+transformations are a transposition of consecutive entries and
+a cyclic rotation by two. They generate the full symmetric group.
+The other possible slide is the inverse rotation. The one remaining
+extension completes the directed triangle by $ca$ and gives the
+relation three times the common generator. These exhaust the
+edges on the two unused rows and two unused columns. Hence
+$H_2(M(K_{5,5}))=\mathbb Z/3$.
+
+This proves the assertions of Theorem~\ref{low:tors} for unrestricted
+graphs. Planarity will follow from the small obstructions.
+
+\section[Subgraph obstructions]{The small subgraph obstructions}\label{low:cores}
+
+We prove Theorem~\ref{low:obstructions}. A graph will be called
+positive in this section if its matching complex has torsion in degree two.
+All graphs are initially simple.
+
+\subsection{Reduction to ten vertices}
+
+Every positive graph in either \eqref{low:join} or \eqref{low:leaf}
+contains $J\sqcup P_3$. Indeed a nonzero $c(D)$ gives two intersecting
+edges by taking vertices in different components of $M(D)$.
+In the leaf case the two edges are $uv,uw$.
+
+For a connected graph of minimum degree at least two and matching
+number four, positivity is impossible in order at least ten.
+By Section~\ref{low:barrier} and the board result an odd component
+of $G-S$ would have to contribute first torsion and therefore
+be a seven-vertex graph containing $J$. The remaining matching
+number is one. Since $S$ is nonempty by connectedness and order,
+it has size one. The singleton components of $G-S$ then give leaves,
+a contradiction. For matching number five and order at least
+eleven, the argument following Lemma~\ref{low:odd} in
+Section~\ref{low:five} again gives $J\sqcup P_3$ whenever the graph
+is positive. This accounts for all large graphs and also for
+ten-vertex graphs without a perfect matching. On at most eight
+vertices the second homology is free.
+
+\subsection{Two lists obtained by deleting edges}\label{low:lists}
+
+The program \texttt{check\_second\_cores.py} reads the additional
+output of the nine- and ten-point computations in their
+\texttt{-{}-cores} mode. It converts each graph on $n$ labelled
+vertices to a canonical code. To specify this conversion, start
+with the single cell of all vertices. Repeatedly split each cell
+by the tuples giving neighbour counts in the current cells,
+sorting its subcells by these tuples. When stable, choose a
+nonsingleton cell of smallest size, breaking ties by cell position.
+In turn give each vertex of this cell its own singleton just
+before the rest of the cell, and recurse. Return the least
+adjacency mask at discrete leaves. Two vertices with identical
+adjacency away from their pair can share a branch because their
+transposition is an automorphism. Induction on the number of
+cells proves invariance. Equality of the resulting codes means
+equality of actual adjacency masks after a permutation.
+Here and in the table, the bit for $uv$, $0\le u<v<n$, has
+index $v(v-1)/2+u$ starting at zero.
+
+On nine vertices the $7471$ positive tests, including the $136$
+deferred computations, give $221$ isomorphism types. For each,
+adding any missing edge gives another type on that list.
+Thus positivity is preserved by adding edges on nine vertices.
+There are ten types without a positive one-edge deletion.
+For each of these and every vertex $v$, the check finds a
+neighbour $w$ for which deleting $v,w$ leaves a copy of $J$.
+Consequently joining one new vertex by any edge to a nine-point
+minimal type produces a copy of $J\sqcup P_3$.
+
+On ten vertices, start with all positive tests in
+Proposition~\ref{low:tenprop}. For each test check whether an
+edge can be deleted while retaining both positivity and a perfect
+matching. All graphs where no such deletion is possible are
+recorded. This gives $355$ tests representing $227$ distinct
+stopping types. Every positive ten-vertex graph with a perfect
+matching contains at least one stopping type, by repeated
+deletion. Exactly three stopping types contain $J\sqcup P_3$.
+The counts by number of edges are
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Edges & 15 & 16 & 17 & 18 & 19 & 20 & 21\\
+\midrule
+Ten-point stopping types & 1 & 17 & 43 & 30 & 81 & 48 & 7\\
+Ten-point minimal types & 2 & 14 & 43 & 30 & 81 & 48 & 7\\
+\midrule
+Edges & 24 & 25 & 26 & 27 & 28 & &\\
+Nine-point minimal types & 1 & 2 & 1 & 3 & 3 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row of counts removes the three redundant stopping types
+and adds $J\sqcup P_3$. Its minimality assertion is justified next.
+For every graph in the table the second torsion is also recomputed
+on all faces and is a single group of order three.
+
+\subsection{A common cocycle and survival on adding edges}\label{low:lift}
+
+An extra issue in deriving a subgraph test is that adding a simplex
+can kill torsion. In order ten we certify survival of a torsion
+class in the complete graph.
+
+Use the pairs $2i,2i+1$ as blocks on the ten graph vertices.
+Define an integral cochain $\lambda$ on $M(K_{10})$ as follows.
+On an ordered triple of disjoint edges in increasing edge order
+as in Section~\ref{low:ten}, set the value to zero if a block
+edge occurs or a block is missed. Otherwise cyclically order the
+three edges so the first two meet one common block. Take the
+product of $(-1)^v$ over the six occupied graph vertices, omitting
+the point on the second edge at the common block. Extend by
+alternating signs. Direct enumeration of all four-edge matchings
+gives
+\[
+\begin{array}{c|rrr}
+  \delta\lambda&-3&0&3\\ \hline
+  \text{matchings}&160&4405&160 .
+\end{array}
+\]
+In particular reduction modulo three gives a cocycle.
+
+On each of the $227$ stopping types and on $J\sqcup P_3$, the
+verifier restricts $\lambda$ and checks by elimination over
+$\mathbb F_3$ that the following system on all faces is insoluble,
+\begin{equation}\label{low:lift-equation}
+                  \delta u=\delta\lambda/3\pmod 3 .
+\end{equation}
+This is precisely the obstruction to lifting the class modulo three
+to a cohomology class with coefficients in $\mathbb Z/9$.
+Indeed a solution makes $\lambda-3u$ a cocycle modulo nine.
+Conversely a lifting cocycle can be adjusted by a coboundary so
+that its reduction agrees with $\lambda$ on cochains, giving a
+solution of \eqref{low:lift-equation}.
+
+The group $H_1$ is free on all these graphs, so universal
+coefficients identify the lifting problem with that for a
+homomorphism out of $H_2$. The reduction
+$\mathbb Z/9\to\mathbb F_3$ kills all elements of order three.
+Since $3$ annihilates the torsion of $H_2$, a homomorphism
+lifts precisely when it vanishes on the torsion. Thus the same
+cocycle is nonzero on a torsion class of each listed graph.
+Naturality gives survival under inclusion into $M(K_{10})$,
+hence through every intermediate graph. Checking a single
+labelling suffices, since any relabelling extends to an
+automorphism of the complete graph. The all-face check gives
+$H_2(M(K_{10}))\cong\mathbb Z/3$ (and free rank zero).
+In particular the inclusion for any positive simple graph with
+ten nonisolated vertices is surjective on second torsion.
+
+Together with the nine-point addition test this proves the
+criterion in Theorem~\ref{low:obstructions}(1). Indeed a nine-point
+obstruction in a ten-point graph either leaves an isolated vertex
+or produces a copy of $J\sqcup P_3$ by Section~\ref{low:lists}.
+
+\subsection{Subgraph and minor minimality}
+
+For nine vertices the one-edge deletion test suffices for minimality
+by the addition test. Take a ten-point stopping type without
+$J\sqcup P_3$. A positive proper subgraph with a perfect matching
+would give a positive one-edge deletion retaining a perfect matching
+by Section~\ref{low:lift}. A positive proper subgraph without one
+would have to contain $J\sqcup P_3$ or a nine-point positive graph.
+The former was excluded and the latter needs at least $24$ edges.
+The disjoint union $J\sqcup P_3$ is itself minimal by the join
+formula, or by the edge counts. This proves the simple subgraph list.
+
+A contraction or vertex deletion from one of these graphs leaves
+at most eight vertices, or at most nine vertices and at most
+$21$ edges. Neither permits a positive simple graph. For
+multigraphs, \eqref{low:dup} adds just the disjoint union of $J$
+and two parallel edges. This graph is minimal by the same formula.
+A simple graph from the list giving this new obstruction as a
+minor would have to start on ten vertices and undergo just one
+contraction to create the parallel pair. The contracted edge and
+the two original edges giving that pair form a triangle disjoint
+from the seven vertices of $J$. This already contains $J\sqcup P_3$
+as a proper subgraph, a contradiction. Loops can always be removed.
+This establishes both versions of minimality.
+
+\subsection{The exceptional minor and a sharp subdivision bound}
+
+The ten-point stopping types are all connected. To test for a
+$J^-$ minor, enumerate partitions into seven connected parts by
+contracting edges three times. This suffices since unused vertices
+in a connected graph can be absorbed into branch sets. Test all
+nine contacts between two triples of parts, and require the
+seventh part to meet two on one side and one on the other.
+The only failure is the graph of mask $20141682807329$.
+Constructing $E$ from the subdivided complete bipartite graph
+gives this same canonical code. The nine-point graphs and the other
+obstructions contain $J$ itself.
+
+There is even a common six-vertex minor. Let $Q$ denote $K_{3,3}$
+with two extra edges in the same shore. If the seventh vertex of
+$J^-$ meets $x_1,x_2,y_1$ in the two shores, contract $x_3y_1$.
+The merged vertex and $x_1,x_2$ give one shore of $Q$, with
+$y_2,y_3$ and the seventh vertex on the other. For $E$ use
+the branch sets
+\[
+     \{4,5,6\},\ \{0,1\},\ \{2,3\}
+       \qquad\text{and}\qquad
+     \{7\},\ \{8\},\ \{9\}
+\]
+in the displayed mask. The first set meets the next two and all
+nine cross contacts hold.
+
+For the shortest subdivision of $K_{3,3}$ choose three left branch
+points and three pairwise disjoint connected sets avoiding them,
+each adjacent to all three points. In each set take a tree joining
+the three contact vertices, allowing coincident contacts. The paths
+from their median to these contacts give the three corresponding
+arms of a subdivision. Conversely a subdivision gives the described
+model by assigning all internal path vertices to their right branch
+points. Thus minimizing the number of occupied vertices gives
+the desired minimum. The verifier tries supports by increasing
+size, requiring degree at least two within the support at every
+point and at least three at the left branch points. Among the
+$227$ stopping types the numbers requiring $0,1,2,3,4$ extra
+vertices respectively are
+\[
+                        16,\quad64,\quad94,\quad52,\quad1 .
+\]
+The unique last type is $E$. The other obstructions contain an
+actual $K_{3,3}$. This completes Theorem~\ref{low:obstructions}
+and gives the planar assertion of Theorem~\ref{low:tors}.
+
+\section{The four-dimensional splitting}\label{low:geometry}
+
+The remaining part of Theorem~\ref{low:type} requires control of
+four-cell attachments. In this dimension the integral and mod-three
+cup squares give enough information once the second homology
+has the form established above.
+
+\subsection{A comultiplication from one graph edge}
+
+\begin{lemma}\label{low:coh}
+Every simply connected nonempty ordinary matching complex $X$
+admits a map $X\to X\vee X$ for which both projections are
+homotopic to the identity.
+\end{lemma}
+
+\begin{proof}
+Fix a graph edge $e$ giving a vertex of $X$. Order the complex
+vertices so that all graph edges incident to an endpoint of $e$
+precede the others. A simplex uses at most two of the former.
+Given barycentric coordinates, partition $[0,1]$ into successive
+intervals of those lengths in the chosen order. For the first
+map to $X$ use twice the intersection lengths with $[0,1/2]$,
+and for the second use twice the intersection lengths with
+$[1/2,1]$. The maps are continuous, take points into their
+original faces and are homotopic to the identity by interpolation.
+
+If the first image lies outside the one-skeleton, at least three
+intervals of positive length meet the first half in positive
+length. The support of the second image then consists entirely
+of edges disjoint from $e$. Thus the pair lands in
+\[
+             (X^{(1)}\times X)\cup(X\times\operatorname{st}(e)).
+\]
+The inclusions of the one-skeleton and of the closed star into
+$X$ are nullhomotopic, by simple connectivity and contractibility,
+respectively. Homotopy extension deforms the two identity maps to
+maps constant at $e$ on the indicated subcomplexes. Postcompose the
+pair by the resulting maps. This gives the required map to the wedge.
+\end{proof}
+
+In particular the diagonal is homotopic to a map through the wedge,
+so every product of positive-degree cohomology classes vanishes
+over any commutative coefficient ring.
+
+\subsection{A criterion for simply connected four-complexes}
+
+\begin{proposition}\label{low:fourcw}
+Let $X$ be a simply connected finite CW complex of dimension at most
+four, with a comultiplication as in Lemma~\ref{low:coh}. Suppose
+$H_2(X)$ is a direct sum of copies of $\mathbb Z$ and $\mathbb Z/3$.
+Then $X$ is a wedge of $S^2,P(3,2),S^3,P(a,3)$ and $S^4$.
+\end{proposition}
+
+\begin{proof}
+By the three-dimensional argument of Section~\ref{low:basic},
+replace the three-skeleton up to homotopy by
+\[
+ Y=W\vee\bigvee_{i=1}^s S_i^3,\qquad
+ W=\bigvee S^2\vee\bigvee P(3,2).
+\]
+Transport the attaching maps $g_j\colon S^3\to Y$ of the four-cells
+to this model. Homotopy invariance of the mapping cone gives a
+homotopy equivalent space, still admitting a comultiplication.
+For each summand $R$ of $W$ we will change the projection $Y\to R$
+on the free three-spheres so that it extends over $X$.
+
+\paragraph{Detection of the obstruction.}
+Put $D=\mathbb Z$ for $R=S^2$ and $D=\mathbb F_3$ for $R=P(3,2)$.
+Write $i\colon S^2\to R$ for the bottom inclusion and
+$\eta\colon S^3\to S^2$ for a Hopf map of Hopf invariant one.
+We identify $\pi_3(R)$ with the additive group of $D$ by sending
+$i\eta$ to one. For $u\colon S^3\to R$, the square of the bottom
+class in $H^2(R\cup_u D^4;D)$ has coefficient $[u]\in D$ on
+the top cell.
+
+For the sphere this is the integral Hopf invariant. For the
+Moore space use relative Hurewicz for the two-connected pair
+$(P(3,2),S^2)$. It identifies the relative $\pi_3$ with
+$\mathbb Z$, with boundary to $\pi_2(S^2)$ given by multiplication
+by three up to orientation. Thus $i_*$ is surjective on $\pi_3$.
+In $\pi_2(R)$ we have $i=i\circ[-2]$, where $[-2]$ has degree
+$-2$. Postcomposition by a sphere map of degree $m$ multiplies the
+Hopf invariant by $m^2$ by naturality of the square on mapping cones.
+Consequently $i\eta=4i\eta$. For $u=i\circ(l\eta)$ the comparison
+\[
+         S^2\cup_{l\eta}D^4\longrightarrow R\cup_uD^4
+\]
+is the bottom inclusion and has relative degree one on the new
+cell. The top cellular boundary in the target vanishes because
+the attaching map factors through the bottom sphere. Thus the
+comparison identifies the chosen generators in degrees two and
+four over $\mathbb F_3$. The square has coefficient $l$ modulo
+three. In particular $i\eta$ is nonzero and the stated description
+follows.
+
+\paragraph{Changing a projection.}
+Fix $R$ and let $f\colon Y\to R$ be its wedge projection. Put
+$\alpha_j=[fg_j]\in D$ and let $m_{ij}$ be the degree of $g_j$
+on $S_i^3$. Use $f$ and the identity on the new cells to map
+\[
+             X\longrightarrow R\cup_{(fg_j)_j}\bigcup_j D_j^4 .
+\]
+The target has zero cellular boundary in degree four since each
+attaching map factors up to homotopy through the bottom sphere.
+The bottom cohomology class in degree two extends uniquely, and
+its square has coordinates $(\alpha_j)_j$ by restriction to
+the individual four-cells. The pullback of this square is zero
+by the comultiplication. On degree-four cochains pullback is the
+identity on coordinates. Every integral cellular boundary from
+degree four in $X$ is supported on the free three-spheres, since
+the degree-three boundary is injective on the Moore three-cells.
+This integral matrix can then be reduced over $D$.
+It follows that
+\[
+                 \alpha_j=\sum_i c_i m_{ij}
+                 \qquad\text{for some } c_i\in D .
+\]
+
+Change $f$ on $S_i^3$ to represent $-c_i\in\pi_3(R)$. This
+changes $[fg_j]$ by $-\sum_i c_i m_{ij}$. Indeed the inclusion
+$Y\to W\times\prod_i S_i^3$ induces an isomorphism on $\pi_3$
+because the added product cells have dimension at least five.
+Thus $[g_j]$ is the sum of its $W$ component and its degree
+components on the free three-spheres. The new map extends over
+all the four-cells and still induces the requested coordinate
+on $H_2$.
+
+\paragraph{The wedge equivalence.}
+The quotient $C=X/W$ is a wedge of three-spheres with four-cells
+attached. Diagonalizing the degree matrix gives the required
+three-spheres, Moore spaces $P(a,3)$ and four-spheres.
+Iterate the comultiplication on $X$ and apply the constructed maps
+to all $R$, together with the quotient to $C$. This gives a map
+$X\to W\vee C$ inducing an isomorphism on $H_2$ by construction
+and in higher degrees by the exact sequence of $(X,W)$.
+All spaces are simply connected. Homological Whitehead proves the
+equivalence.
+\end{proof}
+
+If $\nu(G)=5$ the complex $M(G)$ is simply connected of dimension
+four. Apply Theorem~\ref{low:tors}, Lemma~\ref{low:coh} and
+Proposition~\ref{low:fourcw}. This completes
+Theorem~\ref{low:type}. For example, the table gives
+$M(E)\simeq P(3,2)$.
+
+\section[Independent checks]{An independent computation for matching number five}
+\label{low:external}
+
+This section gives a second proof of the second torsion exponent
+at matching number five. It is independent of Lemma~\ref{low:odd}
+and allows arbitrarily many vertices. The graph generation is the
+one in Section~\ref{low:ten}. The extra calculation treats the
+vertices away from the ten endpoints of a maximum matching.
+
+\subsection{Boundary templates with external vertices}
+
+By the duplicate and leaf splittings it suffices to take a simple
+graph of minimum degree at least two. Choose a maximum matching $F$
+and let $C$ be the graph induced by the endpoints of $F$, called
+the core in this calculation. The other vertices are external and
+form an independent set. Use the five blocks and the relative
+presentation of Section~\ref{low:ten}. A relative triple is either
+internal, of type $B$, or has two internal edges on four distinct
+blocks and an edge $pv$ from the remaining block to an external
+vertex, of type $A$. Indeed internal edges meet two blocks and
+external edges meet only one. A quadruple with a surviving boundary
+term thus uses at most two external vertices.
+
+To make the templates, include the forty edges across the five
+blocks and all twenty edges to two independent points $10,11$.
+Use the preceding edge order, with the external edges last.
+Always name a solitary external point $10$. Discard two external
+edges at opposite sites of one block, which together with the other
+four matched edges would give a matching of size six. For triples
+of type $B$ use the signs of the cochain of
+Section~\ref{low:lift}. For a triple of type $A$ take the product
+of $(-1)^p$ over its five occupied core vertices, negating this sign
+if the two internal edges are in decreasing order of their least
+blocks.
+
+The program \texttt{second\_five.cpp} lists all $960$ triples of
+type $B$ and $480$ triples of type $A$ with a single named external
+point. Delete the successive edges of each quadruple with the usual
+alternating signs, change orientations as above and retain the
+terms meeting all blocks. The nonzero equations are counted below.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+External points & One term & Two terms & Three terms\\
+\midrule
+Zero & 0 & 2400 & 320\\
+One & 3840 & 2400 & 0\\
+Two & 3840 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier checks the forms of these equations. Internal
+equations are $B=B'$ or $B+B'+B''=0$. With one external point
+they are $A=0$, $B=0$, $A=A'$ or $A=\pm B$. In $A=A'$ the
+external edge is unchanged. Two external points give only $A=0$.
+Thus the order of the two external vertices cannot affect the
+subsequent test. Each template applies exactly when all of its
+edges occur.
+
+\subsection{Eliminating external vertices}
+
+For a core point $p$ let $V_p$ be its external neighbours and let
+$N=\{p:V_p\ne\varnothing\}$. First impose only relations with at
+most one external vertex. For each $p\in N$ the system in the
+$A$ variables is identical for every $v\in V_p$, with identically
+signed equations to the $B$ generators. In each copy merge the
+$A=A'$ relations. A component with no link to a $B$ contributes
+at most one free generator per copy, which can only be removed by
+other zero equations. Omit all such components when checking
+torsion. If a component has a link, every copy is equal to the
+same signed $B$. Eliminate these variables, keeping all signed
+identifications among linked $B$ generators and a zero equation
+if any member was already zero. Retain the direct $B=0$ equations.
+This gives a presentation on internal coordinates depending only
+on $C,N$. Enlarging $N$ imposes additional relations on this group.
+
+For a linked $A$ component at $p$, collect all points $r$ such that
+an additional external edge at $r$ ending at a different external
+vertex forces a member of the component to vanish. The corresponding
+internal coordinate is set to zero if some such $r$ allows distinct
+choices $v\in V_p$ and $w\in V_r$. Call each such potential pair
+$p,r\in N$ a trigger for that coordinate. The condition concerns
+all copies at once, since they have been equated to the same
+internal coordinate up to sign.
+
+It suffices to enumerate subsets of the coordinates with at least
+one trigger, imposing zero on the chosen coordinates. A subset
+records the direct effect of the two-external-vertex relations,
+even when other equations already imply some of the same zeros.
+The following necessary test excludes unrealizable subsets. On
+$N$ define $p\sim r$ if $p=r$ or $V_p=V_r$ is a singleton.
+Different external choices exist for distinct $p,r$ exactly
+when $p\not\sim r$. Whenever $C-\{p,r\}$ has a perfect matching
+we must have $p\sim r$, since otherwise six disjoint edges would
+exist. Also the points in every trigger of an unselected coordinate
+must be equivalent. Take the equivalence closure of these forced
+pairs. Each selected coordinate must have at least one trigger
+whose points are still inequivalent. Failure rules the subset
+out. Retaining other unnecessary subsets can only increase the
+number of checks.
+
+\subsection{The integral calculation}
+
+For each core of Section~\ref{low:ten} use one perfect matching.
+This choice suffices since it remains maximum in any graph under
+consideration with this core. Enumerate all $N$ containing the
+points of core degree one, as required by minimum degree at least
+two in the original graph. Start with that required set and
+adjoin optional points in increasing order.
+
+After the internal identifications, impose the signed
+identifications and zeros at $N$, retaining $2x=0$ whenever
+$x=-x$. Repeatedly simplify the ternary equations. If one term
+is zero, equate the other two with opposite signs. If two terms
+cancel, kill the third. Three equal terms give $3x=0$. Two equal
+terms with $2x=0$ kill the third. Finally $2x=3x=0$ kills $x$.
+These substitutions are integral and every remaining coordinate
+still represents an original generator up to sign. Combine their
+trigger lists accordingly. A generator absent from all remaining
+relations has no effect on torsion, whether or not it is later
+set to zero.
+
+If three annihilates the entire internal quotient, skip all larger
+sets $N$ in that branch. They produce only further quotients,
+apart from the omitted free variables from unlinked $A$ components.
+If the presentation has only free coordinates and isolated
+relations $3x=0$, all choices of additional coordinate zeros
+preserve the assertion for this $N$. Continue with its supersets
+unless the preceding rule applies.
+
+For other presentations use the Euclidean reduction of
+Section~\ref{low:ten} on the remaining matrix of relations,
+including all order-two and order-three conditions. Its separated
+entries must have magnitude one or three. If the rank is the
+total number of generators, including omitted free internal
+coordinates, the entire internal quotient is annihilated by
+three and the pruning rule applies. Otherwise try each nonempty
+subset of the optional coordinates. Setting generators to zero
+deletes their columns when relations are rows. Leaving zero
+columns instead adds only free factors. Each diagonal entry
+outside the permitted magnitudes must be explained by failure of
+the necessary equivalence test. The completed computation gives
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Count\\
+\midrule
+Sets $N$ visited & 1840565839\\
+Cases beyond the initial annihilation test & 1055267588\\
+Matrices requiring Euclidean reduction & 37313763\\
+Additional nonempty zero subsets & 31451737\\
+Subsets excluded after an unexpected factor & 1269812\\
+Unresolved unexpected factors & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are at most twelve optional coordinates in any matrix
+encountered. The argument proves independently that three kills
+all second torsion at matching number five.
+
+\subsection{Reproducing the finite checks}\label{low:reproduce}
+
+The sources in \texttt{experiments/verification} use standard-library
+Python 3.9 or later and C++17 with GCC or Clang population-count
+intrinsics. The drivers generate the graphs and boundaries afresh.
+From that directory the following commands run the checks.
+\begingroup\small
+\begin{verbatim}
+mkdir -p ../../tmp/second
+python3 check_first_homotopy.py
+python3 check_first_torsion.py
+python3 check_second_capacity.py
+c++ -std=c++17 -O3 second_nine.cpp -o ../../tmp/second/nine
+c++ -std=c++17 -O3 second_ten.cpp -o ../../tmp/second/ten
+python3 check_second_small.py ../../tmp/second/nine
+python3 check_second_ten.py ../../tmp/second/ten
+python3 check_second_cores.py ../../tmp/second/nine ../../tmp/second/ten
+c++ -std=c++17 -O3 second_five.cpp -o ../../tmp/second/five
+python3 check_second_five.py ../../tmp/second/five
+\end{verbatim}
+\endgroup
+The file \texttt{second-cores.tsv} in the certificates directory
+is compared byte for byte with the regenerated table.
+The column \texttt{minimal} selects the $235$ simple obstructions.
+The table also records the free ranks in degrees two and three,
+the branch sets of the $J^-$ minor when present, and a smallest
+subdivision model for $K_{3,3}$. Each branch set is written as the
+digits of its vertices. The first three sets and the next three
+give the two shores. For $J^-$ the seventh set is the attachment
+and the required neighbours are listed first within each shore.
+For $K_{3,3}$ the first three sets are singletons.
+The last two commands run the independent matching-number-five
+calculation. The main exponent proof uses the structural reduction
+and the smaller ten-point calculation.

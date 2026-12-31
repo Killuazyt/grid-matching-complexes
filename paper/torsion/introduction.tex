@@ -1,0 +1,88 @@
+\begingroup
+\leftskip=.65em\rightskip=.65em\small
+\noindent\textbf{Abstract.}
+For a graph with an integer capacity at each vertex, take as faces
+the edge sets satisfying all degree bounds. We give an effective
+common annihilator of integral torsion in degree $i=p-1$. With
+all capacities at least $d$, its base-two double logarithm is at
+most $600(p/d)^2$. In the uniform case the least annihilator can
+be computed by testing graphs of bounded order. For planar graphs
+and for simple planar graphs the double logarithms have orders
+$p/d$ and $p/d^2$, respectively, as the indicated ratios grow.
+For simple graphs we determine the first possible size of torsion
+at all sufficiently large uniform capacities. In degrees one and
+two the least uniform annihilators are both three, resolving the
+requests in Question 8.1 of Ai, Ramos and Shi. We classify the
+fundamental groups and the minimal obstructions for second torsion.
+The low-degree proofs include finite integer calculations.
+\par\endgroup
+
+\section[Results and conventions]{Results and conventions}
+Let $G$ be a finite undirected graph. We distinguish parallel
+edges and count a loop twice at its vertex. For a vector
+$\mathbf d=(d_v)$ of nonnegative integers define
+\[
+       M_{\mathbf d}(G)=
+        \{F\subseteq E(G):\deg_F(v)\le d_v\text{ for every }v\}.
+\]
+We write $M_d(G)$ for constant capacity $d$ and $M(G)=M_1(G)$
+for the ordinary matching complex. A simple graph has neither
+loops nor repeated edges. We use integral reduced homology and
+augmented chains. The \emph{size} of a face is its number of edges
+of $G$, one more than its dimension. The complex with only the
+empty face has homology $\Z$ in size zero. These conventions make
+a join correspond to a tensor product without an additional
+grading shift.
+
+Miyata and Ramos \cite[Corollary~4.4]{MR} gave a bound at fixed
+degree, capacity and graph genus, where genus counts independent
+cycles. Ai, Ramos and Shi \cite[Theorem~1.6(ii)]{ARS} proved
+the existence of a common positive annihilator in degree $i$,
+uniform over all graphs and constant capacities. Their
+Question~8.1 asks for the least value of $b_1$ and an explicit
+upper bound for the least $b_i$ in general. Here $b_i$ denotes
+that least value. We give an elementary bound, a finite procedure
+to compute the least value itself and the exact values
+$b_1=b_2=3$.
+
+For a fixed capacity $d\ge1$ let $b_{i,d}$ denote the analogous
+least positive integer. Use superscripts $\mathrm{pl}$ and
+$\mathrm{sp}$ for planar multigraphs and simple planar graphs,
+respectively. Put $L(b)=\log_2\log_2\max(2,b)$. Our principal
+results are as follows.
+\begin{enumerate}
+\item For $p=i+1$ and $x=p/d$ the bounds in
+Theorem~\ref{up:main} are
+\[
+  L(b_{i,d})\le600x^2,\qquad
+  L(b_{i,d}^{\mathrm{pl}})\le380x,\qquad
+  L(b_{i,d}^{\mathrm{sp}})\le2280p/d^2 .
+\]
+Each bound allows one common integer even over all assignments
+$d_v\ge d$. In particular $b_i\le 2^{2^{600p^2}}$.
+The numerical bounds apply to finite products of torsion orders.
+The powers of two on the right need not themselves annihilate
+the groups.
+\item The two planar orders of growth are sharp for constant
+capacity, as the respective ratios grow. The lower bounds use
+one torsion element in one graph per prescribed pair $p,d$
+(Theorem~\ref{pad:theorem}).
+\item For simple graphs at constant capacity $d$, the first
+size with torsion is $\lfloor d(d+2)/2\rfloor$ for odd $d\ge7$
+and even $d\ge10$. It can be attained at the minimum possible
+order $d+3$. Theorem~\ref{th:equal} describes all graphs
+with torsion in this size, including larger orders.
+\item For $d\ge2$, $H_1$ and $H_2$ are free abelian. For $d=1$,
+their torsion is elementary abelian of exponent dividing three
+and is absent on planar graphs. We find exactly 235 minimal
+simple graphs for second torsion and one additional multigraph.
+Theorems~\ref{low:tors}--\ref{low:type} include the homotopy
+classification at ordinary matching numbers at most five.
+\end{enumerate}
+
+The proofs of the bounds in Part I and the size threshold in
+Part II do not require exhaustive enumeration. Part III includes
+computer-assisted proofs and a second calculation at matching
+number five that avoids the structural lemma used in the main
+argument. We give both the mathematical reductions and the
+reproduction commands. No external review is claimed.

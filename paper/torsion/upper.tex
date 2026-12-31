@@ -1,0 +1,264 @@
+\section[Eliminating faces]{Eliminating the faces of an initial segment}
+\label{sec:upper}
+
+\begin{theorem}\label{up:main}
+Let $p=i+1\ge1$ and $d\ge1$. In the three classes of all graphs,
+planar multigraphs and simple planar graphs, there are common
+positive annihilators $B$ of the torsion of
+$\widetilde H_i(M_{\mathbf d}(G))$ for all $d_v\ge d$ satisfying
+respectively
+\[
+         L(B)\le600(p/d)^2,\qquad
+         L(B)\le380p/d,\qquad
+         L(B)\le2280p/d^2 .
+\]
+\end{theorem}
+
+\subsection{A small vertex cover or vanishing}
+Remove individually forbidden edges. Greedily take a maximal
+family $A$ of pairwise vertex-disjoint edges, allowing loops.
+Its endpoint set is a vertex cover $R$ of size $r$, counting
+one vertex per loop. If $rd/2>2p$, homology vanishes in size $p$.
+
+Indeed for each face $\sigma$ of size at most $p$ restrict the
+complex to $\sigma\cup A$. A non-loop edge of $A$ is a cone point
+if its endpoints are both below capacity in $\sigma$. A loop of
+$A$ is a cone point if its vertex has at least two remaining slots.
+In either case no other edge of $A$ uses the indicated endpoints.
+Failure of these sufficient tests would cost at least $d$
+incidences per non-loop edge and $d_v-1\ge d/2$ per loop, since
+a retained loop requires $d_v\ge2$. There are at most $2p$
+available. Hence each restriction is a cone. These restrictions
+are nested on subfaces. Starting at the empty face, fill the
+cycle $\sigma-h\partial\sigma$ in the assigned cone to define
+$h\sigma$. This gives a chain homotopy from the augmented identity
+to zero through size $p$.
+
+We may therefore take $r\le4p/d$. Call a vertex constrained if
+its degree in the full remaining graph exceeds its capacity.
+Every vertex outside $R$ is loopless with all neighbours in $R$.
+Take the vertices of $R$ as rows and the $N$ constrained vertices
+outside $R$ as columns. Edges between them are board edges.
+
+\subsection{A map for each face}
+
+\begin{lemma}\label{up:lex}
+If $Nd>2p+r$, the identity on size-$p$ homology is a signed
+sum of maps each factoring through a proper subgraph with the
+same capacities.
+\end{lemma}
+
+\begin{proof}
+Order the edges so that all board edges in a given row occur
+consecutively. Orient faces increasingly and order size-$p$ faces
+lexicographically by their increasing lists.
+
+Fix a face $\sigma=(s_1<\cdots<s_p)$. We will fix its edges
+pointwise. At each column $c$ give $d_c-k_c$ slots, possibly
+zero, where $k_c$ counts the board edges of $\sigma$ there.
+At each row $a$ split the other board edges into $k_a+1$
+intervals cut by its $k_a$ board edges in $\sigma$. Both
+$\sum_a k_a$ and $\sum_c k_c$ count the board edges in $\sigma$.
+
+Start with every column present. In each row with some remaining
+board edge outside $\sigma$, the choices are the columns of the
+first interval still containing such an edge. Seek an assignment
+of each such row to one slot of one of its choices. If none
+exists, Hall's theorem gives a row set $A'$ with choice union $D$
+such that
+\[
+                      \sum_{c\in D}(d_c-k_c)<|A'| .
+\]
+Discard these columns for the assignment and repeat. Each row
+in $A'$ loses its entire current interval and can be charged at
+most $k_a+1$ times. All discarded sets are disjoint, so the
+number of discarded columns is at most
+\[
+            \frac{\sum_c k_c+\sum_a(k_a+1)}d\le\frac{2p+r}d .
+\]
+Each failure discards at least one column. Thus the process ends
+with an assignment on a nonempty remaining set $Y$ of columns.
+
+In each assigned row choose one edge in its first remaining
+interval reaching the assigned column. Replace every board edge
+outside $\sigma$ from that row into $Y$ by this edge. Fix all
+other edges, including those in discarded columns. The result
+is a simplicial self-map $f_\sigma$. Row degrees cannot increase.
+At a column of $Y$ there are at most $k_c$ fixed edge images and
+$d_c-k_c$ further images, while the original degree exceeds $d_c$.
+Thus the image omits an edge.
+
+Suppose $\tau=(e_1<\cdots<e_p)$ precedes $\sigma$. Take the first
+difference $e_j<s_j$. The common prefix is fixed and the image
+of $e_j$ is still below $s_j$, since any change is within its
+row to the same interval or an earlier one. Here we use that
+the board edges of that row are consecutive. Unless a repeated
+image gives the zero chain, the sorted image includes the common
+prefix and has at least $j$ edges below $s_j$. It precedes $\sigma$.
+
+Write the faces in order $\sigma_1,\ldots,\sigma_m$. The map
+$1-f_{\sigma_j\#}$ sends the span of the first $j$ generators
+into the span of the first $j-1$. Acting from the right first,
+\begin{equation}\label{up:product}
+        (1-f_{\sigma_1\#})\cdots(1-f_{\sigma_m\#})=0
+                           \quad\text{in size }p .
+\end{equation}
+For $m=0$ there is nothing to prove. Each factor is a chain
+map. On homology expand the product and move the identity term
+to the other side. Each other term factors through a proper
+subgraph, as required.
+\end{proof}
+
+In particular the group is a direct summand of a finite direct
+sum of groups on proper subgraphs. Assemble the factorizations
+and put the signs on the return maps. Each factor of
+\eqref{up:product} need only preserve one initial segment.
+There is no need for a common ranking or commuting operators.
+
+Induct on the number of edges, with the empty graph trivial.
+It suffices to treat graphs whose set $B$ of constrained vertices
+satisfies
+\begin{equation}\label{up:size}
+   |B|\le r+N\le 4p/d+(2p+4p/d)/d\le10p/d .
+\end{equation}
+All bounds apply afresh to the smaller graphs. Deletion preserves
+simplicity or planarity whenever present.
+
+\subsection{Forcing saturation by a choice of stars}
+\begin{lemma}\label{up:force}
+Choose a nonempty set $C$ of vertices. At each $c\in C$ designate
+an individually allowed edge to a vertex outside $C$ whose full
+degree is within its capacity. Assume the designated edges are
+distinct. For each feasible set $P$ of edges incident with $C$
+omitting all designated edges and saturating every $c\in C$,
+form $K_P$ on $G-C$ with capacities decreased by the incidences
+of $P$. Then
+\[
+               M_{\mathbf d}(G)\simeq
+               \bigvee_P \Sigma^{|P|}K_P .
+\]
+Here capacities at $C$ are positive. For $K_P$ containing only
+the empty face use $S^{|P|-1}$, and take an empty wedge to be
+a point.
+\end{lemma}
+
+\begin{proof}
+The union of closed stars of the designated edges is contractible.
+Each nonempty intersection is the star of the corresponding set,
+as those edges may be added together whenever they may be added
+individually. They use distinct vertices of $C$ and impose no
+restriction at their other endpoints. The nerve is a simplex.
+The faces outside the union omit the designated edges and
+saturate every vertex of $C$. Fixing all their edges $P$ touching
+$C$, deletion of any one of them puts the face inside the union.
+In the quotient each $P$ therefore gives a separate factor, the
+join of its simplex with $K_P$ with the boundary-simplex join
+collapsed. This is the claimed suspension, including the convention
+for a simplex with its entire boundary collapsed. The same argument
+on relative chains uses $P$ as the first entries in each list.
+\end{proof}
+
+An edge entirely outside $B$ is a cone point. Otherwise take
+$C\subseteq B$ to be the vertices with a neighbour outside $B$,
+and $A=B\setminus C$. Apply Lemma~\ref{up:force}, or just take
+$P=\varnothing$ if $C$ is empty. After discarding isolates the
+remaining complexes have underlying graph $G[A]$. In a summand
+contributing in size $p$,
+\[
+                        d|C|\le2|P|\le2p .
+\]
+For simple planar input every vertex of $A$ originally has degree
+at least $d+1$ in the simple planar graph on $B$. Hence
+$(d+1)|A|\le6(|A|+|C|)$. For $d\ge7$ this yields
+$|A|\le12p/(d(d-5))\le42p/d^2$. For $d\le6$ use
+\eqref{up:size}. In either case $|A|\le60p/d^2$.
+
+\subsection{Parallel families and a count of the tests}
+For each parallel family $e_1,\ldots,e_h$ replace its basis in
+the integral exterior algebra on edges by
+\[
+             e_1,\qquad e_2-e_1,\ldots,e_h-e_1 .
+\]
+The augmented boundary is the derivation sending each original
+edge to one, so the difference vectors are closed. The integral
+basis change and its inverse preserve the number chosen in every
+class. All degree constraints are respected, including the double
+cost of loops. Fixing a subset of difference vectors gives a
+direct chain summand. Its size shift is their number and its
+capacities are reduced by their incidences. Omit infeasible
+choices. At most one edge per pair and one loop per vertex
+remain. Cap each residual capacity at its degree in this graph.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{up:main}]
+Pad the graphs by isolates to $n=\lfloor10p/d\rfloor$ vertices,
+or to $n=\lfloor60p/d^2\rfloor$ for simple planar input. Take
+one representative per graph in the relevant class with no
+repeated edges, permitting single loops in the multigraph cases.
+At each vertex allow every capacity from zero through its degree.
+Include all sizes from zero through the number of edges. Take
+the product of the torsion orders in these tests, with the empty
+product one. By the preceding reductions this is a common
+annihilator. The multiplicities of the summands do not matter.
+For $n=0$ torsion is impossible.
+
+For general input set $m=n(n+1)/2$. At most $2^m$ labelled graphs,
+$\prod_v(1+\deg v)\le 2^{2m}$ choices of capacities and at most
+$m+1\le2^m$ sizes give at most $2^{4m}$ tests. The rank of a
+boundary is at most $2^m$. Torsion in its cokernel equals torsion
+in the corresponding homology since the next image is free.
+Its order divides every nonzero maximal rank minor by Smith
+normal form. By Hadamard the logarithm of this order is at most
+$2^m\log_2(m+1)\le2^{2m}$ for $m\ge1$. Thus $L$ of the product
+is at most $6m\le600(p/d)^2$.
+
+For planar input we give the elementary graph count. An unlabelled
+simple planar graph on $n\ge2$ vertices can be completed to a
+connected one and embedded with a rooted ordered spanning tree.
+There are at most $4^n$ such trees. Cutting along the tree leaves
+a disc, with the ends of $l\le2n$ other edges arranged among
+$2n-2$ ordered corners. Distributing $2l$ ends among them costs
+at most $2^{6n}$ choices. Their noncrossing pairing costs at
+most $4^l$ choices. These data recover the graph. Accounting for
+$2n+1$ choices of $l$ and deleting arbitrary edges of the connected
+graph costs at most $(2n+1)2^{3n}$. The total is at most $2^{17n}$,
+also valid at $n=1$. Allow $2^n$ choices of loops. Now $m=4n$
+bounds the number of edges. The same estimates for capacities,
+sizes and minors give $L$ at most $18n+5m=38n$. This proves the
+other two bounds.
+\end{proof}
+
+\subsection{An exact algorithm for the least integer}
+
+\begin{corollary}\label{up:exact}
+Let $n=\lfloor10p/d\rfloor$ and fix uniform capacity $d$.
+It suffices to take the least common multiple of torsion exponents
+at size $p$ on actual graphs with at most $2n+p$ vertices and
+$n(n+1)/2+n+p$ edges. This computes the least common annihilator,
+also in any specified subgraph-closed class. To compute $b_i$
+take the least common multiple over $1\le d\le2p+1$.
+\end{corollary}
+
+\begin{proof}
+Once \eqref{up:size} holds, work with the original graph before
+the size shifts. Ignore any graph with an edge entirely outside
+$B$, since it gives a cone. Take one representative per parallel
+class on $B$ and one per family of all exterior edges at a given
+vertex of $B$. More than $p$ extras in total can be reduced.
+Use $p+1$ maps, each identifying one different extra edge with
+its representative and fixing everything else. The exterior
+ends have no restrictions even in the original graph, so these
+are simplicial. They commute and every size-$p$ face misses
+one moved edge. Thus the product of the differences from the
+identity is zero in size $p$. Expand as in \eqref{up:product}
+and induct on edges. After reduction at most $n+p$ exterior
+ends are needed. Together with the edges on $B$ this gives the
+claimed bounds. Discard isolated vertices. All reductions used
+here were actual subgraphs. The reverse divisibility is immediate
+by inclusion of the tests in the original family. Larger uniform
+capacities permit every set of at most $p+1$ edges, which suffices
+for vanishing in positive sizes.
+\end{proof}
+
+This algorithm requires membership in the prescribed class on
+the indicated finite list. It is an effectivity result and can
+require very large enumerations.

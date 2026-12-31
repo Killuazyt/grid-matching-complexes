@@ -50,3 +50,8 @@ referee script has its own optional dependency, listed in the audit.
 * [Equality in the connectivity bound for matching complexes](connectivity)
   treats exact and rounded equality, whole-part links and splittings.
   See the [24-page PDF](../output/pdf/line-graph-connectivity.pdf).
+
+* [Torsion bounds for bounded degree complexes](torsion) includes
+  the least common annihilators in degrees one and two and the
+  onset of torsion at large capacity. See the
+  [35-page PDF](../output/pdf/torsion-bounds.pdf).

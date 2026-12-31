@@ -1,0 +1,81 @@
+\section[Realizing the planar bounds]{Realizing the planar bounds in one graph}
+\label{sec:lower}
+
+\begin{theorem}\label{pad:theorem}
+For constant capacity $d$ the asymptotic estimates
+\begin{align*}
+ L(b_{i,d}^{\rm pl})&=\Theta(p/d)   && (p/d\to\infty),\\
+ L(b_{i,d}^{\rm sp})&=\Theta(p/d^2) && (p/d^2\to\infty)
+\end{align*}
+hold with absolute constants. Each lower bound holds for the order
+of one torsion element in a single loopless bipartite planar graph
+of bounded pathwidth. For simple bipartite graphs without the
+planarity requirement the lower bound $\Omega(p/d)$ holds for
+$p\ge8d^2$ and $p/d$ sufficiently large.
+\end{theorem}
+
+\subsection{An auxiliary vertex construction}
+Let $H$ be a graph and $1\le j\le d$. Add a set $C$ of auxiliary
+vertices and give each old vertex exactly $d-j$ new incidences
+from these vertices. Allow also edges inside $C$. Complete each
+auxiliary degree to $d$ with ordinary leaf edges, then add a
+further designated leaf edge at every auxiliary vertex. Let $s$
+count all added edges except the designated ones. Thus
+\[
+           s=d|C|-|E(G[C])|,\qquad
+           M_d(G)\simeq\Sigma^s M_j(H).
+\]
+Indeed Lemma~\ref{up:force} forces every one of the $s$ edges,
+leaving capacity $j$ at the original vertices. For $C=\varnothing$
+use the identity. For empty input and $s>0$ this gives $S^{s-1}$.
+
+Apply this with $j=1$ to a simple planar bipartite graph $H$ on
+$m$ vertices. We have three options.
+\begin{enumerate}
+\item Allowing parallel edges, use a separate auxiliary vertex
+for each old vertex, with $d-1$ edges between them and one
+ordinary leaf before the designated leaf. The shift is $dm$.
+\item For a simple planar graph use $d-1$ private auxiliary
+neighbours per old vertex, each with $d-1$ ordinary leaves.
+The shift is $d(d-1)m$.
+\item For a simple bipartite graph group the vertices of each
+shore in blocks of size at most $d$, using at most $m/d+2$
+blocks. Give each block $d-1$ common auxiliary neighbours of
+the opposite colour. The shift is at most
+$(d-1)m+2d(d-1)$.
+\end{enumerate}
+In the first two cases the additions fit locally in a plane
+embedding. To enlarge a path decomposition by a constant number
+of places, keep a bag containing the old vertex while processing
+one new neighbour and one of its leaves at a time.
+
+A star of degree $d+1$ contributes size $d$ by taking a disjoint
+union and hence a join of complexes. Two auxiliary vertices joined
+by $t$ parallel edges, $0\le t\le d$, completed to degree $d$
+with ordinary leaves and then given one designated leaf each,
+contribute $2d-t$. These are loopless bipartite planar graphs
+of bounded pathwidth. Thus the multigraph case permits any
+additional size at least $d$. In the simple case sizes $d,2d-1$
+suffice for every addition $a\ge2d^2$. Use $0\le j'<d$ copies
+of the latter with $j'\equiv-a\bmod d$ and fill the remaining
+nonnegative multiple of $d$ with stars.
+
+\begin{proof}[Proof of Theorem~\ref{pad:theorem}]
+Use the simultaneous Moore summands from \cite{universal}. For
+each sufficiently large integer $u$ there is a simple planar
+bipartite graph of bounded pathwidth on $m\le K u$ vertices
+with a Moore summand of order at least $2^{2^{u-1}}$ in ordinary
+matching size $p_0\le K u$, for an absolute $K\ge1$. This input
+uses only the ordinary matching construction, independently of the
+annihilator estimates. For the three options respectively take
+\[
+ u=\left\lfloor\frac{p}{8Kd}\right\rfloor,\qquad
+ u=\left\lfloor\frac{p}{8Kd^2}\right\rfloor,\qquad
+ u=\left\lfloor\frac{p}{8Kd}\right\rfloor .
+\]
+In the first two cases $p_0+s\le p/4$, and in the third
+$p_0+s\le p/4+2d^2$. The hypotheses give enough room for the
+required padding to reach $p$. The Moore summand survives
+suspension with its degree shifted. The upper bounds are
+Theorem~\ref{up:main}.
+\end{proof}
