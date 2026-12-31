@@ -54,6 +54,14 @@ the infinite rows. Both passed on Python 3.9.6 and 3.12.14. This is a
 computer-assisted proof with an additional mathematical explanation.
 The topological arguments still require separate verification.
 
+The [finite reduction](../research/proofs/finite-columns.md) uses the
+same integral witnesses in two stages. `make check-three-cutoff` runs
+the standalone integer verifier on all 120 required cases.
+`make check-three-cutoff-lean` proves the bound on the sizes of the
+arrays, with the general product argument. The concrete checks are
+still in Python. `make check-three-cutoff-regenerate` reproduces
+the signs from the word calculation.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),

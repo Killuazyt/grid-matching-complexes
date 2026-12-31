@@ -36,6 +36,8 @@ The [sign test at 17](research/proofs/euler.md) is another short proof.
 The full classification in the first manuscript is independent of the
 finite homology experiments. A separate [verification for arbitrary indices](research/proofs/uniform-columns.md)
 checks the integral maps, inverses and homotopies behind the rank formula.
+A [shorter verification](research/proofs/finite-columns.md) uses a small
+sign table and a general size bound proved in Lean.
 The [sign distribution proof](research/proofs/sign-runs.md)
 was written after that manuscript.
 

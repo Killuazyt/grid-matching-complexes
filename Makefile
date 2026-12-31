@@ -331,3 +331,16 @@ check-three-uniform-review:
 	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_witnesses.py $(UNIFORM_PATH)
 	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_retractions.py $(UNIFORM_PATH)
 	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_negative.py $(UNIFORM_PATH)
+
+CUTOFF_PATH = experiments/verification/three_cutoff
+.PHONY: check-three-cutoff check-three-cutoff-lean check-three-cutoff-regenerate
+check-three-cutoff:
+	$(PYTHON) -B $(CUTOFF_PATH)/check.py
+
+check-three-cutoff-lean:
+	lean -DwarningAsError=true formalization/lean/MarkedGap.lean
+
+check-three-cutoff-regenerate:
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	$(PYTHON) -B $(CUTOFF_PATH)/generate.py > "$$d/maps.txt"; \
+	cmp $(CUTOFF_PATH)/maps.txt "$$d/maps.txt"

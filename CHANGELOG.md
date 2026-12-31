@@ -270,3 +270,6 @@
 * Verified the integral contractions in every index of the three
   unbounded transition families by exact weighted automata. Added
   an independent suffix-space check and deliberate error tests.
+
+* Reduced the three parametric columns to a 25 KB sign certificate,
+  an elementary integer check and a Lean proof of the finite bounds.

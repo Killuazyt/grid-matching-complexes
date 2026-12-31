@@ -1,4 +1,4 @@
-# Checks of the three-row counterexamples in Lean 4
+# Checks for the three-row grid in Lean 4
 
 ## Two independent classes at ten
 
@@ -125,3 +125,23 @@ wedge of $r$ even-dimensional spheres has reduced Euler characteristic
 $r$ are applied in the written proof. The topological arguments for the
 full homotopy type, the first occurrence at 10 and the integral chain
 reductions remain separate mathematical proofs.
+
+## Finite bound for matrix verification
+
+**[FORMALIZED]** [MarkedGap.lean](MarkedGap.lean) proves the
+[finite reduction](../../research/proofs/finite-columns.md) for the
+unbounded matrix identities. Run `make check-three-cutoff-lean`.
+
+* `table_local` proves that a table of marked patterns is invariant
+  when an interval avoiding the marks is increased by the period.
+* `product_linear` and `block_product` prove that products of two local
+  arrays, summed over intermediate cell types and positions, have
+  vanishing second difference on intervals of length at least four.
+* `cutoff` proves that such a residual vanishes in all sizes once
+  checked through $11+6d$. The two corollaries cover the size and
+  residue conditions in the application.
+
+All results use the ordinary kernel with the same three standard
+axioms as above. The file does not execute the finite matrix checks.
+Those checks, the identification of the five models and the
+topological realization have separate arguments.
