@@ -331,3 +331,15 @@ $K_{5,5}$ 给出经典的三阶下界。
 给定任一非零挠元，都能找到一次删除端点的投影使它在七点或十点图与若干四圈
 的匹配复形上仍非零。匹配数为五时还有[完整的四维楔和描述](research/proofs/second-homotopy.md)，
 其中三阶同调里可能出现的挠因子阶数仍待确定。
+
+## 高维盒子与极大匹配
+
+**[PROVED，计算机辅助]** 对 $2\times(3a+2)\times n$，无论两个长边多长，
+[两层递推](research/proofs/two-layer.md)都给出精确同伦深度
+$\lceil(N-4)/3\rceil$，其中 $N$ 是顶点数。沿 $n$ 方向直连或半扭转闭合也成立。
+另一批结果覆盖[八点截面](research/proofs/closed.md)和[五棱柱截面](research/proofs/c5-closed.md)。
+
+**[PROVED，内部复核]** 路与圈的笛卡尔积只要至少两个方向非平凡，
+[任何极大匹配都至少有 $\lceil N/3\rceil$ 条边](research/proofs/saturation.md)。
+若恰有一个周期方向且 $3\mid N$，能取 $N/3$ 当且仅当该圈长为偶数或三的倍数。
+这给出任意维数的单形面大小下界。一般高维情形的链接连通度仍未确定。

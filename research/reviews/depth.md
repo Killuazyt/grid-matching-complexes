@@ -19,3 +19,15 @@ The fifteen inputs contain $337,971$ words and represent $71,582,655$ original f
 I reviewed the current [rectangle proof](../proofs/rectangle-depth.md) and [periodic proof](../proofs/periodic-depth.md). The fixed point is valid because an enlarged H set enlarges $U$ and shrinks $V$, so the update is increasing and starts at the minimum allowed H set. All marked H–V interfaces are excluded by the two clauses, one for each direction. At a mixed block the numbers $p,q$ of donating sides are both positive. The number of parts using corners is $4-(2-p)(2-q)$, and the remaining subrectangle has at most $\lceil(3-p)(3-q)/2\rceil$ pairs or singletons. The four totals are all five, within the budget $3+p+q$. Missing residual midpoints can only shorten previously chosen pairs. A middle corner with two donations has lost both interior neighbours and has just the two donated neighbours available. No two donors on a one-cell-wide strip can use the same triple from opposite sides, because the marked edges form a matching.
 
 For the divisible-side case of a triangle factor, asking the edge between the ends of each intact triple ensures an induced three-vertex path or a lone centre. Triples whose centres have already been paired do not need this final question. With no full blocks, all corner contacts involve endpoints and the same small-strip argument applies directly. The supplied periodic checker passed all $31,961$ small terminal branches and all 800 sampled larger tori, including each of the four turns. The finite checks supplement the argument for general lengths.
+
+## Additional layer and cyclic checks
+
+The later addition of $P_2\square C_5$ extends the original fifteen
+inputs to sixteen. Both programs were rerun on all sixteen tables,
+including the 15-edge prism with 59,049 words. Their respective
+totals are 81,348,280 fixed-subset tests and 7,820,884 grouped tests.
+In the separate [two-layer calculation](../proofs/two-layer.md)
+the shift of the normalized table is added back before comparing
+costs, the floor is taken upward, and the first two lengths are
+excluded from the cyclic test. The cyclic prism calculation was also
+rerun from source. Full tables repeat in each of its eleven batches.

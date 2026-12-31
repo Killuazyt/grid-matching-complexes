@@ -325,3 +325,11 @@ is still marked [PROOF-CANDIDATE]. The [geometric splitting](../research/proofs/
 realizes every first allowed class at odd matching number at least
 five on a wedge of spheres and Moore spaces. Every first allowed
 torsion element survives one of the small graph projections.
+
+[PROVED] [The facet lower bound](../research/proofs/saturation.md)
+now holds in all dimensions. It is a counting argument and gives
+the equality criterion for one cycle at order divisible by three.
+[The clipped tube](../research/proofs/two-layer.md) gives the actual
+depth at $2\times(3a+2)\times n$ and certain closures with computer
+assistance. `make check-tubes` also verifies the other new closures.
+Both strip-depth verifiers passed all sixteen inputs.

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-first check-second check-second-full check-pentagon check-hosts check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -140,12 +140,23 @@ check-grids:
 	$(PYTHON) experiments/verification/check_rectangle_depth.py
 	$(PYTHON) experiments/verification/check_periodic_depth.py
 	$(PYTHON) experiments/verification/check_grid_area.py
+	$(PYTHON) experiments/verification/check_saturation.py
 
-DEPTH_LAYERS := 01 02 03 04 05 06 07 08 09 10 11 2x2 2x4 2x5 2x2x2
+DEPTH_LAYERS := 01 02 03 04 05 06 07 08 09 10 11 2x2 2x4 2x5 2x2x2 2xC5
 check-depth:
 	mkdir -p tmp/depth
 	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic experiments/verification/check_depth.cpp -o tmp/depth/check
 	tmp/depth/check $(foreach layer,$(DEPTH_LAYERS),experiments/certificates/depth-$(layer).txt)
+
+TUBE_PROGRAMS := two_layer_cycle closed c5_closed
+tmp/depth/%: experiments/verification/check_%.cpp experiments/verification/check_depth.cpp experiments/verification/depth_layers.hpp
+	mkdir -p tmp/depth
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+check-tubes: $(addprefix tmp/depth/,$(TUBE_PROGRAMS))
+	tmp/depth/two_layer_cycle
+	tmp/depth/closed
+	tmp/depth/c5_closed
 
 check-complete:
 	$(PYTHON) experiments/verification/check_k14_filling.py

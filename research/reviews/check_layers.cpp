@@ -34,7 +34,8 @@ struct Verify {
         size_t p = 0;
         while (p < label.size()) {
             size_t q = label.find('x', p);
-            side.push_back(stoi(label.substr(p, q - p)));
+            auto part = label.substr(p, q - p);
+            side.push_back((label == "2xC5" && part == "C5") ? 5 : stoi(part));
             if (q == string::npos) break;
             p = q + 1;
         }
@@ -49,6 +50,10 @@ struct Verify {
             for (int i = 0; i < m; i++)
                 if ((i / stride) % d + 1 < d) edges.emplace_back(i, i + stride);
             stride *= d;
+        }
+        if (label == "2xC5") {
+            for (int i = 0; i < 2; ++i) edges.emplace_back(i + 8, i);
+            test(edges.size() == 15);
         }
         test(edges.size() <= 20);
         star.assign(m, 0);

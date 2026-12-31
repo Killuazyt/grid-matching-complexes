@@ -251,7 +251,7 @@ subsets of the first questions, including at one-cell strips.
 
 Use `make check-depth` with C++17 for the
 [all-length link estimates](../research/proofs/strip-depth.md).
-The [verifier](verification/check_depth.cpp) reads fifteen small
+The [verifier](verification/check_depth.cpp) reads sixteen small
 [text files](certificates) and uses the
 [local layer bounds](verification/depth_layers.hpp). The table entry
 for the ordinary layer is zero for path widths divisible by three
@@ -294,7 +294,7 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic research/reviews/check_layers.cpp -o 
 tmp/depth/second experiments/certificates/depth-*.txt
 ~~~
 
-It checks the same fifteen tables in 6,772,308 grouped cases.
+It checks the same sixteen tables in 7,820,884 grouped cases.
 See the [review](../research/reviews/depth.md) for the reduction.
 
 ### Uniform four-row recurrence
@@ -406,3 +406,17 @@ calculation. `make check-second-full` additionally generates
 1,840,565,839 cases in a [second verification](../research/proofs/second-five.md)
 for matching number five. This separate calculation takes several
 minutes. The theorem uses the shorter odd-matching argument.
+
+## Three-dimensional boxes and periodic seams
+
+`make check-tubes` builds three standalone C++17 checks. The
+[clipped tube](verification/check_two_layer_cycle.cpp) covers every
+length, all clip patterns and both permitted closings. The [eight-point](verification/check_closed.cpp)
+and [ten-point](verification/check_c5_closed.cpp) checks close the
+endpoint transfers by exact repetition with period three. The
+ten-point check takes several minutes on one core. All three report
+progress by mask or batch. They regenerate the tables in memory.
+`make check-depth` includes the additional open prism table `2xC5`.
+The [small maximal matching check](verification/check_saturation.py)
+is part of `make check-grids`. It exhausts a family of finite graphs
+and is supplementary to the proof for all dimensions.

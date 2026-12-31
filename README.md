@@ -147,7 +147,20 @@ is at most eleven. The [layer argument](research/proofs/strip-depth.md)
 includes $2\times4\times n$, $2\times5\times n$ and
 $2\times2\times2\times n$ for all $n$. It also bounds all links
 with deletions and leaves on the first layer. Run `make check-depth`
-with a C++17 compiler to check the weights.
+with a C++17 compiler to check the weights. A [two-layer transfer](research/proofs/two-layer.md)
+covers all boxes $2\times(3a+2)\times n$, with no bound on either
+long side. This includes straight and half-twisted closures in the
+$n$ direction. Additional [eight-vertex](research/proofs/closed.md)
+and [pentagonal prism](research/proofs/c5-closed.md) layers also
+allow periodic boundaries.
+
+**[PROVED, internal review]** Every maximal matching in a product
+of paths and cycles on $N$ vertices with at least two nontrivial
+factors has [at least $\lceil N/3\rceil$ edges](research/proofs/saturation.md).
+With one cycle and $3\mid N$, equality is possible precisely when
+the cycle length is even or divisible by three. This bounds the
+smallest facet in all dimensions. The full link bound in arbitrary
+dimension remains open.
 
 ## Common annihilators in homology
 

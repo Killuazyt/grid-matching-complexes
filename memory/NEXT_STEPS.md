@@ -6,6 +6,11 @@
    middle-vertex condition before trying the counting argument.
    The [layer verifier](../research/proofs/strip-depth.md) handles
    small cross-sections and is useful for testing sharper claims.
+   The [tube lemma](../research/proofs/two-layer.md) now handles
+   $2\times(3a+2)\times n$. The missing family with a two-vertex
+   factor and no divisible side has both other lengths $1\bmod 3$.
+   The [facet bound](../research/proofs/saturation.md) alone does not
+   imply the link estimates. Try a $2\times4$ terminal block.
 2. Consolidate [the bottom groups](../research/proofs/complete-bottom.md)
    and [their modules](../research/proofs/complete-modules.md) into a
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).

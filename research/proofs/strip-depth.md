@@ -7,6 +7,7 @@ graphs on $m$ vertices.
 * $P_m$ for $1\le m\le11$.
 * $P_2\square P_b$ for $b=2,4,5$.
 * $P_2\square P_2\square P_2$.
+* $P_2\square C_5$.
 
 Let $G_n(W)$ be $H\square P_n$ for $n\ge1$ with modifications specified
 by a word $W$ of length $m$. At each vertex of the first layer D deletes
@@ -158,7 +159,8 @@ $\square$
 
 The first line specifies the layer. A positive integer denotes the
 path with that many vertices. A product such as `2x5` denotes the
-corresponding product of paths. Index vertices starting at zero,
+corresponding product of paths. The label `2xC5` gives a pentagonal
+prism with the two extra pairs $0,8$ and $1,9$. Index vertices starting at zero,
 with the first coordinate varying fastest. Thus the cube is indexed
 by binary digits. The next $3^m$ integers in order give $v(W)$ at
 indices $\sum_{i=0}^{m-1}W_i3^i$ using the digits specified above.
@@ -176,7 +178,7 @@ Collisions only evict entries. The finite scores and changes are
 bounded in magnitude by $6m$, far below the sentinel 1000.
 A local infinity is accepted explicitly.
 
-The fifteen input files give 337,971 words and 71,582,655 pairs.
+The sixteen input files give 397,020 words and 81,348,280 pairs.
 Run `make check-depth`. The longest check takes about half a minute
 locally. [Generation and restart instructions](../../experiments/README.md)
 are separate. No convergence assertion about an infinite search is

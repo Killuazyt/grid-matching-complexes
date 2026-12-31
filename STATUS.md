@@ -56,6 +56,8 @@
 | [PROVED, computer-assisted] | For every graph of matching number $2k+1$, the torsion in degree $k$ has exponent dividing three | [Split injection](research/proofs/odd-structure.md), [ten-vertex calculation](research/proofs/second-ten.md) |
 | [PROVED, computer-assisted] | $b_2=3$ over all graphs and capacities, no second torsion at capacity at least two | [Dependencies and proof](research/proofs/second-torsion.md), [extra verification under review](research/proofs/second-five.md) |
 | [PROVED, computer-assisted] | Homotopy type up to matching number five, and all first allowed spheres and Moore spaces split off at every larger matching number | [Dimension four](research/proofs/second-homotopy.md), [geometric splitting](research/proofs/odd-splitting.md) |
+| [PROVED, internal review] | Minimum maximal matching bound in all dimensions, with an equality criterion for a single periodic direction when $3\mid N$ | [Incidence count](research/proofs/saturation.md) |
+| [PROVED, computer-assisted] | Depth of all $2\times(3a+2)\times n$ boxes, including certain closures, and further three- and four-dimensional periodic products | [Two-layer transfer](research/proofs/two-layer.md), [eight](research/proofs/closed.md) and [ten](research/proofs/c5-closed.md) vertices |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

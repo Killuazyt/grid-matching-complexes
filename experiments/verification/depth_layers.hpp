@@ -9,7 +9,8 @@ struct Layer {
     std::unordered_map<Mask, int> memo;
 
     explicit Layer(const std::string& label) : name(label) {
-        bool ladder = (label == "2x2" || label == "2x4" || label == "2x5");
+        bool prism = label == "2xC5";
+        bool ladder = (label == "2x2" || label == "2x4" || label == "2x5" || prism);
         bool cube = label == "2x2x2";
         if (ladder) width = 2 * (label.back() - '0');
         else if (cube) width = 8;
@@ -23,6 +24,7 @@ struct Layer {
             for (int j = 0; j < i; ++j) {
                 bool adjacent = (i == j+1);
                 if (ladder) adjacent = (i == j+2 || (i == j+1 && i%2));
+                if (prism && i == j+8) adjacent = true;
                 if (cube) {
                     int diff = i ^ j;
                     adjacent = (diff == 1 || diff == 2 || diff == 4);

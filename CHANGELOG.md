@@ -149,3 +149,7 @@
   homotopy types at matching number five in terms of homology.
   Lifted the odd first-degree reduction to a wedge decomposition
   and proved detection of every torsion element on a small graph.
+
+* Proved a lower bound for all maximal matchings in products of
+  paths and cycles. Extended the depth formula to an unbounded
+  family of three-dimensional boxes and several cyclic products.
