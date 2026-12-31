@@ -21,6 +21,7 @@ check-grids:
 check-complete:
 	$(PYTHON) experiments/verification/check_k14_filling.py
 	$(PYTHON) experiments/verification/check_complete_ranks.py
+	$(PYTHON) experiments/verification/check_flow_spaces.py
 
 paper:
 	./paper/build.sh

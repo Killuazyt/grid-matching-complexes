@@ -1,4 +1,4 @@
-# 三行网格图的匹配复形
+# 网格图与完全图的匹配复形
 
 [English](README.md) · [论文 PDF](output/pdf/three-row-matching-complexes.pdf) · [简短反例](research/proofs/euler.md) · [研究状态](STATUS.md) · [文献核查](docs/literature_review.md)
 
@@ -61,7 +61,26 @@ $\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成�
 [像恰好由有向面积模三为零的循环组成](research/proofs/grid-area.md)，维数为
 $(m-1)(n-1)-1$。这是像的维数，同调本身可能更大。
 
-## 14 顶点完全图
+## 完全图的底层同调
+
+**[PROVED，计算机辅助]** 对 $n\ge12$，完全图匹配复形在
+$\lceil(n-4)/3\rceil$ 维的[模三同调维数](research/proofs/complete-bottom.md)为
+
+$$
+\begin{cases}
+\binom{n-1}{2}+1 & n\equiv0\pmod3,\\
+1 & n\equiv1\pmod3,\\
+3\binom n4-(n-3)\binom n2+2\binom{n-1}2-1 & n\equiv2\pmod3 .
+\end{cases}
+$$
+
+余 2 时，[对称群表示](research/proofs/complete-modules.md)是两个简单 Specht 模
+$S^{(n-2,1,1)}$ 与 $S^{(n-4,2,1,1)}$ 的直和再张量符号表示。余 0 时不可分解，
+包含零子模和自身在内只有五个子模。这里的证明以 12 和 14 顶点为基例。
+[文献核对](docs/complete-graphs.md)详细说明了与 Karasuma 2026 年 12 月预印本的交叉，
+包括其工作已经蕴含的稳定范围单射性。
+
+### 14 顶点的例外情形
 
 **[PROVED，计算机辅助]** [整数同调计算](research/proofs/complete-fourteen.md)得到
 
@@ -71,6 +90,7 @@ $$
 $$
 
 [Jonsson](https://arxiv.org/pdf/1203.5658v2#page=5) 已经算出了两个素数下的秩。
+[Karasuma](https://doi.org/10.5281/zenodo.25632758) 已经确定其中的五扭部分。
 这里给出一个[整数链证书](experiments/results/k14-filling.csv)，直接证明 15 倍生成循环是边界，
 因此整个群的指数恰为 15。用 `make check-complete` 可核对证书和两个素数下的秩。
 

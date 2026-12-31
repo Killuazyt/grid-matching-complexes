@@ -81,3 +81,15 @@ reproduces the bottom rank 56 on twelve vertices over $\mathbb F_3$.
 The orbit argument uses integral generation twice, including the
 Petersen graph. The check `make check-complete` does not depend on the
 search script. No computation needs to be left running.
+
+After 929b805, [the general result](../research/proofs/complete-bottom.md)
+determines the bottom integral homology at every $n\ge12$. At
+$n\equiv0$ the rank is $\binom{n-1}{2}+1$. At $n\equiv2$ it is the
+quartic formula (1). Both cases are over the prime three, with the
+additional 5-part at 14. The [module proof](../research/proofs/complete-modules.md)
+gives the submodule lattice in the first case and a direct sum of
+simple Specht modules up to sign in the second. The
+[internal checks](../research/reviews/complete-graphs.md) include a
+second calculation on raw faces. Read the
+[December source comparison](../docs/complete-graphs.md) before making
+any claims about novelty. No current computation is needed for restart.

@@ -1,4 +1,4 @@
-# Matching complexes of three-row grids
+# Matching complexes of grids and complete graphs
 
 [中文摘要](README.zh-CN.md) · [Manuscript (PDF)](output/pdf/three-row-matching-complexes.pdf) · [Short proof](research/proofs/euler.md) · [Status](STATUS.md) · [Literature](docs/literature_review.md)
 
@@ -117,7 +117,28 @@ $m\times n$ grid with $m,n\ge4$. The proof uses the winding number of
 two moving points and five explicit covers. This gives an image of
 dimension $(m-1)(n-1)-1$. There may be other homology classes in the kernel.
 
-## The complete graph on fourteen vertices
+## Complete graphs
+
+**[PROVED, computer-assisted]** For $n\ge12$ the
+[bottom homology](research/proofs/complete-bottom.md) of $M(K_n)$
+in dimension $\lceil(n-4)/3\rceil$ has mod-three dimension
+
+$$
+\begin{cases}
+\binom{n-1}{2}+1 & n\equiv0\pmod3,\\
+1 & n\equiv1\pmod3,\\
+3\binom n4-(n-3)\binom n2+2\binom{n-1}2-1 & n\equiv2\pmod3 .
+\end{cases}
+$$
+
+For $n\equiv2$, the [mod-three representation](research/proofs/complete-modules.md)
+is the sign twist of $S^{(n-2,1,1)}\oplus S^{(n-4,2,1,1)}$, a sum
+of simple Specht modules. For $n\equiv0$ the module is indecomposable
+with exactly five submodules. The [literature comparison](docs/complete-graphs.md)
+explains the substantial overlap with Karasuma's December 2026
+preprints and the role of the two finite cases in our proof.
+
+### The exceptional integral group
 
 **[PROVED, computer-assisted]** The [integral calculation](research/proofs/complete-fourteen.md)
 gives
@@ -128,7 +149,8 @@ $$
 $$
 
 [Jonsson](https://arxiv.org/pdf/1203.5658v2#page=5) obtained the two
-prime ranks. An explicit chain bounding 15 times an integral orbit
+prime ranks. [Karasuma](https://doi.org/10.5281/zenodo.25632758)
+identified the 5-primary part. An explicit chain bounding 15 times an integral orbit
 generator settles the exponent. Check the
 [certificate](experiments/results/k14-filling.csv) directly with
 `python3 experiments/verification/check_k14_filling.py`. The proof

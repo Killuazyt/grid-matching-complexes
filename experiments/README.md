@@ -128,7 +128,8 @@ proof of the infinite family is by hand.
 
 ## Complete graphs on twelve and fourteen vertices
 
-Run `make check-complete` with ordinary Python 3.9 or later. The
+Run `make check-complete` with ordinary Python 3.9 or later. This also
+runs the [small flow-space tests](verification/check_flow_spaces.py). The
 [integer check](verification/check_k14_filling.py) takes roughly a second
 on the development machine and uses about 104 MB. It expands the
 [1,967 rows](results/k14-filling.csv) by six signed permutations,
@@ -148,3 +149,19 @@ cmp tmp/regen.csv experiments/results/k14-filling.csv
 
 On Python 3.12.14 this took about 32 seconds and 274 MB. It needs only
 the standard library. No generated binary matrices are needed.
+
+For a separate run using all the labelled matchings, a C++17 compiler
+with the GCC or Clang bit-count intrinsics is sufficient.
+
+~~~sh
+mkdir -p tmp
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/verification/check_complete_direct.cpp -o tmp/direct
+tmp/direct 12
+tmp/direct 13
+tmp/direct 14
+~~~
+
+The last run took about 32 seconds and 164 MB locally. Add `--mod2`
+at the end of a command for the optional binary rank check.
+The [audit](../research/reviews/complete-graphs.md) gives the matching
+order, justification for the cancellations and expected outputs.

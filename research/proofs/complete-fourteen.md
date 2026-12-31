@@ -27,6 +27,12 @@ proposed group structure from the ranks. See also the text just after
 below addresses precisely this distinction. These comparisons refer to
 the indicated versions. They make no assertion about priority.
 
+A further [literature check](../../docs/complete-graphs.md) found
+[Karasuma, Corollary 3.3(2), 25 December 2026](https://zenodo.org/records/25632758/files/odd_torsion_paper.pdf#page=10).
+It already gives the elementary 5-primary group and identifies its
+representation. The certificate below also rules out all higher
+3-powers and all other primes by a single integer identity.
+
 ## One integral generating orbit
 
 Graph edges are unordered. Orient matching simplices by ordering their

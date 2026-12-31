@@ -44,3 +44,9 @@
   representative on fourteen vertices. Determined the exact exponent
   and reproduced the previously computed 3- and 5-ranks. Added a
   certificate, an independent checker and a regenerator.
+
+* Determined complete-graph bottom ranks in the two nonconstant
+  progressions and gave the full mod-three submodule structure.
+  Added an audit by direct matching enumeration, the explicit
+  presentation of skew 2-cycles and the comparison with Karasuma's
+  December preprints.
