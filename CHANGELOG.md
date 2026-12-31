@@ -177,3 +177,6 @@
 * Proved that all four-row open top spheres persist across partial
   permutation seams and evaluated the leading rank loss at lower
   degrees for each seam.
+
+* Constructed Hamiltonian regular bipartite graphs of logarithmic
+  girth and prescribed even orders with simultaneous Moore summands.

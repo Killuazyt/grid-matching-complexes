@@ -38,6 +38,15 @@ nontrivial 3-edge cuts. A [link in a fixed-width rectangular grid](research/proo
 can likewise have double exponential torsion order. This leaves
 the homology of the whole grid undecided in general.
 
+**Girth and Hamiltonicity.** For every $r\ge3$ there is also a
+[Hamiltonian $r$-regular, $r$-connected bipartite construction](research/proofs/high-girth.md)
+at every large even order $N$. It gives girth at least
+$\log_{r-1}N-O_r(1)$ and torsion elements of order at least
+$2^{2^{c_r N/\log N}}$ simultaneously in an interval about $N/3$.
+For any fixed girth requirement the inner exponent grows linearly
+in $N$. The [constructor](experiments/scripts/high_girth.py)
+also handles arbitrary simple input graphs of maximum degree $r$.
+
 **Which spaces occur?** The two classes in [Barmak's question](research/proofs/claw-free.md)
 differ. A short proof classifies the disconnected cases. A torus
 wedged with a two-sphere separates the connected classes for simple

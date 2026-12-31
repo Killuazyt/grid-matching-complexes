@@ -73,3 +73,9 @@
     on nine vertices. For planar graphs the [finite list](../research/proofs/second-cores.md)
     excludes torsion in the first two degrees. Determine the
     least planar annihilator in degree three.
+
+11. For [Hamiltonian graphs with logarithmic girth](../research/proofs/high-girth.md)
+    close the gap between $N/\log N$ and $N$ for the inner exponent.
+    The present construction subdivides each edge of a wall. Look for
+    many overlapping witnesses whose short circuits have already
+    been eliminated.

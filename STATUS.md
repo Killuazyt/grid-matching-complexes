@@ -66,6 +66,7 @@
 | [PROVED, computer-assisted] | The 235 simple minimal graphs for second torsion. In every odd first degree at matching number at least five there are 228 minimal graphs. | [Table and proof](research/proofs/second-cores.md), [odd obstructions](research/proofs/odd-obstructions.md) |
 | [PROVED, computer-assisted] | A nonnegative formula for the multiplicity of odd first-allowed torsion | [Simultaneous splittings](research/proofs/odd-rank.md) |
 | [PROVED, computer-assisted] | Unique smallest simple planar graph with any torsion, also sharp orders for cubic and quartic polyhedra | [Reduction](research/proofs/planar-reduction.md), [census](research/proofs/planar-census.md) |
+| [PROVED, internal review] | Prescribed suspensions and simultaneous Moore spaces in Hamiltonian $r$-regular, $r$-connected bipartite graphs of logarithmic girth | [Construction and order](research/proofs/high-girth.md), [program](experiments/scripts/high_girth.py) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

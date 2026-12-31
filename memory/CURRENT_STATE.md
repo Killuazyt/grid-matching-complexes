@@ -384,3 +384,10 @@ survive any partial permutation seam. The
 [loss coefficients](../research/proofs/four-row-partial-seams.md)
 distinguish 2413 and 3142. Run `make check-four-seams`.
 The next problem is the exact eventual rank loss at fixed deficit.
+
+[PROVED, internal review] [High girth](../research/proofs/high-girth.md)
+adds Hamiltonicity to regular, maximally vertex-connected
+bipartite graphs at every sufficiently large even order. The
+arbitrary-input suspension theorem allows a signed offset. Use
+`make check-high-girth`. At girth $\log_{r-1}N-O_r(1)$ the inner
+torsion exponent has size $\Omega_r(N/\log N)$.

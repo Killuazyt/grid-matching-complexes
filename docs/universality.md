@@ -165,3 +165,21 @@ of arXiv full text and web indexes combining bounded degree complexes,
 matching complexes, second integral homology, torsion exponent,
 matching number, Moore spaces and Ai–Ramos–Shi located no earlier
 such bound. This does not settle priority.
+
+## High girth and regularity
+
+The [high-girth result](../research/proofs/high-girth.md) concerns
+prescribed summands at a prescribed order. Its graph construction
+uses elementary edge exchanges, two regular cores and path
+attachments. It makes no claim to maximize girth for unrestricted
+regular graphs. For comparison see Elias Badalov,
+[*Girth above the 4/3 benchmark for regular graphs of every fixed
+degree*](https://arxiv.org/abs/2612.47368), 29 December 2026.
+The abstract states a larger logarithmic coefficient along a
+sequence of orders. The homotopy calculation here uses the
+subdivision specialization of [Bıyıkoğlu and Civan's Proposition
+3.4](https://arxiv.org/pdf/1302.3064#page=7).
+The 31 December 2026 UTC follow-up search for matching complexes,
+high girth, torsion, suspended complexes, Hamiltonian regular
+bipartite graphs and prescribed order included arXiv full-text
+search. No previous joint result was found, with priority uncertain.

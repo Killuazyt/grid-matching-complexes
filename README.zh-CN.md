@@ -381,3 +381,12 @@ $\lceil(N-4)/3\rceil$，其中 $N$ 是顶点数。沿 $n$ 方向直连或半扭�
 闭合后还可能出现更高维同调。对更低维的群，
 [各接缝的损失公式](research/proofs/four-row-partial-seams.md)表明，
 只有排列 2413 和 3142 的全部四条边一起出现时，才会在所有真子集的损失之外产生新的主项。
+
+### 高围长正则图
+
+**[PROVED，内部复核]** [构造定理](research/proofs/high-girth.md)给出一族含哈密顿圈的
+$r$ 正则、$r$ 顶点连通二分图，$r\ge3$ 固定。每个充分大的偶数顶点数 $N$ 都能取到，
+最短圈长至少为 $\log_{r-1}N-O_r(1)$。在 $N/3$ 附近一段长度为
+$\Omega_r(N/\log N)$ 的维数区间内，各同调群都含有阶至少为
+$2^{2^{c_r N/\log N}}$ 的元素。若只要求围长超过给定常数，内层指数可以取 $c_{r,g}N$。
+[生成器](experiments/scripts/high_girth.py)与证明分开，运行 `make check-high-girth` 可检验四个实例。
