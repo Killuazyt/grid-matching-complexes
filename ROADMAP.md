@@ -21,7 +21,7 @@
 - [x] Use the return maps to produce sphere counts in all deficits.
 - [x] Determine the leading terms of all four-row ranks at a fixed distance from the top.
 - [x] Decide rationality at each fixed distance and bound possible torsion.
-- [ ] Compare guaranteed and actual ranks at growing distances from the top.
+- [x] Compare guaranteed and actual ranks at growing distances from the top.
 - [ ] Determine the remaining endpoint ranks and a full four-row wedge decomposition.
 - [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
 - [ ] Extend the lower bound to general products of paths.

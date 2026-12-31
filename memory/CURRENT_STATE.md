@@ -210,3 +210,12 @@ seams, including a linear length threshold in the deficit. The
 [review](../research/reviews/four-trace.md) checks the placements
 and the noncancellation at both unit roots. Run `make check-four-boundary`.
 No long computation needs to be resumed.
+
+After e6fb8e6 [the moving pole](../research/proofs/four-row-moving-pole.md)
+gives uniform asymptotics also at growing deficits. For
+$N=(n-d)/2$ the guaranteed fraction changes at $d$ of order $\sqrt N$.
+The [actual seam loss](../research/proofs/four-row-seam-loss.md)
+is still only of order $d(d-1)/N^2$ in the sublinear range.
+[Thresholds](../research/proofs/four-row-thresholds.md) separates
+a conditional law from the unconditional field comparison.
+Use `make check-four-scaling` after the prerequisites. No restart required.

@@ -21,6 +21,7 @@ arguments from finite hypotheses checked by short programs.
 | What happens if the strip closes up? | [Integral calculations](four-row-closures.md) exhibit three-torsion in two twisted closures. The [trace formula](four-row-trace.md) determines eventual rank recurrences for both types of seam. |
 | What is known at the bottom? | For $n=3q+1$, [bottom rank](four-row-bottom.md) uses the support bounds. [Block spheres](four-row-bottom-spheres.md) gives explicit maps for all but at most two classes. [Full bottom projection](four-row-bottom-lift.md) realizes all classes using the bottom transfer and the geometric preliminaries of the top splitting. |
 | How far do the two-layer splittings go? | [Extended ranks and consequences](four-row-extended.md) gives free homology through 25, and shows lengths 21, 22, 23 and 25 are wedges. Use `make check-four-extended-compare` for both seam presentations. |
+| Can the deficit increase with length? | [Moving pole and saddle](four-row-moving-pole.md) proves a change in the proportion of explicit spheres. [Sharp losses](four-row-seam-loss.md) computes the actual kernel asymptotics. [Thresholds](four-row-thresholds.md) treats the dependence on characteristic. See [the review](../reviews/four-moving.md). |
 | What are the finite integral ranks? | [Pair calculation](four-row-pairs.md) proves freeness and gives [all multiplicities through length twenty](../../experiments/results/four-row-pair-ranks.csv). It uses §1 of the bottom-rank proof. [One-sided ranks through thirteen](../../experiments/results/four-row-ranks.csv) provide a separate check. |
 | What is the finite homotopy type? | [Geometric pair calculation](four-row-geometric-pairs.md) proves the wedge decompositions through length twenty by the pair certificate, the support bound and §§1–2 of the top splitting. The sole exception to its short-width test, at length nineteen, uses the full bottom projection. |
 | Can the first three-degree odd case be checked by cohomology operations? | [Steenrod-square calculation](four-row-sq2.md) checks all 43 columns at length thirteen and includes a nonzero control. This is an independent route at that length. |
@@ -65,6 +66,8 @@ python3 experiments/verification/check_four_row_boundary.py
 python3 experiments/verification/check_four_row_closures.py
 python3 experiments/verification/check_four_row_trace.py
 python3 research/reviews/four_trace.py .
+python3 experiments/verification/check_four_row_scaling.py
+python3 experiments/verification/check_four_row_seam.py
 ~~~
 
 Two optional longer cross-checks use a one-sided transfer on the

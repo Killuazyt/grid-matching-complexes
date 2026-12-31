@@ -11,11 +11,8 @@
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
    Test the flow model one degree higher and on grid inclusions.
 3. Four rows. Extend the pair method to longer lengths. Look for
-   a range of growing deficits using the [phase lift](../research/proofs/four-row-denominator.md).
-   Bound the length of a nonzero term in its complementary series
-   linearly in the deficit. Compare the displaced pole with that of
-   the [explicit spheres](../research/proofs/four-row-growth.md).
-   Use the [trace formula](../research/proofs/four-row-trace.md) for growing deficits.
+   a computable range of positive slopes in the [growing-deficit estimates](../research/proofs/four-row-moving-pole.md).
+   Test for additional sphere factors past the square-root transition.
    Check bottom three-torsion at all twisted lengths $3q+1$.
    At length 24 all groups
    are free. Find sphere representatives in dimension 33 by studying

@@ -108,3 +108,8 @@
 * Derived the trace formula for the four-row cylinder and half twist.
   Proved the exact eventual recurrence order. Checked the short inputs
   independently without basis files.
+
+* Proved saddle estimates for growing deficits. Computed a square-root
+  threshold for the explicit sphere families and the asymptotic losses
+  for leaves and closing edges. Added a conditional law for each
+  primary summand separately.

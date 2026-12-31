@@ -135,6 +135,16 @@ $m^{2j+\epsilon}\varphi^m$ 增长，$\varphi$ 为黄金比。
 $(1-z-z^2)^{d+1}(1-z^2)^{2d+1}$。最短最终递推阶数为 $6d+4$。
 列数充分大时，最高和次高两维整数同调都没有挠元。
 
+**[PROVED，计算机辅助]** 令 $N=(n-d)/2$。当 $d/\sqrt N\to\tau$ 时，
+[显式构造的球面](research/proofs/four-row-moving-pole.md)所占比例趋向
+$e^{-\Delta\tau^2}$，其中 $\Delta\approx0.85333$。在 $2\le d=o(N)$ 范围内，
+[闭合接缝的四条边](research/proofs/four-row-seam-loss.md)导致的损失比例渐近等于
+$$
+ (12-\sqrt5)\frac{d(d-1)}{(20+11\sqrt5)^2N^2}.
+$$
+开条带的[各域贝蒂数](research/proofs/four-row-thresholds.md)在 $d=o(N^{3/4})$
+范围内渐近相等，误差对所有特征一致。
+
 ## 加边后仍然存在的同调类
 
 **[PROVED，内部核查]** 对有 $N$ 个顶点、至少两个方向长度大于一的任意维长方体网格，

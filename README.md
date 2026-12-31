@@ -219,6 +219,21 @@ denominator $(1-z-z^2)^{d+1}(1-z^2)^{2d+1}$ at fixed deficit $d\ge1$.
 The shortest eventual recurrence has order $6d+4$. At sufficiently
 long lengths the two highest groups are torsion-free.
 
+### As the distance from the top grows
+
+**[PROVED, computer-assisted]** Let $N=(n-d)/2$. At
+$d/\sqrt N\to\tau$ the [explicit spheres](research/proofs/four-row-moving-pole.md)
+account for a fraction tending to $e^{-\Delta\tau^2}$ of the open-strip
+rank, with $\Delta\approx0.85333$. For $d=o(N)$, the [actual losses](research/proofs/four-row-seam-loss.md)
+under arbitrary additions at one end are at worst of order $d/N$.
+For the four edges closing either seam and $2\le d=o(N)$ the
+fraction killed is asymptotic to
+$$
+ (12-\sqrt5)\frac{d(d-1)}{(20+11\sqrt5)^2N^2}.
+$$
+At $d=o(N^{3/4})$ the [field ranks](research/proofs/four-row-thresholds.md)
+are asymptotically equal, uniformly over the characteristic.
+
 ## How much survives adding edges?
 
 **[PROVED, internal review]** In any product of paths on $N$ vertices with
