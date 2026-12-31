@@ -246,3 +246,6 @@
 
 * Reconstructed both earlier SCOPE Morse reductions over the integers,
   including a 28-row unit minor. Added `make check-three-prior`.
+
+* Published three follow-up source reviews, reproducible archive
+  selectors and links to all 51 records matching the source filter.

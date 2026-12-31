@@ -5,6 +5,9 @@ access limitations and search links. Page and theorem numbers
 refer to the linked version. This is a search record, with two mathematical
 cross-checks explicitly identified below. It does not certify priority.
 
+See the [second search with three source reviews](three-row-audit/README.md),
+[query ledger](three-row-audit/queries.tsv) and [51 archive comparisons](three-row-audit/records.md).
+
 ## Scope and outcome
 
 Let $G_n=P_3\square P_n$ be the open rectangular grid with $3n$ vertices.

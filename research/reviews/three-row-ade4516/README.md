@@ -66,6 +66,7 @@ their findings, including requests for checks outside their remit.
 changes attribution of the counterexample. The reports evaluate proof
 validity independently of that discovery. The [integer replay](integer-replay.md)
 later extended those precise two orders to signed coefficients.
+See the [three source reports and search ledger](../../../docs/three-row-audit).
 
 ## Corrections requested on the frozen text
 

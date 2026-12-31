@@ -21,7 +21,8 @@ An [11 October record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61
 already contains the sign obstruction at 17. The results to compare
 separately here are the integral groups, the homotopy classification
 for **every** length and the attachment theorem. See
-[the earlier certificates and our replay](docs/three-row-literature.md).
+[the earlier certificates and our replay](docs/three-row-literature.md)
+and [the detailed priority audit](docs/three-row-audit).
 
 ### Reading guide
 

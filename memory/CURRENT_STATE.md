@@ -12,7 +12,10 @@ recovers the actual integral groups. A second reconstruction found
 the same decreasing-order matrix and a determinant $-1$ minor.
 [Revised source record](../docs/three-row-literature.md). Preserve
 this correction in every reuse. The question of priority for the
-all-length classification is distinct.
+all-length classification is distinct. The [expanded search](../docs/three-row-audit)
+found no earlier valid all-length theorem. It includes the sources,
+two independent computations, the public query ledger and the
+content-based screen of two archive snapshots.
 
 ## Earlier handoff
 

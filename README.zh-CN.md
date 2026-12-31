@@ -11,7 +11,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 [三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。尚无人类同行独立评审。
 
-**已有先行解答**　[SCOPE 的 2026 年 10 月 18 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)明确用模 2 同调反驳了第 10 列的猜想。结合原作者的前 9 列，首次失败的位置也已确定。[10 月 11 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已给出 17 列的符号障碍。两种证书已由本项目复算。本文需要另行评价的贡献是整数结论、所有长度的同伦型及外接图定理。[文献与复验](docs/three-row-literature.md)
+**已有先行解答**　[SCOPE 的 2026 年 10 月 18 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)明确用模 2 同调反驳了第 10 列的猜想。结合原作者的前 9 列，首次失败的位置也已确定。[10 月 11 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已给出 17 列的符号障碍。两种证书已由本项目复算。本文需要另行评价的贡献是整数结论、所有长度的同伦型及外接图定理。[文献与复验](docs/three-row-literature.md) · [优先权核查和检索记录](docs/three-row-audit)
 
 ### 九篇研究稿
 
