@@ -70,6 +70,8 @@ See the [three source reports and search ledger](../../../docs/three-row-audit).
 
 ## Corrections requested on the frozen text
 
+See the [response and revised page numbers](response.md).
+
 | Location | Disposition |
 |---|---|
 | `introduction.tex` 109–113 | Supply the hypotheses $n\ge2$ and $n\ge3$ of CSS Theorems 1.2 and 1.3 and say reduced integral homology. At $n=1$ top-dimensional vanishing would be false. |

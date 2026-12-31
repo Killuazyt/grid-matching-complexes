@@ -1,23 +1,33 @@
 # Matching complexes of three-row grids
 
-[Read the 19-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
+[Read the 22-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
 [Source](main.tex) · [Bibliography](references.bib) ·
-[Computations](../experiments/README.md) · [Internal audit](../research/reviews/manuscript-review.md)
+[Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md)
 
-Research draft dated 31 December 2026. The mathematical proof is
+Revised draft, 31 December 2026. The mathematical proof is
 self-contained apart from the cited general results. There has been
 no external peer review. The project has made no submission.
 
 | Pages | Result | Source |
 |---|---|---|
 | 1–2 | The classification and comparison with previous work | [Introduction](introduction.tex) |
-| 2–3 | A counterexample independent of the classification | [Signed count](signed.tex) |
-| 3–5 | A reduction preserving all eight boundary restrictions | [Chains](chains.tex) |
-| 5–11 | Closed families of labelled chain complexes | [States](states.tex) |
-| 11–12 | The integral rank series | [Series](series.tex) |
-| 12–15 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
-| 16–17 | Arbitrary attachments, including a torsion example | [Continuations](continuations.tex) |
-| 17–19 | Computational checks, limitations and references | [Verification](verification.tex) |
+| 2–3 | The sign obstruction at seventeen | [Signed count](signed.tex) |
+| 3–5 | Two ten-spheres and a family of explicit summands | [Construction and figure](witness.tex) |
+| 5–7 | A reduction preserving all eight boundary restrictions | [Chains](chains.tex) |
+| 7–12 | Closed families of labelled chain complexes | [States](states.tex) |
+| 12–13 | The integral rank series | [Series](series.tex) |
+| 13–17 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
+| 18–19 | Arbitrary attachments, including a torsion example | [Continuations](continuations.tex) |
+| 19–21 | Computational checks and limitations | [Verification](verification.tex) |
+| 21–22 | References | [Bibliography](references.bib) |
+
+SCOPE [previously refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
+We compare this result and earlier signed counts with our full
+classification in the [source audit](../docs/three-row-audit). The
+[short proof](../research/proofs/ten-column-witness.md) gives a
+direct geometric obstruction and describes the separate finite
+check at ten. Theorem 1.1 has an all-length proof independent of
+the finite checks.
 
 From the repository root, with Tectonic 0.17.0 on the path, run
 
@@ -30,12 +40,13 @@ that directory on exit and writes the PDF under `output/pdf`. Tectonic
 may download missing TeX packages on the first run. The default
 `SOURCE_DATE_EPOCH` fixes the PDF timestamp at noon UTC on the draft
 date. Two successive local builds with the same toolchain gave identical
-bytes. The pages use Latin Modern fonts. The only figure is drawn in
-TikZ from the edge data in the source.
+bytes. The pages use Latin Modern fonts. Both figures are drawn in TikZ
+from the edge data in the source.
 
 For a short verification run, use `make check`. To check the arithmetic
-in Lean see the [formalization](../formalization/lean). The additional
-referee script has its own optional dependency, listed in the audit.
+in Lean see the [formalization](../formalization/lean). The new referee
+checks in `make check-three-reviews` use only the Python standard library.
+An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
 ## Other manuscripts
 

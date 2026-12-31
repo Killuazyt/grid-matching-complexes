@@ -5,6 +5,7 @@ The [new independent AI reviews](research/reviews/three-row-ade4516) cover the f
 See the [replay and prior work](docs/three-row-literature.md) and
 [three source reviews](docs/three-row-audit).
 The project makes no priority claim for the disproof or the threshold.
+The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
 
 | Tag | Statement | Evidence |
 |---|---|---|

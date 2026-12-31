@@ -155,7 +155,6 @@ differential. No higher differential uses these surplus generators.
 This leaves $b_k-1=s_k$ copies of each of $J_3[2],J_6[2]$ in the
 original grading, proving the $A_k$ transition.
 
-\newpage
 \subsection{The family \texorpdfstring{$B_k$}{B}}
 In degree zero take $v_l,\ldots,v_p$, all with mask $0$. For $\lambda=1$
 use the convention $v_0=0$. In degree one take
@@ -233,8 +232,10 @@ means zero filling when the residual $z$ occurs. For degree-one
 projection at horizontal masks $1,4$ use fillings $g_i,a_i$ respectively,
 with one exception. When $\lambda=0$ fill $v_0$ at horizontal mask $1$
 by $L_6$ in place of $g_0$. This is allowed in $B_k(6)$ since
-$dL_6=v_0$. Now $\delta z=[a_0-L_6]=0$ by \eqref{eq:reduction} and
-\eqref{eq:brel}.
+$dL_6=v_0$. At horizontal mask $2$ project in $B_k(5)$ using the
+fillings $a_i$ for $i\ge l$. The expressions sent to this slot
+are cycles, so the choice does not change their classes.
+Now $\delta z=[a_0-L_6]=0$ by \eqref{eq:reduction} and \eqref{eq:brel}.
 
 For $i\in I$ the result is
 \begin{equation}\label{eq:unew}
@@ -283,10 +284,26 @@ of mask $7$ with differential $e_1(w)-\vcon6 w$. Mask $3$ gives the
 same construction with $e_4(w)$. Retain the first pair for $6$ and
 the last pair for $3$. They supply the missing end generators and
 relations in \eqref{eq:brel}. The retained subcomplex is
-$K=B_{k+1}[1]$. In every other pair negate the higher generator to
-make its coefficient on the lower generator $+1$. The other terms
-lie in $K$. Since $K(3)$ and $K(6)$ map isomorphically on homology
-to $K$, Lemma~\ref{lem:pair} applies with $m=2$.
+$K=B_{k+1}[1]$. Negating the upper generator in each surplus
+pair makes its coefficient on the lower generator $+1$. Since $K(3)$
+and $K(6)$ map isomorphically on homology to $K$, Lemma~\ref{lem:pair}
+applies with $m=2$.
+
+One can also see the basis changes directly. Use the new indices
+without primes. Write $d r_i=\alpha_i-\beta_i+\gamma_i$ and
+$d r_L=\alpha_l-L_6$. In the original signs a surplus pair has
+$du=E-y$. For masks $6$ and $3$, respectively, we have
+\[
+\begin{aligned}
+ \sum_{i=l}^j\alpha_i-\left(L_6+\sum_{i=l+1}^j(\beta_i-\gamma_i)\right)
+   &=d\left(r_L+\sum_{i=l+1}^j r_i\right) && (j>l),\\
+ \gamma_{j+1}-(\beta_{j+1}-\alpha_{j+1})&=d r_{j+1} && (j<p).
+\end{aligned}
+\]
+In each line the first term is $E$ and the parenthesized term $F$
+has mask contained in that of $y$. In particular the first sum of
+differences skips $\gamma_1$ when $l=1$. Writing $E-F=dU$ gives the
+triangular change $d(U-u)=y-F$.
 
 Define $C_0$ to be the two-term complex mapping a generator of label $7$
 in degree one by $+1$ to a generator of label $3$ in degree zero.

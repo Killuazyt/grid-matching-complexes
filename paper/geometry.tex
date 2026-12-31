@@ -76,13 +76,17 @@ skeleton is simply connected, so the fundamental group action in
 relative Hurewicz is trivial. The diagram commutes by taking the
 boundary of the relative fundamental class of an oriented disk.
 
-Regard $f(e)$ as an element of the lower left group. Its boundary
-agrees with the homology class of the attaching map followed by the
-map already constructed. Both are represented by the cellular cycle
-$f(de)$ in the lower skeleton. Thus the relative representative of
-$f(e)$ has boundary homotopic to the required one. Inserting the
-boundary homotopy in a collar gives exact agreement without changing
-the relative class. This extends the labelled cellular map as required.
+Regard $f(e)$ as an element of the lower left group. To compare its
+boundary with the attaching map followed by the map already
+constructed, use the top-dimensional injection
+\[
+ H_{i-1}(Y_s^{i-1})\hookrightarrow C^{\rm cell}_{i-1}(Y_s^{i-1}).
+\]
+The former class maps to $d f(e)$, the latter to $f(de)$ by cellular
+naturality. These agree. The right Hurewicz isomorphism gives a
+\emph{based} homotopy between the two boundary maps. Inserting this
+homotopy in a collar with image in $Y_s^{i-1}$ gives exact agreement
+without changing the relative class. This extends the labelled map.
 Doing this at each cell's own label ensures that the choices apply on
 all larger sublevels. By the homological Whitehead theorem
 \cite[Corollary~4.33]{Hatcher} the resulting map is a homotopy
@@ -97,12 +101,18 @@ cell over a cell with label $S$ receives label $S\cup e$. Old labels
 stay unchanged. A bit may be forgotten by removing it from every label.
 We may introduce fresh bits which are initially absent from every label.
 
-These operations are functorial on labelled based maps. For a level
-$U$ not containing $e$ the space is unchanged. For $U\supseteq e$ it
-becomes the reduced mapping cone of
-$Y(U\setminus e)\hookrightarrow Y(U)$. A level equivalence induces a
-level equivalence on the cones by the homology sequences and simple
-connectivity. Forgetting a bit amounts to allowing it in each old
+Write $\mathcal C_e$ for this edge operation. A single labelled
+based map $f:Y\to Y'$ sends each old point by $f$ and each cone
+point $[y,t]$ to $[f(y),t]$. For a level $U$ not containing $e$ the
+space is unchanged. For $U\supseteq e$ this gives a map of reduced
+mapping cones
+\[
+ \operatorname{Cone}\bigl(Y(U\setminus e)\hookrightarrow Y(U)\bigr)
+ \longrightarrow
+ \operatorname{Cone}\bigl(Y'(U\setminus e)\hookrightarrow Y'(U)\bigr).
+\]
+A level equivalence induces a level equivalence on the cones by
+the homology sequences and simple connectivity. Forgetting a bit amounts to allowing it in each old
 sublevel. Introducing an unoccupied bit also preserves level
 equivalences. All the operations commute with based wedges.
 
@@ -149,8 +159,14 @@ Other sublevels are unchanged. In the coarser CW description the arc
 is half of the one-cell of the new vertex. The quotient map is still
 cellular because the cell of $\{e\}\cup\sigma$ maps into the cone
 on the closed suspended face of $\sigma$. The two outer reduced
-suspensions commute with the reduced cone construction. This comparison
-also holds when $D$ consists only of the empty face.
+suspensions commute with reduced cones. The comparison is thus
+one labelled map
+\[
+ \sus\bigl(K\cup(e*D)\bigr)\longrightarrow\mathcal C_e(\sus K)
+\]
+inducing equivalences at all sublevels. This works for any order of
+adding graph edges, including $D=\{\varnothing\}$, when $S^0*D$
+consists of the two poles.
 
 Start from the two-sphere of the empty matching, with all bits of a
 fictitious previous column occupied. This forbids all three initial
@@ -166,9 +182,11 @@ state with a degree-two generator has that generator at label $7$
 and has zero ordinary degree-zero homology. Other states have width
 at most one, where width means highest minus lowest cell degree.
 
-We must check the \emph{whole output} in each line of
-\eqref{eq:transitions}. The bounds below precede the common shift.
-The homology in the last column refers to the full mask.
+The width bound applies to the \emph{reduced output} on the right
+of each individual line of \eqref{eq:transitions}, including all
+summands on that line. This is the source of the map to the raw
+column construction. The bounds precede the common shift. The
+homology in the last column refers to the full mask.
 \begin{center}
 \begin{tabular}{@{}lcl@{}}
 \toprule
@@ -211,9 +229,13 @@ many steps.
 On forgetting labels each state realization is simply connected and
 has reduced homology either zero or free in one degree. Hurewicz and
 homological Whitehead identify it with a point or a wedge of spheres.
-For $n\ge1$ the space $|S^0*M_n|$ is homotopy equivalent to the reduced
-suspension of $|M_n|$ by collapsing the interval over a chosen vertex.
-Lemma~\ref{lem:comparison} thus gives a sphere decomposition of
+For any nonempty realization choose a vertex as basepoint. Collapsing
+its pole-to-pole interval identifies the unreduced suspension with
+the reduced suspension up to pointed homotopy equivalence, even for
+a disconnected input. The interval is a contractible subcomplex.
+Use pointed inverses of the underlying based CW equivalences after
+forgetting labels. Lemma~\ref{lem:comparison} thus gives a sphere
+decomposition of
 $\Sigma^3|M_n|$, with the multiplicities of
 Theorem~\ref{thm:series} shifted in dimension by three.
 

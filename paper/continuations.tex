@@ -1,3 +1,4 @@
+\newpage
 \section{Attaching an arbitrary graph}\label{sec:tail}
 
 The two high spheres at ten columns admit a stronger interpretation
@@ -60,7 +61,11 @@ would give $\sus\M(H)$ by the comparison in Lemma~\ref{lem:comparison}.
 Thus a sphere of dimension $\ell+j+2$ gives its $(\ell+j)$-fold
 suspension. The argument respects the other wedge summands throughout.
 Writing $X=\M(G)$, we have obtained a wedge summand $\Sigma^3 A$
-of $\Sigma^3 X$. For edgeless $H$ use $\sus\{\varnothing\}=S^2$.
+of $\Sigma^3 X$. If $H$ has an edge we base $\M(H)$ at any vertex,
+using the interval collapse of Section~\ref{sec:geometry} even if
+it is disconnected. For edgeless $H$ use $\sus\{\varnothing\}=S^2$.
+The section and retraction require pointed inverses only after
+forgetting labels.
 
 We verify that this summand descends to $X$. Let $r$ be the matching
 number of $H$, and set
@@ -90,9 +95,11 @@ complex $Z$, $b\ge1$, suspension
 $[D,Z]_*\to[\Sigma D,\Sigma Z]_*$ is surjective for
 $\dim D\le2b+1$. Indeed the unit $Z\to\Omega\Sigma Z$ is
 $(2b+1)$-connected by Freudenthal. Apply cellular compression to its
-reduced mapping cylinder, relative to the basepoint
-\cite[Lemma~4.6 and Corollary~4.24]{Hatcher}. The bound continues to
-hold under simultaneous suspension. Hence the suspended section and
+reduced mapping cylinder $B$, relative to the basepoint
+\cite[Lemma~4.6 and Corollary~4.24]{Hatcher}. Indeed
+$\pi_i(B,Z)=0$ for $i\le2b+1$, so the adjoint $D\to\Omega\Sigma Z$
+can be deformed in $B$ into $Z$. The bound continues to hold under
+simultaneous suspension. Hence the suspended section and
 retraction lift to maps $s:A\to X$ and $p:X\to A$. The composite
 $ps$ induces the identity in homology by naturality. It is a homotopy
 equivalence, so adjust $p$ by an inverse to make $ps\simeq\id_A$.
@@ -107,9 +114,28 @@ formula~\cite[Section~3.B]{Hatcher}. Both spaces in the pair are
 simply connected. Successive relative Hurewicz isomorphisms give the
 same relative homotopy vanishing. Since $\dim X<a+c+2$, cellular
 compression factors $(p,q)$ up to homotopy through $A\vee C_s$.
-The factor is a homology isomorphism by the split cofiber sequence.
-All spaces are simply connected, so it is a homotopy equivalence.
+On reduced homology the projections of this factor are $p_*$ and
+$q_*$. Together they give an isomorphism since $p_*s_*=\id$ and
+$q_*$ induces the quotient by the image of $s_*$. All spaces are
+simply connected, so the factor is a homotopy equivalence. The lifts
+are made for each fixed attachment. No simultaneous natural choice
+of these desuspensions is asserted.
 \end{proof}
+
+\paragraph{A geometric check at ten.}
+For $\ell=10$ one can see the two summands before suspension.
+Both $F_\pm$ of Section~\ref{sec:witness} cover the last column,
+so in $\M(G)$ their links are precisely $T=\M(H)$. Delete all
+cofaces of the two markers, including the markers themselves.
+To restore one marker $F$ one attaches the contractible complex
+$\Delta(F)*T$ along $\partial\Delta(F)*T$. The latter inclusion
+factors through $(V\setminus\mathring F)*T$ for the corresponding
+sphere $V$. This subcomplex is contractible and survives both
+deletions by the private-edge test. Since the inclusions are
+cofibrations, each restoration splits off the suspension of
+$\partial\Delta(F)*T$, hence $\Sigma^{11}T$. If $H$ is edgeless,
+joining simplicially with $\{\varnothing\}$ leaves the other factor
+unchanged and we obtain $S^{10}$.
 
 \begin{corollary}
 Join the last column of $G_{10}$ to the complete graph $K_7$ by

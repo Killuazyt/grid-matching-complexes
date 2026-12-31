@@ -3,16 +3,15 @@
 \subsection{Independent calculations}
 The proof of Theorem~\ref{thm:main} uses no computed initial segment of
 a recurrence. The following finite computations test the formula and
-its derivation at different levels. The scripts, result tables and
-execution instructions are in the
-\href{\repo}{public project repository}. In particular the following
-commands run from the repository root using Python 3.9 or higher with
-the standard library.
+its derivation at different levels. We use the programs and tables
+at \href{\auditrepo}{project revision \texttt{bcd78cd}}.
+The following commands run from the repository root using Python 3.9
+or higher with the standard library.
 \begin{quote}\small\ttfamily
 python3 experiments/verification/check\_euler.py\\
 python3 experiments/verification/check\_strip.py\\
 python3 experiments/verification/check\_morse.py\\
-python3 experiments/verification/check\_transitions.py --through 100\\
+python3 experiments/verification/check\_transitions.py -{}-through 100\\
 python3 experiments/verification/check\_graded\_series.py
 \end{quote}
 The signed count can also be obtained from the ordinary matching
@@ -33,15 +32,16 @@ edges as labels gives the groups through twelve columns. A matching
 tree on the face poset, as in~\cite[Section~2.2]{BLN}, independently
 checks the first ten lengths.
 At $n=10$ it leaves 294 generators of size ten and 23 of size eleven.
-There are 21 unit pivots between these groups, giving ranks 273 and
-two. An edge-by-edge construction in two opposite orders gives the
+After 21 integral unit pivots the entire residual block is zero,
+giving free groups of ranks 273 and two. An edge-by-edge construction
+in two opposite orders gives the
 same groups through 22 columns. Reuse of identical labelled summands
 extends the edge calculation through 150. Each reported terminal
 differential reduces to zero over $\Z$. For the two longer runs, the
 commands that regenerate the tables from the graphs are
 \begin{quote}\small\ttfamily
-python3 experiments/verification/check\_edges.py --through 22\\
-python3 experiments/verification/check\_components.py --through 150
+python3 experiments/verification/check\_edges.py -{}-through 22\\
+python3 experiments/verification/check\_components.py -{}-through 150
 \end{quote}
 
 For \eqref{eq:transitions} a separate test constructs the unreduced
@@ -61,10 +61,49 @@ with $K_7$ independently of the complete graph formula. There are
 21 vertices, 105 edges and 105 triangles in $\M(K_7)$. The first
 boundary has rank 20. Cancelling 84 unit entries of the second
 boundary leaves the multiples of a single primitive vector, with
-coefficient gcd three. The cycle
+coefficient gcd three. In this elimination the cycle
 $(12-23)*(45-56)$ maps to that vector, where $ij$ denotes a graph
-edge and $*$ is the oriented join. This identifies a generator of
-$\HH_1(\M(K_7);\Z)$.
+edge and $*$ is the oriented join. This checks the generator in
+Jonsson's proof of~\cite[Theorem~4.2]{JonssonExact}. The coordinates depend
+on the elimination order. Generation of the cyclic group is intrinsic.
+
+\subsection{Checks specific to ten columns}
+We reproduced both binary matrices of~\cite{ScopeTen} from the
+$47\,177\,097$ matchings, including the empty one. We then used
+signed incidences in these two orders. With source cells as rows,
+the decreasing order gives a $30\times301$ integer matrix. Two rows
+are zero, and on the others there is a $28\times28$ minor with
+determinant $-1$. This verifies the integral rank and excludes torsion
+in the cokernel. The
+\href{\auditfile/research/reviews/three-row-ade4516/integer-replay.md}{signed replay}
+gives the minor and the corresponding check in the other order.
+Run \texttt{make check-three-prior} with a C++17 compiler.
+
+There is also a small independent check of the full wedge at ten.
+For a live edge set $S$ record a CW model of its matching complex
+with one basepoint and $[z^k]U(S)$ more cells in dimension $k-1$.
+Use $U(\varnothing)=1$ formally. An edge disjoint from all the
+others gives a cone, with $U=0$. Otherwise delete any edge $i$
+and let $N[i]$ include $i$ and the edges meeting it. One may use
+\[
+ U(S)=U(S\setminus\{i\})+zU(S\setminus N[i]).
+\]
+Indeed we attach a cone on the link to the deletion. Use a cellular
+map between the two models in the homotopy pushout. For a nonempty
+link collapse the arc from the image of its chosen vertex in the
+deletion to the cone apex.
+The deletion retains its basepoint, and each remaining link cell
+adds a cell one dimension higher. An empty link adds a vertex.
+
+The \href{\auditfile/research/proofs/ten-column-witness.md}{deletion choices}
+give $273z^{10}+2z^{11}$ at ten. Proposition~\ref{prop:marker}
+forces the boundary from the two ten-cells to vanish. Hurewicz
+then makes both attaching maps into the wedge of nine-spheres null.
+Run \texttt{make check-threshold-lean} with Lean 4.37.1 to check the two integral cocycles, their pairing, and the deletion
+derivations through ten. The CW interpretation is a written argument.
+A separate test, \texttt{make check-threshold-review}, expands both
+signed chains with $6{,}912$ terms each and checks the deletion
+proof terms using sets of actual grid edges.
 
 \subsection{Limits and further questions}
 The argument concerns the open rectangular strip with three rows.
@@ -76,11 +115,14 @@ the rationality of the full rank series persists for every fixed width.
 Theorem~\ref{thm:tail} gives an actual wedge summand after arbitrary
 attachments, though the desuspension argument makes choices. Explicit
 representatives compatible with a system of inclusions would give
-more information about the maps between different strips.
+more information about the maps between different strips. The
+marked spheres of Section~\ref{sec:witness} already give explicit
+representatives for part of this splitting.
 
 \paragraph{Research record.}
 The arguments and implementations were developed and internally
 cross-checked with AI assistance. This manuscript has no independent
 human peer review. The topological proof has not been formalized in
 Lean. Source versions and bibliographic checks are recorded in the
-repository as of \thedate. The project makes no priority claim.
+\href{\auditrepo/docs/three-row-audit}{source audit} as of
+\thedate. We claim no priority for the disproof or the threshold.

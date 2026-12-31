@@ -1,0 +1,117 @@
+\subsection{A visible obstruction at ten}\label{sec:witness}
+
+The next argument gives two actual sphere summands at ten, without
+the rank series or a large boundary matrix. It uses the idea of
+detecting a sphere by a maximal simplex, as in the work on induced
+matchings in independence complexes~\cite[Lemma~2.2 and Propositions
+3.1 and 4.3]{Adamaszek}. An induced matching in the line graph of
+$G_n$ uses three distinct grid vertices per pair, with no overlap
+between pairs. Its cross-polytope sphere has dimension at most $n-1$.
+To gain a dimension we use three eight-cycles.
+
+\begin{proposition}\label{prop:marker}
+For $n\ge3$, a wedge summand of $M_n$ has homotopy type
+\[
+ \bigvee_{0\le j\le\lfloor n/10\rfloor}
+ \bigvee^{\,2^j\binom{n-9j}{j}} S^{n+j-1}.
+\]
+In particular the single-dimension assertion fails for every $n\ge10$.
+\end{proposition}
+
+\begin{proof}
+Number the edges of an eight-cycle consecutively from $0$ to $7$.
+In its matching complex take the eight triangles
+$\{i,i+2,i+5\}$ modulo eight, and the four triangles
+$024,046,135,157$, with all their faces. This is a triangulated
+two-sphere. Indeed for $E_j=2j$, $O_j=2j+5$ modulo eight, the first
+triangles are $E_jE_{j+1}O_j$ and $O_jO_{j+1}E_{j+1}$, $j$ modulo
+four. They form the sides of a square antiprism. The last four
+triangles cap its two squares. We only use this subcomplex, since
+the full matching complex also has tetrahedra. Mark the triangle $025$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.285cm,y=.86cm,line cap=round,line join=round]
+  \foreach \r/\y in {a/2,b/1,c/0}{
+    \node[anchor=east,font=\small] at (.64,\y) {$\r$};
+    \draw[slate!43,densely dashed,line width=.55pt] (1,\y)--(10,\y);
+    \foreach \i in {1,...,10}{\coordinate (\r\i) at (\i,\y);}
+  }
+  \foreach \i in {1,...,10}{
+    \node[above,font=\footnotesize\sffamily,text=slate] at (\i,2.18) {\i};
+    \draw[slate!43,densely dashed,line width=.55pt] (a\i)--(c\i);
+  }
+  \draw[teal,line width=1.25pt]
+    (b3)--(b2)--(a2)--(a1)--(b1)--(c1)--(c2)--(c3)--cycle
+    (b6)--(b5)--(b4)--(c4)--(c5)--(c6)--(c7)--(b7)--cycle
+    (c9)--(c10)--(b10)--(a10)--(a9)--(b9)--(b8)--(c8)--cycle
+    (a3)--(a4)--(a5) (a6)--(a7)--(a8);
+  \draw[clay,line width=3.8pt]
+    (b2)--(b3) (a1)--(a2) (c1)--(c2)
+    (b5)--(b6) (b4)--(c4) (c6)--(c7)
+    (c9)--(c10) (b10)--(a10) (b8)--(b9)
+    (a4)--(a5) (a7)--(a8);
+  \foreach \r in {a,b,c}{\foreach \i in {1,...,10}{
+    \fill[ink] (\r\i) circle (2.3pt);
+  }}
+  \foreach \p in {b1,a3,c3,c5,a6,b7,c8,a9}{
+    \draw[teal,fill=white,line width=1.03pt] (\p) circle (3pt);
+  }
+\end{tikzpicture}
+\caption{Solid edges form three eight-cycles and two paths. The
+eleven thick edges give $F_+$. Open circles are its uncovered
+vertices. No grid edge joins two open circles.}
+\label{fig:marker}
+\end{figure}
+
+Label the rows $a,b,c$ from top to bottom. Use these cyclic orders in
+Figure~\ref{fig:marker}, with edge zero joining the first two entries.
+\[
+\begin{array}{llllllll}
+ b_3 & b_2 & a_2 & a_1 & b_1 & c_1 & c_2 & c_3\\
+ b_6 & b_5 & b_4 & c_4 & c_5 & c_6 & c_7 & b_7\\
+ c_9 & c_{10} & b_{10} & a_{10} & a_9 & b_9 & b_8 & c_8 .
+\end{array}
+\]
+On each of the two paths in the top row use its matching complex
+$S^0$, marking the right edge. The five pieces have disjoint vertex
+sets. Their sphere subcomplexes therefore give a join
+\[
+ V_+=S^2*S^2*S^2*S^0*S^0\cong S^{10}\subseteq M_{10}.
+\]
+The union $F_+$ of the marked faces leaves precisely
+$b_1,a_3,c_3,c_5,a_6,b_7,c_8,a_9$ uncovered. These vertices are
+independent, so $F_+$ is a facet of $M_{10}$. Reflecting across
+the middle row gives $V_-,F_-$. The edge $b_4c_4$ of $F_+$ does
+not occur in $V_-$, and $b_4a_4$ of $F_-$ does not occur in $V_+$.
+Maximality makes the cochains dual to the two facets cocycles. Their
+pairing with the fundamental classes is diagonal with entries $\pm1$.
+
+For general $n$ concatenate pieces of types $+,-$ and single
+columns $I$. At each single column take the matching complex
+$S^0$ and mark a vertical edge. In each run of singles leave the top
+and bottom vertices free alternately, starting at the top. A word
+$w$ with $j$ ten-column pieces gives a sphere $V_w$ by joins and a
+marked face $F_w$ of size $n+j$. This is again a facet. At a seam
+each ten-column piece leaves only the middle vertex free on its
+left and none on its right. The alternating choice deals with seams
+between singles.
+
+Order all these words for fixed $n$ lexicographically, using $+$
+before $-$ before $I$. For $u$ earlier than $w$, no simplex of $V_w$
+contains $F_u$. At the first different piece, use the private edge
+$b_4c_4$ for $+$ against $-$, or a marked horizontal edge between
+the first two columns of a large piece against $I$.
+
+Delete the open marked facets in order. At each step the sphere
+in question is still present. Its punctured subcomplex, obtained
+by removing the open facet, is contractible by retracting the
+sphere minus one interior point radially off that simplex. The
+boundary inclusion of the deleted facet therefore becomes null.
+The one-skeleton remains connected. Indeed two incident graph
+edges are both disjoint from some member of a four-edge matching,
+and the deletions have dimension at least two. Restoring the
+facets in reverse order splits off a sphere for each word. For
+fixed $j$ there are $n-9j$ letters, of which $j$ have a choice of
+two signs. This gives the asserted multiplicity.
+\end{proof}

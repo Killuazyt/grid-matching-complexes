@@ -14,7 +14,7 @@
 \definecolor{clay}{HTML}{9F4427}
 \hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
   pdftitle={Matching complexes of three-row grids},
-  pdfsubject={A ten-column threshold and the sphere multiplicities},
+  pdfsubject={Sphere multiplicities and attachments along a boundary column},
   pdfauthor={Grid Matching Complexes Project},
   pdfkeywords={matching complex, grid graph, homotopy type, Betti numbers}}
 \urlstyle{same}
@@ -61,30 +61,34 @@
 \newcommand{\bn}{\beta}
 \newcommand{\repo}{https://github.com/Killuazyt/grid-matching-complexes}
 \newcommand{\arctext}[2]{\href{#1}{#2}}
+\newcommand{\auditrev}{bcd78cd3314b20c2d5c906f45a4a42acce7e3f52}
+\newcommand{\auditrepo}{\repo/tree/\auditrev}
+\newcommand{\auditfile}{\repo/blob/\auditrev}
 \newcommand{\thedate}{31 December 2026}
 \begin{document}
 \thispagestyle{first}
 \noindent{\sffamily\small\bfseries\color{teal}COMBINATORIAL TOPOLOGY}
-\hfill{\small\sffamily\color{slate}Research draft\quad \thedate}
+\hfill{\small\sffamily\color{slate}Revised draft\quad \thedate}
 \par\vspace{6pt}
 \hrule height .6pt
 \vspace{15pt}
 \noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}Matching complexes of three-row grids\par}
 \vspace{6pt}
-\noindent{\large\color{slate}A ten-column threshold and the sphere multiplicities\par}
+\noindent{\large\color{slate}Sphere multiplicities and attachments along a boundary column\par}
 \vspace{11pt}
 \noindent{\small\href{\repo}{Grid Matching Complexes Project}\quad
 \textit{AI-assisted manuscript, without external peer review}\par}
 \vspace{13pt}
 \input{introduction}
 \input{signed}
+\input{witness}
 \input{chains}
 \input{states}
 \input{series}
 \input{geometry}
 \input{continuations}
 \input{verification}
-\clearpage
+\par\medskip
 \begingroup
 \raggedright
 \bibliographystyle{plain}

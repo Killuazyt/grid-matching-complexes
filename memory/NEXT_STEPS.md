@@ -1,11 +1,12 @@
 # Next steps
 
-For the first manuscript, follow the [line-by-line review](../research/reviews/three-row-ade4516)
-and [updated evidence on priority](../docs/three-row-literature.md).
-In particular credit the previous disproof at ten over the field of
-two elements and the sign obstruction at 17. Compare integral
-results and the all-length theorem separately. Keep the historical reviews tied
-to their original revision when editing the manuscript.
+For the first manuscript, keep the [response](../research/reviews/three-row-ade4516/response.md)
+and [evidence on priority](../docs/three-row-literature.md) with the
+paper. SCOPE settled the negative answer and the first failure before
+this project. Future searches should target prior proofs for all lengths,
+including proofs in terms of independence complexes of line graphs.
+Record any new report against the precise version reviewed. The full
+homotopy proof is still open to independent human scrutiny.
 
 ## Further research
 

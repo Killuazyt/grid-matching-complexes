@@ -256,3 +256,7 @@
 
 * Recorded the independent ten-column review, mutual exclusion,
   the 47-bit support lemma and the set-based replay of every rule.
+
+* Revised the first manuscript to 22 pages. Added the direct ten-column
+  proof, credited the earlier solution and addressed all three reports.
+  [Response and reproducibility](research/reviews/three-row-ade4516/response.md).

@@ -28,6 +28,14 @@ also checked the converse exclusion of markers. All combinations
 of marked products in each dimension have a diagonal pairing.
 `make check-threshold-review` gives the independent finite audit.
 
+The [revised paper](../paper) credits the earlier solution in the
+abstract and includes the direct construction as Proposition 2.2.
+The [response](../research/reviews/three-row-ade4516/response.md)
+tracks changes to the statements, proofs and references. All ten
+command lines extracted from the revised PDF ran in a clean export
+of `bcd78cd`. The two long calculations reproduced the stored CSVs
+byte for byte.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),
@@ -84,7 +92,7 @@ The enumerator check now compares all matching sizes at every length
 from 0 through 40 by two methods. The manuscript review prompted this
 additional test after 9ccca5a.
 
-The [19-page manuscript](../output/pdf/three-row-matching-complexes.pdf)
+The [22-page revised manuscript](../output/pdf/three-row-matching-complexes.pdf)
 and [source](../paper) consolidate the proof and add a theorem for
 [arbitrary attachments](../research/proofs/continuations.md). In the
 paper $Q$ denotes the polynomial called $Q_0$ in the proof notes.

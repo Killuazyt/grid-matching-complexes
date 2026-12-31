@@ -1,4 +1,5 @@
-\section{A signed count}\label{sec:sign}
+\section{Two obstructions}\label{sec:sign}
+\subsection{A signed count at seventeen}
 
 Put $m_k(G)=\#\{\text{matchings of size }k\text{ in }G\}$, including
 $m_0=1$. A face of size $k$ has dimension $k-1$. Thus
@@ -61,6 +62,14 @@ method. Here the upper left cofactor and determinant of $I-xB$ give
  = e^{\mathsf T}(I-xB)^{-1}e
  = \frac{(1-x)(1-x^3)}{1-2x-2x^3+4x^4+2x^5+x^6}.
 \end{equation}
-The sign test alone misses the first seven counterexamples.
-For instance $a_{10}=271$ cannot distinguish $271$ nine-spheres
-from $273$ nine-spheres and two ten-spheres.
+This series already follows by putting $-1$ per dimer and $-x$ per
+column in Read's formula~\cite[(3.6)--(3.7)]{Read}. See also
+Kong~\cite{Kong} for the free-boundary case and
+\cite{ScopeReflections} for the signed specialization. In the
+half-turn calculation~\cite{ScopeHalf} the value $-320$ is the
+reduced Lefschetz number of the identity on the ordinary complex.
+The value $-51$ there is for the symmetry quotient.
+
+The sign test misses the first seven failures. For instance
+$a_{10}=271$ cannot distinguish $271$ nine-spheres from $273$
+nine-spheres and two ten-spheres.
