@@ -10,7 +10,9 @@ $$
 
 with $P,Q_0,R$ given in the [integral calculation](graded-series.md).
 A wedge of zero copies is a point. The coefficient notation applies to
-the entire rational function. No finite homology computation is needed
+the entire rational function. See the [internal checklist](../reviews/first-review.md)
+and [background on realization](../../docs/realization-background.md).
+No finite homology computation is needed
 for this argument.
 
 We use the labelled **chain equivalences** in (2) of that calculation.
@@ -27,7 +29,7 @@ dimension at least two. The attaching map of a cell with label $s$ lands
 in the subcomplex $X(s)$ of cells with labels $\le s$ together with the
 basepoint. All sublevels are simply connected. Use reduced cellular
 chains, with the cells other than the basepoint as a basis. A labelled map
-preserves sublevels. Call it a level equivalence if its restriction to
+preserves the basepoint and all sublevels. Call it a level equivalence if its restriction to
 each sublevel is a homotopy equivalence.
 
 Let $C$ be a finite based free chain complex with label-nonincreasing
@@ -111,7 +113,8 @@ avoid $e$, using the inclusion. Each new cone cell over an old cell
 labelled $S$ receives label $S\cup e$. Old labels stay unchanged.
 A bit may be forgotten by removing it from every label.
 
-This construction gives a functor on labelled cellular maps. At a level
+This construction gives a functor on continuous labelled maps.
+It takes labelled cellular maps to cellular maps. At a level
 $U$ not containing $e$ the space is unchanged. At $U\supseteq e$ it is
 the reduced mapping cone of
 $Y(U\setminus e)\hookrightarrow Y(U)$. A level equivalence induces a

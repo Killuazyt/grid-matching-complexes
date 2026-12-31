@@ -48,20 +48,23 @@ attaching maps vanish.
 
 ## A formula for the entire homotopy type
 
-**[PROOF-CANDIDATE]** We have a [uniform integral chain calculation](research/proofs/graded-series.md)
-and a [geometric realization argument](research/proofs/homotopy-type.md).
-Together they predict a wedge of spheres, with the number of spheres of
-dimension $n+j-1$ equal to
+**[PROVED, internal review]** The [uniform integral calculation](research/proofs/graded-series.md)
+gives free homology in all lengths. The rank in dimension $n+j-1$ is
 
 $$
 [x^n]\frac{P(x)R(x)^j}{Q_0(x)^{j+1}}.
 $$
 
 The three explicit polynomials are at the start of the chain calculation.
-For example, at length 17 this gives 6,352 spheres of dimension 16 and
-6,672 spheres of dimension 17. The difference is the sign obstruction above.
-The rank formula agrees with every computed entry through length 150.
-Its proof and the separate geometric step are under review.
+For example, at length 17 this gives ranks 6,352 and 6,672 in dimensions
+16 and 17. Their difference is the sign obstruction above.
+The formula agrees with the 150-column table. The [transition audit](research/lemmas/transition-audit.md)
+also checks the actual chain maps.
+
+**[PROOF-CANDIDATE]** The [geometric realization argument](research/proofs/homotopy-type.md)
+gives a wedge of spheres with exactly these multiplicities. See the
+[internal review](research/reviews/first-review.md) for the extra hypotheses
+needed to pass from cellular chains to a homotopy equivalence.
 
 ## Reproduce in a few seconds
 

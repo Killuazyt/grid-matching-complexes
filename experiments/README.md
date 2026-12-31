@@ -69,3 +69,13 @@ integral table from edge attachments. Exact polynomial identities also
 check the series elimination and its signed specialization. The
 [proof for symbolic indices](../research/proofs/graded-series.md) has a
 separate [geometric step](../research/proofs/homotopy-type.md).
+
+## Checking the labelled chain maps
+
+~~~sh
+python3 experiments/verification/check_transitions.py --through 45
+~~~
+
+The [transition audit](../research/lemmas/transition-audit.md) constructs
+an integral quotient isomorphism and checks every coefficient for each
+specified input state. The extended check uses `--through 100`.

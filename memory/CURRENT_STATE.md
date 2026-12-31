@@ -18,12 +18,16 @@ No long-running computations are required.
 First two commits `2b36c41` and `6b28870`. Read the latest version with
 `git log -1 --format='%h %cs %s'`, then [the journal](../journal/daily).
 
-[PROOF-CANDIDATE] After bf9edb7 the [integral series](../research/proofs/graded-series.md)
-and [homotopy type](../research/proofs/homotopy-type.md) have full
-arguments for arbitrary length, including a geometric realization lemma.
-The signed specialization is exact and all 1,215 nonzero ranks through
-150 agree. The final topological argument uses the simple connectivity
+[PROVED, internal review] The [integral rank series](../research/proofs/graded-series.md)
+covers all lengths and gives freeness. The signed specialization is exact
+and all 1,215 nonzero ranks through 150 agree. In addition to the
+[mathematical audit](../research/reviews/first-review.md),
+308 individual transitions were checked on 288,721 generators.
+
+[PROOF-CANDIDATE] The [homotopy type](../research/proofs/homotopy-type.md)
+uses a relative Hurewicz realization lemma and the simple connectivity
 paragraph of the propagation note. It has no dependence on the computed pair.
+A broader review should concentrate on its sublevel compatibility.
 
 [FORMALIZED] The [Lean file](../formalization/lean) checks the Euler
 enumeration from the grid constraints, using only Lean 4.37.1 and Std.

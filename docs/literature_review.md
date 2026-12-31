@@ -5,6 +5,11 @@ selection, before applying the arguments developed here. [Current
 results](../STATUS.md) are recorded separately. An unsuccessful search is
 never proof of priority.
 
+For the selected problem see the [subsequent primary-source audit](three-row-literature.md)
+and [realization background](realization-background.md). The audit
+includes the 2005 manuscript, the 2021 retraction, and additional
+zbMATH, arXiv, and forward citation queries.
+
 ## Shortlist
 
 | Candidate | Source and status at selection | Mathematical payoff and obstacle | Local prospects |
@@ -101,7 +106,9 @@ the status is less certain than for an explicitly numbered question.
 Search routes included arXiv metadata and full text, journal records, author
 pages, the Kirby lists, MathOverflow, searches restricted to zbMATH Open
 and Google Scholar, and OpenAlex's citation graph. The restricted searches
-were inconclusive. They do not amount to exhaustive access to either index.
+were inconclusive at first. Later direct requests to the zbMATH Open
+API gave the records in the [audit](three-row-literature.md).
+The searches do not amount to exhaustive access to either index.
 Citation graphs lag, unindexed notes may exist, and a failed keyword search
 does not exclude simultaneous work. Record first discoveries here as
 independent derivations, without making a priority claim.

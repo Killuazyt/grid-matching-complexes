@@ -16,3 +16,7 @@
   sublevel-by-sublevel application of the relative Hurewicz theorem.
 * Checked the signed enumeration from the endpoint conditions in Lean
   4.37.1, including the compression and first negative sign.
+* Added the sublevel and chain-map audit, clarified the arc quotient
+  and Hurewicz maps, and recorded the 2005 results and the precise
+  history of the retracted formulas. The integral series has completed
+  its internal mathematical review.

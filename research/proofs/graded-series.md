@@ -1,6 +1,7 @@
 # Integral homology in all lengths
 
-**[PROOF-CANDIDATE]** This calculation also supplies the input to
+**[PROVED, internal review]** See the [review notes](../reviews/first-review.md)
+and [coefficient checks](../lemmas/transition-audit.md). This calculation also supplies the input to
 the [homotopy classification](homotopy-type.md). The letters for the
 chain complexes below are local to these two pages and differ from
 those for the six auxiliary graphs in [the support proof](support.md).
@@ -90,7 +91,7 @@ reordering of horizontals.
 ### The horizontal calculation
 
 Here is a reduction that retains the terms from deleting two horizontal
-edges. For all complexes below, each $X(S)$ has free homology in old
+edges. For every unshifted input state below, each $X(S)$ has free homology in old
 degrees $0,1$ only, allowing either group to vanish. In every such
 complex choose integral representatives of a homology basis and split
 the remaining generators into pairs $\ell,d_X\ell$. These choices exist
@@ -425,7 +426,9 @@ The vertical edge of mask $3$ does the same with $e_4(w)$.
 Keep the first pair for mask $6$ and the last for mask $3$.
 They supply the missing end generators and relations of (6).
 The retained subcomplex is now $K=B_{k+1}[1]$.
-Every other vertical pair separates by the criterion of §1 with $m=2$,
+For every remaining pair negate the higher generator so that the
+coefficient on the lower one is $+1$. The other terms then lie in $K$.
+Each such pair separates by the criterion of §1 with $m=2$,
 since $K(3)$ and $K(6)$ both map isomorphically on homology to $K$.
 Each removed pair is a copy of $C_0[2]$ or its reflection, where $C_0$
 is the two-term complex with label $7$ mapping by $1$ to label $3$

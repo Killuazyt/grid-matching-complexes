@@ -1,0 +1,275 @@
+# Three-row grid matching complexes in the literature
+
+**Search and access date** 31 December 2026 (UTC). The last section lists
+access limitations and search links. Page and theorem numbers
+refer to the linked version. This is a search record, with two mathematical
+cross-checks explicitly identified below. It does not certify priority.
+
+## Scope and outcome
+
+Let $G_n=P_3\square P_n$ be the open rectangular grid with $3n$ vertices.
+Let $M_n$ contain **all** matchings of $G_n$, including the empty matching.
+Equivalently $M_n=\operatorname{Ind}(L(G_n))$. Write $\beta_i$ for the rank
+of reduced integral homology and $a_n=(-1)^{n-1}\widetilde\chi(M_n)$.
+
+Among the sources checked, I found no surviving proof settling
+[Chauhan, Sharma and Shukla, Conjecture 4.1](https://arxiv.org/pdf/2609.27366v1#page=22)
+and no independent report of the pair $(\beta_9,\beta_{10})=(273,2)$ at
+length ten. An earlier **retracted** paper did predict nonzero homology
+in degree ten at that length. Any history of this example should mention
+that prediction and the earlier reported failure at length nine.
+
+The search also sought a sign obstruction at length seventeen, propagation
+by ten columns and eleven suspensions, the highest nonzero degree
+$n-1+\lfloor n/10\rfloor$, a full Betti formula, and a homotopy classification.
+I found no earlier source establishing those conclusions for these grids.
+Counting matchings by a transfer matrix, finding low-degree homology by
+deletion and link, and cancelling filtered chain generators all have clear
+precedents. The distinction matters for attributing the methods and the
+specific calculations.
+
+## What was already known in 2005
+
+Jakob Jonsson's [*Matching complexes on grids*, 9 May 2005](https://web.archive.org/web/20231121130912id_/http://people.kth.se/~jakobj/doc/thesis/grid.pdf)
+is a supplement to his thesis. Its Theorem 2.2, p. 2, states rationality
+of the generating functions for face polynomials and reduced Euler
+characteristics at any fixed cross-section. These enumerate faces and
+their signed sums. A Betti series records different information.
+
+For a rectangular grid with $N$ vertices, Lemma 2.3 gives nonvanishing
+homology in degree $\lceil(N-4)/3\rceil$ when $N$ is $0$ or $1$ modulo
+three. If $3\mid N$, Theorem 2.4 and Corollary 2.5, pp. 3–4, give
+vertex decomposability of the $(N/3-1)$-skeleton and identify both
+homotopical depth and shifted connectivity degree as $N/3-1$. In
+particular the first nonzero reduced homology degree $n-1$ in the
+three-row case was already accessible from Jonsson. His Conjecture 2.6
+asks for a general depth formula. The manuscript does not give a
+classification of all higher homology groups for three rows.
+
+## The precise 2026 question
+
+Pratiksha Chauhan, Anchal Sharma and Samir Shukla (CSS) submitted
+[arXiv:2609.27366v1](https://arxiv.org/abs/2609.27366v1) on 23 September 2026.
+It was the version returned by the arXiv search at access time.
+
+- [Theorems 1.2, 1.3 and Corollary 1.4, p. 2](https://arxiv.org/pdf/2609.27366v1#page=2)
+  give vanishing through degree $n-2$ and in the dimension of the complex,
+  and nonvanishing in degree $n-1$, for $n\ge2$. They give simple connectivity
+  and connectivity exactly $n-2$ for $n\ge3$. Higher homology below the
+  dimension of the complex is compatible with these statements.
+- [Table 1 and Conjecture 4.1, p. 22](https://arxiv.org/pdf/2609.27366v1#page=22)
+  record integral computations through $n=9$, with rank $163$ in degree $8$
+  at $n=9$, and ask for a wedge of spheres all of dimension $n-1$ for every
+  positive $n$. Their Table 2 concerns six auxiliary graphs. The discussion
+  identifies the difficulty of controlling the ranks in Mayer–Vietoris.
+- CSS use $G_{3\times n}$ for the grid and $\Gamma_n$ for its line graph.
+  In the older Goyal–Shukla–Singh notation the corresponding symbols are
+  $\Gamma_{3,n}$ and $G_n$. Their $M_n$ is one of the auxiliary graphs.
+
+**A lower bound implicit in CSS.** This deduction is mine. Set
+$u_j=\operatorname{rank}\widetilde H_{j-1}(\operatorname{Ind}(U_j);\mathbb Z)$
+in CSS notation. [Claim 3.2](https://arxiv.org/pdf/2609.27366v1#page=10)
+gives $u_j\ge u_{j-1}+u_{j-3}$ for $j\ge4$, with $u_1,u_2,u_3=1,2,4$.
+In the [proof of Proposition 3.10, p. 16](https://arxiv.org/pdf/2609.27366v1#page=16)
+the map from $\widetilde H_{n-1}(M_n)$ onto
+$\widetilde H_{n-2}(\operatorname{Ind}(U_{n-1}))$ is surjective for $n\ge4$.
+Consequently $\beta_{n-1}(M_n)\ge u_{n-1}$. If $\rho>1$ satisfies
+$\rho^3=\rho^2+1$, induction with
+$c=\min_{1\le j\le3}u_j/\rho^j$ gives $u_j\ge c\rho^j$.
+
+An integral homology group concentrated in one degree can contain torsion.
+A deduction of a wedge of equal-dimensional spheres from simple connectivity
+and this concentration also needs freeness there. The groups in CSS Table 1
+are free. A counterexample by nonzero higher homology requires no such
+sufficiency argument.
+
+## The 2021 paper and its correction
+
+Shuchita Goyal, Samir Shukla and Anurag Singh (GSS) posted
+[arXiv:2106.09915v1](https://arxiv.org/abs/2106.09915v1) on 18 June 2021.
+The [journal record, EJC 28(4), P4.16](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p16)
+dates publication to 5 November 2021 and explicitly records a retraction
+at the authors' request. The [corrigendum, p. 27](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=27)
+bears the submission date 1 March 2025. The
+[arXiv withdrawal, v2](https://arxiv.org/abs/2106.09915v2) dates to
+26 November 2025. These are three distinct events. The
+[coauthor's publication list](https://sites.google.com/view/samir-shukla/research)
+also flags the withdrawal.
+
+| Issue | 2021 journal version | 2021 arXiv v1 |
+|---|---|---|
+| Explicit statement for the ordinary strip | [Theorem 1, p. 2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=2) | [Theorem 1.1, p. 1](https://arxiv.org/pdf/2106.09915v1#page=1) |
+| Dimensions for the ten graph families, first item | [Theorem 19(1), p. 22](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=22) | [Theorem 4.1(1), p. 17](https://arxiv.org/pdf/2106.09915v1#page=17) |
+| Initial table, then recurrences for $G_n$ and $B_n$ | [Table 1 and (13)–(14), p. 23](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=23) | [Table 1 and (13)–(14), p. 18](https://arxiv.org/pdf/2106.09915v1#page=18) |
+| Closed form for the strip and a general rectangular grid conjecture | [Question 20 and Conjecture 21, p. 25](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=25) | [Question 5.1 and Conjecture 1, p. 21](https://arxiv.org/pdf/2106.09915v1#page=21) |
+
+The unambiguous **main theorem as printed** claims positive multiplicity in
+every dimension $n-1,\ldots,n-1+\lfloor n/9\rfloor$, with no other summands.
+In particular it predicted degrees $8,9$ at length nine and $9,10$ at length
+ten. The conclusion in degree nine at length nine fails. A negative $a_{17}$
+is consistent with a mixture of degrees $16$ and $17$, so that sign alone
+would not contradict the earlier dimensional prediction. The old conjecture
+for general rectangles allows spheres of different dimensions. A counterexample
+to the single-degree CSS prediction leaves this broader possibility open.
+
+There is a separate notation issue in both versions. The definition of
+$\mathcal S^{[a,b]}$ immediately preceding the dimension theorem ends the
+list at $a+b$, with final multiplicity indexed by $b+1$. This conflicts
+with the interval used by the introductory theorem and Table 1. Cite
+Theorem 1 in the journal or Theorem 1.1 in v1 for the explicit intended
+range. In particular GSS **Theorem** 4.1 in the earlier arXiv version and
+CSS **Conjecture** 4.1 are distinct statements.
+
+The corrigendum identifies the use of supposed inclusions of independence
+complexes for subgraphs that were not induced. Deleting an edge while
+keeping its endpoints can make that pair an independent set. The vertex
+inclusion then fails to induce the required simplicial map into the original
+independence complex. The authors list §§3.2.2, 3.2.5, 3.2.6, 3.3.1, 3.3.2,
+3.3.5, 3.3.6 and 3.3.7. They report a SageMath discrepancy at $n=9$,
+with homology only in degree $8$. This particular failure was public before
+the CSS preprint.
+
+### A numerical cross-check on the retracted formulas
+
+The following arithmetic is a new check of the printed formulas. It must
+not be attributed to the authors as reported data or used to infer actual
+homology.
+
+**Starting from the printed Table 1.** In the notation of GSS write
+$g_n(z)$ for the putative sphere counts in $\operatorname{Ind}(G_n)$,
+where a sphere of dimension $n-1+j$ contributes $z^j$. Normalize $A_n$ in
+the same way, and $B_n$ relative to dimension $n$. Denote these auxiliary
+polynomials by $\alpha_n$ and $b_n$, respectively. Equations (3) and (4),
+repeated as (13) and (14), would give $g_n=b_{n-1}+\alpha_{n-3}$ and
+$b_n=g_n+\alpha_{n-1}$.
+
+- Already at length eight equation (3) gives $76+14=90$, whereas the
+  $G_8$ entry is $94$.
+- Continuing from the printed entries through length eight gives
+  $g_9=(136+16z)+21=157+16z$ and
+  $g_{10}=g_9+(70+22z)+(42+16z)=269+54z$. Their evaluations at $-1$
+  are $141$ and $215$. Direct matching enumeration gives $163$ and $271$.
+
+**Starting from the recurrences alone.** A different calculation starts
+from the first two columns and the prescribed length-three cases in
+[GSS (3)–(12), pp. 15–22](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=15).
+This avoids inconsistent later table entries. For reproducibility, let
+$G,B,A,D,J,O,M,Q,F,H$ be generating series in $t$ for these formal
+polynomials. The exponent of $z$ measures dimension above $n-1$ for
+$G,A,D$, above $n+1$ for $O,Q$, and above $n$ for the remaining families.
+Use constant coefficient $1$ in every series except $M,Q$, which have
+constant coefficient zero. These constants simply encode the initial
+conditions. The formal relations become
+
+$$
+\begin{aligned}
+G&=1+tB+t^3A, & B&=G+tA,\\
+A&=1+2tD+t^3A, & D&=1+tD+t^2J,\\
+J&=1+tO+tD, & O&=D+ztQ,\\
+M&=tM+t^2F, & Q&=(1+t)M,\\
+F&=G+tH, & H&=G+t^2F .
+\end{aligned}
+$$
+
+The coefficient of $t^n$ in $G$ is $165+2z$ at $n=9$, $285+14z$ at
+$n=10$ and $11712+12032z$ at $n=17$. The discrepancy in degree nine
+at length nine remains. Substitution of $z=-1$ and elimination give
+
+$$
+G(t,-1)=\frac{(1-t)(1-t^3)}{1-2t-2t^3+4t^4+2t^5+t^6}.
+$$
+
+This last rational function gives the true normalized
+Euler characteristics. Here is an independent check. Use one incoming mask
+and one outgoing mask of occupied rows in a column. If they intersect,
+the transition weight is zero. Otherwise the weight is $(-1)^{1+|T|}$
+times one minus the number of adjacent pairs of rows missed by both masks,
+where $T$ is the outgoing mask. This counts the choice of at most one
+vertical edge and charges each horizontal edge at its left endpoint.
+By reflection, retain one value per mask in the order
+$\varnothing,1,2,12,13,123$, with $3$ identified with $1$ and $23$ with
+$12$. The update matrix on column vectors is
+
+$$
+R=\begin{pmatrix}
+1&0&-1&-2&-1&-1\\
+0&1&1&1&0&0\\
+1&2&0&0&1&0\\
+-1&-1&0&0&0&0\\
+-1&0&-1&0&0&0\\
+1&0&0&0&0&0
+\end{pmatrix}.
+$$
+
+Starting and ending at the empty mask gives
+$\sum_{n\ge0}a_nt^n=((I-tR)^{-1})_{11}$ with $a_0=1$. The upper-left
+cofactor of $I-tR$ and its determinant are exactly the displayed numerator
+and denominator. Thus the formal rank errors can cancel in the alternating
+sum in every length. This explains why a correct alternating sum, including
+$-320$ at length seventeen, cannot validate a proposed splitting.
+
+## Neighboring results and methodological precedents
+
+| Source | Scope and relevance |
+|---|---|
+| [Braun and Hough, 2017](https://doi.org/10.37236/6212) and [Matsushita, 2019, Theorem 1.2](https://arxiv.org/pdf/1812.11000v2#page=2) | The line graph of the **two**-row strip belongs to an auxiliary family $\Delta_n^m$ with $m=2$. Increasing that parameter to $3$ creates another family. A recursive wedge of suspensions in this literature is an important precedent. |
+| [Gupta, Sarkar, Sawant and Shukla, Definitions 1.1–1.2 and Theorem 3.5](https://arxiv.org/pdf/2403.15298v2#page=1) | Their explicit width-three calculation uses the categorical product. Both coordinates change along each edge. A Cartesian edge changes just one coordinate. |
+| [Chandrakar, Chau, Goyal, Karki and Subhash, 13 November 2026, Theorems 1.1 and 3.5](https://arxiv.org/pdf/2611.18058v1#page=2) | The faces must extend to perfect matchings. For $3\times10$ their formula gives three $4$-spheres. The ordinary complex has an additional class of faces, and a $3\times17$ grid admits no perfect matching. |
+| [Bayer, Jelić Milutinović and Vega, Theorem 2](https://arxiv.org/pdf/2411.04601v2#page=2) and [Xu, 17 October 2026, abstract](https://doi.org/10.5281/zenodo.23437630) | Outerplanar graphs have a wedge or contractibility theorem. Every $3\times n$ grid for $n\ge3$ contains a subdivision of $K_{2,3}$, using the three internally disjoint paths between the middle vertices of the left and right sides of a $3\times3$ block. Xu's deposited planar counterexample uses a pentagonal bipyramid with triangles, outside this bipartite family. |
+| [Ai, Ramos and Shi, Theorem 1.6, revision 6 December 2026](https://arxiv.org/pdf/2611.27657v2#page=4) | The finite generation and torsion annihilator there are for a fixed homological degree. The degrees tested here increase with strip length. |
+| [Anzalone, Baldwin, Bronshtein and Petersen, §§3–4](https://arxiv.org/pdf/math/0304359v2#page=12) and [Oh, Theorem 1, pp. 3–4](https://arxiv.org/pdf/1901.07847v1#page=3) | Weighted monomer–dimer recurrences and a $2^m$-state transfer matrix predate this question. With Oh's weights the normalized count is $(-1)^nG_{3\times n}(1,-1,-1)$. This specialization is my observation. |
+| [Bousquet-Mélou, Linusson and Nevo, §2](https://arxiv.org/abs/math/0701890) and [Jelić Milutinović, Jenne, McDonough and Vega, §2.2](https://arxiv.org/pdf/1905.10560v4#page=4) | Matching trees construct acyclic matchings by recursive choices. Critical-cell counts can give bounds. Multiple critical dimensions still require control of the differential. |
+| [Adamaszek, Lemma 2.2 and Proposition 4.3](https://arxiv.org/pdf/1109.4914v2#page=3) | Induced matchings in a graph with suitable transversals produce special homology cycles. In a line graph of this strip each matched pair consumes three vertices of the original grid, disjoint from the other pairs. The resulting spheres have dimension at most $n-1$. This particular construction cannot directly exhibit $\widetilde H_n(M_n)$. |
+| [Adamaszek, Proposition 3.1](https://arxiv.org/pdf/1106.6250v4#page=3) and [Stacks Project, Lemma 13.10.2 and Proposition 13.10.3](https://stacks.math.columbia.edu/tag/014P) | Vertex deletion in the line graph gives a cofibre sequence. For a cut edge joining two sides the source inclusion on augmented chains has the form $A'\otimes B'\hookrightarrow A\otimes B$, where primes remove endpoints. Factoring through $A'\otimes B$ or $A\otimes B'$ gives two orders of filtering the quotient. The associated exact triangles are instances of the octahedral axiom. This is a methodological comparison, without a claimed strip theorem in either source. |
+| [Bar-Natan, Lemma 4.2 and §7](https://arxiv.org/pdf/math/0606318v1#page=5) | Abstract Gaussian elimination and incremental assembly with simplification between steps occur in Khovanov homology. The local inputs are tangles. The strip's occupied-row labels and extension maps require their own checks. |
+| [Harker, Mischaikow and Spendlove, Proposition 6.6 and Theorem 6.9](https://arxiv.org/pdf/1810.04552v3#page=32) and [Torras-Casas, Yim and Pennig, §3](https://arxiv.org/pdf/2503.09301v2#page=12) | Poset-graded chain reductions and filtered contractions via algebraic Morse theory are established over vector spaces. Integral computations need invertible pivots or another integral argument. Filtered chain equivalences alone do not establish homotopy splittings of spaces. |
+
+## Reproducible search trail and limits
+
+1. I checked the original PDFs, the journal retraction, version histories and
+   the public research pages of [Shukla](https://sites.google.com/view/samir-shukla/research)
+   and [Singh](https://sites.google.com/site/anuragshomepage/publications).
+   The journal notice takes precedence over database flags and unrevised
+   abstracts.
+2. The [arXiv metadata search for matching complexes and grid](https://export.arxiv.org/api/query?search_query=all%3A%22matching%20complexes%22%20AND%20all%3A%22grid%22&sortBy=submittedDate&sortOrder=descending&max_results=80)
+   gave nine records, including unrelated text matches. The singular query
+   gave the same set. A [dated search in math.AT and math.CO](https://export.arxiv.org/api/query?search_query=all%3A%22matching%20complex%22%20AND%20submittedDate%3A%5B202609230000%20TO%20202612312359%5D%20AND%20%28cat%3Amath.AT%20OR%20cat%3Amath.CO%29&sortBy=submittedDate&sortOrder=descending&max_results=100)
+   returned CSS plus four records, on perfect matchings, antiprisms,
+   graph minors and homology lattices. I also combined independence complex
+   with line graph, matching complex with product, and monomer–dimer with
+   grid and matching. These are metadata searches. Full-text and ordinary
+   web searches supplemented them.
+3. The [zbMATH title conjunction](https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22matching+complexes%22+%26+ti%3A%22grid%22&results_per_page=10)
+   returned [GSS](https://zbmath.org/7431190), [CSS](https://zbmath.org/903179549)
+   and the [perfect matching paper](https://zbmath.org/903252754). The plural
+   term “grids” reached Matsushita. I also checked 2026 title searches for
+   matching complexes and grid graphs.
+4. OpenAlex forward searches for [CSS](https://api.openalex.org/works?filter=cites:W7214244171)
+   returned only the perfect matching paper. [GSS](https://api.openalex.org/works?filter=cites:W3213418917)
+   returned three records including CSS. I also checked citing works for
+   [Braun and Hough](https://api.openalex.org/works?filter=cites:W2409545452),
+   [Matsushita](https://api.openalex.org/works?filter=cites:W2999045420),
+   [the categorical product](https://api.openalex.org/works?filter=cites:W4393178423)
+   and [outerplanar graphs](https://api.openalex.org/works?filter=cites:W4404396999).
+   The [recent OpenAlex title search](https://api.openalex.org/works?filter=title.search%3A%22matching%20complex%22%20OR%20%22matching%20complexes%22%2Cfrom_publication_date%3A2026-09-23&per_page=100)
+   included repository deposits. Crossref title searches also covered the
+   period starting 23 September 2026. Citation lists and title indexes
+   change and have different coverage.
+5. Search terms included the arXiv number, author combinations, exact
+   titles, three-row strips, Cartesian path products, ladders, line graphs,
+   matching complexes, Euler characteristic, signed matching polynomial,
+   Witten index, hard-core fermions, cohomology, suspension, counterexample,
+   Betti numbers, the lengths ten and seventeen, and numerical subsequences.
+   Method searches used matching trees, transfer matrices, dynamic
+   programming, pathwidth, filtered Morse theory, cofibre sequences and
+   gluing. GitHub repository and code searches for the identifier and
+   title terms were screened for independent work, excluding this project.
+6. The [historical KTH link](https://people.kth.se/~jakobj/doc/thesis/grid.pdf)
+   to Jonsson returned 404. I recovered and read the five-page author
+   manuscript in the [2023 archive capture](https://web.archive.org/web/20231121130912id_/http://people.kth.se/~jakobj/doc/thesis/grid.pdf).
+   Direct DataCite searches timed out. Semantic Scholar and OEIS requests
+   were limited, so neither service supplies a negative finding here.
+
+Unindexed manuscripts, indexing delays, different terminology and simultaneous
+work remain possible. The evidence supports describing independent
+calculations and comparisons to named earlier results.

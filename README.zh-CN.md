@@ -26,11 +26,13 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 见[六组图的归纳证明](research/proofs/support.md)和[最高维秩的证明](research/proofs/top-rank.md)。
 另有[前 150 列的计算表](experiments/results/component-ranks.csv)。
 
-**[PROOF-CANDIDATE] 全部同伦型的候选证明。** [整系数链计算](research/proofs/graded-series.md)
-给出了各维球面数目的统一生成函数。[几何实现](research/proofs/homotopy-type.md)
-研究如何将链分解提升为球面楔和。按该公式，17 列时有 6352 个十六维球面和
-6672 个十七维球面，相减恰好得到前述 $-320$。公式与 150 列以内的逐项整数计算
-全部吻合。统一证明仍在审查，有限计算无法代替这一步。
+**[PROVED，内部复核]** [整系数链计算](research/proofs/graded-series.md)
+证明了所有长度的同调群均无挠，并给出各维秩的统一生成函数。17 列时，十六维的秩为 6352，
+十七维的秩为 6672，相减恰好得到前述 $-320$。公式与 150 列以内的逐项计算一致。
+另有[逐系数检查](research/lemmas/transition-audit.md)验证具体的链映射。
+
+**[PROOF-CANDIDATE]** [几何实现](research/proofs/homotopy-type.md)进一步给出了全部同伦型的候选证明。
+它解释了这些整数何以恰好是球面楔和中各维球面的个数。见[内部审查记录](research/reviews/first-review.md)。
 
 用 Python 3.9 或更新版本在仓库根目录运行
 

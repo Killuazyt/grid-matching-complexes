@@ -7,7 +7,8 @@
 - [x] Locate and certify the first higher homology class.
 - [x] Seek a uniform mechanism for its propagation.
 - [x] Prove the support interval over every field and the exact top rank at multiples of ten.
-- [ ] Work toward a complete graded description and identify any torsion.
+- [x] Prove a full integral rank series and freeness.
+- [ ] Complete the geometric classification audit.
 - [ ] Prepare and check a manuscript, with reproducible computational evidence.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).
