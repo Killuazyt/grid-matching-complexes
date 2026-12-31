@@ -41,6 +41,18 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 十二维约化整数同调必含 $(\mathbb Z/3)^2$ 直和项。
 [一般形式](research/proofs/continuations.md)还计算了更长网格中保证存在的分量数。
 
+## 四行网格
+
+**[PROVED，计算机辅助]** 四行 $n$ 列网格的非零约化同调维数恰为
+$\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成立。
+[每个面的链环连通性估计](research/proofs/four-row-support.md)也确定了同伦深度，
+给出了 [Jonsson 2005 年猜想 2.6](docs/rectangular-literature.md) 的四行情形。
+当 $n=2m$，最高维的秩是斐波那契数 $F_{m+1}$，其中 $F_1=F_2=1$。
+[几何分裂](research/proofs/four-row-splitting.md)把这些类实现为球面楔和分量。
+[前十二列的完整同伦型](research/proofs/four-row-short.md)已经确定，任意长度的余项仍需研究。
+
+## 复现
+
 用 Python 3.9 或更新版本在仓库根目录运行
 
 ~~~sh

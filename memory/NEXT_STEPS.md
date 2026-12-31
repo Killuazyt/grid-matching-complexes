@@ -1,10 +1,10 @@
 # Next steps
 
-1. Four rows. Check the depth estimates for the link of every
-   matching and the construction of nonzero classes in the proposed
-   range. Compare with Jonsson's Conjecture 2.6 and check the shift
-   in connectivity. Test whether a three-row extension argument
-   propagates the link estimate to wider rectangles.
+1. Four rows. Study the odd top rank and the other end of the
+   support. The next obstruction to a wedge proof is realizing
+   generators in three or more consecutive degrees. Test the
+   depth argument in higher widths. Keep estimates for every link
+   separate from results on the empty face.
 2. Classify the one-sided boundary modifications. Determine which
    inclusions are coordinate maps after choices of sphere bases.
    For periodic strips, test actual seam edges independently of any

@@ -96,3 +96,22 @@ The standard-library checks can be run together with `make check`.
 This short suite includes the map test through 12. A [separate audit](../research/reviews/manuscript-review.md)
 includes an optional checker with SymPy 1.14.0 and Python 3.12 for
 a second calculation of the maps, including reflected states.
+
+## Four-row calculations
+
+~~~sh
+make check-four
+python3 experiments/verification/check_four_row_table.py --through 13 > four-check.csv
+cmp four-check.csv experiments/results/four-row-ranks.csv
+~~~
+
+The first command checks the local support, link, cycle and even
+top-rank certificates. See [the audit note](../research/reviews/four-checks.md)
+for the underlying commands and the independent full-face checker
+using Python 3.10+. The long table is optional. Choose a fresh output
+name. A run under CPython 3.12.14 used about 790 MiB peak memory and
+96 seconds. Each completed length is flushed immediately. A fresh run
+with a smaller `--through` value suffices to check an initial segment.
+The algorithm uses sparse unit cancellation. It fails if any terminal
+differential survives, and checks the alternating sum against a signed
+transfer that does not use the chain calculation.

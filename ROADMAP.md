@@ -12,6 +12,8 @@
 - [x] Prepare and check a manuscript, with reproducible computational evidence.
 - [x] Determine what persists after the last column is joined to any graph.
 - [ ] Investigate modified boundaries and periodic ends.
-- [ ] Determine support, depth and endpoint ranks for four rows.
+- [x] Determine support, depth and the even top rank for four rows.
+- [ ] Determine the odd top ranks and the remaining endpoint ranks for four rows.
+- [ ] Test the depth conjecture for wider rectangles and higher-dimensional grids.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).

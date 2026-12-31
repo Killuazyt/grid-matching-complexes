@@ -28,3 +28,9 @@
   Added the 19-page manuscript and source, the arbitrary attachment
   theorem and a direct check of a torsion example. The uniform proof
   of the three-row homotopy type has passed internal review.
+
+* Established the four-row support and depth, an explicit Fibonacci
+  basis in the even top degree, and geometric splittings that survive
+  attachments to another graph. Added checks from the raw face sets
+  and integral ranks through 13. These imply a wedge decomposition
+  through 12 columns.

@@ -50,3 +50,13 @@ graph example is checked by integral elimination.
 The last pre-manuscript commit was 81242bc. Both `make check` and
 the independent SymPy test passed. The manuscript build instructions
 are in [paper](../paper). No external review has been obtained.
+
+After 6a041c5 the [four-row results](../research/proofs/four-row-support.md)
+give exact link bounds in the sense of depth, support in sizes
+$\lceil(4n-1)/3\rceil$ through $\lfloor3n/2\rfloor$ and the even
+[top rank](../research/proofs/four-row-top.md). The latter comes
+from two local patterns whose [spheres split off](../research/proofs/four-row-splitting.md),
+even with arbitrary attachments on the last column. The [verification](../research/reviews/four-checks.md)
+includes a separate raw enumeration. The integral table ends at 13,
+the resulting [wedge argument](../research/proofs/four-row-short.md)
+at 12. No process is required to maintain these data.

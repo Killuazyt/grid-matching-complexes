@@ -6,7 +6,8 @@ results](../STATUS.md) are recorded separately. An unsuccessful search is
 never proof of priority.
 
 For the selected problem see the [subsequent primary-source audit](three-row-literature.md)
-and [realization background](realization-background.md). The audit
+and [realization background](realization-background.md). The [rectangular
+comparison](rectangular-literature.md) covers other widths. The audit
 includes the 2005 manuscript, the 2021 retraction, and additional
 zbMATH, arXiv, and forward citation queries.
 

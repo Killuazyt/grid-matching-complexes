@@ -85,6 +85,24 @@ $(\mathbb Z/3)^2$ as a direct summand for every choice of edges.
 The [general theorem](research/proofs/continuations.md) counts the
 guaranteed summands for every prefix length at least ten.
 
+## Four rows
+
+**[PROVED, computer-assisted]** For $P_4\square P_n$ the nonzero
+reduced homology degrees over the integers and every field are exactly
+
+$$
+\left\lceil(4n-4)/3\right\rceil,\ldots,\left\lfloor3n/2\right\rfloor-1 .
+$$
+
+The [link bounds](research/proofs/four-row-support.md) also determine
+homotopical depth, settling this case of
+[Jonsson's 2005 Conjecture 2.6](docs/rectangular-literature.md).
+For $n=2m$, the [top rank](research/proofs/four-row-top.md) is
+$F_{m+1}$, where $F_1=F_2=1$. These classes give actual
+[sphere summands](research/proofs/four-row-splitting.md).
+We have [wedge decompositions through twelve columns](research/proofs/four-row-short.md).
+The homotopy type of the remainder for general lengths is open here.
+
 ## Reproduce the results
 
 ~~~sh

@@ -11,3 +11,9 @@ After checking git status and the remote, read the documents listed in
 [literature review](../docs/literature_review.md). The distinction between all
 matchings and only faces extendible to perfect matchings is essential.
 No proof marked here has independent human review unless explicitly noted.
+
+The three-row manuscript is in [paper](../paper). Extensions to wider
+rectangles belong in this repository. Follow the historical questions
+in [the rectangular comparison](../docs/rectangular-literature.md).
+Keep the dimension of a face, the size of its matching, and the
+shifted connectivity degree distinct.
