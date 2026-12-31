@@ -1,0 +1,117 @@
+\section{Consecutive coordinates}\label{sec:adjacent}
+
+For $Y=(A\to B)$ put $E_0(Y)=A$, $E_1(Y)=Y$. Form
+$E_{h+1}(Y)$ from $E_h(Y)$ for $h\ge1$ by applying $F_b$ to
+its last coordinate, appending the new coordinate. Throughout
+we take $Y=\coef\otimes Y'$ as in Lemma~\ref{lem:square}. All
+rotations and squares retain this form.
+
+\begin{lemma}\label{lem:faces}
+In any one coordinate of $E_h(Y)$, $h\ge1$, the following
+operations give the indicated diagrams up to equivalence.
+\[
+\begin{array}{ll}
+ \toprule
+ \text{Operation}&\text{Result}\\
+ \midrule
+ \text{Take the zero face}& E_{h-1}(Y)\\
+ \text{Rotate by }H& E_h(HY)\\
+ \text{Take the one face}& E_{h-1}(HY)\\
+ \text{Take the fiber}& \Sigma^{-1}E_{h-1}(H^2Y)\\
+ \bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Both zero faces of \eqref{eq:square} are the input arrow. For
+rotation of the old or new bit in the final square use parts
+2 and 3 of Lemma~\ref{lem:square}, respectively. A unit multiple
+in part 2 is absorbed at the target of the map of arrows. Operations
+on earlier bits commute with the final construction by exactness.
+This proves the first two lines by induction. Take the zero face
+after one rotation for the third line, or after two rotations
+and a desuspension for the fourth.
+\end{proof}
+
+\begin{lemma}[One homotopy for both routes]\label{lem:adjacent}
+Let $K=E_h(Y)$. In any consecutive pair of coordinates there is
+a nullhomotopy of the diagonal $K_{00}\to K_{11}$ which makes
+\emph{both} routes
+\begin{equation}\label{eq:routes}
+ K_{00}\to K_{10}\to K_{11},
+       \qquad
+ K_{00}\to K_{01}\to K_{11}
+\end{equation}
+cofiber sequences in the category of all remaining coordinates.
+Here a homotopy of the diagonal is transported to each composite
+using the square itself.
+\end{lemma}
+
+\begin{proof}
+For the final two coordinates use \eqref{eq:square}. Its specified
+homotopy joins the canonical cofiber nullhomotopy and its multiple
+by the unit $b$, so both induced cofiber maps are equivalences.
+
+For a pair followed by at least one coordinate first stop the
+construction immediately after the next coordinate. Call the
+last three $x,y,z$. They are obtained from an arrow $Y_0$ by
+applying \eqref{eq:square} twice, first adding $y$ and then $z$.
+We keep any earlier indices. It will suffice to treat the pair
+$x,y$ in these three coordinates. Subsequent applications of
+$F_b$ use neither $x$ nor $y$ and preserve the entire conclusion
+by exactness.
+
+First produce nullhomotopies separately for the two routes,
+working with $z$ still an arrow. Set $v=u_{b^{-1}}$. By
+transposition of the first square the $x$ map between
+$y$-arrows is $v(Y_0):Y_0\to HY_0$, after multiplying the last
+corner by $b^{-1}$. Carry that identification through the next
+application of $F_b$ in $y$.
+
+At $y=0$ the $x$ map of $z$-arrows remains $v(Y_0)$ by the
+natural old-zero face of $F_b$. At $x=1$ the $y$ map of
+$z$-arrows is $v(HY_0)$ by transposition of this last square,
+scaling only the terminal corner. The intermediate arrow is
+unchanged. Thus the route through $10$ is a cofiber sequence
+by part 3 of Lemma~\ref{lem:square}. For the route through $01$,
+transpose the last square on both $x$ faces. Its first arrow is
+$v(Y_0)$ and its second is $H v(Y_0)$ by naturality. This second
+map is a unit multiple of $v(HY_0)$ by part 2 of the same lemma,
+which again gives a cofiber sequence.
+
+We now check compatibility of the two choices. It suffices here
+to work on the universal input $Y_0=\coef\otimes W$. Write
+$Q_{\coef},J_{\coef},L_{\coef}$ for the three auxiliary arrows
+after tensoring with $\coef$. At the two values of $z$ the
+endpoints of the diagonal in $x,y$ are
+\[
+\begin{array}{c|cc}
+ & K_{00z} & K_{11z}\\
+ \hline
+ z=0 & Q_{\coef} & L_{\coef}\\
+ z=1 & J_{\coef} & \Sigma Q_{\coef}.
+\end{array}
+\]
+Indeed the zero face removes the last construction. The last
+entry of the one face is the cofiber of the arrow
+$J_{\coef}\xrightarrow{bk}L_{\coef}$. In each row the mapping
+spectrum from the left entry to the right entry vanishes by
+endpoint evaluation. Hence the two nullhomotopies of the same
+diagonal agree up to homotopy after either evaluation in $z$.
+
+Choose the nullhomotopy through $10$ in the whole category of
+$z$-arrows. Use it also for the route through $01$. At each
+$z$-endpoint the cofiber map for this second route is homotopic
+to the equivalence already proved with its own nullhomotopy.
+Equivalences of arrows are detected at their endpoints, so this
+second map is an equivalence of $z$-arrows as well. We do not
+need uniqueness of the diagonal nullhomotopy in the full arrow
+category. Finally, for general $Y_0=\coef\otimes Y'_0$, apply
+$D_{Y'_0}$ in the auxiliary arrow coordinate. Its exactness and
+\eqref{eq:DY} transfer this one choice and both equivalences to
+all the earlier diagram indices.
+\end{proof}
+
+The simultaneous conclusion is useful because Lemma~\ref{lem:edge}
+consumes one nullhomotopy per added edge. The role of either
+endpoint in a path partition can now be chosen after this addition.

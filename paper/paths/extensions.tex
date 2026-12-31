@@ -1,0 +1,77 @@
+\section{Removing pairs of endpoints}\label{sec:extensions}
+
+The next construction allows several additional cycles and can
+apply even when the full ambient graph is nonplanar.
+
+\begin{theorem}\label{thm:extra}
+Let $G$ contain a spanning subgraph $D$ made up of
+\begin{itemize}
+\item $s\ge0$ three-vertex paths and at most one isolated vertex,
+\item optionally one cycle $C_{3r_0}$, with $r_0=0$ denoting absence,
+\item $\ell\ge1$ cycles $C_{3r_i+2}$ with $r_i\ge1$ for
+      $1\le i\le\ell$.
+\end{itemize}
+Choose one edge in each of the last $\ell$ cycles. Suppose
+deleting the endpoints of all these edges leaves a planar graph
+$G'$. Put
+\[
+    m=s+\sum_{i=0}^{\ell}r_i,\qquad d=m+\ell-1,
+       \qquad k=1+\mathbf 1_{\{r_0>0\}} .
+\]
+Then $\M(D)\simeq\bigvee^k S^d$, and $\M(D)\hookrightarrow\M(G)$
+admits an actual retraction.
+\end{theorem}
+
+\begin{proof}
+For an edge $e$ collapse the subcomplex of matchings omitting $e$.
+The quotient is the suspension of the matching complex after
+deleting its endpoints. Indeed the star of $e$ is the cone on
+that complex and intersects the collapsed subcomplex in its base.
+This construction is natural for inclusions containing $e$.
+
+On the chosen subgraph $D$ deletion of a designated edge in
+$C_{3r_i+2}$ leaves a path $P_{3r_i+2}$ as a component. Its
+matching complex $I_{3r_i+1}$ is contractible by \eqref{eq:paths}.
+Hence the collapsed subcomplex of $\M(D)$ is contractible.
+Iterating for all $\ell$ edges gives a commutative square up to
+the natural identifications,
+\[
+\begin{matrix}
+ \M(D)&\longrightarrow&\M(G)\\
+ {\scriptstyle\simeq}\downarrow&&\downarrow\\
+ \Sigma^\ell\M(D')&\longrightarrow&\Sigma^\ell\M(G').
+\end{matrix}
+\]
+The $\ell$ cycles have become paths $P_{3r_i}$ in $D'$.
+The sphere formula follows from \eqref{eq:paths} and
+\eqref{eq:cycle}.
+
+Divide each of the new paths into consecutive triples and call
+the smaller spanning graph $J'$. Its matching complex includes
+in $\M(D')$ by a homotopy equivalence. In a path of order
+$3r_i$ the first edge of each triple gives a maximal matching,
+since the remaining vertices are independent. Its coefficient
+cochain pairs to a unit with the join of edge differences, so
+the inclusion between the two sphere types has degree $\pm1$.
+For $r_i=1$ it is the identity. Joining gives the assertion.
+
+Theorems~\ref{thm:path} and~\ref{thm:cycle} therefore give a
+retraction up to homotopy of the bottom arrow after $\ell$
+suspensions except possibly when $G'$ is the pentagonal
+bipyramid and $r_0>0$. In that case $m=2$, the source of the
+desired retraction $\Sigma^\ell\M(G')$ has dimension at most
+$2+\ell$, and the target has the homotopy type of a wedge of
+two $(1+\ell)$-spheres. The stable retraction of
+Theorem~\ref{thm:cycle} is realized by a map since
+\[
+                     2+\ell\le2(1+\ell)-1.
+\]
+Its restriction has the identity degree matrix and is homotopic
+to the identity. Thus in all cases the square supplies an actual
+map $\M(G)\to\M(D)$ restricting to the identity up to homotopy.
+Apply homotopy extension.
+\end{proof}
+
+When $D$ contains no cycle of length divisible by three, only
+the path retraction of Theorem~\ref{thm:path} is needed.
+In particular no seven-vertex computation enters this case.

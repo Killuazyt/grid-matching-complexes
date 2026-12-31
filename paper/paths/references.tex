@@ -1,0 +1,93 @@
+\clearpage
+\section{Inputs and verification}\label{sec:verification}
+
+Lemma~\ref{lem:adjacent} makes the planar construction of
+\cite{Paths} simultaneous. This gives a uniform argument for
+the two spheres of \cite{Straight}, which uses a sweep beginning
+with a six-cycle. The stable results use no finite tests.
+
+The first command below checks the relative collapses in
+Proposition~\ref{prop:seven}, using 143 six-cycles and 266
+triangle and path pairs in the four hosts of
+\cite[Lemma~4.1]{Xu}. The second checks the small face counts
+of Theorem~\ref{thm:grid} and the ten intermediate connectivity
+bounds in Theorem~\ref{thm:partial}. Run both from the manuscript
+source directory.
+\begin{verbatim}
+python3 check_seven.py
+python3 check_small_grids.py
+\end{verbatim}
+The grid application uses \cite[Theorem~1.1 and Lemma~2.1]{Depth}.
+The independent integral rank input \cite{Bottom} of
+Corollary~\ref{cor:straight} treats all 24 permutations at
+circumference $3q+1$ with $q\ge1$. We use only the identity
+permutation. Its computation can be checked from the repository
+root by running
+\begin{verbatim}
+python3 experiments/verification/check_four_row_cyclic_bottom.py
+\end{verbatim}
+All programs use Python~3.9 or later and its standard library.
+The last also needs the project modules and certificate in the
+\href{\repo}{repository}. A local run with Python~3.12.14 took
+less than a second for each of the first two commands and about
+14 seconds with 189~MiB peak resident size for the last.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.7pt}
+\bibitem{BJV}
+M.~Bayer, M.~Jeli\'c Milutinovi\'c and J.~Vega.
+\emph{Matching complexes of outerplanar graphs}.
+\href{https://arxiv.org/abs/2411.04601v2}{arXiv:2411.04601v2},
+23 September 2026. Theorem~2 and Conjecture~11.
+
+\bibitem{Hatcher}
+A.~Hatcher. \emph{Algebraic Topology}. Cambridge University
+Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Online edition}.
+
+\bibitem{HA}
+J.~Lurie. \emph{Higher Algebra}.
+\href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{Online manuscript},
+September 2017.
+
+\bibitem{TT}
+R.~Tamassia and I.~G.~Tollis.
+\emph{A unified approach to visibility representations of planar graphs}.
+\href{https://doi.org/10.1007/BF02187705}{Discrete Comput. Geom.}
+\textbf{1} (1986), 321--341.
+
+\bibitem{Xu}
+Z.~Xu. \emph{A planar counterexample to the sphere-wedge conjecture
+for matching complexes}.
+\href{https://doi.org/10.5281/zenodo.23437631}{Zenodo preprint},
+17 October 2026.
+
+\bibitem{Depth}
+Grid Matching Complexes Project.
+\href{\repo/blob/main/output/pdf/depth-of-grid-matching-complexes.pdf}
+{\emph{The depth of grid matching complexes}}.
+Companion draft, 2026.
+
+\bibitem{Bottom}
+Grid Matching Complexes Project.
+\href{\repo/blob/main/research/proofs/four-row-cyclic-bottom.md}
+{\emph{Bottom torsion for four-row strips with a permutation seam}}.
+Research notes and
+\href{\repo/blob/main/experiments/verification/check_four_row_cyclic_bottom.py}
+{verification program}, 2026.
+
+\bibitem{Paths}
+Grid Matching Complexes Project.
+\href{\repo/blob/main/research/proofs/planar-path-retracts.md}
+{\emph{Sphere retracts from three-vertex paths in planar graphs}}.
+Research notes, 2026.
+
+\bibitem{Straight}
+Grid Matching Complexes Project.
+\href{\repo/blob/main/research/proofs/four-row-straight-integral.md}
+{\emph{Two integral sphere retracts for the straight four-row cylinder}}.
+Research notes, 2026.
+\end{thebibliography}
+\endgroup

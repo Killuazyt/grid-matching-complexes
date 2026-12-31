@@ -65,3 +65,7 @@ referee script has its own optional dependency, listed in the audit.
   treats top sphere maps, ranks at all partial permutations
   and exponential Moore multiplicities.
   See the [57-page PDF](../output/pdf/four-row-closures.pdf).
+
+The [planar retractions manuscript](paths) constructs a single
+stable map on all path partitions and a simultaneous splitting
+for partial straight closings. Use `make paper-paths check-paths`.

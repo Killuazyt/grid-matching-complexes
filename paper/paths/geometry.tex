@@ -1,0 +1,141 @@
+\section{Removing the suspension}\label{sec:geometry}
+
+\begin{lemma}\label{lem:dim}
+If $D$ has $N\ge3$ vertices and at least one edge, then $\M(D)$
+has a CW model of dimension at most
+\[
+                    \left\lfloor\frac{N-1}2\right\rfloor-1.
+\]
+\end{lemma}
+\begin{proof}
+For odd $N$ use the maximum possible size of a matching. For even
+$N$ collapse each perfect matching simplex across one codimension
+one face. Dropping one edge leaves just two uncovered vertices,
+so the dropped edge is the only possible extension. The free faces
+for distinct perfect matchings are distinct. The resulting
+dimension is at most $N/2-2$.
+\end{proof}
+
+For $d=m-1\ge2$ and $N=3m+\eps$ this gives
+\begin{equation}\label{eq:dim}
+         \left\lfloor\frac{N-1}2\right\rfloor-1
+          \le\left\lfloor\frac{3m}2\right\rfloor-1\le 2d-1 .
+\end{equation}
+If $Y$ is a $(d-1)$-connected CW complex, Freudenthal
+\cite[Corollary~4.24]{Hatcher} makes $Y\to\Omega\Sigma Y$
+$(2d-1)$-connected. Iteration gives the same bound for the map
+to the stable target $\Omega^\infty\Sigma^\infty Y$. Thus a
+stable map from a finite complex of homotopy dimension at most
+$2d-1$ to $Y$ is represented by an actual map. Indeed a lift
+exists over the cells of that model by the connectivity bound.
+If necessary choose the basepoint in the model first and pull
+back along a homotopy equivalence. We use surjectivity at the
+upper endpoint.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sim} and the retractions for $m\ge3$]
+Use \eqref{eq:dim} with $Y=S^d\vee S^d$ to realize the map
+of Section~\ref{sec:paths}. Its values on all homology classes
+are unchanged, proving Theorem~\ref{thm:sim}.
+
+For a prescribed $P$, its image in the target lattice is a
+primitive vector, so an integral row vector takes this image
+to $1$. Realize that row by a map $S^d\vee S^d\to\M(P)$ of
+the two chosen degrees. The composite restricted to $\M(P)$
+has degree one. For a prescribed $J$ the restriction of the
+same common map to $\M(J)$ is already a homotopy equivalence
+by the unimodular matrix and simple connectivity. Postcompose
+by its homotopy inverse. In both cases the resulting composite
+is homotopic to the identity on the subcomplex. Homotopy extension
+along the subcomplex inclusion makes it equal to the identity.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:path}]
+For $m=1$ the nonzero reduced $H_0$ image means that the two
+points lie in distinct components. Mapping components to points
+gives a retraction. For $m=2$ the primitive integral homology
+image gives a class in $H^1(\M(G);\Z)$ taking value one on the
+circle. Represent it by a map to that circle and apply homotopy
+extension to its degree-one restriction.
+\end{proof}
+
+For Theorem~\ref{thm:cycle} at $m=1$ the three points of
+$\M(C_3)$ lie in distinct components, since the reduced $H_0$
+map is injective. This gives a retraction. At $m=2$ and $N=6$,
+each triangle in $\M(G)$ is a perfect matching. Every edge of
+such a triangle is free. For every triangle outside $\M(J)$,
+choose a free edge outside $\M(J)$ by including a matching vertex
+outside that subcomplex. Collapsing these triangles leaves
+$\M(J)$ with only vertices and edges added. Since $\M(J)$
+is connected, assign values in it to the extra vertices and
+connect the endpoint values of every extra edge by a path.
+This is a retraction on the collapsed complex and gives one
+on the original. The case $N=7$ is treated next.
+
+\begin{lemma}[Splitting a retract]\label{lem:split}
+Let $A\subset X$ be connected CW complexes with $A$ a subcomplex.
+Suppose $A$ is a retract homotopy equivalent to a finite wedge of
+$d$-spheres for $d\ge2$, and $X$ is $(d-1)$-connected of homotopy
+dimension at most $2d-1$. Then
+\[
+               X\simeq A\vee (X/A)
+\]
+with the first summand given up to homotopy by the inclusion.
+\end{lemma}
+\begin{proof}
+Take the retraction and quotient together as a map to
+$A\times(X/A)$. The cofiber $X/A$ is $(d-1)$-connected, by
+simple connectivity, the homology sequence and Hurewicz. Choose
+based CW models for the two factors with one zero-cell and no
+other cells below dimension $d$. The product has no cells off
+the wedge below dimension $2d$, so by cellular approximation on
+a model for $X$ the map lifts up to homotopy to the wedge.
+The split homology sequence gives a homology isomorphism for
+this lift, hence a homotopy equivalence by simple connectivity.
+Its restriction to $A$ agrees with the standard inclusion after
+passage to the product. The inclusion of the wedge in the product induces an isomorphism
+on $\pi_d$ since $d<2d-1$. As $A$ has the homotopy type of a
+wedge of $d$-spheres, the restriction is homotopic to the
+standard inclusion already in the wedge.
+\end{proof}
+
+\subsection{Comparing the specified inclusions}
+
+The common map also controls the choice of a sphere inside the
+matching complex. The following statement is about homotopy
+equivalences of the complex and does not require graph automorphisms.
+
+\begin{corollary}\label{cor:conjugate}
+Suppose $G$ is planar of order $3m+\eps$ with $d=m-1\ge2$, and
+$X=\M(G)$ is $(d-1)$-connected. Consider either all the path
+partitions of Theorem~\ref{thm:path} or all the subgraphs of
+Theorem~\ref{thm:cycle}. Within either family, any two inclusions
+$i_j:A_j\hookrightarrow X$, $j=1,2$, are equivalent. More
+precisely, there are homotopy equivalences $f:X\to X$ and
+$g:A_1\to A_2$ satisfying $f i_1\simeq i_2 g$. The cofibers
+$X/A_1$ and $X/A_2$ are homotopy equivalent.
+\end{corollary}
+
+\begin{proof}
+In the cycle case set $W=S^d\vee S^d$ and take the common actual
+map $p:X\to W$ of Theorem~\ref{thm:sim}. In the path case take
+$W=S^d$ and follow the common map by a row of degrees taking the
+two path values to $\pm1$. Such a row exists. If the two units
+are equal up to sign, use primitivity. Otherwise they form an
+integral basis by the explicit list of units, and one can take
+value one on both. In either case $p i_j$ is an equivalence.
+
+Put $B_j=X/A_j$ and let $q_j:X\to B_j$ be the quotient. By the
+proof of Lemma~\ref{lem:split}, the two maps $(p,q_j)$ lift to
+equivalences $h_j:X\to W\vee B_j$ identifying $A_j$ with $W$.
+The composite
+\[
+     B_1\longrightarrow W\vee B_1
+          \xrightarrow{\ h_1^{-1}\ } X
+          \xrightarrow{\ q_2\ } B_2
+\]
+is an integral homology isomorphism. Indeed each $q_j$ identifies
+$\ker p_*$ with the reduced homology of $B_j$. Both cofibers are
+simply connected, so the composite is a homotopy equivalence $u$.
+Take $f=h_2^{-1}(\id_W\vee u)h_1$ and $g=(p i_2)^{-1}p i_1$.
+These have the claimed property.
+\end{proof}

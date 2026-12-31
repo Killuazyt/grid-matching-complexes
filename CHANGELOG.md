@@ -217,3 +217,9 @@
 * Gave the four-row seam manuscript, the 208-seam target tables,
   the sixteen-permutation Moore construction and exact growth of
   the corresponding integral multiplicities. Added five review scripts.
+
+* Extended the planar retraction to cycle partitions, including
+  the seven-vertex obstruction. Split a common pair of spheres
+  over every partial closing in one direction of a rectangle.
+  Determined the exact loss of depth for alternating rows of
+  a four-column strip.

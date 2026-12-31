@@ -1,0 +1,93 @@
+\section{The seven-vertex obstruction}\label{sec:seven}
+
+Write $B$ for the pentagonal bipyramid, obtained from a five-cycle
+by adding two nonadjacent vertices adjacent to every vertex of
+the cycle. By Xu~\cite[Theorem~1.1]{Xu}, $\M(B)$ simplicially
+collapses to a triangulated torus. In particular its fundamental
+group is abelian. It cannot retract onto $\M(J)\simeq S^1\vee S^1$
+for either of the choices $C_6$ and $C_3\sqcup P_3$ on six of
+the vertices. Both occur. For example one apex together with a
+spanning path of the rim gives a six-cycle. An apex together
+with two consecutive rim vertices gives a triangle leaving a
+three-vertex path on the rim.
+
+\begin{proposition}[Finite relative collapse]\label{prop:seven}
+For every other planar $G$ on seven vertices and every specified
+$J$ as in Theorem~\ref{thm:cycle}, all triangles of $\M(G)$
+outside $\M(J)$ can be collapsed across edges outside $\M(J)$.
+\end{proposition}
+\begin{proof}
+Extend $G$ to a maximal planar graph on the same vertices by
+adding edges. If that graph is $B$, choose one of its edges missing
+in $G$. Flip it in the two incident faces. For a rim edge the
+new edge joins the apices. For a spoke it joins the two neighbors
+on the rim of the incident rim vertex. Each diagonal is absent
+before the flip, and in each case a rim vertex now has degree
+three. Thus we can always take a maximal planar host different
+from $B$.
+
+We use Xu's classification of the four remaining hosts
+\cite[Lemma~4.1]{Xu}. On vertices $0,\ldots,5$ let $S$ consist of
+the edge $01$, the path $3,2,4,5$ and every edge from the first
+pair to the path. Let $O$ be the octahedron with missing pairs
+$01,23,45$. A suffix $ijk$ on a host means inserting $6$ in
+that face and joining it to $i,j,k$. These four hosts and all
+the counts needed in our additional relative calculation appear
+in Table~\ref{tab:seven}.
+
+\begin{table}[htbp]
+\centering
+\caption{Relative collapses in Xu's four hosts. Counts are of
+distinct subgraphs with the specified edge set shape. The last
+column in each pair gives the largest number of rounds.}
+\label{tab:seven}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{$C_6$}&
+ \multicolumn{2}{c}{$C_3\sqcup P_3$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Host & Triangles in $\M$ & Count & Rounds & Count & Rounds\\
+\midrule
+$S013$ & 33 &30&5&58&7\\
+$S023$ & 35 &33&7&70&7\\
+$S024$ & 32 &34&6&60&6\\
+$O024$ & 38 &46&8&78&9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is the complete finite test. Take the images of each
+displayed pattern under all permutations of $0,\ldots,6$.
+Keep the distinct edge sets contained in the host. For each
+such $J$, start with the family $\mathcal F$ of host matchings
+of size three not contained in $E(J)$. In one round compute
+\[
+  n(F)=|\{T\in\mathcal F:F\subset T\}|
+  \qquad (|F|=2).
+\]
+Remove every $T$ having some pair $F\subset T$ with $n(F)=1$
+and $F\not\subseteq E(J)$. Such a pair has no coface inside
+$\M(J)$ and is a free edge. The chosen free edges of distinct
+triangles are distinct, so a round can be performed in any
+order. The accompanying standard-library program
+\texttt{check\_seven.py} verifies that the family becomes empty
+in every case, raising an error if a nonempty round stalls.
+The table lists the output. This check takes less than a second
+with Python~3.12.
+
+If the host has edges outside $G$, restrict the collapse sequence
+to $\M(G)$ by skipping absent triangles. Every retained triangle
+still has its listed free edge, since none of the previous
+collapses uses an edge of a remaining triangle. This proves
+the relative assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:cycle}]
+The stable result was proved in Section~\ref{sec:cycles}. The
+actual retraction outside order seven was constructed in
+Section~\ref{sec:geometry}. For seven vertices other than $B$,
+Proposition~\ref{prop:seven} leaves the connected $\M(J)$
+with only vertices and edges added. As at order six, extending
+the identity over these vertices and edges gives a retraction.
+For $B$ the torus obstruction proves impossibility.
+\end{proof}

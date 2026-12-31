@@ -1,0 +1,155 @@
+\section{Following every path partition}\label{sec:paths}
+
+\subsection{A map of diagrams}
+
+Write $Y_*=(\coef\xrightarrow{1}\coef)$. With $h$ active and $s$
+forgotten vertices, the target is $K=E_h(H^sY_*)$. The source
+$X$ is the graph diagram of Section~\ref{sec:sweep} smashed with
+$\coef$ over the sphere, with the $T$-action on $\coef$. We now
+construct $X\to K$ one operation at a time, starting with the
+identity of $\coef$.
+
+At an insertion use the zero-face equivalence of
+Lemma~\ref{lem:faces}. The new source is constant in that
+coordinate, hence is the left Kan extension from its zero face.
+A map out of it is determined by that face. At a removal take the
+one face and use the one-face equivalence of the same lemma. At
+an edge apply $V_{ij}$ to the map and compose with the retraction
+\[
+             V_{ij}X\ \longrightarrow\ V_{ij}K\
+                        \longrightarrow\ K
+\]
+from Lemmas~\ref{lem:edge} and~\ref{lem:adjacent}. Fix these choices
+throughout the sweep, before selecting any partition.
+
+\begin{lemma}[Restriction at a new edge]\label{lem:restrict}
+Suppose a smaller source mapping to $K$ is constant in the
+coordinate $y$ of the new edge $xy$. Write it as $U_0\to U_1$ in
+$x$ and the route $00,10,11$ in $K$ as $A\to B\to C$. The
+original map is specified on $y=0$ by a map of arrows
+\[
+                (U_0\to U_1)\ \longrightarrow\ (A\to B).
+\]
+After adding $xy$ and retracting on the target, the map at $x=1$
+in the $y$-coordinate is
+\begin{equation}\label{eq:local}
+        H(U_0\to U_1)\ \longrightarrow\ H(A\to B)
+                          \simeq (B\to C).
+\end{equation}
+The same conclusion holds with $x,y$ interchanged, using the
+very same retraction.
+\end{lemma}
+
+\begin{proof}
+The new source at $11$ is $\cof(U_0\to U_1)$. The map to $C$
+uses $U_1\to B\to C$ and the chosen nullhomotopy on $U_0$.
+This is the induced map to $\cof(A\to B)$ followed by the
+equivalence to $C$ of Lemma~\ref{lem:adjacent}. The other
+endpoint of the new arrow is still $U_1\to B$. The left Kan
+extension description of the constant source ensures these
+identifications take place in all remaining coordinates. The
+other route in Lemma~\ref{lem:adjacent} proves the last assertion.
+\end{proof}
+
+\subsection{The test on a partition}
+
+Fix a path partition $P$. At each stage restrict the constructed
+map to the subgraph of the vertices already inserted and just
+the edges of $P$ already added. This inclusion of smaller
+sources commutes with all operations. Adding an edge outside
+$P$ leaves the restricted map unchanged up to homotopy, since
+the new target retraction undoes the cofiber inclusion.
+
+From the restricted map extract a single map of $T$-modules.
+For each path follow the rule in Table~\ref{tab:prescription}
+on its currently active vertices. The first leaf is the leaf
+on the edge encountered first. Fix the possible extra vertex
+at zero. Take fibers in all the retained center coordinates.
+The order of these fibers is immaterial by interchange of limits.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation on a three-vertex path. Only active vertices
+need a prescription.}\label{tab:prescription}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Path edges seen & First leaf & Center & Second leaf\\
+\midrule
+None & $0$ & $0$ & $0$\\
+One & $1$ & take the fiber & $0$\\
+Both & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:eval}
+The extracted map is an equivalence at every stage, for every
+path partition $P$.
+\end{proposition}
+
+\begin{proof}
+Initially the map is the identity. An inserted vertex has seen
+no incident path edge and is evaluated at zero. A forgotten path
+vertex must have seen all its incident path edges, so its current
+prescription is one. Edges outside the partition have already
+been addressed.
+
+At the first edge of a path let $x$ be its first leaf and $y$ its
+center. Before this edge the smaller source is constant in both
+bits. Use \eqref{eq:local} with the identity $U_0\to U_1$. The
+new prescription evaluates $x=1$ and takes the fiber in $y$.
+For any arrow $D_0\to D_1$, the fiber of the rotated arrow is
+naturally $D_0$. Thus the resulting map is the previous map at
+$00$ up to equivalence. Other fibers preserve this identification.
+
+At the second edge use the center as $x$ and the second leaf as
+$y$. The smaller source is still constant in $y$, even if some
+unrelated edges at this leaf have already been added to the full
+source. Previously we took the fiber in $x$ at $y=0$. The new
+prescription sets $x=y=1$. By \eqref{eq:local} this takes the map
+on cofibers, naturally the suspension of the old map on fibers.
+The extracted map remains an equivalence. This use of the two
+roles for $x$ changes no choices in the sweep.
+
+For removal of the extra vertex the smaller source is constant
+in that bit. Let $u$ be the number of completed paths and $v$
+the number with one edge seen. If $a$ active bits are fixed at
+one, then
+\[
+                    s+a=3u+v.
+\]
+Indeed the forgotten vertices come from completed paths and
+first leaves, since the extra vertex is still active. Making
+the other evaluations and taking the $v$ fibers gives the
+following target arrow for the extra vertex by Lemma~\ref{lem:faces},
+\[
+       \Sigma^{-v}H^{s+a+2v}Y_*
+             \simeq\Sigma^{-v}H^{3(u+v)}Y_* .
+\]
+It is an equivalence arrow by $H^3\simeq\Sigma$. Passing from
+zero to one on this vertex preserves the assertion.
+\end{proof}
+
+\subsection{The common map}
+
+At the end we have constructed a $T$-linear map
+\[
+      \Phi_G:\Gm(G)\wedge\coef
+           \longrightarrow E_0(H^{3m+\eps}Y_*)\simeq\Sigma^m\coef .
+\]
+For every $P$, precomposing with $\Gm(P)\wedge\coef$ gives an
+equivalence by Proposition~\ref{prop:eval}. Identify
+$\Gm(P)\simeq\Sigma^m\Sp$ using the chosen orientation of its
+sphere. The resulting self-equivalence of $\Sigma^m\coef$ acts
+on degree $m$ homology by a unit of $\Eis$.
+
+Use the inclusion $1:\Sp\to\coef$ to obtain the ordinary stable map
+\begin{equation}\label{eq:global}
+ \Psi_G:\Gm(G)\ \xrightarrow{\ \id\wedge 1\ }\ \Gm(G)\wedge\coef\
+    \xrightarrow{\ \Phi_G\ }\ \Sigma^m\coef
+    \simeq\Sigma^m(\Sp\vee\Sp).
+\end{equation}
+Its homology value on each $z_P$ is the corresponding unit.
+Canceling the common suspension gives the stable assertion of
+Theorem~\ref{thm:sim}. The passage to an actual map will be
+proved in Section~\ref{sec:geometry}.

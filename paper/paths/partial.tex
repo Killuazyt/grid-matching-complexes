@@ -1,0 +1,173 @@
+\section{All partial straight closings at once}\label{sec:partial}
+
+Fix one direction of closing. Use $a\ge2$ rows and $b\ge3$
+columns, and write $X_S$ for the matching complex of the
+rectangle with exactly the extra edges $(i,1)(i,b)$ for $i\in S$,
+where $S\subseteq\{1,\dots,a\}$. Keep $A$ from
+Theorem~\ref{thm:grid}. All inclusions $S\subseteq S'$ induce
+maps of the quotients by $A$.
+
+\begin{theorem}[Simultaneous splitting]\label{thm:partial}
+There is an equivalence of diagrams
+\[
+         (X_S)_S\simeq \big(A\vee(X_S/A)\big)_S
+\]
+over the entire subset poset, with identity maps on the first
+summand and the natural quotient maps on the second. At every
+object the equivalence identifies the specified inclusion of
+$A$ with the first wedge summand up to homotopy.
+\end{theorem}
+
+Here an equivalence of diagrams means a zigzag of natural maps
+that are homotopy equivalences at each object. For this stronger
+assertion we use ten small connectivity checks. The proof of
+Theorem~\ref{thm:grid} for the two extreme objects is independent
+of these checks.
+
+\subsection{Connectivity of the intermediate complexes}
+
+Write $d=\lceil(ab-4)/3\rceil$ as before and put
+$D=\lfloor(ab-1)/2\rfloor-1$. We need, when $d\ge2$,
+\begin{equation}\label{eq:need}
+        \operatorname{conn} X_S\ \ge\ \max(1,D-d)
+                      \qquad\text{for every }S .
+\end{equation}
+
+Say a finite complex has the link bound at $h$ if each face
+$F$, including the empty one, has link at least
+$(h-|F|-1)$-connected. Use $-1$ for nonemptiness and $-2$ for
+the empty realization. Deleting a family of vertices no two
+of which form an edge lowers the bound by at most one. To see
+this, work in the link of any surviving face $F$. The old link
+is obtained from the deletion by adjoining cones along the links
+of the deleted vertices that occur there. These bases are
+$(h-|F|-2)$-connected by the old bound, since no base contains
+another deleted vertex. For $j=h-|F|-2\ge0$, coning off
+$j$-connected bases leaves the homotopy groups through $j$
+and the components unchanged. For $j=-1$, a nonempty base
+already supplies a surviving vertex if any cone was added.
+This proves the assertion in all relevant degrees.
+
+Both extreme complexes have the link bound at $d$ by
+\cite[Theorem~1.1]{Depth}. Deleting the $a-|S|$ unused matching
+vertices from the full closure gives one lower bound. From the
+open end, deleting any graph vertex removes an independent
+family of matching vertices, so costs at most one in the link
+bound. Filter $X_S$ by the number of selected closing edges in a
+matching. A fixed set of $t\ge1$ of these edges adds a contractible
+complex $\Delta^{t-1}*L$ along $\partial\Delta^{t-1}*L$, where
+$L$ is the open matching complex with the $2t$ endpoints removed.
+Its connectivity is at least $d-2t-1$ by the preceding argument.
+The attaching space is consequently at least $(d-t-2)$-connected
+by the join bound, including $t=1$ with the simplicial unit.
+Different choices at one level meet in the preceding filtration
+stage. Combining these two arguments gives
+\begin{equation}\label{eq:partial-bound}
+       \operatorname{conn}X_S\ge
+                d-1-\min\big(|S|,a-|S|\big).
+\end{equation}
+
+For $b\ge4$ take $v=\lfloor a/2\rfloor$. The sufficient
+inequalities $d-v\ge2$ and $D+1+v\le2d$ hold except for
+\[
+                     (a,b)=(2,4),(2,5),(4,4).
+\]
+Indeed $d=\lfloor(ab-2)/3\rfloor$. Increasing $a$ by six
+increases the two margins by $2b-3$ and $b-3$, and increasing
+$b$ by six increases them by $2a$ and $a$. For $a=2,\ldots,7$
+and $b=4,\ldots,9$ the minima of the two margins are
+\[
+\begin{pmatrix}
+-1&-1&0&1&0&1\\
+0&0&1&1&2&2\\
+-1&1&1&1&3&3\\
+1&0&2&3&3&4\\
+0&1&2&3&4&5\\
+0&2&3&3&6&6
+\end{pmatrix}.
+\]
+In the three exceptions only $|S|=a/2$ needs further checking.
+The two choices for each two-row case give simply connected
+complexes. The six four-row choices give $2$-connected complexes.
+The program \texttt{check\_small\_grids.py} verifies these claims
+using the following sufficient recursion. To show connectivity
+at least $j>0$, find a graph edge for which the edge deletion
+has connectivity at least $j$ and the link, obtained by removing
+the endpoints, has connectivity at least $j-1$. Cone attachment
+proves this rule. An isolated graph edge gives a cone immediately.
+For $j=0$ test connectivity of the graph on edges with adjacency
+given by disjointness. These ten tests use 727 distinct recursive
+calls with the stated edge order.
+
+For $b=3$ we have $d=a-1$. Use a horizontal triple in each row.
+Apply the decision tree of \cite[Lemma~2.1]{Depth}, first asking
+the edges between neighboring centers. A positive answer deletes
+both centers and the two parallel pairs of ends replace those two
+triples. Ask the optional closing edge of each still intact triple
+where present. Its positive answer leaves one singleton and its
+negative answer leaves a path. Each path center now has just the
+two path neighbors. Thus the terminal partition has at most $a$
+parts, giving the pure vertex-decomposable skeleton in dimension
+$\lceil(3a-a)/2\rceil-1=a-1$. This proves \eqref{eq:need} also
+in this case when $d\ge2$.
+
+\subsection{Lifting over the subset poset}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partial}]
+For $d\ge2$ choose one retraction $p:Y\to A$ on the full
+cylinder. Its restrictions together with the quotients give
+a natural map to $A\times(X_S/A)$. By \eqref{eq:need} the
+cofiber $X_S/A$ is at least $\max(1,D-d)$-connected, since the
+homology sequence splits and both spaces are simply connected.
+The inclusion
+\[
+             A\vee(X_S/A)\longrightarrow A\times(X_S/A)
+\]
+is therefore at least $D$-connected. Indeed in reduced CW
+models the first possible product cell off the wedge has
+dimension at least $d+\max(1,D-d)+1$.
+
+Use a simultaneous version of Lemma~\ref{lem:dim}. Each perfect
+matching uses some ordinary edge because a vertex of an interior
+column cannot use a closing edge. Remove a free face by dropping
+one ordinary edge. The simplex and its free face then involve
+exactly the same closing rows. The resulting subcomplexes
+$X'_S\subseteq X_S$ form a diagram of dimension at most $D$
+and their inclusions are equivalences. Every remaining simplex
+has a least index of occurrence, the subset of rows of the
+closing edges it contains.
+
+Replace the wedge inclusions by their functorial mapping path
+fibrations. Lift the product map on $X'_S$ by increasing simplex
+dimension. For a simplex with least index $S_0$, first lift on
+that simplex at $S_0$ relative to the already lifted boundary.
+The lift exists by the connectivity estimate. Use its images at
+all larger indices. Boundary faces have smaller or equal least
+indices, so naturality holds on the boundary, and the procedure
+constructs a single map of diagrams. Projection to the wedge
+gives the desired lifts up to a natural homotopy in the products.
+Objectwise the homology splitting and simple connectivity give
+equivalences. On $A$ the product map is the standard inclusion.
+Interpret restriction to $A$ by choosing a homotopy inverse
+of $X'_{\varnothing}\to X_{\varnothing}$ and then including
+$X'_{\varnothing}$ at every index. This works even if a collapse
+removed a face of $A$. At the least index the lift agrees with
+the standard inclusion of $A$ up to homotopy, since the wedge
+inclusion is at least $(d+1)$-connected and hence induces an
+isomorphism on $\pi_d$. That homotopy extends to every index
+by naturality.
+
+For $d=1$ we have $a=2,b=3$ and $A=\M(C_6)$. Collapse each
+triangle outside $A$ across a free edge outside $A$ keeping
+the same closing rows. When a triangle uses a closing edge,
+drop an ordinary edge, and otherwise retain a vertex outside
+$A$. This is possible by the perfect matching argument.
+Every matching vertex outside $A$ is adjacent to a vertex of
+$A$, since its two endpoints meet at most four of the six cycle
+edges. Choose one such adjacency for each extra vertex and join
+these edges to a fixed spanning tree of $A$. At every index
+the available part of this tree spans the complex there.
+Contracting these trees and their images after quotienting by
+$A$ gives the compatible wedge decompositions as in the
+six-vertex argument of Theorem~\ref{thm:grid}.
+\end{proof}

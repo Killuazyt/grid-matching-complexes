@@ -1,0 +1,74 @@
+\section{Alternating closing edges}\label{sec:alternating}
+
+The common spheres in Theorem~\ref{thm:partial} have the bottom
+dimension of the two extreme objects. An intermediate object
+can have many spheres strictly below that dimension.
+
+\begin{theorem}\label{thm:alternating}
+For $k\ge1$ take $4k+1$ rows and four columns, and add the edges
+from column one to column four in exactly the even rows. Its
+matching complex has homotopical depth $5k$, connectivity $5k-1$
+and a homotopy wedge summand
+\[
+                         \bigvee^{2^k} S^{5k}.
+\]
+The open rectangle and the full cylinder both have
+bottom dimension $5k+\lceil k/3\rceil$.
+\end{theorem}
+
+\begin{proof}
+Set aside the $k+1$ single rows numbered $1$ modulo four.
+Each intervening three-row block has its two outside rows closed
+and its middle row open. Use four vertical triples in each block.
+Ask the edges joining adjacent centers in the middle row, skipping
+edges lost with a previous positive answer. When an answer is
+positive, replace the two affected triples by the two horizontal
+pairs of corresponding ends. A surviving center has only its
+two vertical neighbors. In each single row take the pairs of
+columns $1,2$ and $3,4$. Thus every terminal branch satisfies
+\cite[Lemma~2.1]{Depth} with
+\[
+       N=16k+4,\qquad t=4k+2(k+1)=6k+2,\qquad
+       \left\lceil\frac{N-t}{2}\right\rceil-1=5k .
+\]
+In particular the matching complex is $(5k-1)$-connected and
+has homotopical depth at least $5k$.
+
+We now give $2^k$ marked maximal matchings. In a single row take
+the edge joining columns two and three. In each three-row block
+write $u,v,w$ for its rows from top to bottom. Choose independently
+$(i,j)=(2,3)$ or $(3,2)$. Here are the four marked edges with
+one alternative for each, writing $u_i$ for column $i$ in row $u$.
+\[
+\begin{array}{c|cccc}
+ \text{Marked} & u_1u_4 & w_1w_4 & u_iv_i & v_jw_j\\
+ \text{Alternative} & u_1v_1 & v_4w_4 & u_2u_3 & w_2w_3
+\end{array}
+\]
+The uncovered vertices of the block are $u_j,v_1,v_4,w_i$.
+They are independent because the middle row is open. The
+uncovered vertices of a single row are in columns one and four,
+also independent and disjoint in column from the uncovered
+vertices in the neighboring rows. This proves maximality.
+The marked matching size is $4k+(k+1)=5k+1$.
+
+Each marked edge and its alternative form a three-vertex path.
+Use the edge in columns one and two as the alternative in a
+single row. The paths for one marked matching are vertex-disjoint.
+Their matching complex is a $5k$-sphere containing this marked
+simplex and no other marked simplex, since the alternative
+edges cannot change the choices of the vertical edges to the
+other orientation.
+
+Remove the open marked simplices from the full complex, leaving
+a subcomplex $B$. For each one, its boundary is nullhomotopic
+in $B$ by the corresponding path sphere with the interior of
+that facet removed. Indeed it is the boundary of a cross-polytope
+with one open facet removed, a ball. The subcomplex $B$ is
+connected since the one-skeleton is unchanged. Reattaching
+these simplices therefore gives the wedge of $B$ with the stated
+spheres. This proves the upper bounds on depth and connectivity
+as well. The last assertion follows from
+$\lceil(N-4)/3\rceil=\lceil16k/3\rceil$ and
+\cite[Theorem~1.1]{Depth}.
+\end{proof}

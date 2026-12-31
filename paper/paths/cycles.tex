@@ -1,0 +1,125 @@
+\section{Three rotations on a cycle}\label{sec:cycles}
+
+We first recall the homotopy types needed here. Let $I_j$ be
+the independence complex of a path on $j$ vertices, with
+$I_0=\{\varnothing\}$. For $j\ge3$ split according to the
+neighbor of an endpoint. Its deletion leaves the endpoint
+isolated and hence gives a cone. The link is $I_{j-3}$. It follows
+that $I_j\simeq\Sigma I_{j-3}$, with suspension of the empty
+realization interpreted as $S^0$. The initial cases $I_1$ and
+$I_2$ are a point and two points. Thus
+\begin{equation}\label{eq:paths}
+ \M(P_j)=I_{j-1},\qquad
+ I_{3r-1}\simeq S^{r-1},\qquad I_{3r+1}\simeq * .
+\end{equation}
+Also $I_{3r}\simeq S^{r-1}$ for $r\ge1$.
+
+For $C_{3r}$ split its matching complex, the independence complex
+of the cycle on its edges, at one vertex. The deletion is
+$I_{3r-1}$ and the link is $I_{3r-3}$. For $r\ge2$ the inclusion
+is nullhomotopic by dimension up to homotopy. For $r=1$ the
+matching complex is three points. We obtain
+\begin{equation}\label{eq:cycle}
+          \M(C_{3r})\simeq S^{r-1}\vee S^{r-1}.
+\end{equation}
+Joining with $m-r$ copies of $S^0$ gives the claimed homotopy
+type of $\M(J)$.
+
+\begin{lemma}\label{lem:rotations}
+The three partitions into consecutive triples around $C_{3r}$
+give three classes in $\HH_{r-1}(\M(C_{3r});\Z)$. Every two
+are an integral basis, and the third is a sum of these two with
+coefficients in $\{1,-1\}$.
+\end{lemma}
+\begin{proof}
+Number the cycle edges $e_j$ in cyclic order modulo $3r$. For
+$i=0,1,2$ use the cycles and matchings
+\[
+ c_i=\mathop{*}_{j=0}^{r-1}(e_{i+3j}-e_{i+3j+1}),
+       \qquad A_i=\{e_{i+3j}:0\le j<r\}.
+\]
+The uncovered vertices of $A_i$ are independent in the cycle,
+so $A_i$ is a maximal matching. Its oriented coefficient cochain
+is therefore a cocycle. It takes values $\pm1$ on $c_i,c_{i-1}$
+and zero on $c_{i+1}$, reading indices modulo three and ignoring
+the overall orientation of each join. In particular $A_i$ and
+$A_{i+2}$ test $c_i,c_{i+1}$ by a diagonal matrix with unit
+diagonal entries. These two classes form a basis by
+\eqref{eq:cycle}. Applying this to all pairs proves the last
+assertion by determinants.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \k in {0,1,2}{
+ \begin{scope}[xshift=\k*2.62cm]
+  \foreach \i in {0,1,2,3,4,5}{
+   \coordinate (v\i) at ({90-60*\i}:.98);
+  }
+  \foreach \i in {0,1,2,3,4,5}{
+   \pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+   \pgfmathtruncatemacro{\r}{mod(\i+6-\k,3)}
+   \ifnum\r=2 \draw[slate,densely dashed] (v\i)--(v\j);
+   \else \ifnum\r=0 \draw[clay,line width=2.1pt] (v\i)--(v\j);
+   \else \draw[teal,line width=1.8pt] (v\i)--(v\j);
+   \fi\fi
+  }
+  \foreach \i in {0,1,2,3,4,5}{\fill[ink] (v\i) circle (1.75pt);}
+  \node[ink] at (0,-1.42) {$c_{\k}$};
+ \end{scope}
+}
+\begin{scope}[xshift=9.03cm]
+ \draw[slate!60] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+ \foreach \i in {0,60,120,180,240,300}{
+  \draw[slate!50] (0,0)--(\i:1);
+  \fill[ink] (\i:1) circle (1.7pt);
+ }
+ \draw[clay,-{Stealth[length=1.8mm]},line width=1.05pt] (0,0)--(0:1);
+ \draw[teal,-{Stealth[length=1.8mm]},line width=1.05pt] (0,0)--(120:1);
+ \draw[teal,-{Stealth[length=1.8mm]},line width=1.05pt] (0:1)--(60:1);
+ \node[right] at (0:1) {$1$};
+ \node[above left,inner sep=1pt] at (120:1) {$t$};
+ \node[above right,inner sep=1pt] at (60:1) {$1+t$};
+ \node at (0,-1.42) {$\unitgroup$};
+\end{scope}
+\end{tikzpicture}
+\caption{The three choices for a six-cycle. Solid edges form the
+two paths, and the darker orange edges give $A_i$. The unit
+hexagon shows one possible signed relation among the images.}
+\label{fig:rotations}
+\end{figure}
+
+\begin{lemma}\label{lem:units}
+If $x,y\in\unitgroup$ and $\pm x\pm y\in\unitgroup$ for some
+signs, then $x,y$ are an integral basis of $\Eis$.
+\end{lemma}
+\begin{proof}
+Changing signs and multiplying both entries by a unit, we can
+assume $x=1$ and $1+y$ a unit. Neither $1$ nor $-1$ is possible
+for $y$. Each remaining unit has second coordinate $\pm1$ in
+the basis $1,t$.
+\end{proof}
+
+\begin{proof}[Proof of the stable assertion of Theorem~\ref{thm:cycle}]
+Join each $c_i$ with the edge differences on all other paths of
+$J$. These joins preserve the basis and the relation of
+Lemma~\ref{lem:rotations} by suspension. Each is a path class
+of $G$, so \eqref{eq:global} maps all three to units. By
+Lemma~\ref{lem:units} its restriction to $\Gm(J)$ has unimodular
+degree matrix. This is a map between two wedges of two sphere
+spectra in the same degree, hence an equivalence.
+\end{proof}
+
+\begin{corollary}\label{cor:color}
+For every planar $G$ as above its path partitions admit a coloring
+by three colors for which each triple obtained by rotation around
+any one $C_{3r}$ uses all three colors. A single integral stable
+map to $S^{m-1}$ takes every path class to a degree in
+$\{1,-1,2,-2\}$.
+\end{corollary}
+\begin{proof}
+Color by $\unitgroup/\{\pm1\}$ using \eqref{eq:global}.
+The basis assertion separates any two of the three colors.
+For the last statement follow \eqref{eq:sim} by the fold map.
+\end{proof}

@@ -1,0 +1,118 @@
+\section{Diagrams for a planar drawing}\label{sec:sweep}
+
+\subsection{Ordered vertices}
+
+A weak bar visibility representation of a planar graph assigns
+disjoint horizontal bars to its vertices. An edge is a vertical
+segment meeting only the bars of its endpoints. Extra visibilities
+are allowed. Such a drawing exists by Tamassia and Tollis
+\cite[Theorem~3, p.~331]{TT}.
+
+Sweep from left to right, keeping the active bars in height order.
+There are three operations.
+\begin{enumerate}
+\item At the start of a bar insert a new isolated vertex at its height.
+\item At an edge segment add the edge between its two endpoints.
+\item At the end of a bar forget its vertex in the ordered list,
+      keeping the vertex in the graph.
+\end{enumerate}
+At equal horizontal positions insert first, add edges next and
+forget last. Each edge thus joins consecutive active vertices.
+All edges at a forgotten vertex have already been added.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+\fill[mist] (3.80,-.3) rectangle (4.14,3.35);
+\draw[teal,line width=.5pt,densely dashed] (3.97,-.45)--(3.97,3.53);
+\foreach \l/\r/\y/\n in {0/4.6/3/a,1.1/6.3/2/b,.4/2.1/1/c,0/6.8/0/d,4.91/6.38/1/e}{
+ \draw[ink,line width=1.5pt,line cap=round] (\l,\y)--(\r,\y);
+ \node[above,ink,inner sep=2pt] at (\l+.25,\y) {$\n$};
+}
+\foreach \x/\a/\b in {.72/0/1,1.45/2/3,1.85/1/2,5.71/1/2,6.15/0/1}{
+ \draw[slate,thick] (\x,\a)--(\x,\b);
+}
+\draw[clay,line width=1.55pt] (3.97,0)--(3.97,2);
+\draw[-{Stealth[length=2mm]},teal,thick] (2.7,-.53)--(5.2,-.53)
+node[right,slate,font=\footnotesize\sffamily]{sweep};
+\begin{scope}[xshift=8.25cm]
+ \node[anchor=west,teal,font=\small\sffamily\bfseries] at (0,3.1) {Active order};
+ \foreach \i/\y in {a/2.43,b/1.5,d/.57}{
+   \fill[ink] (.28,\y) circle (1.8pt);
+   \node[anchor=west] at (.45,\y) {$\i$};
+ }
+ \draw[clay,line width=1.6pt] (.28,1.48)--(.28,.6);
+ \node[anchor=west,clay,font=\footnotesize\sffamily] at (1,1) {new edge};
+\end{scope}
+\end{tikzpicture}
+\caption{At the highlighted segment, $c$ has been forgotten and $e$
+has yet to enter. The consecutive active vertices $b,d$ can now
+be joined.}\label{fig:visibility}
+\end{figure}
+
+\subsection{Augmentation and edge addition}
+
+We work in the stable $\infty$-category of spectra and in module
+categories over commutative ring spectra. We use homotopy coherent
+diagrams and derived limits, colimits and tensors. In particular a
+map of arrows includes a homotopy relating the two composites.
+See \cite[Chapters~1, 4 and~7]{HA} for these conventions.
+
+Let $\Sp$ be the sphere spectrum. For a graph $D$ put
+\begin{equation}\label{eq:gamma}
+ \Gm(D)=\cof\big(\Sigma^\infty|\M(D)|_+\longrightarrow\Sp\big),
+\end{equation}
+where the map comes from projection to a point. If $D$ has no
+edges this is $\Sp$. Otherwise, choosing a basepoint splits off
+the point summand, giving $\Gm(D)\simeq\Sigma\Sigma^\infty
+|\M(D)|$ with the reduced suspension spectrum on the right.
+This identification is natural for basepoint-preserving maps.
+In particular,
+\[
+ H_j(\Gm(D);\Z)=\HH_{j-1}(\M(D);\Z).
+\]
+The negative degree on the right uses augmented integral homology
+when the complex has only the empty face. Ordinary stable statements
+about a whole family of inclusions will be made using \eqref{eq:gamma}
+and a common suspension. This avoids any need to choose a common
+point of the subcomplexes.
+
+For the active ordered set $I$, use the diagram of subsets $S\subseteq I$
+ordered by inclusion. At $S$ evaluate \eqref{eq:gamma} on the current
+graph after deleting the active vertices outside $S$. Equivalently
+each active vertex has a coordinate in $\bits=\{0\to1\}$, where $1$
+means available. Insertion extends constantly in the new coordinate.
+Forgetting takes its face at $1$.
+
+For any diagram $X$ in a stable category, define $V_{ij}X$ on two
+chosen coordinates by keeping $00,01,10$ and replacing the last
+face by
+\begin{equation}\label{eq:edge}
+             (V_{ij}X)_{11}=\cof(X_{00}\longrightarrow X_{11}).
+\end{equation}
+More precisely, extend $X_{00}$ by zero from the $11$ face, map
+this diagram to $X$ by the diagonal there and take the cofiber.
+This gives a natural map $X\to V_{ij}X$. For graph diagrams the
+operation adds the edge $ij$. Indeed the new matching vertex
+adjoins a cone on the subcomplex avoiding both endpoints. The
+simplicial pushout gives the cofiber in \eqref{eq:edge}, since
+$\Gm$ sends that cone to zero and preserves the pushout by the
+pointwise cofiber construction. If the base of the cone has only
+the empty face the operation adds an isolated point, with the
+same formula.
+
+\begin{lemma}\label{lem:edge}
+A nullhomotopy of $X_{00}\to X_{11}$ in the category of the
+remaining coordinates gives a retraction $V_{ij}X\to X$ of the
+natural map.
+\end{lemma}
+\begin{proof}
+The zero extension from the upper face $11$ is a left Kan extension.
+By adjunction a nullhomotopy of its map to $X$ amounts to precisely
+the given nullhomotopy. The cofiber universal property gives the
+asserted retraction, with its specified homotopy on $X$.
+\end{proof}
+
+Our target diagram will admit these retractions at each consecutive
+pair. To detect all choices of paths simultaneously we must also
+control the induced maps through both intermediate faces.

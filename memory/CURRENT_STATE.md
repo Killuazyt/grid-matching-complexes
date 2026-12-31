@@ -453,3 +453,13 @@ divisors of order three have order $m^{d-3}\varphi^m$ at fixed
 $d\ge3$. The small graph here is two open strips joined once.
 The direct and reversed closures are outside this list. Use
 `make check-four-seams check-four-seams-review`.
+
+[PROVED, internal review] The [planar paths paper](../paper/paths)
+uses a single homotopy in consecutive squares, giving an
+Eisenstein-integer detector for all path partitions. For partial
+straight closings in one fixed direction, the common spheres split
+over the full subset diagram [PROVED, computer-assisted]. Their
+degree can exceed the bottom degree of an intermediate complex.
+See [alternating rows](../research/proofs/alternating-rows.md).
+Checks are `make check-paths`. The two extreme objects also have
+a separate proof without the ten intermediate checks.

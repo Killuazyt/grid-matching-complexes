@@ -89,3 +89,9 @@
     The present construction subdivides each edge of a wall. Look for
     many overlapping witnesses whose short circuits have already
     been eliminated.
+
+12. Determine whether the $2^k$ marked spheres exhaust the bottom
+    group for [alternating closures](../research/proofs/alternating-rows.md).
+    The first two ranks are $2,4$. Keep the simultaneous splitting
+    over all subsets in one direction distinct from a statement
+    about two directions at once.

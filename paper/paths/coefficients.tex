@@ -1,0 +1,81 @@
+\section{An integral coefficient module}\label{sec:coeff}
+
+Let $T=\Sp[\Z]$ be the commutative group ring spectrum, with
+generator $t$. Define
+\[
+ b=-t,\qquad p=1+t+t^2=1-b(1-b),\qquad
+ \coef=\cof(p:T\longrightarrow T).
+\]
+We use $\coef$ as a $T$-module throughout. No algebra structure
+on $\coef$ is required.
+
+\begin{lemma}\label{lem:coefficient}
+The maps from $\Sp$ corresponding to $1,t$ give an underlying
+equivalence $\Sp\vee\Sp\simeq\coef$. The scalar map
+$p_{\coef}$ is nullhomotopic as a $T$-module map. In particular
+each of $a=b,b^{-1}$ acts by a unit satisfying
+\begin{equation}\label{eq:quadratic}
+                 a(1-a)=1,\qquad a-1=a^2
+\end{equation}
+on $\coef$ in the homotopy category of $T$-modules.
+\end{lemma}
+
+\begin{proof}
+On each $\pi_j T=(\pi_j\Sp)[t,t^{-1}]$, multiplication by $p$
+is injective by the highest occupied power. Its cokernel has
+coefficient positions $1,t$ by the unit leading and constant
+coefficients of $p$. This proves the first assertion on all stable
+homotopy groups.
+
+We check the stronger assertion about the module map. The composite
+of the bottom copy of $T$ in $\coef$ with $p_{\coef}$ is zero.
+Consequently $p_{\coef}$ factors in the homotopy category through
+$\coef\to\Sigma T\xrightarrow{u}\coef$. The group $[\Sigma T,\coef]_T
+=\pi_1\coef$ has exponent two by $\pi_1\Sp=\Z/2$
+\cite[p.~384]{Hatcher}. The Laurent calculation shows also that
+$p$ kills this group. Hence
+\begin{equation}\label{eq:two}
+                  2p_{\coef}=p_{\coef}^2=0 .
+\end{equation}
+
+To eliminate the remaining possibility of a map of order two,
+put $r=t-1$, $q=rp=t^3-1$ and $R=\Sp[\Z/3]$. The group quotient
+$T\to R$ kills $q$, hence extends to
+$\cof(q:T\to T)\to R$. This is an equivalence, since on every
+homotopy group it identifies the positions $1,t,t^2$ with the
+three group elements. On $R$ the map $q_R$ is null as a $T$-module
+map, being multiplication by zero in the commutative $T$-algebra
+$R$.
+
+There is a factorization $\coef\to R\to\coef$ of $r_{\coef}$.
+Indeed take cofibers from left to right in the diagram
+\[
+\begin{array}{ccccc}
+ T &\xrightarrow{1}&T&\xrightarrow{r}&T\\
+ {\scriptstyle p}\downarrow&&{\scriptstyle q}\downarrow&&
+       \downarrow{\scriptstyle p}\\
+ T &\xrightarrow{r}&T&\xrightarrow{1}&T .
+\end{array}
+\]
+Use the definition $q=rp$ in the first square. In the second use
+the natural homotopy commuting the scalar $r$ past $p$. Their
+composite is then exactly the scalar action of $r$ on the arrow
+$p$, including its homotopy. Naturality of $q$ and \eqref{eq:two}
+give
+\[
+  0=q_{\coef}r_{\coef}
+     =p_{\coef}r_{\coef}^2
+     =p_{\coef}(p_{\coef}-3t_{\coef})
+     =-3t_{\coef}p_{\coef}.
+\]
+Since $t$ is a unit, $3p_{\coef}=0$. Together with \eqref{eq:two}
+this proves $p_{\coef}=0$. Substitution gives
+\eqref{eq:quadratic} also for the inverse of $b$.
+\end{proof}
+
+On ordinary integral homology in degree zero the module is the
+rank-two lattice $\Eis$. A $T$-linear self-equivalence of any
+suspension of $\coef$ acts on this lattice by multiplication by
+a unit, since the action commutes with $t$. We will use the
+full module statement in constructing the map and the lattice
+statement in evaluating it.

@@ -1,0 +1,115 @@
+\noindent\textbf{Abstract.}
+Choose disjoint three-vertex paths covering all but at most one
+vertex of a planar graph. The join of their matching complexes
+is a sphere, and its inclusion in the full matching complex has a
+retraction. We construct a single stable map that takes every such
+path class to a unit of the Eisenstein integers. Three rotations
+of a path partition of a cycle then give a retraction onto a wedge
+of two spheres whenever one cycle of length divisible by three
+replaces some paths. The only obstruction to realizing this second
+retraction without suspension is the pentagonal bipyramid.
+Except at orders four and eight, a rectangle and either of its
+straight cylinders have a common pair of bottom sphere summands.
+For each closing direction this splitting holds over the diagram
+of all subsets of the closing edges.
+
+\section{Path classes and cycle classes}\label{sec:intro}
+
+All graphs are finite and simple. The matching complex
+$\M(G)$ has vertex set $E(G)$ and a simplex for every matching.
+We write the same symbol for its realization. A matching of size
+$k$ has dimension $k-1$. Write $P_j,C_j$ for the path and the
+cycle on $j$ vertices. The matching complex of a disjoint union
+is the join of the individual complexes, with $\{\varnothing\}$
+as the simplicial unit.
+
+Suppose $|V(G)|=3m+\eps$, where $m\ge1$ and $\eps\in\{0,1\}$.
+Take a spanning subgraph $P$ consisting of $m$ copies of $P_3$
+and $\eps$ isolated vertices. We call this a \emph{path partition}.
+Its paths may have chords in $G$. Its matching complex is the
+sphere $(S^0)^{*m}$. If the two edges of path $i$ are $e_i,e'_i$,
+the fundamental class maps to the class of the cycle
+\[
+             z_P=(e_1-e'_1)*\cdots*(e_m-e'_m).
+\]
+Changing the order or orientations only changes its sign.
+
+\begin{theorem}[Path retraction]\label{thm:path}
+If $G$ is planar, every inclusion $\M(P)\hookrightarrow\M(G)$
+from a path partition has a retraction. In particular $z_P$ generates
+a free direct summand of $\HH_{m-1}(\M(G);\Z)$.
+\end{theorem}
+
+A retraction is a continuous map equal to the identity on the
+indicated subcomplex. Theorem~\ref{thm:path} applies to specified
+inclusions. A stronger assertion involves several choices at once.
+Write
+\[
+   \Eis=\Z[t]/(1+t+t^2),\qquad \unitgroup=\{\pm1,\pm t,\pm t^2\}.
+\]
+The norm $N(a+ct)=a^2-ac+c^2$ shows that this list is exactly the
+unit group.
+
+\begin{theorem}[Simultaneous detection]\label{thm:sim}
+For a planar $G$ of order $3m+\eps$ with at least one edge there
+is a single integral stable map
+\begin{equation}\label{eq:sim}
+      \M(G)\ \longrightarrow\ S^{m-1}\vee S^{m-1}
+\end{equation}
+whose homology map, identifying the target group with $\Eis$
+in the basis $1,t$, takes every $z_P$ to a unit. For $m\ge3$
+one actual map has all these values.
+\end{theorem}
+
+Stable maps of nonempty complexes use a chosen basepoint and their
+reduced suspension spectra. The equivalent formulation in
+Section~\ref{sec:sweep} needs no basepoint. The map can depend on a
+drawing of the graph.
+
+\begin{theorem}[One cycle]\label{thm:cycle}
+Let $G$ be planar of order $3m+\eps$. Suppose a spanning subgraph
+$J$ consists of $C_{3r}$, $m-r$ copies of $P_3$ and $\eps$ isolated
+vertices, with $1\le r\le m$. Then
+\[
+             \M(J)\simeq S^{m-1}\vee S^{m-1}.
+\]
+The stable map \eqref{eq:sim} restricts to an equivalence on every
+such $\M(J)$. The inclusion $\M(J)\hookrightarrow\M(G)$ has an
+actual retraction precisely when $G$ is not the pentagonal
+bipyramid.
+\end{theorem}
+
+Here restriction of a stable map means precomposition in the
+basepoint-free formulation below. For the seven-vertex assertion
+we use a short finite check of relative elementary collapses in
+Section~\ref{sec:seven}. All stable assertions and the other orders
+are independent of that check. Xu~\cite[Theorems~1.1--1.3]{Xu}
+identified the exceptional graph and its torus. A collapse to
+an unspecified graph alone would leave open whether a prescribed
+pair of circles is a retract.
+
+\subsection{Setting and consequences}
+
+Bayer, Jeli\'c Milutinovi\'c and Vega~\cite{BJV} proved a
+wedge or contractibility theorem for outerplanar graphs. The
+pentagonal bipyramid disproves the corresponding general planar
+assertion. The conclusions here concern designated subcomplexes
+and impose no freeness condition on the remaining homology.
+
+Our construction uses spectra to preserve cofiber sequences during
+a planar sweep. The crucial local step uses one homotopy for two
+routes through a square. This makes the map independent of which
+paths will later be tested. The algebra of the six units then turns
+the three rotations on $C_{3r}$ into two integral generators.
+We construct the map in Sections~\ref{sec:sweep} through~\ref{sec:paths}
+and pass to retractions in Sections~\ref{sec:cycles}
+through~\ref{sec:seven}.
+
+Sections~\ref{sec:extensions} through~\ref{sec:alternating} treat
+additional cycles of length two modulo three and partial closings. For a rectangle and either
+single periodic closing, the same subgraph gives two sphere
+summands in degree $\lceil(|V(G)|-4)/3\rceil$ outside two
+small rectangles. In the straight four-row
+cylinder of circumference $3q+1$, a six-cycle supplies two summands
+in degree $4q$. Closing only the even rows can introduce
+exponentially many sphere summands below that common degree.

@@ -1,0 +1,210 @@
+\section{Rectangles and straight cylinders}\label{sec:grids}
+
+Let $a,b\ge2$, $N=ab$ and $d=\lceil(N-4)/3\rceil$. Put
+$R=P_a\square P_b$ and let $C$ be obtained by replacing one
+factor of length at least three by the corresponding cycle.
+We call $C$ a straight cylinder. Write
+\[
+                   X=\M(R),\qquad Y=\M(C).
+\]
+We use one independent input here. For both products the matching
+complex is $(d-1)$-connected by \cite[Theorem~1.1]{Depth}.
+That result proves a pure vertex-decomposition of the $d$-skeleton
+by a decision tree on the grid. Its proof of the lower bound for
+these two-factor products uses no computer calculation and no
+retraction theorem.
+
+\begin{theorem}[Common summands]\label{thm:grid}
+There is a single spanning subgraph $D\subseteq R$, independent
+of the direction of closure, for which
+\[
+ A=\M(D)\simeq\bigvee^k S^d,\qquad
+ k=\begin{cases}1&N=4,8,\\2&\text{otherwise}.\end{cases}
+\]
+The subcomplex $A$ gives a homotopy wedge summand of $X$ and
+of each $Y$. For each closing separately there is a homotopy
+commutative square
+\begin{equation}\label{eq:natural}
+\begin{matrix}
+ X & \longrightarrow & Y\\
+ {\scriptstyle\simeq}\downarrow &&\downarrow{\scriptstyle\simeq}\\
+ A\vee(X/A) & \xrightarrow{\ \id_A\vee\bar\iota\ }& A\vee(Y/A),
+\end{matrix}
+\end{equation}
+where $\bar\iota$ is induced by the inclusion. The vertical
+equivalences identify the given copies of $A$ with the first
+summands. For $N=4$ and $8$ the open complex has bottom rank
+exactly one.
+\end{theorem}
+
+\begin{proof}
+First choose $D$. It suffices for the retraction to work inside
+each cylinder, since it is planar by concentric cycles joined by
+radial edges. Every retraction there restricts to the rectangle.
+When a side of length two precludes closing that side, we use
+only the permissible closings. The rectangle itself is planar.
+
+\paragraph{Order divisible by three.}
+Place the side divisible by three horizontally. Use the perimeter
+six-cycle of the upper-left $2\times3$ rectangle. Cover all
+remaining row segments by consecutive horizontal triples.
+
+\paragraph{Order one modulo three.}
+Except at $2\times2$, arrange $b\ge3$ and use the same six-cycle.
+If $a\ge3$, take vertical triples in the rest of the first three
+rows, outside their first three columns. Use one horizontal triple
+in the third row under the six-cycle. In the remaining $(a-3)\times b$
+rectangle take consecutive triples along a serpentine spanning
+path, leaving one vertex. If $a=2$, use the serpentine path in the
+remaining $2\times(b-3)$ rectangle, again leaving one vertex.
+This constructs $D$ with one isolated vertex. At $2\times2$ take
+one three-vertex path and one isolated vertex.
+
+\paragraph{Order two modulo three.}
+Arrange $a\equiv2$ and $b\equiv1$ modulo three. Use the perimeter
+eight-cycle of the upper-left $2\times4$ rectangle. Both $a-2$
+and $b-4$ are divisible by three. If $b\ge7$, take also a six-cycle
+in rows one and two, columns five through seven. The rest of those
+rows splits into horizontal triples. All rows below the first two
+split into vertical triples. If $b=4$ and $a\ge5$, take the six-cycle
+in the first three rows below the eight-cycle and the first two
+columns, as a $3\times2$ perimeter. All remaining column segments
+split into vertical triples. At $2\times4$ take the eight-cycle
+alone.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.61cm,y=-.61cm,font=\small]
+\begin{scope}
+\foreach \j in {0,...,4}{\draw[slate!23] (0,\j)--(6,\j);}
+\foreach \i in {0,...,6}{\draw[slate!23] (\i,0)--(\i,4);}
+\draw[teal,line width=1.65pt] (0,0) rectangle (3,1);
+\draw[clay,line width=1.65pt] (4,0) rectangle (6,1);
+\foreach \i in {0,...,6}{\draw[ink,line width=1.25pt] (\i,2)--(\i,4);}
+\foreach \j in {0,...,4}\foreach \i in {0,...,6}{\fill[ink] (\i,\j) circle (1.8pt);}
+\node at (3,4.95) {$5\times7$};
+\end{scope}
+\begin{scope}[xshift=5.45cm]
+\foreach \j in {0,...,4}{\draw[slate!23] (0,\j)--(3,\j);}
+\foreach \i in {0,...,3}{\draw[slate!23] (\i,0)--(\i,4);}
+\draw[teal,line width=1.65pt] (0,0) rectangle (3,1);
+\draw[clay,line width=1.65pt] (0,2) rectangle (1,4);
+\foreach \i in {2,3}{\draw[ink,line width=1.25pt] (\i,2)--(\i,4);}
+\foreach \j in {0,...,4}\foreach \i in {0,...,3}{\fill[ink] (\i,\j) circle (1.8pt);}
+\node at (1.5,4.95) {$5\times4$};
+\end{scope}
+\begin{scope}[xshift=9.1cm]
+\foreach \j in {0,...,3}{\draw[slate!23] (0,\j)--(3,\j);}
+\foreach \i in {0,...,3}{\draw[slate!23] (\i,0)--(\i,3);}
+\draw[clay,line width=1.65pt] (0,0) rectangle (2,1);
+\draw[ink,line width=1.25pt] (0,2)--(2,2) (3,0)--(3,2) (0,3)--(2,3);
+\foreach \j in {0,...,3}\foreach \i in {0,...,3}{\fill[ink] (\i,\j) circle (1.8pt);}
+\draw[teal,thick] (3,3) circle (4pt);
+\node at (1.5,4.95) {$4\times4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Subgraphs giving two common summands. The first two
+use both an eight-cycle and a six-cycle. The third uses a
+six-cycle and leaves the circled vertex isolated. Faint edges
+of the ambient rectangle are omitted from $D$.}
+\label{fig:grids}
+\end{figure}
+
+Theorems~\ref{thm:path}, \ref{thm:cycle} and~\ref{thm:extra}
+give the claimed retract and dimensions. In the case of the
+eight-cycle, the residual graph after deleting two endpoints
+is still planar. The seven-vertex obstruction cannot occur in
+the direct application of Theorem~\ref{thm:cycle}.
+
+\paragraph{Compatible wedge decompositions.}
+Suppose $d\ge2$. Since $N\le3d+4$, Lemma~\ref{lem:dim} gives
+the dimension bound
+\[
+       \left\lfloor\frac{N-1}{2}\right\rfloor-1
+       \le\left\lfloor\frac{3d+3}{2}\right\rfloor-1\le2d-1 .
+\]
+The same bound holds for a CW model of the pair $(Y,X)$.
+For even $N$, first collapse the perfect matching simplices in
+$Y$ outside $X$, choosing free faces containing a closing edge.
+Then collapse the perfect matching simplices in $X$. Their free
+faces remain free in $Y$ by uniqueness of the extension. For odd
+$N$ no collapse is needed.
+
+Choose a retraction $p:Y\to A$. Use it together with the quotient
+maps to form the map of pairs
+\[
+        (Y,X)\longrightarrow
+         \big(A\times(Y/A),\ A\times(X/A)\big).
+\]
+The two wedge inclusions into these products are
+$(2d-1)$-connected by the cell argument of Lemma~\ref{lem:split}.
+First lift the map on $X$ up to homotopy into the smaller wedge.
+Compose that lift with $\id_A\vee\bar\iota$ on $X$. This gives
+the prescribed boundary lift for $Y$, including a homotopy in
+the larger product. Use a mapping path fibration for the larger
+wedge inclusion and extend over the relative cells of the model
+of $(Y,X)$. Their dimensions are at most $2d-1$, so every
+obstruction vanishes. Both lifts are equivalences identifying
+$A$ by Lemma~\ref{lem:split} and its proof. This proves
+\eqref{eq:natural} without any uniqueness assertion for lifts
+on the top cells.
+
+At $N=6$ the chosen $A=\M(C_6)$ is connected. Collapse all
+triangles of $Y$ outside $X$, then those of $X$ outside $A$,
+always choosing a free face outside the smaller complex. Every
+edge of a triangle is free in these six-vertex matching complexes.
+The resulting connected complexes $X',Y'$ are formed from $A$
+by adding only vertices and edges. Choose a tree $T_A$ spanning
+the vertices of $A$. Extend it to a spanning tree $T_X$ in the
+one-skeleton of $X'$ and then to $T_Y$ in that of $Y'$. For
+$Z=X',Y'$ with its corresponding tree $T_Z$, the quotient
+$Z/T_Z$ is the wedge of $A/T_A$ and one loop for each extra
+edge outside the tree. The loop subwedge identifies with
+$(Z/A)/(T_Z/T_A)$. These tree quotients are homotopy equivalences
+and they commute with the inclusions because $T_Y\cap X'=T_X$
+and $T_X\cap A=T_A$. The initial collapses likewise preserve
+the inclusions and descend after collapsing $A$. This proves
+\eqref{eq:natural} at order six. At $N=4$ there is no closing
+and $X$ consists of two disjoint edges. The two points of $A$
+represent its two components.
+
+For completeness, direct counts give the following small cases.
+\[
+\begin{array}{lrrl}
+\toprule
+ \text{Grid}&\text{Face counts from dimension zero}&\chi&
+   \text{Homotopy type}\\
+\midrule
+ P_2\square P_3 &(7,11,3)&-1&\bigvee^2 S^1\\
+ P_2\square C_3 &(9,18,4)&-5&\bigvee^6 S^1\\
+ P_2\square P_4 &(10,29,26,5)&2&S^2\\
+ P_2\square C_4 &(12,42,44,9)&5&\bigvee^4 S^2\\
+\bottomrule
+\end{array}
+\]
+Count edge subsets with distinct endpoints. Connectivity,
+Lemma~\ref{lem:dim} and Euler characteristic give the last column
+by the graph case or by Hurewicz and Whitehead. A side of length
+two is never made periodic.
+\end{proof}
+
+\begin{corollary}[The straight four-row cylinder]\label{cor:straight}
+For $q\ge1$ and $n=3q+1$ there is a subgraph $J$ of the open
+four-row strip consisting of $C_6$, $4q-1$ paths on three
+vertices and an isolated vertex, such that
+\[
+ \M(P_4\square C_n)\simeq S^{4q}\vee S^{4q}\vee B_q,
+                 \qquad \HH_{4q}(B_q;\Z)=0.
+\]
+The two spheres are given by the inclusion of $\M(J)$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:grid} gives the two summands and the explicit
+subgraph. For the last equality use the separate computer-assisted
+rank calculation \cite{Bottom}, which gives integral bottom group
+$\Z^2$ for the identity closing permutation, including $q=1$.
+One can take $B_q=\M(P_4\square C_n)/\M(J)$.
+\end{proof}
+
+Each closing has its own retraction. The argument makes no claim
+of a joint splitting with both directions closed.

@@ -1,0 +1,129 @@
+\section{A natural square of arrows}\label{sec:arrows}
+
+For an arrow $Y=(A\xrightarrow{f}B)$ in a stable category write
+\[
+    HY=(B\xrightarrow{g}C),\qquad C=\cof(f).
+\]
+Rotation is exact. The cofiber sequence gives a natural equivalence
+$H^3\simeq\Sigma$ on arrows, absorbing the possible last minus sign
+by changing sign at one endpoint. Rotations in distinct coordinates
+commute by interchange of finite colimits.
+
+In this section tensors are over $T$. For $a=b$ or $b^{-1}$ we
+construct a map of arrows $u_a(Y):Y\to HY$ with square
+\begin{equation}\label{eq:square}
+ F_a(Y)=
+ \begin{matrix}
+ A&\xrightarrow{\ f\ }&B\\
+ {\scriptstyle f}\downarrow&&\downarrow{\scriptstyle a g}\\
+ B&\xrightarrow{\ g\ }&C.
+ \end{matrix}
+\end{equation}
+The old coordinate is horizontal, the new one vertical. The square
+uses the canonical nullhomotopy of $gf$ on the lower route and its
+scalar multiple on the other. We specify this construction first
+on a universal arrow to fix the coherence of its later uses.
+
+\subsection{The universal arrow}
+
+In the category of arrows of $T$-modules put
+\[
+ Q=(0\to T),\qquad J=(T\xrightarrow{1}T),\qquad L=(T\to0).
+\]
+Here $J$ denotes an arrow locally in this construction. Use
+$W=(Q\xrightarrow{j}J)$, with $j$ the identity at the second
+endpoint. Its cofiber sequence is
+\[
+           Q\xrightarrow{j}J\xrightarrow{k}L
+            \xrightarrow{\ell}\Sigma Q .
+\]
+For $u_a(W)$ take components $j,ak$. The mapping spectrum from
+$Q$ to $L$ vanishes, since mapping out of $Q$ evaluates the
+second endpoint. Thus the square homotopy joining the two
+nullhomotopies has contractible choice.
+
+For $Y=(A\to B)$ define the exact $T$-linear functor
+\begin{equation}\label{eq:DY}
+ D_Y(U_0\to U_1)=(U_0\otimes B)
+            \coprod_{U_0\otimes A}(U_1\otimes A).
+\end{equation}
+This sends $Q,J,j$ to $A,B,f$. It gives $D_W\simeq\id$ by
+evaluating the pushout at the two endpoints. Define
+$u_a(Y)=D_Y(u_a(W))$, applying $D_Y$ in the auxiliary arrow
+coordinate. The formula works pointwise in all further indices.
+For a $T$-linear exact functor $D$, distributing $D$ over the
+pushout in \eqref{eq:DY} gives $D D_Y\simeq D_{DY}$ on the
+universal inputs. In particular $D_Y(u_a(HW))\simeq u_a(HY)$.
+The constructions of $u_a,F_a$ commute with tensoring all the
+objects by a fixed module.
+
+\begin{lemma}[Square identities]\label{lem:square}
+For $Y=\coef\otimes Y'$ with $Y'$ any arrow of $T$-modules,
+the following statements hold naturally in all further indices.
+\begin{enumerate}
+\item Interchanging the two coordinates of $F_a(Y)$ yields a
+      square equivalent to $F_{a^{-1}}(Y)$, multiplying the
+      final corner by $a^{-1}$.
+\item There is a homotopy $H u_a(Y)\simeq a\,u_a(HY)$.
+\item There is a cofiber sequence
+\[
+       Y\xrightarrow{u_a(Y)} HY
+              \xrightarrow{u_a(HY)} H^2Y .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+It suffices to construct the equivalences and homotopies on
+$\coef\otimes W$ and apply $D_{Y'}$. We compute first over $T$
+on $W$, imposing \eqref{eq:quadratic} only after tensoring with
+$\coef$.
+
+Transposition follows from the four edge maps and the vanishing
+of the mapping spectrum from $Q$ to $L$. For the other identities
+a map $HW\to H^2W$ is determined by its two components because
+the mapping spectrum from $J$ to $\Sigma Q$ vanishes by evaluation
+at the first endpoint. Both mapping spectrum vanishings continue
+to hold with $\coef$ replacing $T$ in the three arrows.
+
+The mapping spectra for $J\to L$ and $L\to\Sigma Q$ are both
+equivalent to $T$, with generators $k$ and $\ell$. For the first
+use evaluation at the first endpoint. For the second map the
+cofiber sequence of $j$ into $\Sigma Q$. Thus their degree-zero
+coefficients before tensoring can be checked on ordinary integral
+chains, since $\pi_0 T\to\pi_0(H\Z\wedge T)$ is an isomorphism.
+Here $H\Z$ is the integral Eilenberg--Mac Lane spectrum. For the
+chain model see \cite[Theorem~7.1.2.13]{HA}.
+
+Use $\cone(j)=J\oplus sQ$ to model $L$, with
+$d(sx)=jx-s(dx)$ and $\ell$ projection to the suspended copy.
+Write $s'$ for the suspension already inside $L$ in the target.
+Taking horizontal cofibers in \eqref{eq:square} at $W$ gives a
+map $L\to\cone(k)$ which acts by $ak$ on $J$ and sends
+\[
+                sx\longmapsto s(jx)+(a-1)s'x .
+\]
+Its boundary equals $akjx$ minus the image of $s(dx)$, as required
+by the two component maps. The square homotopy is unique up to
+contractible choice as observed above. Projecting $\cone(k)$ onto
+$s'Q$ is an equivalence, with coefficient $a-1$ on the suspended
+input. Thus $Hu_a(W)$ has components $ak,(a-1)\ell$. Tensoring
+with $\coef$ and using $a-1=a^2$ proves the second assertion.
+
+Taking vertical cofibers instead gives $L\to\cone(ak)$, acting
+by $k$ on $J$ and sending
+\[
+                sx\longmapsto s(jx)+(1-a)s'x .
+\]
+The boundary is now $kjx$ minus the image of $s(dx)$. Projection
+to $s'Q$ is again an equivalence since $a$ is a unit. The resulting
+arrow is $(1-a)\ell$. After tensoring with $\coef$, multiply its
+second object by $a$. By \eqref{eq:quadratic} this identifies the
+arrow with $\coef\otimes H^2W$. The cofiber map from
+$\coef\otimes HW$ then has components $k,a\ell$ tensored with
+$\coef$. These determine the map, proving the third assertion.
+\end{proof}
+
+The use of ordinary chains above concerns only coefficients
+over $T$. There is no appeal to detection of all $T$-linear
+endomorphisms of $\coef$ by homology.

@@ -170,6 +170,11 @@ The same formula holds for [cylinders and tori](research/proofs/periodic-depth.m
 An [integral retraction](research/proofs/planar-path-retracts.md#9-a-common-bottom-wedge-summand-for-rectangles-and-cylinders)
 gives an actual bottom sphere wedge summand for every rectangle
 with both sides nontrivial and for either cylindrical closure.
+The [21-page planar proof](paper/paths) gives two such summands
+outside orders four and eight, with a common splitting over all
+partial straight closings in one direction. [Alternating rows](research/proofs/alternating-rows.md)
+can introduce exponentially many additional lower spheres.
+
 A monotone choice of directions handles cyclic dependencies in the
 block partition. Either or both paths may be replaced by cycles.
 

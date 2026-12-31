@@ -73,6 +73,8 @@
 | [PROVED, internal review] | Prescribed suspensions and simultaneous Moore spaces in Hamiltonian $r$-regular, $r$-connected bipartite graphs of logarithmic girth | [Construction and order](research/proofs/high-girth.md), [program](experiments/scripts/high_girth.py) |
 | [PROVED, computer-assisted] | Among quartic polyhedra, cyclic factors of orders 4, 5 and 7 first occur at 21 vertices | [Census and four full types](research/proofs/planar-census.md#four-homotopy-types-on-21-vertices), [verifier](experiments/verification/check_quartic21.py) |
 | [PROVED, internal review] | Sharp first torsion size for simple graphs for odd $d\ge7$ and even $d\ge10$, equality classification for $d\ge3$ | [Threshold](research/proofs/capacity-threshold.md), [paper, Part II](output/pdf/torsion-bounds.pdf) |
+| [PROVED, internal review] | Simultaneous stable detection of all path partitions and at least $2^k$ spheres at exact depth $5k$ for alternating closures | [Paper](paper/paths), [extension](research/proofs/alternating-rows.md) |
+| [PROVED, computer-assisted] | Simultaneous wedge splitting over all subsets of closing edges in one direction | [Section 12](paper/paths/partial.tex), [ten checks](paper/paths/check_small_grids.py) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
