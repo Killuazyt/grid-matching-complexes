@@ -103,3 +103,8 @@ computes all coefficients using this identity and no column masks.
 enumeration from endpoint choices, including the empty matching, exact
 integer reduction to six states and the first negative sign. It uses the
 same coordinate order as the hand calculation.
+
+The [full comparison](../../experiments/verification/check_euler.py)
+retains the size as an extra coordinate in the transfer before assigning
+any signs. It compares all 1,261 coefficients from lengths zero through
+40 against vertex deletion.

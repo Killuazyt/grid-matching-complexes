@@ -20,3 +20,5 @@
   and Hurewicz maps, and recorded the 2005 results and the precise
   history of the retracted formulas. The integral series has completed
   its internal mathematical review.
+* Extended the signed transfer check to compare all coefficients of
+  the matching polynomial through 40 against vertex deletion.

@@ -32,3 +32,7 @@ A broader review should concentrate on its sublevel compatibility.
 [FORMALIZED] The [Lean file](../formalization/lean) checks the Euler
 enumeration from the grid constraints, using only Lean 4.37.1 and Std.
 It is independent of the 150-column computation. See the scope note there.
+
+The enumerator check now compares all matching sizes at every length
+from 0 through 40 by two methods. The manuscript review prompted this
+additional test after 9ccca5a.

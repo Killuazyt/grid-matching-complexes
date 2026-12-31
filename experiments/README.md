@@ -12,7 +12,7 @@ python3 experiments/verification/check_morse.py
 
 | Check | Method | Scope |
 |---|---|---|
-| Euler | Row masks against vertex deletion | signed count through 40, full polynomial at 17 |
+| Euler | Row masks against vertex deletion | every coefficient and signed count through 40 |
 | Strip | Label-preserving integer chain contractions | $M_1,\ldots,M_{12}$ and the absolute and relative extension at 10 |
 | Morse | Independent face-poset algorithm on the actual graph | $M_1,\ldots,M_{10}$ and the absolute and relative extension at 10 |
 

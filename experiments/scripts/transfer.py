@@ -1,6 +1,7 @@
-"""Eight-state reduced Euler characteristic for the three-row matching complex."""
+"""Eight-state enumeration and signed counts for the three-row matching complex."""
 import argparse
 import csv
+from collections import Counter
 import sys
 
 
@@ -20,6 +21,24 @@ def rows(limit):
             raise ArithmeticError("reflection symmetry lost")
         yield (n, *v)
         v = [sum(a*b for a, b in zip(row, v)) for row in matrix]
+
+
+def coefficient_rows(limit):
+    """Enumerate by size without substituting signs or merging the vertical choices."""
+    partial = {(0, 0): 1}
+    for n in range(limit+1):
+        yield tuple(partial.get((0, k), 0) for k in range(3*n//2+1))
+        if n == limit:
+            break
+        following = Counter()
+        for (incoming, size), multiplicity in partial.items():
+            for outgoing in range(8):
+                for vertical in (0, 3, 6):
+                    if incoming & outgoing or (incoming | outgoing) & vertical:
+                        continue
+                    extra = bin(outgoing).count("1") + int(vertical != 0)
+                    following[outgoing, size+extra] += multiplicity
+        partial = following
 
 
 if __name__ == "__main__":

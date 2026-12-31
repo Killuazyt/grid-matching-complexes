@@ -7,7 +7,7 @@ from deletion import polynomial, reduced_chi
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from transfer import rows  # noqa: E402
+from transfer import coefficient_rows, rows  # noqa: E402
 
 
 def check_equal(x, y, where):
@@ -22,8 +22,11 @@ def check():
         check_equal([tuple(map(int, r)) for r in recorded[1:]], table, "transfer.csv")
     check_equal([r[1] for r in table[:10]], [1, 1, 2, 5, 9, 16, 31, 55, 94, 163],
                 "small lengths")
+    enumerators = list(coefficient_rows(40))
+    check_equal(len(enumerators), len(table), "length range")
     for n, a, *_ in table:
         coeffs = polynomial(n)
+        check_equal(coeffs, enumerators[n], ("all matching counts by size", n))
         check_equal((-1)**(n-1) * reduced_chi(coeffs) if n else 1, a, n)
         check_equal(len(coeffs)-1, 3*n//2, ("maximum matching", n))
         if n:
@@ -35,7 +38,7 @@ def check():
         check_equal([tuple(map(int, r)) for r in recorded[1:]], list(enumerate(p)),
                     "coefficients-17.csv")
     check_equal((sum(p), reduced_chi(p)), (16841658983944, -320), "n=17")
-    print("OK: independent signed counts for 0..40 and stored tables")
+    print("OK. All coefficients and signed counts for 0..40 agree, including the stored data.")
     print("n=17: 16841658983944 faces including empty, reduced chi = -320")
 
 
