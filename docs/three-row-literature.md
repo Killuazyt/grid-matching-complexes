@@ -13,12 +13,16 @@ Equivalently $M_n=\operatorname{Ind}(L(G_n))$. Write $\beta_i$ for the rank
 of reduced integral homology and $a_n=(-1)^{n-1}\widetilde\chi(M_n)$.
 
 **Correction following the second search on 31 December.** The initial
-search missed a direct precedent. The [SCOPE half-turn record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
-dated 11 October 2026 implies a counterexample to
-[Chauhan, Sharma and Shukla, Conjecture 4.1](https://arxiv.org/pdf/2609.27366v1#page=22)
-at length seventeen. This rules out claiming the signed obstruction as
-new. We have yet to locate an earlier valid calculation of
-$(\beta_9,\beta_{10})=(273,2)$ at length ten. An earlier **retracted** paper did predict nonzero homology
+search missed an explicit solution.
+[SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
+disproved [Chauhan, Sharma and Shukla, Conjecture 4.1](https://arxiv.org/pdf/2609.27366v1#page=22)
+at length ten. It reports dimensions $273,2$ over $\mathbb F_2$.
+Combined with the positive cases in CSS this determines the first failure.
+The [SCOPE half-turn record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
+dated 11 October already implies a counterexample at length seventeen.
+Credit these results even when deriving them independently.
+The **integral** ranks, torsion and homotopy type at ten are separate
+questions. An earlier **retracted** paper did predict nonzero homology
 in degree ten at that length. Any history of this example should mention
 that prediction and the earlier reported failure at length nine.
 
@@ -30,6 +34,66 @@ Counting matchings by a transfer matrix, finding low-degree homology by
 deletion and link, and cancelling filtered chain generators all have clear
 precedents. The distinction matters for attributing the methods and the
 specific calculations.
+
+## The explicit earlier counterexample at ten
+
+Record [SCOPE-20261018-c4be8d96c6fd](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md)
+uses exactly the Cartesian grid and all matchings. Its
+[metadata](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/METADATA.json) distinguish
+the date of the source problem (23 September) from the date of the
+record (18 October). See the [introducing commit](https://github.com/SCOPE-Science/SCOPE2026/commit/253fe0b6c5a086d6c72f69a24b1f3d5efc5270be)
+and the [Resultary mirror](https://github.com/Resultary/2026/commit/5e3d240240f7c0ecf9a6b43f2ac739ece967d4f7).
+The result files on the two services have the same Git blob
+`9aad2bcbc6054d24b0be571a38664fb3af2096a4`. These are two copies of one
+record. A repository date is distinct from an externally certified
+publication timestamp. This is public computational work, with no
+human peer review inferred from its status flags.
+
+The earlier result states explicitly that nonzero homology in degree
+ten contradicts the conjecture. This is sufficient over any one field.
+In particular a wedge of nine-spheres would have zero mod-two
+homology there. A finite computation at ten is enough to settle the
+universal assertion, irrespective of any all-length formula.
+
+### Independent replay of the published calculation
+
+On 31 December 2026 UTC the coordinating reviewer inspected the
+[original checker](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/verify_grid10.cpp),
+[rank program](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/verify_matrices.py) and the
+[two matrices](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/certificates). Every input matched
+its Git blob ID in snapshot `213b68b61c092f4355816dd0f2f5120641e70332`.
+Apple Clang 21.0.0 compiled the C++17 code with `-O3`. The only
+portability adjustment was providing the GNU umbrella header via a
+local include directory with the corresponding standard headers.
+No algorithm or source line changed. Both runs enumerated 47,177,097
+matchings including the empty matching. No critical faces remained
+outside dimensions nine and ten. With one row per critical 10-face
+the matrices reproduced the upstream files byte for byte.
+
+| Order | Matrix | Rank over $\mathbb F_2$ | $\beta_9$ | $\beta_{10}$ |
+|---|---:|---:|---:|---:|
+| [Ascending](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/certificates/ascending_mod2.txt) | $122\times393$ | 120 | 273 | 2 |
+| [Descending](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/certificates/descending_mod2.txt) | $30\times301$ | 28 | 273 | 2 |
+
+The matrix digests in that order, computed with SHA-256, are
+
+~~~text
+82663163495ffa968da35680e19ba31f35a279c4e786506ad2b0dc0556d2369b
+3db9c6720dc73ef182e15c0a7f622bf1658700b83f53a028afcf62a1b3eada48
+~~~
+
+The included binary rank calculation passed. Another reviewer also
+read the matrices with an independently written elimination. The
+acyclicity proof uses the earliest toggled edge in a putative alternating
+cycle. Its eventual removal would be a downward move between two
+faces still available when that edge was processed. They would have
+been paired with each other, a contradiction.
+
+The run over $\mathbb F_2$ cannot, by itself, decide the corresponding
+integral groups. In particular the universal coefficient sequence
+allows contributions from 2-torsion in degree nine to degree ten.
+Odd torsion is invisible. The [independent checks](../research/reviews/three-row-ade4516)
+and the classification address the integral questions.
 
 ## Two precedents for the sign test
 

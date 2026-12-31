@@ -1,9 +1,9 @@
 # Status · 2026-12-31 UTC
 
 The [new independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
-The [record of earlier work](docs/three-row-literature.md) identifies
-the same signed obstruction at 17 in an earlier public source.
-No first-solution claim is made.
+[SCOPE had already refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
+See the [replay and prior work](docs/three-row-literature.md).
+The project makes no priority claim for the disproof or the threshold.
 
 | Tag | Statement | Evidence |
 |---|---|---|

@@ -239,3 +239,7 @@
 * Added [three internal referee reports](research/reviews/three-row-ade4516)
   and seven independent checks for the first manuscript. Corrected the
   literature record to credit the SCOPE sign data and Read's dimer series.
+
+* Identified the explicit October SCOPE solution at ten columns and
+  reproduced both of its mod-two matrices byte for byte. Credited the
+  earlier solution and threshold in the project summary.

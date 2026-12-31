@@ -60,6 +60,12 @@ their findings, including requests for checks outside their remit.
    threshold, the rank series and the actual homotopy type are four
    different claims. None of these reports certifies a priority claim.
 
+**Online follow-up.** After the offline verdicts, the
+[earlier SCOPE solution](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13) was located and
+[its matrices replayed](../../../docs/three-row-literature.md). This
+changes attribution of the counterexample. The reports evaluate proof
+validity independently of that discovery.
+
 ## Corrections requested on the frozen text
 
 | Location | Disposition |

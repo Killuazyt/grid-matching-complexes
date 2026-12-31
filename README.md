@@ -14,11 +14,14 @@ dimensions. [Three fresh AI referee reports](research/reviews/three-row-ade4516)
 draft line by line and request minor revisions. No external human peer
 review has taken place.
 
-**Prior evidence matters.** A [SCOPE record dated 11 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
-already contains the sign obstruction at 17. We credit this precedent
-and make no priority claim for the disproof. The sharp threshold, the
-integral ranks and the all-length homotopy type require separate
-arguments. See [the source comparison](docs/three-row-literature.md).
+**An earlier solution exists.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
+explicitly refutes Conjecture 4.1 at ten columns over $\mathbb F_2$.
+Together with the original nine cases this settles the first failure.
+An [11 October record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
+already contains the sign obstruction at 17. The results to compare
+separately here are the integral groups, the homotopy classification
+for **every** length and the attachment theorem. See
+[the earlier certificates and our replay](docs/three-row-literature.md).
 
 ### Reading guide
 

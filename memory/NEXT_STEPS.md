@@ -2,8 +2,9 @@
 
 For the first manuscript, follow the [line-by-line review](../research/reviews/three-row-ade4516)
 and [updated evidence on priority](../docs/three-row-literature.md).
-In particular preserve the distinction between an earlier obstruction
-at 17 and a sharp threshold proof. Keep the historical reviews tied
+In particular credit the previous disproof at ten over the field of
+two elements and the sign obstruction at 17. Compare integral
+results and the all-length theorem separately. Keep the historical reviews tied
 to their original revision when editing the manuscript.
 
 ## Further research
