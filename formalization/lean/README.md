@@ -145,3 +145,26 @@ All results use the ordinary kernel with the same three standard
 axioms as above. The file does not execute the finite matrix checks.
 Those checks, the identification of the five models and the
 topological realization have separate arguments.
+
+## Rank arithmetic, return counts and a signed identity
+
+**[FORMALIZED]** From the repository root run
+
+~~~sh
+make check-three-ranks-lean
+~~~
+
+This builds the dependencies in a temporary directory. See the
+[mathematical guide](../../research/proofs/normalized-ranks.md) for
+the translation to the paper.
+
+| File | Formal statement |
+|---|---|
+| [ThreeRanks.lean](ThreeRanks.lean) | The shifts and terminal numbers of Proposition 4.1 give the unique solutions of the two coefficient equations for the rank series and the return series. The full support, both leading terms, the counts at ten and the arithmetic bounds in Sections 6–7 are checked. |
+| [ThreeEulerCheck.lean](ThreeEulerCheck.lean) | At all lengths, the alternating sum of the first solution agrees with the signed enumeration of actual matching words from `GridEuler.lean`. |
+
+The second comparison works directly from the two recurrences.
+The computation of each individual homology group still requires
+the integral column reductions. The files do not formalize the
+homotopy equivalences. All printed dependencies are among
+`propext`, `Classical.choice` and `Quot.sound`.

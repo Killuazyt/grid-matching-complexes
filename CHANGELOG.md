@@ -273,3 +273,7 @@
 
 * Reduced the three parametric columns to a 25 KB sign certificate,
   an elementary integer check and a Lean proof of the finite bounds.
+
+* Verified both coefficient equations, their uniqueness, support,
+  leading coefficients and agreement with the grid signed count at
+  every length in Lean. Included the desuspension inequalities.

@@ -348,3 +348,11 @@ check-three-cutoff-regenerate:
 .PHONY: check-three-cutoff-review
 check-three-cutoff-review:
 	$(PYTHON) -B research/reviews/three-cutoff/audit.py $(CUTOFF_PATH)/maps.txt --flips
+
+.PHONY: check-three-ranks-lean
+check-three-ranks-lean:
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	cd formalization/lean; export LEAN_PATH="$$d"; \
+	lean -DwarningAsError=true -o "$$d/GridEuler.olean" GridEuler.lean; \
+	lean -DwarningAsError=true -o "$$d/ThreeRanks.olean" ThreeRanks.lean; \
+	lean -DwarningAsError=true ThreeEulerCheck.lean

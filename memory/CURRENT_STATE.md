@@ -65,6 +65,14 @@ uses only this table, verifies the cone lifts and the six exceptional
 inputs, and detects every individual sign change. Run
 `make check-three-cutoff-review`.
 
+The [recurrence proof](../research/proofs/normalized-ranks.md)
+formalizes the two different terminal rules of the first paper.
+Run `make check-three-ranks-lean`. With the shifts and terminal ranks
+as input, it proves the exact support, rational equations, uniqueness,
+diagonal ranks and arithmetic windows for desuspension. An independent
+formal check against the actual grid signed enumeration now runs for
+every length. The geometric arguments remain written proofs.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),
