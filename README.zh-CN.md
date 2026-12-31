@@ -332,7 +332,7 @@ python3 experiments/verification/check_graded_series.py
 **[PROVED]** 匹配数为 $2k+1$ 时，[第四问的图论判据](research/proofs/odd-certificate.md)
 判断何时连通度恰为 $k-1$。任选固定最大匹配，再找一组与它不共边的匹配，
 删除后一组的端点。余图满足两类路与四圈条件之一就能取等，反之也成立。
-二部图的判据不依赖计算。一般图在 $k=1$ 时还用到七点图的基本群核验。
+一般图在 $k=1$ 时有[直接的基本群论证](research/proofs/odd-fundamental.md)，整个取等判据已无需枚举。
 
 **[PROVED，计算机辅助]** [整系数分裂单射](research/proofs/odd-structure.md)
 把任意规模的首层挠群归约到七点与十点的情形。[十点检查](research/proofs/second-ten.md)

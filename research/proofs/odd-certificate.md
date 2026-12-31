@@ -2,10 +2,9 @@
 
 **[PROVED, internal review]** This is a graph-only criterion for the
 last question in [Haxell, Narins and Szabó, §5](https://arxiv.org/pdf/1401.0169v3#page=24).
-The graph test below for nonvanishing of integral homology is
-computer-free. So is the topological interpretation for all bipartite
-graphs, and for matching number other than three. For general graphs
-of matching number three we use the [finite fundamental group theorem](first-homotopy.md).
+The graph test and its topological interpretation have computer-free
+proofs, including the [fundamental group step](odd-fundamental.md)
+for arbitrary graphs of matching number three.
 
 Let $G$ be a finite loopless multigraph of matching number $2k+1$.
 Fix **any** maximum matching $F$. A square below means a graph on
@@ -151,7 +150,7 @@ final test $p\ge1$ so $w\le k$. This proves necessity.
 
 Finally, 3 implies 2 by universal coefficients and the vanishing
 below size $k+1$. For $k\ge2$ Hurewicz gives the equivalence of
-1 and 2. For $k=1$ use the fundamental group result or the direct
+1 and 2. For $k=1$ use [the support argument](odd-fundamental.md) or the direct
 [bipartite argument](odd-presentation.md#the-bipartite-case-k1-without-a-finite-check).
 For $k=0$ the complex is discrete. $\square$
 

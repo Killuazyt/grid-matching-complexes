@@ -312,9 +312,9 @@ gives a suspension, sharp at the 3 by 4 chessboard.
 is now handled by a separate certificate with a smaller matching,
 squares, an edge or one small subgraph. The [local relations](../research/proofs/odd-presentation.md)
 also give integral homology. The [split injection](../research/proofs/odd-structure.md)
-reduces the exponent to seven and ten vertices. The exponent and
-the nonbipartite fundamental group step at matching number three
-use computer assistance. `make check-odd` verifies the ten-vertex
+reduces the exponent to seven and ten vertices. The exponent uses computer assistance. A [direct argument](../research/proofs/odd-fundamental.md)
+now removes that dependence from the fundamental group step at
+matching number three. `make check-odd` verifies the ten-vertex
 calculation and tests the certificate on full matrices.
 
 [PROVED, computer-assisted] [The second-degree bound](../research/proofs/second-torsion.md)

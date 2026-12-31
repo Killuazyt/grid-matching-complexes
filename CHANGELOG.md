@@ -190,3 +190,6 @@
 * Removed the finite base ranks from the bottom formulas in
   characteristic three. Proved the 14-point exponent bound also
   from transposition identities on five and nine points.
+
+* Removed the small fundamental group calculation from the odd
+  connectivity test by working with nonidentity edge loops.
