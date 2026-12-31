@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-grids check-complete paper
+.PHONY: check check-four check-grids check-depth check-complete paper
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -19,6 +19,12 @@ check-grids:
 	$(PYTHON) experiments/verification/check_rectangle_depth.py
 	$(PYTHON) experiments/verification/check_periodic_depth.py
 	$(PYTHON) experiments/verification/check_grid_area.py
+
+DEPTH_LAYERS := 01 02 03 04 05 06 07 08 09 10 11 2x2 2x4 2x5 2x2x2
+check-depth:
+	mkdir -p tmp/depth
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic experiments/verification/check_depth.cpp -o tmp/depth/check
+	tmp/depth/check $(foreach layer,$(DEPTH_LAYERS),experiments/certificates/depth-$(layer).txt)
 
 check-complete:
 	$(PYTHON) experiments/verification/check_k14_filling.py

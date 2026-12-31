@@ -182,3 +182,53 @@ The same target runs the [periodic test](verification/check_periodic_depth.py)
 for the two-factor theorem. Expect 31,961 small terminal cases and
 800 samples of larger tori. The test enumerates only compatible
 subsets of the first questions, including at one-cell strips.
+
+## Layer certificates and their search
+
+Use `make check-depth` with C++17 for the
+[all-length link estimates](../research/proofs/strip-depth.md).
+The [verifier](verification/check_depth.cpp) reads fifteen small
+[text files](certificates) and uses the
+[local layer bounds](verification/depth_layers.hpp). The table entry
+for the ordinary layer is zero for path widths divisible by three
+and one for all other layers tested. The full verification took
+about a minute and 118 MB with Apple Clang 21 at `-O3` on arm64.
+
+To regenerate the $2\times5$ example use a fresh checkpoint path.
+
+~~~sh
+mkdir -p tmp/depth
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/scripts/find_depth.cpp -o tmp/depth/find
+tmp/depth/find 2x5 tmp/depth/2x5-progress.txt > tmp/depth/2x5-result.txt
+cmp tmp/depth/2x5-result.txt experiments/certificates/depth-2x5.txt
+~~~
+
+The optional second argument names a checkpoint. Use a distinct name
+for standard output. Each completed sweep writes to a temporary file
+and renames it. Repeating the command after an interruption resumes
+from the latest full sweep. Without a checkpoint the program starts
+from scratch. Use `11` for the eleven-vertex path and `2x2x2` for the
+cube. The search is single-threaded. The width-eleven path takes
+several minutes, much longer than checking its final inequalities.
+
+The [search](scripts/find_depth.cpp) starts with every entry at $-2m$.
+It first raises the entries to satisfy the one-layer and fixed internal
+edge bounds. In a sweep, use the previous suffix weights for all cuts
+and raise the new weights to meet all current inequalities, using the
+updated weights for smaller words of the same layer. Stop upon equality
+of two tables. Any proposed table can be checked directly without the
+search. The verifier shares the cut subroutine with the search.
+
+A [second implementation](../research/reviews/check_layers.cpp)
+builds the layer by coordinate strides, computes the leafless
+bounds in edge-subset order, uses the last available leaf and combines
+equivalent fixed subsets. It needs GCC or Clang bit intrinsics.
+
+~~~sh
+mkdir -p tmp/depth
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic research/reviews/check_layers.cpp -o tmp/depth/second
+tmp/depth/second experiments/certificates/depth-*.txt
+~~~
+
+It checks the same fifteen tables in 6,772,308 grouped cases.
+See the [review](../research/reviews/depth.md) for the reduction.

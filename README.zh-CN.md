@@ -54,6 +54,12 @@ $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
 把一个或两个方向接成环，得到的[圆柱和环面网格](research/proofs/periodic-depth.md)
 也满足同一公式。证明用单调迭代来选取各块的方向。
 
+**[PROVED，计算机辅助]** 若去掉某一条边长后，其余边长之积不超过 11，
+任意维长方体网格都满足相同的深度公式。[按层归纳](research/proofs/strip-depth.md)
+包括任意长度的 $2\times4\times n$、$2\times5\times n$ 和
+$2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个链环的下界。
+可用 C++17 编译器运行 `make check-depth` 复核。
+
 ## 四行网格
 
 **[PROVED，计算机辅助]** 四行 $n$ 列网格的非零约化同调维数恰为

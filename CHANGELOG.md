@@ -58,3 +58,7 @@
 
 * Extended the depth theorem and the vertex-decomposable skeleton
   to all products of two paths or cycles by a monotone iteration.
+
+* Certified all-length estimates for arbitrary first-layer modifications
+  at fifteen cross-sections, including the cube. This gives the exact
+  depth on all path products of cross-section at most eleven.

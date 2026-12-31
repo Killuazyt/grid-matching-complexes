@@ -13,6 +13,7 @@
 | [PROVED, internal review] | Wedge summands after arbitrary attachments, including a 3-torsion example | [Theorem 7.1 and Corollary 7.2](output/pdf/three-row-matching-complexes.pdf), [explanation](research/proofs/continuations.md) |
 | [PROVED, internal review] | Every rectangle has homotopical depth $d=\lceil(mn-4)/3\rceil$ and a vertex-decomposable $d$-skeleton. With both sides nontrivial the connectivity is $d-1$. | [Block decision tree](research/proofs/rectangle-depth.md) and [sharpness](research/proofs/detection.md) |
 | [PROVED, internal review] | The same sharp depth, connectivity and skeleton results for cylinders and tori | [Fixed point proof](research/proofs/periodic-depth.md) |
+| [PROVED, computer-assisted] | Products of paths with a cross-section of order at most eleven have the same depth formula. The boundary inequality (1) also covers modified first layers. | [Layer proof](research/proofs/strip-depth.md), [verifier](experiments/verification/check_depth.cpp) |
 | [PROVED, computer-assisted] | Four rows, exact homotopical depth and support, even top rank $F_{m+1}$ | [Link estimate](research/proofs/four-row-support.md), [Fibonacci basis](research/proofs/four-row-top.md), [verification](research/reviews/four-checks.md) |
 | [PROVED] | Geometric pattern summands in four rows, also after graph attachments | [Splitting](research/proofs/four-row-splitting.md) |
 | [PARTIAL] | Four-row wedge decomposition through length 12 | [Proof](research/proofs/four-row-short.md), [integral ranks through 13](experiments/results/four-row-ranks.csv) |

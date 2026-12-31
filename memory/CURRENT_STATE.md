@@ -108,3 +108,10 @@ After 09c9b06 a [fixed point argument](../research/proofs/periodic-depth.md)
 extends the depth formula to all products of two paths or cycles.
 The four mixed configurations and the single-cell strip case have
 passed internal review. The test is part of `make check-grids`.
+
+After 10882a5 the [finite layer inequalities](../research/proofs/strip-depth.md)
+give the depth formula for path products of cross-section at most
+eleven with one arbitrary side. This includes the $2\times2\times2$
+cross-section. Check all 337,971 boundary words with `make check-depth`.
+The inputs record only integer weights. They do not assume a specific
+length or a limiting recurrence. No search needs to run for recovery.

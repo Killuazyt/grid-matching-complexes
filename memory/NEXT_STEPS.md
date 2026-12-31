@@ -4,6 +4,8 @@
    to three or more nontrivial path factors. A planar turn may
    acquire extra neighbours in the new direction. Check this
    middle-vertex condition before trying the counting argument.
+   The [layer verifier](../research/proofs/strip-depth.md) handles
+   small cross-sections and is useful for testing sharper claims.
 2. Consolidate [the bottom groups](../research/proofs/complete-bottom.md)
    and [their modules](../research/proofs/complete-modules.md) into a
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).

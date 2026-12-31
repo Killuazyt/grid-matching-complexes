@@ -105,6 +105,14 @@ The same formula holds for [cylinders and tori](research/proofs/periodic-depth.m
 A monotone choice of directions handles cyclic dependencies in the
 block partition. Either or both paths may be replaced by cycles.
 
+**[PROVED, computer-assisted]** For boxes in any number of dimensions
+the same depth formula holds if the product of all but one side length
+is at most eleven. The [layer argument](research/proofs/strip-depth.md)
+includes $2\times4\times n$, $2\times5\times n$ and
+$2\times2\times2\times n$ for all $n$. It also bounds all links
+with deletions and leaves on the first layer. Run `make check-depth`
+with a C++17 compiler to check the weights.
+
 ## Four rows
 
 **[PROVED, computer-assisted]** For $P_4\square P_n$ the nonzero
