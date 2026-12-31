@@ -22,6 +22,12 @@ Its peak memory in a local run was about 100 MB. Each check can be
 restarted from the beginning in seconds. A failed pivot search never
 licenses reading off homology from a nonzero boundary matrix.
 
+The [ten-column witness](../research/proofs/ten-column-witness.md)
+has an independent calculation with 147 grouped inputs at length ten.
+Use `make check-threshold` for the ten cell polynomials or
+`make check-threshold-lean` to generate and kernel-check all derivations.
+The [cochain part](../formalization/lean) runs by itself without Python.
+
 Run `make check-three-reviews` for the seven [referee checks](../research/reviews/three-row-ade4516).
 The [integer replay](../research/reviews/three-row-ade4516/integer-replay.md) of SCOPE's two orders
 also requires a C++17 compiler. Run `make check-three-prior` to

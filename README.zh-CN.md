@@ -15,8 +15,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 ### 九篇研究稿
 
-只想核对反例，可以先看[六状态手算](research/proofs/euler.md)。
-要了解为何第 10 列就已失败，请读第一篇。各稿均由 AI 辅助完成，
+可以先看[十列的几何反例](research/proofs/ten-column-witness.md)。三条八边形与两条短路径构成两组可手验的十维球面。[Lean 复核](formalization/lean)覆盖整数余循环和有限递归证书。另有[十七列的六状态手算](research/proofs/euler.md)。第一篇证明了所有列数的同伦型。各稿均由 AI 辅助完成，
 尚未经外部同行评议。[研究状态](STATUS.md)逐项标出证明范围和计算机辅助步骤。
 可用 `make check-papers` 从当前提交的干净副本重建九篇文稿并逐字节比对。
 

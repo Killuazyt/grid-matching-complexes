@@ -17,6 +17,13 @@ found no earlier valid all-length theorem. It includes the sources,
 two independent computations, the public query ledger and the
 content-based screen of two archive snapshots.
 
+The [short geometric proof](../research/proofs/ten-column-witness.md)
+exhibits two ten-spheres by joining cycles and paths. Removing marked
+faces gives actual wedge summands for all lengths from ten onward.
+[Lean](../formalization/lean) checks the integral cocycles and the
+deletion derivations through ten. Use `make check-threshold-lean`.
+The interpretation as CW models is a separate written argument.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),

@@ -1,4 +1,66 @@
-# A kernel check of the signed matching count
+# Checks of the three-row counterexamples in Lean 4
+
+## Two independent classes at ten
+
+**[FORMALIZED]** [StripWitness.lean](StripWitness.lean) imports only
+`Std`. The cochain argument is self-contained. From the repository
+root use Lean 4.37.1 and run
+
+~~~sh
+lean -DwarningAsError=true formalization/lean/StripWitness.lean
+~~~
+
+An edge index selects one of 47 unordered pairs in a ten-column grid.
+`ThreeStripTree.grid_spec` compares the list with the Manhattan test
+on all unordered pairs. In the namespace `StripWitness`, a legal face
+is a list of such indices with all endpoints distinct. A rule is any
+integer-valued function on lists. Its coboundary uses alternating
+deletions, a signed chain acts by evaluation and a product of chains
+uses concatenation. See the [geometric proof and edge lists](../../research/proofs/ten-column-witness.md).
+
+| Theorem | Checked statement |
+|---|---|
+| `join_closed` | Products of the indicated closed chains evaluate to zero on all coboundaries. |
+| `valid_words`, `valid_upper`, `valid_lower` | Each chosen tuple of terms is a legal simplex of the required length, and containment of the marker forces its exact ordering. |
+| `two_maximal` | The two markers are legal 11-edge faces, admit no extension and cover the last column. |
+| `alternating_cocycles` | Both oriented duals change sign on adjacent interchanges and have zero coboundary on all legal lists. |
+| `pairing_matrix` | The signed evaluations of the two products on the two duals form the identity matrix. |
+| `independent` | If any rule has coboundary $a\phi_++b\phi_-$ on all legal lists of 11 edges, both integers are zero. |
+
+For the last theorem, a primitive defined only on oriented ten-edge
+matchings can be extended arbitrarily to other lists. The result
+therefore applies to simplicial cohomology even though its quantifier
+also allows nonalternating primitives. No rank calculation enters the
+proof. As in the Euler file, the axioms printed belong to
+`propext`, `Classical.choice` and `Quot.sound`.
+
+### Optional small upper certificate
+
+~~~sh
+make check-threshold
+make check-threshold-lean
+~~~
+
+The first uses only Python 3.9 or later. The second additionally
+constructs a temporary Lean file containing the previous development
+followed by the derivations of `ThreeStripTree.length_1` through
+`ThreeStripTree.length_10`. To see all proof terms, pass
+`--emit path/to/new.lean` to [the generator](../../experiments/verification/check_threshold.py)
+using a new file outside the source tree. Its declared targets
+are the ten fixed lists of coefficients in the script. Lean checks
+the masks and the value at each internal node by the constructors
+of `Cells` and definitional equality, including the final grid masks.
+All numerical decisions use kernel reduction. No Python-produced
+answer is an axiom. An alternative program can supply different
+proof terms for these same statements.
+
+The formal conclusion is derivability using the three stated rules.
+The [CW argument](../../research/proofs/ten-column-witness.md#a-small-upper-calculation)
+explains why a derivation gives the specified cell counts up to
+homotopy. This interpretation, the geometric splitting and the
+classification for arbitrary length have ordinary written proofs.
+
+## Signed matching count and the obstruction at seventeen
 
 **[FORMALIZED]** [GridEuler.lean](GridEuler.lean) uses only Lean 4.37.1
 and its standard library. Run the following from the repository root
@@ -16,7 +78,7 @@ or Python dependencies. The last lines print the axioms of the main
 statements. The union is `propext`, `Classical.choice`, and `Quot.sound`.
 No unproved lemma or native numerical oracle enters the computation.
 
-## What is formalized
+### Formal statements about the signed count
 
 A word of length $n$ chooses five bits at each column. Three bits specify
 the edges leaving to the right, the other two the upper and lower verticals.
@@ -54,7 +116,7 @@ six-vector by checking all eight masks and doing integer arithmetic.
 The final evaluations use `decide +kernel` on the six-vector, avoiding
 any need to materialize the list of $32^{17}$ unfiltered words.
 
-## Scope
+### Scope of the signed-count check
 
 Lean checks the face-count definition in this grid encoding. The facts
 that reduced Euler characteristic is invariant under homotopy and that a

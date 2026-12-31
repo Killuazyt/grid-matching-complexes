@@ -292,3 +292,10 @@ tmp/three/prior: experiments/verification/check_three_prior.cpp
 .PHONY: check-three-prior
 check-three-prior: tmp/three/prior
 	$(PYTHON) -B experiments/verification/check_three_prior.py $<
+
+.PHONY: check-threshold check-threshold-lean
+check-threshold:
+	$(PYTHON) -B experiments/verification/check_threshold.py
+
+check-threshold-lean:
+	$(PYTHON) -B experiments/verification/check_threshold.py --lean

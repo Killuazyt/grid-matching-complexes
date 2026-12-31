@@ -26,9 +26,11 @@ and [the detailed priority audit](docs/three-row-audit).
 
 ### Reading guide
 
-For a short check start with the [sign test](research/proofs/euler.md).
-To see why the **first** failure occurs seven columns earlier, read the
-first manuscript. Its homotopy classification is independent of the
+Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
+The proof needs only three eight-cycles and two short paths. It
+comes with a [Lean check of the cochain obstruction](formalization/lean).
+The [sign test at 17](research/proofs/euler.md) is another short proof.
+The full classification in the first manuscript is independent of the
 finite homology experiments. The [sign distribution proof](research/proofs/sign-runs.md)
 was written after that manuscript.
 

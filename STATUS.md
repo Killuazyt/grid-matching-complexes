@@ -8,7 +8,9 @@ The project makes no priority claim for the disproof or the threshold.
 
 | Tag | Statement | Evidence |
 |---|---|---|
-| [REFUTED] | Conjecture 4.1 on one sphere dimension | [Hand calculation at length 17](research/proofs/euler.md) |
+| [REFUTED] | Conjecture 4.1 on one sphere dimension | [Geometric proof at ten](research/proofs/ten-column-witness.md) and [sign test at 17](research/proofs/euler.md) |
+| [FORMALIZED] | Two independent integral cocycles at 10 and derivations of the ten finite cell polynomials | [Lean 4](formalization/lean), [precise scope](research/proofs/ten-column-witness.md#what-lean-proves) |
+| [PROVED, internal review] | At least $2^j\binom{n-9j}{j}$ simultaneous spheres of dimension $n+j-1$ for $n\ge3$, $0\le10j\le n$ | [Explicit joins and ordered deletions](research/proofs/ten-column-witness.md#many-lengths-at-once) |
 | [FORMALIZED] | Signed face sum and transfer, with the first negative normalized Euler characteristic at 17 | [Lean 4](formalization/lean) and [hand check](research/proofs/euler.md) |
 | [PROVED, internal review] | The normalized Euler characteristic never vanishes. The sharp window for both signs is 22, with density one half for each sign on every arithmetic progression. | [Proof](research/proofs/sign-runs.md), [exact bounds](experiments/verification/check_sign_runs.py) |
 | [PROVED, computer-assisted] | At length 10 the two nonzero reduced groups are $\mathbb Z^{273}$ in dimension 9 and $\mathbb Z^2$ in dimension 10 | [Labelled chains](research/lemmas/strip-chains.md) and [independent Morse check](research/lemmas/morse-check.md), [signed replay](research/reviews/three-row-ade4516/integer-replay.md) |
