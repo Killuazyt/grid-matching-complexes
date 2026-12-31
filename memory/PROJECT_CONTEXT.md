@@ -30,3 +30,9 @@ $\nu_N=\lceil(N-4)/3\rceil$. The bottom group is reduced homology
 in that degree. On $N=14$ distinguish the two known field dimensions
 from the [integral chain equality](../research/proofs/complete-fourteen.md).
 Use signed orbits only with their stabilizers checked.
+
+For arbitrary rectangles see [the decision tree](../research/proofs/rectangle-depth.md).
+A positive answer to an edge question deletes both endpoints. A negative
+answer deletes only that edge. Keep the distinction between a pure
+vertex-decomposable skeleton and the full matching complex. The full
+complex need not be pure.

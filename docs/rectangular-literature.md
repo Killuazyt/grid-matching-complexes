@@ -126,3 +126,23 @@ rectangles, both orders of the path factors, line graphs, ladders, depth,
 connectivity, vertex decomposability, the old conjecture number, and the
 names of the authors. Some narrower API queries failed. No statement
 above relies on their failure as evidence.
+
+## Depth follow-up on 31 December 2026
+
+The [block proof](../research/proofs/rectangle-depth.md) and the
+[nonvanishing argument](../research/proofs/detection.md) now give
+Conjecture 2.6 for all rectangles. The first proves the stronger
+vertex-decomposability assertion in the target dimension.
+
+We reread Jonsson's Theorem 1.1, the construction in Theorem 2.4 and
+the exact statement on page four. Additional searches for the numbered
+conjecture, depth, connectivity and vertex-decomposable skeletons found
+no prior all-rectangle proof in the material reviewed. The OpenAlex
+citing-record lists for [Matsushita](https://api.openalex.org/works?filter=cites:W2999045420),
+[the retracted article](https://api.openalex.org/works?filter=cites:W3213418917)
+and [Chauhan, Sharma and Shukla](https://api.openalex.org/works?filter=cites:W7214244171)
+contained 16, 3 and 1 records, respectively. The most recent citing work
+on the last list treats [perfect matchings](https://arxiv.org/abs/2611.18058).
+The [OpenAlex title search](https://api.openalex.org/works?filter=display_name.search:%22grid%22,display_name.search:%22matching%20complex%22)
+returned four works, omitting even the archived supplement. In particular
+these indices cannot establish priority.

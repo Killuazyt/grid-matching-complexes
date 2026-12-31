@@ -41,6 +41,16 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 十二维约化整数同调必含 $(\mathbb Z/3)^2$ 直和项。
 [一般形式](research/proofs/continuations.md)还计算了更长网格中保证存在的分量数。
 
+## 任意矩形
+
+**[PROVED，内部复核]** 对所有正整数 $m,n$，普通矩形网格匹配复形的
+[同伦深度](research/proofs/rectangle-depth.md)恰为
+$d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。
+当两边都至少为二时，连通度是 $d-1$，首次非零的约化整同调出现在第 $d$ 维。
+证明利用 $3\times3$ 分块和转角处的三点路径，不依赖计算机穷举。
+这给出了 [Jonsson 2005 年猜想 2.6](docs/rectangular-literature.md) 的全部矩形情形。
+原猜想还包含任意多个路径的笛卡尔积。
+
 ## 四行网格
 
 **[PROVED，计算机辅助]** 四行 $n$ 列网格的非零约化同调维数恰为

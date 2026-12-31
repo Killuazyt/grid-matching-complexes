@@ -165,3 +165,15 @@ The last run took about 32 seconds and 164 MB locally. Add `--mod2`
 at the end of a command for the optional binary rank check.
 The [audit](../research/reviews/complete-graphs.md) gives the matching
 order, justification for the cancellations and expected outputs.
+
+## Rectangle decision tree
+
+Run `make check-grids` to test [the block proof](../research/proofs/rectangle-depth.md)
+and the five area witnesses. The new
+[graph test](verification/check_rectangle_depth.py) uses only the
+Python standard library. For all 64 dimensions from $1\times1$ through
+$8\times8$ it checks all 1,529 first-round answers and all 68,450
+resulting terminal partitions. It also tests 500 seeded branches
+with both dimensions between 9 and 43. On Python 3.9.6 and 3.12.14
+these included 87 marked interfaces between mixed blocks.
+Only the proof, independent of the test, addresses every input.

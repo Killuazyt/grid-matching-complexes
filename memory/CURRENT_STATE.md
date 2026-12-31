@@ -93,3 +93,13 @@ simple Specht modules up to sign in the second. The
 second calculation on raw faces. Read the
 [December source comparison](../docs/complete-graphs.md) before making
 any claims about novelty. No current computation is needed for restart.
+
+After 0eb6792 the [block partition](../research/proofs/rectangle-depth.md)
+proves the sharp homotopical depth and vertex-decomposability through
+that dimension for all rectangles. This completes the two-dimensional
+case of Jonsson's Conjecture 2.6 without a finite calculation.
+The [audit](../experiments/verification/check_rectangle_depth.py) covers
+68,450 terminal branches through eight by eight plus 500 samples of
+larger sizes. The proof of sharpness uses the earlier detection result
+when both sides are nontrivial and a maximal matching on a path otherwise.
+No external review has been obtained. No running job is needed.

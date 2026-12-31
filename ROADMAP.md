@@ -14,6 +14,7 @@
 - [ ] Investigate modified boundaries and periodic ends.
 - [x] Determine support, depth and the even top rank for four rows.
 - [ ] Determine the odd top ranks and the remaining endpoint ranks for four rows.
-- [ ] Test the depth conjecture for wider rectangles and higher-dimensional grids.
+- [x] Establish the depth formula and vertex decomposability through this dimension for all rectangles.
+- [ ] Extend the lower bound to general products of paths.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).

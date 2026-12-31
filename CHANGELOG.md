@@ -50,3 +50,8 @@
   Added an audit by direct matching enumeration, the explicit
   presentation of skew 2-cycles and the comparison with Karasuma's
   December preprints.
+
+* Proved the sharp homotopical depth and vertex decomposability
+  through that degree for all rectangular grids by a block decision
+  tree. Tested the partition on 68,450 small branches and 500 larger
+  samples. The proof works without those tests.

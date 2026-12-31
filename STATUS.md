@@ -11,6 +11,7 @@
 | [PROVED, internal review] | Free integral homology and a rational formula for every rank | [Integral calculation](research/proofs/graded-series.md), [transition audit](research/lemmas/transition-audit.md) |
 | [PROVED, internal review] | The full homotopy type of the three-row matching complex | [Geometric realization](research/proofs/homotopy-type.md), [first review](research/reviews/first-review.md), [manuscript audit](research/reviews/manuscript-review.md) |
 | [PROVED, internal review] | Wedge summands after arbitrary attachments, including a 3-torsion example | [Theorem 7.1 and Corollary 7.2](output/pdf/three-row-matching-complexes.pdf), [explanation](research/proofs/continuations.md) |
+| [PROVED, internal review] | Every rectangle has homotopical depth $d=\lceil(mn-4)/3\rceil$ and a vertex-decomposable $d$-skeleton. With both sides nontrivial the connectivity is $d-1$. | [Block decision tree](research/proofs/rectangle-depth.md) and [sharpness](research/proofs/detection.md) |
 | [PROVED, computer-assisted] | Four rows, exact homotopical depth and support, even top rank $F_{m+1}$ | [Link estimate](research/proofs/four-row-support.md), [Fibonacci basis](research/proofs/four-row-top.md), [verification](research/reviews/four-checks.md) |
 | [PROVED] | Geometric pattern summands in four rows, also after graph attachments | [Splitting](research/proofs/four-row-splitting.md) |
 | [PARTIAL] | Four-row wedge decomposition through length 12 | [Proof](research/proofs/four-row-short.md), [integral ranks through 13](experiments/results/four-row-ranks.csv) |

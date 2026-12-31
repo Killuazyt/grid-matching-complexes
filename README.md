@@ -85,6 +85,22 @@ $(\mathbb Z/3)^2$ as a direct summand for every choice of edges.
 The [general theorem](research/proofs/continuations.md) counts the
 guaranteed summands for every prefix length at least ten.
 
+## Every rectangle
+
+**[PROVED, internal review]** For $m,n\ge1$ the [homotopical depth](research/proofs/rectangle-depth.md)
+of the ordinary matching complex of $P_m\square P_n$ equals
+
+$$
+d=\left\lceil\frac{mn-4}{3}\right\rceil .
+$$
+
+In fact the $d$-skeleton is vertex-decomposable. If $m,n\ge2$, the
+connectivity is $d-1$ and the first nonzero reduced integral homology
+is in degree $d$. A decision tree using $3\times3$ blocks proves the
+lower bound without computation. This settles the rectangular case of
+[Jonsson's 2005 Conjecture 2.6](docs/rectangular-literature.md).
+The full conjecture also includes products of more than two paths.
+
 ## Four rows
 
 **[PROVED, computer-assisted]** For $P_4\square P_n$ the nonzero
@@ -94,9 +110,8 @@ $$
 \left\lceil(4n-4)/3\right\rceil,\ldots,\left\lfloor3n/2\right\rfloor-1 .
 $$
 
-The [link bounds](research/proofs/four-row-support.md) also determine
-homotopical depth, settling this case of
-[Jonsson's 2005 Conjecture 2.6](docs/rectangular-literature.md).
+The [strip calculation](research/proofs/four-row-support.md) gives a
+second depth proof in this width.
 For $n=2m$, the [top rank](research/proofs/four-row-top.md) is
 $F_{m+1}$, where $F_1=F_2=1$. These classes give actual
 [sphere summands](research/proofs/four-row-splitting.md).

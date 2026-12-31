@@ -1,21 +1,24 @@
 # Next steps
 
-1. Consolidate [the bottom groups](../research/proofs/complete-bottom.md)
+1. Extend [the decision tree](../research/proofs/rectangle-depth.md)
+   to three or more nontrivial path factors. A planar turn may
+   acquire extra neighbours in the new direction. Check this
+   middle-vertex condition before trying the counting argument.
+2. Consolidate [the bottom groups](../research/proofs/complete-bottom.md)
    and [their modules](../research/proofs/complete-modules.md) into a
    standalone manuscript. Check overlap with the [December deposits](../docs/complete-graphs.md).
    Test the flow model one degree higher and on grid inclusions.
-2. Four rows. Study the odd top rank and the other end of the
+3. Four rows. Study the odd top rank and the other end of the
    support. The next obstruction to a wedge proof is realizing
-   generators in three or more consecutive degrees. Test the
-   depth argument in higher widths. Keep estimates for every link
+   generators in three or more consecutive degrees. Keep estimates for every link
    separate from results on the empty face.
-3. Classify the one-sided boundary modifications. Determine which
+4. Classify the one-sided boundary modifications. Determine which
    inclusions are coordinate maps after choices of sphere bases.
    For periodic strips, test actual seam edges independently of any
    mask implementation.
-4. Extend the formal signed count to recurrence consequences,
+5. Extend the formal signed count to recurrence consequences,
    including nonvanishing and the sign distribution.
-5. Preserve the short proof of the counterexample and the longer
+6. Preserve the short proof of the counterexample and the longer
    classification as logically separate arguments. Test any further
    simplification against the [two mathematical audits](../research/reviews).
    For changes to the manuscript rerun `make paper` and inspect the
