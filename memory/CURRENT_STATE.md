@@ -115,3 +115,9 @@ eleven with one arbitrary side. This includes the $2\times2\times2$
 cross-section. Check all 337,971 boundary words with `make check-depth`.
 The inputs record only integer weights. They do not assume a specific
 length or a limiting recurrence. No search needs to run for recovery.
+
+The [ten-page depth paper](../output/pdf/depth-of-grid-matching-complexes.pdf)
+combines the results through c1be4fb. It gives a single fixed point
+argument for open and periodic cases. Its final finite input links
+are pinned to that revision, which contains both verifiers.
+Use `make paper-depth` to rebuild.

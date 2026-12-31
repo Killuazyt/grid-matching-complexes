@@ -36,3 +36,8 @@ TikZ from the edge data in the source.
 For a short verification run, use `make check`. To check the arithmetic
 in Lean see the [formalization](../formalization/lean). The additional
 referee script has its own optional dependency, listed in the audit.
+
+## Other manuscripts
+
+* [The depth of grid matching complexes](depth) treats rectangles,
+  cylinders, tori and bounds for higher-dimensional boxes.

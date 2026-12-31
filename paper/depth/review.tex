@@ -1,0 +1,50 @@
+\newpart
+\section{Verification, scope and open questions}
+\subsection{Testing the geometry}
+The supporting tests reconstruct
+the remaining graph from the two rounds of decisions. They check
+all vertices, the edges used for pairs and paths, the complete
+neighbourhood of every path middle and the part count. For open
+rectangles through $8\times8$ there were 68,450 terminal cases with
+a one-directional version of the iteration, using only the neighbour
+below in $U$. With no wrap, a vertical mark to an H below
+forces H or mixed above, and an upper H requires an H below.
+For periodic sides the full fixed point algorithm
+gave 31,961 terminal cases on all allowed pairs of side lengths from
+$\{1,2,4,5,7\}$ with at least one periodic direction. All four turns
+occur.
+
+\subsection{The finite input to Theorem~\ref{thm:layers}}
+The \href{\repo/tree/c1be4fbbc0864d062b8bcab525515dc42d6c8c53/experiments/certificates}{weight files}
+begin with the layer dimensions, followed by $3^m$ integers in
+order of $\sum_i W_i3^i$. The first coordinate varies fastest and
+indices start at zero. There are $5^m$ pairs $(W,T)$ per layer,
+since each of $\rr,\pp$ can be fixed or pending. The fifteen
+files together contain 337,971 words and give 71,582,655 pairs.
+The ordinary weight is zero for path orders divisible by three
+and one otherwise.
+
+Two implementations check the inequalities. The first tests all
+pairs, caching the exact left layer, right word and set of pending
+positions. Success at a given budget implies success at larger
+budgets. The second groups fixed positions by taking the smaller
+allowance over their original two letters, which induce identical
+local deletions. It checks $4^m$ initial states per layer and uses
+the reverse order of added leaves. The
+\href{\repo/blob/c1be4fbbc0864d062b8bcab525515dc42d6c8c53/experiments/README.md}{reproduction guide}
+gives commands for both implementations. No convergence assumption is needed.
+
+\subsection{Limits}
+For general products of more than two paths, Corollary~\ref{cor:boxes}
+gives the upper bound on depth. A corner that serves as a path
+middle in Section~4 may have extra neighbours in a third direction.
+Extending the lower bound to arbitrary boxes remains a question.
+The skeleton theorem also leaves open the homotopy types of the
+full matching complexes in general.
+
+\medskip
+\noindent{\footnotesize\color{slate}
+Research record and source code at \href{\repo}{\texttt{Killuazyt/grid-matching-complexes}}.
+The proofs have been reviewed internally. No external peer review
+or assertion of priority is implied.}
+\par\medskip

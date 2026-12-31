@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-grids check-depth check-complete paper
+.PHONY: check check-four check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -33,3 +33,6 @@ check-complete:
 
 paper:
 	./paper/build.sh
+
+paper-depth:
+	./paper/build-draft.sh depth

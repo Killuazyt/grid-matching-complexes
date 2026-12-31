@@ -1,0 +1,125 @@
+\newpart
+\section{A finite certificate for small cross-sections}
+Here is a second lower-bound method. It accommodates arbitrary
+modifications of the first layer of a strip and gives some
+higher-dimensional instances of the depth conjecture. This section
+uses finite integer checks, independent of the proof above.
+
+Let $H$ be a graph on $m$ vertices. In $H\square P_n$ modify the
+first layer by a word $W$ of length $m$. The letter $\dd$ deletes
+a vertex, $\rr$ retains it, and $\pp$ retains it with an extra
+pendant edge to a new leaf. Write $G_n(W)$ for the resulting graph.
+For a complex set $\eta=2+\conn$, with value zero on the empty
+realization and infinity on a contractible space.
+
+\begin{theorem}\label{thm:layers}
+For each of the fifteen graphs
+\[
+  P_m\ (1\le m\le11),\quad P_2\square P_b\ (b=2,4,5),\quad
+  P_2\square P_2\square P_2
+\]
+the certified weights $v_H(W)$ satisfy $v_H(\rr^m)\le1$ and
+\begin{equation}\label{eq:depth}
+ mn-3\bigl(|F|+\eta(\lk_{\M(G_n(W))}F)\bigr)\ \le\ v_H(W)
+\end{equation}
+for every $n\ge1$, word $W$ and matching $F$ of $G_n(W)$.
+Thus the depth of
+a box with one arbitrary side and product of remaining sides
+at most eleven is exactly $\lceil(N-4)/3\rceil$.
+\end{theorem}
+
+For the last assertion apply \eqref{eq:depth} to the ordinary
+word and take the integer ceiling. All remaining cross-sections
+of order at most eleven have a factor divisible by three.
+Use Section~3.1 there and Section~5 for sharpness. The case of a
+path is already included in Theorem~\ref{thm:main}.
+
+\subsection{Two lower bounds at a seam edge}
+Write $e=xy$ from the first layer into the next. Remove the edge
+and use the following instructions on $x,y$. A $\pp$ instruction
+adds one leaf even if there is already one. The third entry is
+a shift to add to $\eta$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Rule & First branch & Second branch\\
+\midrule
+0 & $(\rr,\rr,0)$ & $(\dd,\dd,1)$\\
+1 & $(\dd,\pp,0)$ & $(\pp,\rr,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each rule bounds $\eta$ from below by the minimum of its two
+shifted values. Rule 0 attaches a cone over the link of $e$.
+For Rule 1, let $X$ be the current matching complex and $A$ the
+subcomplex forbidding all edges at $x$ except $e$. This is the
+first branch. With $Y$ the deletion of $e$, we have $X=A\cup Y$.
+The second branch is $Y$ with a cone on $A\cap Y$, hence models
+the cofiber of $A\hookrightarrow X$. When $|A\cap Y|$ is empty,
+both descriptions give $|Y|$ with an isolated point. If $A$ and the cofiber
+are $c$-connected so is $X$. Use paths for $c=0$, van Kampen for
+simple connectivity, then homology and Hurewicz. In detail,
+for $c\ge1$ the quotient by connected $A$ kills precisely the normal
+closure of the image of $\pi_1(A)$. That image is trivial, so
+$\pi_1(X)$ vanishes. The reduced homology sequence gives vanishing
+through degree $c$. Nonemptiness follows from $A$.
+
+\newpart
+\subsection{Verifiable inequalities}
+If $y$ is already removed by the fixed matching, only the first
+branch of Rule 0 applies. In Rule 1 the first branch deletes $x$
+and the extra leaf at the absent $y$ is isolated. The second
+branch adds a cone to $X$ over that first branch. This gives the
+same cofiber argument, with a trivial bound if the first branch
+has empty realization.
+
+For a single modified layer $C$, allowing two added leaves per
+vertex, compute $q(C)\le\eta(\M(C))$. At a leaf edge $ab$ with
+$a$ the leaf, take the minimum of $1+q(C-\{b,c\})$ over all other
+edges $bc$. The empty minimum is infinity. Indeed the subcomplex
+forbidding those other edges is a cone. Collapsing it leaves the
+wedge of the suspensions of the indicated matching complexes,
+with a separate point for each empty realization. Use the first
+available added leaf. With no added leaves use zero for an edgeless
+graph, infinity in the presence of an isolated edge, and otherwise
+the best bound obtained by Rule 0 over all choices of edge.
+
+Write $v=v_H$. Check the following inequalities for each word.
+\begin{enumerate}
+\item For an edge in the first layer, including a pendant, let $W'$
+replace its endpoints in $H$ by $\dd$. Require $v(W')-3\le v(W)$.
+\item Require $m-3q(G_1(W))\le v(W)$.
+\item For each subset $T$ of nondeleted positions set those positions
+to $\dd$ both on the left and in an initially ordinary right word.
+Process the remaining nondeleted positions by the two seam rules.
+At each node one may choose the next position and rule, but both
+branches must pass. At termination let $C$ denote the resulting
+left layer, $Z$ the right word and $h$ the sum of shifts. Require
+\begin{equation}\label{eq:cut}
+  v(Z)-3q(C)\le v(W)-m+3|T|+3h .
+\end{equation}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:layers} from the checks]
+Induct on length, then on the radix-three index of $W$ with
+$\dd,\rr,\pp$ valued $0,1,2$. An internal first-layer edge of $F$
+reduces the index by the first check. Removing this edge and deleting
+its endpoints leaves the same link graph up to isolated vertices.
+This reduces length one to the second check.
+
+Otherwise let $T$ be the fixed seam edges and let $F'$ be the
+remaining matching in the suffix. Cut in the link graph, using
+the occupied-endpoint convention above. A branch that deletes a
+right endpoint of a required edge of $F'$ is absent. Every actual
+terminal graph is the disjoint union, up to isolated vertices, of
+$C$ and the graph for the link of $F'$ in $G_{n-1}(Z)$. Disjoint
+graphs give joins of complexes, with $\eta(K*L)\ge\eta(K)+\eta(L)$.
+The induction hypothesis on the suffix and \eqref{eq:cut} therefore
+give
+\[
+ mn-3\bigl(|F|+h+q(C)+\eta(\lk_{\M(G_{n-1}(Z))}F')\bigr)
+ \le m-3(|T|+h+q(C))+v(Z)\le v(W).
+\]
+Taking the minimum of the shifted bounds at every cut proves
+\eqref{eq:depth}.
+\end{proof}

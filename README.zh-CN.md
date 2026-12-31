@@ -43,6 +43,8 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 
 ## 任意矩形
 
+[深度定理论文 PDF](output/pdf/depth-of-grid-matching-complexes.pdf) · [源码和示意图](paper/depth)
+
 **[PROVED，内部复核]** 对所有正整数 $m,n$，普通矩形网格匹配复形的
 [同伦深度](research/proofs/rectangle-depth.md)恰为
 $d=\lceil(mn-4)/3\rceil$，而且它的 $d$ 维骨架是顶点可分解的。

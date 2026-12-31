@@ -62,3 +62,6 @@
 * Certified all-length estimates for arbitrary first-layer modifications
   at fifteen cross-sections, including the cube. This gives the exact
   depth on all path products of cross-section at most eleven.
+
+* Added a ten-page manuscript on depth, with the block construction,
+  the nonvanishing argument and the higher-dimensional layer certificate.

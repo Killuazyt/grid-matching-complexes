@@ -1,0 +1,295 @@
+\noindent\textbf{Abstract.}
+Let $X$ be the matching complex of the Cartesian product of two paths
+or cycles, with $N$ graph vertices. Its homotopical depth is
+$d=\lceil(N-4)/3\rceil$. In fact its $d$-skeleton is pure and
+vertex-decomposable. This proves the rectangular case of a conjecture
+of Jonsson. A monotone choice of directions in $3\times3$ blocks gives
+a decision tree, including at periodic boundaries. In a box of any
+dimension with at least two nontrivial sides, a spherical class in
+degree $d$ survives inclusion in the complete graph. For boxes with
+one arbitrary side and cross-section of order at most eleven we also
+prove the lower bound on depth by a finite certificate. The two-factor
+theorem is independent of this computation.
+
+\section{The first possible homology group}
+For a finite simple graph $G$, the vertices of $\M(G)$ are its edges
+and the faces are the sets of pairwise disjoint edges. A matching
+of size $k$ has dimension $k-1$. We use every matching, including
+the empty one. The product $A\square B$ has an edge when exactly one
+coordinate changes along an edge of its factor. Write $P_m$ and $C_m$
+for the path and cycle on $m$ vertices, with $m\ge 1$ for paths and
+$m\ge 3$ for cycles.
+
+Let $\sk_j X$ denote the complex of faces of dimension at most $j$.
+The \emph{homotopical depth} of $X$ is the largest $j$ for which this
+skeleton is homotopy Cohen--Macaulay of dimension $j$
+\cite[\S\S3.4.2, 3.6.1]{Thesis}. It is pure of dimension $j$ and
+the link of each face $F$, including the empty face, is
+$(j-|F|-1)$-connected. A nonempty realization is $(-1)$-connected.
+The complex $\{\varnothing\}$ has connectivity $-2$.
+
+\begin{theorem}\label{thm:main}
+Suppose $G=A\square B$ with each factor a path or a cycle, $N=|V(G)|$
+and $X=\M(G)$. Then
+\[
+  \depth X=d=\left\lceil\frac{N-4}{3}\right\rceil,\qquad
+  \conn(\lk_X F)\ \ge\ d-|F|-1
+\]
+for every matching $F$. Moreover $\sk_d X$ is pure and vertex-decomposable.
+If $G$ has two nontrivial factors or is a cycle, then $\conn X=d-1$
+and $\HH_d(X;\Z)$ is nonzero.
+\end{theorem}
+
+In 2005 Jonsson asked for this depth in every product of paths
+\cite[Conjecture 2.6]{Jonsson}. He proved the formula for $3\mid N$
+and for rectangles with a side of length at most two. Related
+calculations include the two-row homotopy type \cite{Matsushita}
+and the three-row connectivity \cite{CSS}. Determining depth
+requires lower bounds on every link. The obstruction to a direct
+extension of Jonsson's proof is that the two leftover strips favour
+perpendicular directions for their triples of vertices.
+
+\newpart
+\section{From graph partitions to a pure skeleton}
+A pure $j$-dimensional complex is vertex-decomposable if it is a
+simplex, or has a vertex whose deletion and link are pure
+vertex-decomposable of dimensions $j$ and $j-1$ respectively.
+The dimension condition prevents a facet of the link from being
+a facet of the deletion. We include the simplex of dimension $-1$.
+
+To \emph{ask} about an edge of $G$ is to split into a no branch
+where the edge is erased and a yes branch where its two endpoints
+are removed. These give the deletion and link of the corresponding
+vertex of $\M(G)$. An edge lost with a previously removed endpoint
+is skipped. The following formulation of Jonsson's method
+\cite[Theorems 1.1 and 2.4]{Jonsson} keeps track of earlier answers.
+
+\begin{lemma}\label{lem:parts}
+Suppose that every terminal graph of such a decision tree admits a
+partition of its vertices into at most $t$ parts. Each part induces a
+singleton, an edge or a path on three vertices. The middle of each
+path has no other neighbour in the terminal graph. Then $\sk_j\M(G)$
+is pure and vertex-decomposable of dimension $j$ for
+\[
+ -1\le j\le \left\lceil (N-t)/2\right\rceil-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Ask all remaining edges between distinct parts. A positive answer
+can only shorten a part, since the middle of a path cannot be lost.
+Drop empty parts. With $k$ positive answers in the whole branch
+and $c$ final parts of order at least two, we have $N-2k\le t+2c$.
+The final complex is a join of $c$ discrete spaces of one or two
+vertices each.
+
+For $0\le r\le c$ its faces of size at most $r$ form a pure
+vertex-decomposable complex of dimension $r-1$. For $r>0$ delete
+a point of a two-point factor if possible, otherwise any point
+when $c>r$. There remain at least $r$ factors in the deletion
+and at least $r-1$ other factors in the link, with the corresponding
+size limits. Induct on the number of points. The cases $r=0$
+and $c=r$ with all factors singletons are simplices.
+
+This proves the needed statement at the leaves with the required
+dimension lowered by $k$. Ascend the tree. At dimension $j\ge0$
+the deletion of a vertex of the skeleton is the $j$-skeleton of
+the deletion. Its link is the $(j-1)$-skeleton of the link. Thus
+the two branches give precisely the recursion above. Dimension
+$-1$ requires no further decisions.
+\end{proof}
+
+A pure vertex-decomposable $j$-complex has $(j-f-1)$-connected
+links at faces of size $f$. Induct in the same recursion. A face
+through the vertex uses the vertex link. At a face avoiding it the
+link either stays unchanged from the deletion or receives a cone
+on the link of the enlarged face. The latter link is one degree
+less connected than required, which suffices by the cone attachment
+lemma. In low dimensions use nonemptiness, paths and van Kampen,
+and in higher dimensions also the homology sequence and Hurewicz.
+Passing from the skeleton of a link to the full link preserves
+this bound by cellular approximation.
+
+\newpart
+\section{Choosing directions in the blocks}
+\subsection{A side divisible by three}
+In $J\square P_{3b}$ or $J\square C_{3b}$, with any finite simple $J$,
+use consecutive triples in the second direction. Ask all edges
+between their centres. For each yes, replace the two affected triples
+by the two pairs of corresponding ends. These pair edges run parallel
+to the queried edge and have not been asked. Surviving centres
+have no other neighbours. For a triangle factor also ask the edge
+between the two ends of each intact triple, leaving a singleton on a
+yes answer. Lemma~\ref{lem:parts} applies with $t=N/3$. This is the
+divisible-side argument of \cite[Theorem 2.4]{Jonsson} with a cycle
+allowed.
+
+\subsection{The first round}
+Now let $m=3a+s$ and $n=3b+r$, $s,r\in\{1,2\}$. Take $a$ rows and
+$b$ columns of full $3\times3$ blocks from the upper left. The bottom
+strip consists of $s\times3$ blocks of horizontal triples, of type
+$\hor$. The right strip consists of $3\times r$ blocks of vertical
+triples, of type $\ver$. Partition the $s\times r$ corner into
+$\lceil sr/2\rceil$ pairs or singletons, using parallel edges for a
+$2\times2$ corner. At periodic boundaries the strip also meets the
+blocks on the opposite side.
+
+Ask the middle edge across every interface of length three. Call it
+\emph{marked} for a yes answer. At a full block this removes just
+the corresponding side midpoint. All marked edges are disjoint.
+In particular two opposite marks cannot use the same centre of a
+one-cell strip. No question is asked across a short strip interface.
+
+\begin{center}
+\begin{minipage}{.34\linewidth}\centering\BlockExample\end{minipage}\hfill
+\begin{minipage}{.61\linewidth}\small
+\textbf{Figure 1.} Six marked interfaces on an open $8\times8$
+grid. K is the reserved corner. The colours show the eventual
+directions, with a mixed block M above the bottom strip.
+
+\medskip
+The bottom-left full block becomes H in the first pass. This in
+turn puts the top-left block in H. The mixed block sees H below
+and V on the right. Both of its remaining side midpoints have
+been removed too.
+\end{minipage}
+\end{center}
+
+\subsection{A monotone iteration}
+Let $D$ be the full blocks, and $\calH_0,\calV_0$ the bottom and right
+strip blocks. Say a vertical interface joins neighbours above and
+below, and a horizontal one joins neighbours left and right. For
+$\calH_0\subseteq S\subseteq \calH_0\cup D$ put
+\begin{align*}
+ U(S)&=\{z\in D:\ z\text{ has a marked vertical interface with }S\},\\
+ V(S)&=\calV_0\cup(D\setminus U(S)),\\
+ T(S)&=\calH_0\cup\{z\in U(S):\
+ z\text{ has no marked horizontal interface with }V(S)\}.
+\end{align*}
+An increase of $S$ can only enlarge $U(S)$ and shrink $V(S)$.
+Thus $T$ is monotone. Iteration from $\calH_0$ gives an increasing
+sequence and terminates at a fixed point $S$.
+
+\newpart
+\section{Turning the triples}
+Give the blocks of $S$ type $\hor$, those of $V(S)$ type $\ver$,
+and the remaining full blocks type $\md$. The fixed point has
+two properties.
+\begin{enumerate}
+\item No mark joins $\hor$ to $\ver$. A full $\ver$ block meeting
+an $\hor$ across a vertical mark would belong to $U(S)$. A full
+$\hor$ meeting a $\ver$ across a horizontal mark would be excluded
+from $T(S)$. The strip blocks meet full blocks only in the relevant
+direction.
+\item Each $\md$ has at least one vertical mark to an $\hor$
+and at least one horizontal mark to a $\ver$. The first condition
+comes from membership in $U(S)$ and the second from exclusion
+from $T(S)$.
+\end{enumerate}
+
+At $\hor$ and $\ver$ take the corresponding ordinary triples. At
+each $\md$ reserve three parts. Including the corner, the number
+of available parts is
+\begin{equation}\label{eq:budget}
+ t=(N-sr)/3+\lceil sr/2\rceil=\lceil N/3\rceil,
+\end{equation}
+since $sr$ can only be $1,2,4$. We can combine the parts of a mixed
+block with those of its neighbours as follows.
+
+\subsection{The mixed blocks}
+At a vertical mark from $\md$ to $\hor$, the facing horizontal triple
+has lost its centre but both ends remain. It supplies them to the
+mixed block. Likewise use the two ends of the facing vertical triple
+at a horizontal mark to $\ver$. These ends are corners of ordinary
+full blocks or end vertices of strip triples. They were never
+queried. No triple is used twice because its centre can be marked
+only once.
+
+\begin{center}
+\Turn{1}{1}\hfill\Turn{1}{2}\hfill\Turn{2}{2}
+\end{center}
+\noindent{\small
+\textbf{Figure 2.} The shaded region is one mixed block. Dashed lines
+join erased vertices. Heavy teal paths turn at the corners and dark
+pairs cover the other vertices. The right and bottom neighbours
+supply ends in every panel. Transpose the middle panel for $(2,1)$.
+Further marks may remove unused side midpoints, shortening dark pairs.}
+
+\medskip
+Let $p$ be the number of vertical sides supplying ends and $q$ the
+number of horizontal ones. At each corner on such a side form a
+part with the adjacent end across each incident supplying side.
+One end gives a pair. Two give a path, whose middle has lost
+both inside neighbours. Its two outside neighbours are exactly
+the supplied ends. This uses all $2(p+q)$ ends and no edge that
+was asked in the first round.
+
+\newpart
+\subsection{The residual pieces}
+The uncovered vertices of the mixed block form a
+$(3-p)\times(3-q)$ rectangle, possibly missing further side
+midpoints. Before those omissions the long dimension is at most
+two. Take parallel pairs and possibly a singleton, omitting the
+missing vertices. In particular for $(1,1)$, deleting opposite
+vertices of the remaining square leaves two singletons and still
+costs only two parts.
+\begin{center}
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+$p$ & $q$ & Parts at corners & Other parts, at most & Available $3+p+q$\\
+\midrule
+1&1&3&2&5\\
+1&2&4&1&6\\
+2&1&4&1&6\\
+2&2&4&1&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The ordinary blocks}
+Consider a mark incident to an ordinary centre. If the centre belongs
+to an $\hor$ block the interface is vertical. The other block is
+$\hor$ or $\md$. In the mixed case we have already used the ends.
+Otherwise both facing centres were removed. Use the two parallel
+pairs of corresponding ends, one pair on each side of the mark,
+using the two parts of the two triples. For a $\ver$ centre argue
+by transposition. A mark meeting an ordinary triple at an end
+just removes the end. At a mixed block a mark not used for a turn
+removes an optional midpoint of the residual piece. This accounts
+also for a mark between two mixed blocks.
+
+We have now allocated every triple with a removed centre. Ask all
+remaining edges between centres of parallel triples within each
+ordinary block, including the strip blocks. On a yes answer replace
+the two triples by the corresponding pairs of ends, omitting missing
+vertices and empty pairs. Their pair edges were never asked. Each
+remaining intact centre with its surviving ends gives one part.
+
+The only extra neighbours of a horizontal centre could lie immediately
+above or below. Within its block the corresponding edges were asked
+or lost. At a block interface they were first-round questions.
+At a short interface between strip blocks and next to the reserved
+corner, only ends are exposed. The same argument applies to a vertical
+centre. All corner paths in mixed blocks already satisfy the
+middle-vertex condition. When no full blocks occur only the strip
+and corner construction is needed.
+
+\subsection{Short periodic strips}
+A cyclic factor of length four gives a narrow strip with one
+ordinary triple per strip block. Its centre has two possible questions,
+one at each interface. If one answer is yes, the other question
+is skipped and the two ends are used only at the marked side.
+If neither is yes, both outside edges have been erased. This also
+explains why the first round asks the edges successively, even
+though the subsequent direction choice is simultaneous.
+
+\begin{proof}[Lower bound for Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:parts} with the number of parts
+in \eqref{eq:budget}. All branches give pure vertex-decomposable
+skeletons through dimension
+\[
+ \left\lceil\frac{N-\lceil N/3\rceil}{2}\right\rceil-1
+   =\left\lceil\frac{N-1}{3}\right\rceil-1=d.
+\]
+The link estimate follows from the final paragraph of Section~2.
+\end{proof}

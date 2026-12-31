@@ -1,0 +1,101 @@
+% Schematic built from the marked interfaces on an 8 by 8 rectangle.
+\definecolor{sky}{HTML}{DFE9F1}
+\definecolor{sand}{HTML}{F7E5D7}
+\definecolor{gridline}{HTML}{A9BDC4}
+\newcommand{\BlockExample}{%
+\begin{tikzpicture}[x=.59cm,y=-.59cm,line cap=round]
+ \foreach \y in {0,3,6}{
+   \foreach \x in {0,3,6}{
+     \pgfmathtruncatemacro{\xx}{min(7,\x+2)}
+     \pgfmathtruncatemacro{\yy}{min(7,\y+2)}
+     \fill[sky!82] (\x-.35,\y-.35) rectangle (\xx+.35,\yy+.35);
+   }
+ }
+ \foreach \x/\y/\a/\b in {0/0/2/2,0/3/2/5,0/6/2/7,3/6/5/7}
+   \fill[mist] (\x-.35,\y-.35) rectangle (\a+.35,\b+.35);
+ \fill[sand] (2.65,2.65) rectangle (5.35,5.35);
+ \fill[black!6] (5.65,5.65) rectangle (7.35,7.35);
+ \foreach \i in {0,...,7}{
+   \draw[gridline,line width=.28pt] (0,\i)--(7,\i) (\i,0)--(\i,7);
+   \foreach \j in {0,...,7} \fill[slate] (\i,\j) circle (1.15pt);
+ }
+ \foreach \x/\y/\u/\v in {1/2/1/3,4/2/4/3,2/4/3/4,5/4/6/4,1/5/1/6,4/5/4/6}{
+   \draw[clay,line width=2pt] (\x,\y)--(\u,\v);
+   \fill[clay] (\x,\y) circle (2.3pt) (\u,\v) circle (2.3pt);
+ }
+ \foreach \x/\y/\a in {1/1/H,1/4/H,4/1/V,4/4/M,1/6.75/H,4/6.75/H,6.75/1/V,6.75/4/V,6.5/6.5/K}
+   \node[fill=white,rounded corners=1.5pt,inner sep=1.8pt,text=ink,font=\sffamily\bfseries\small] at (\x,\y) {\a};
+\end{tikzpicture}}
+
+% Each turn uses donors from below and from the right. Include the
+% left donor for a second horizontal contact and the top donor for a
+% second vertical contact. Coordinates count downwards.
+\tikzset{
+  triple/.style={teal,line width=2pt,line join=round,line cap=round},
+  twopart/.style={ink,line width=1.25pt,line cap=round},
+  marked/.style={clay,line width=.8pt,densely dashed},
+}
+\newcommand{\TurnCross}[2]{%
+  \draw[clay,line width=.95pt] (#1-.085,#2-.085)--(#1+.085,#2+.085)
+             (#1-.085,#2+.085)--(#1+.085,#2-.085);}
+\newcommand{\TurnDot}[2]{\fill[white] (#1,#2) circle (2.6pt);
+  \fill[ink] (#1,#2) circle (1.8pt);}
+\newcommand{\TurnPair}[4]{\draw[twopart] (#1,#2)--(#3,#4);
+  \TurnDot{#1}{#2}\TurnDot{#3}{#4}}
+\newcommand{\TurnPath}[4]{%
+  \draw[triple] (#1,#4)--(#1,#2)--(#3,#2);
+  \TurnDot{#1}{#4}\TurnDot{#3}{#2}
+  \fill[teal] (#1,#2) circle (2.85pt);}
+\newcommand{\Turn}[2]{%
+\begin{tikzpicture}[x=.76cm,y=-.76cm,line cap=round]
+ \path[use as bounding box] (-1.36,-1.3) rectangle (3.35,4.05);
+ \fill[sky!62] (-.34,-.34) rectangle (2.34,2.34);
+ \draw[gridline!80,step=1,line width=.3pt] (0,0) grid (2,2);
+ \draw[marked] (1,2)--(1,3) (2,1)--(3,1);
+ \TurnCross{1}{2}\TurnCross{1}{3}\TurnCross{2}{1}\TurnCross{3}{1}
+ \TurnPath{2}{2}{3}{3}
+ \ifnum#2=2
+  \draw[marked] (0,1)--(-1,1);
+  \TurnCross{0}{1}\TurnCross{-1}{1}
+  \TurnPath{0}{2}{-1}{3}
+ \else
+  \TurnPair{0}{2}{0}{3}
+ \fi
+ \ifnum#1=2
+  \draw[marked] (1,0)--(1,-1);
+  \TurnCross{1}{0}\TurnCross{1}{-1}
+  \TurnPath{2}{0}{3}{-1}
+  \ifnum#2=2
+   \TurnPath{0}{0}{-1}{-1}
+   \TurnDot{1}{1}
+  \else
+   \TurnPair{0}{0}{0}{-1}
+   \TurnPair{0}{1}{1}{1}
+  \fi
+ \else
+  \TurnPair{2}{0}{3}{0}
+  \ifnum#2=2
+   \TurnPair{0}{0}{-1}{0}
+   \TurnPair{1}{0}{1}{1}
+  \else
+   \TurnPair{0}{0}{1}{0}
+   \TurnPair{0}{1}{1}{1}
+  \fi
+ \fi
+ \node[text=ink,font=\small] at (1,3.75) {$(p,q)=(#1,#2)$};
+\end{tikzpicture}}
+
+\newcommand{\OddCase}{%
+\begin{tikzpicture}[x=.70cm,y=-.70cm,line cap=round,line join=round]
+  \foreach \x in {0,...,6} \draw[gridline,line width=.3pt] (\x,0)--(\x,4);
+  \foreach \y in {0,...,4} \draw[gridline,line width=.3pt] (0,\y)--(6,\y);
+  \foreach \x in {0,...,6} {
+    \draw[ink,line width=1.2pt] (\x,0)--(\x,2);
+    \foreach \y in {0,1,2} \fill[ink] (\x,\y) circle (1.7pt);
+  }
+  \draw[triple] (0,3)--(6,3)--(6,4)--(0,4)--cycle;
+  \foreach \x in {0,...,6} \foreach \y in {3,4} \fill[teal] (\x,\y) circle (2.25pt);
+  \draw[clay,line width=2.6pt] (2,4)--(3,4);
+  \fill[clay] (2,4) circle (2.5pt) (3,4) circle (2.5pt);
+  \node[text=clay] at (2.5,4.48) {$e$};
+\end{tikzpicture}}

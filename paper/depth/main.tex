@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=27mm,bottom=26mm,left=28mm,right=28mm,
+            headheight=14pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{microtype,fancyhdr,enumitem,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183144}
+\definecolor{teal}{HTML}{006865}
+\definecolor{mist}{HTML}{DCEEEA}
+\definecolor{slate}{HTML}{475F6D}
+\definecolor{clay}{HTML}{9F4427}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The depth of grid matching complexes},
+  pdfsubject={Rectangles, cylinders, tori and products of paths},
+  pdfauthor={Grid Matching Complexes Project},
+  pdfkeywords={matching complex, grid graph, depth, connectivity, vertex decomposability}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}The depth of grid matching complexes}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\enspace / \enspace 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\fancyfoot[L]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .6ex minus .2ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .6ex minus .2ex}{.7ex}
+\setlist{leftmargin=1.65em,itemsep=.24em,topsep=.37em,parsep=0pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\CC}{\widetilde C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mask}[1]{\mathsf{#1}}
+\newcommand{\br}[1]{\overline{#1}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sus}{\mathcal S}
+\newcommand{\M}{\mathcal M}
+\newcommand{\vcon}[1]{\mathsf{v}_{#1}}
+\newcommand{\proj}{\pi}
+\newcommand{\indicator}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\bn}{\beta}
+\newcommand{\repo}{https://github.com/Killuazyt/grid-matching-complexes}
+\newcommand{\arctext}[2]{\href{#1}{#2}}
+\newcommand{\thedate}{31 December 2026}
+\newcommand{\depth}{\operatorname{hdepth}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\conn}{\operatorname{conn}}
+\newcommand{\sk}{\operatorname{sk}}
+\newcommand{\md}{\mathsf M}
+\newcommand{\hor}{\mathsf H}
+\newcommand{\ver}{\mathsf V}
+\newcommand{\dd}{\mathsf D}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\cyc}{\mathbb F_3}
+\newcommand{\newpart}{\clearpage}
+\input{figures}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{teal}COMBINATORIAL TOPOLOGY}
+\hfill{\small\sffamily\color{slate}Research draft\quad \thedate}
+\par\vspace{6pt}
+\hrule height .6pt
+\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}The depth of grid matching complexes\par}
+\vspace{6pt}
+\noindent{\large\color{slate}Rectangles, cylinders, tori and products of paths\par}
+\vspace{11pt}
+\noindent{\small\href{\repo}{Grid Matching Complexes Project}\quad
+\textit{AI-assisted manuscript, without external peer review}\par}
+\vspace{13pt}
+\input{depth}
+\input{sharpness}
+\input{layers}
+\input{review}
+\begingroup
+\small\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

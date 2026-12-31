@@ -87,6 +87,8 @@ guaranteed summands for every prefix length at least ten.
 
 ## Every rectangle
 
+[Read the depth paper](output/pdf/depth-of-grid-matching-complexes.pdf) · [Source and diagrams](paper/depth)
+
 **[PROVED, internal review]** For $m,n\ge1$ the [homotopical depth](research/proofs/rectangle-depth.md)
 of the ordinary matching complex of $P_m\square P_n$ equals
 
