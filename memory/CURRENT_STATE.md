@@ -1,6 +1,15 @@
 # State · 2026-12-31 UTC
 
-## Resume here
+## First manuscript re-examination
+
+Three [independent AI reports](../research/reviews/three-row-ade4516) on `ade4516`
+recommend minor revisions. [REFUTED] is unchanged. The initial
+search missed decisive earlier public evidence at length 17 in SCOPE.
+[Revised source record](../docs/three-row-literature.md). Preserve
+this correction in every reuse. The question of priority for the
+all-length classification is distinct.
+
+## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),
 [full classification](../paper/README.md) and [sign distribution](../research/proofs/sign-runs.md)

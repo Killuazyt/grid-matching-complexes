@@ -235,3 +235,7 @@
 
 * Added a bilingual reading guide and `make check-papers`. Rebuilt all
   nine manuscripts from a clean archive and recorded final checks.
+
+* Added [three internal referee reports](research/reviews/three-row-ade4516)
+  and seven independent checks for the first manuscript. Corrected the
+  literature record to credit the SCOPE sign data and Read's dimer series.

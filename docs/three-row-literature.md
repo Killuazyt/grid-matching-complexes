@@ -12,21 +12,52 @@ Let $M_n$ contain **all** matchings of $G_n$, including the empty matching.
 Equivalently $M_n=\operatorname{Ind}(L(G_n))$. Write $\beta_i$ for the rank
 of reduced integral homology and $a_n=(-1)^{n-1}\widetilde\chi(M_n)$.
 
-Among the sources checked, I found no surviving proof settling
+**Correction following the second search on 31 December.** The initial
+search missed a direct precedent. The [SCOPE half-turn record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
+dated 11 October 2026 implies a counterexample to
 [Chauhan, Sharma and Shukla, Conjecture 4.1](https://arxiv.org/pdf/2609.27366v1#page=22)
-and no independent report of the pair $(\beta_9,\beta_{10})=(273,2)$ at
-length ten. An earlier **retracted** paper did predict nonzero homology
+at length seventeen. This rules out claiming the signed obstruction as
+new. We have yet to locate an earlier valid calculation of
+$(\beta_9,\beta_{10})=(273,2)$ at length ten. An earlier **retracted** paper did predict nonzero homology
 in degree ten at that length. Any history of this example should mention
 that prediction and the earlier reported failure at length nine.
 
-The search also sought a sign obstruction at length seventeen, propagation
-by ten columns and eleven suspensions, the highest nonzero degree
+The search separately investigated propagation by ten columns and
+eleven suspensions, the highest nonzero degree
 $n-1+\lfloor n/10\rfloor$, a full Betti formula, and a homotopy classification.
 I found no earlier source establishing those conclusions for these grids.
 Counting matchings by a transfer matrix, finding low-degree homology by
 deletion and link, and cancelling filtered chain generators all have clear
 precedents. The distinction matters for attributing the methods and the
 specific calculations.
+
+## Two precedents for the sign test
+
+[Read, 1982, pp. 55–56, (3.6)–(3.7)](https://doi.org/10.1007/BF02193034)
+gives a bivariate rational function $A(x,t)$ for placing dimers on the
+open $3\times N$ rectangle, one factor $x$ per dimer and $t$ per column.
+The [original printed formula](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=62)
+at $x=-1,t=-z$ gives the precise rational series below. The numerator
+becomes $(1-2z+z^2)(1+z+z^2)=(1-z)(1-z^3)$. The denominator becomes
+$1-2z-2z^3+4z^4+2z^5+z^6$. The same substitution in the free-boundary
+formula on [Kong, p. 8](https://arxiv.org/pdf/cond-mat/0611449#page=8)
+agrees. Both are counting precedents.
+
+A separate [SCOPE reflection record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/orthogonal-reflection-lefschetz-formulas-for-3-times-n-grid-matc--c1da8c8f4653/RESULT.md#L8-L14)
+already gives the signed generating function with variable $-z$ in our
+normalization. The [half-turn calculation, lines 72–85](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
+gives both $\widetilde\Lambda(1;X_n)=-F_n$ and $F_{17}=320$ for the
+ordinary complex. Its [program, lines 109–119](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/verify.py#L109-L119)
+also explicitly identifies the identity value as $-320$. This is the
+ordinary reduced Euler characteristic. The full group **quotient** has
+reduced Euler characteristic $-51$ and is a different space. The
+[search record, line 64](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/AUDIT.json#L64) combines the precise
+conjecture, counterexample, value and length in one query. A search
+string is evidence of awareness, with no status as a theorem. The
+mathematical implication follows from the displayed equalities alone,
+since a wedge of 16-spheres has nonnegative reduced Euler characteristic.
+This matters even though §5 is about symmetry quotients and the authors
+make no explicit conjecture-resolution claim there.
 
 ## What was already known in 2005
 

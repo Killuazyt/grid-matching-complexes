@@ -1,5 +1,13 @@
 # Next steps
 
+For the first manuscript, follow the [line-by-line review](../research/reviews/three-row-ade4516)
+and [updated evidence on priority](../docs/three-row-literature.md).
+In particular preserve the distinction between an earlier obstruction
+at 17 and a sharp threshold proof. Keep the historical reviews tied
+to their original revision when editing the manuscript.
+
+## Further research
+
 1. Extend [the decision tree](../research/proofs/rectangle-depth.md)
    to three or more nontrivial path factors. A planar turn may
    acquire extra neighbours in the new direction. Check this

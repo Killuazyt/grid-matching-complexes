@@ -10,8 +10,15 @@ of $(n-1)$-spheres? This is [Chauhan, Sharma and Shukla, Conjecture 4.1
 **No.** The first failure is at ten columns. In fact the
 [manuscript](paper) gives the full homotopy type for every $n\ge1$.
 There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
-dimensions. The classification has passed two stages
-of internal review. The second also covers the attachment theorem. See the [scope of the second audit](research/reviews/manuscript-review.md).
+dimensions. [Three fresh AI referee reports](research/reviews/three-row-ade4516) check the frozen
+draft line by line and request minor revisions. No external human peer
+review has taken place.
+
+**Prior evidence matters.** A [SCOPE record dated 11 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
+already contains the sign obstruction at 17. We credit this precedent
+and make no priority claim for the disproof. The sharp threshold, the
+integral ranks and the all-length homotopy type require separate
+arguments. See [the source comparison](docs/three-row-literature.md).
 
 ### Reading guide
 

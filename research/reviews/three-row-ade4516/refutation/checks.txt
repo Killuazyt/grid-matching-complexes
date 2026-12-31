@@ -1,0 +1,35 @@
+Explicit S^10 checks: supports [6912, 6912] pairings [[1, 0], [0, 1]] zero boundaries, full last column
+Length 1 critical supports by size {1: 1}
+Length 2 critical supports by size {2: 2}
+Length 3 critical supports by size {3: 5}
+Length 4 critical supports by size {4: 9}
+Length 5 critical supports by size {5: 16}
+Length 6 critical supports by size {6: 31}
+Length 7 critical supports by size {7: 55}
+Length 8 critical supports by size {8: 94}
+Length 9 critical supports by size {9: 163}
+Length 10 critical supports by size {10: 275, 11: 4}
+Projection cache CacheInfo(hits=389750, misses=637854, maxsize=32768, currsize=32768)
+Critical size 11 in bit notation [40142928806918, 40142928814086, 73122908931078, 73122908938246]
+Boundary columns, 1-based rows sorted by integer mask [{100: 1, 215: -1, 254: 1}, {}, {}, {72: -1, 143: -1, 172: 1}]
+Integral quotient ranks in dimensions 9,10 273 2
+All 8 link lists agree and are connected
+Alternative edge order, critical counts Counter({10: 294, 11: 23})
+Projection cache CacheInfo(hits=2847348, misses=4827165, maxsize=32768, currsize=32768)
+Alternative order, unit pivot rank 21
+Z_17 coefficients [1, 82, 3131, 73990, 1213254, 14670204, 135705291, 983422178, 5671456211, 26299138902, 98683115957, 300610026338, 743832542246, 1492301759048, 2417213225106, 3140060555020, 3240516582626, 2623141236488, 1637901413455, 771690463170, 266389495731, 64707711602, 10433398782, 1019521332, 51340341, 913458] total 16841658983944
+Normalized reduced Euler [1, 1, 2, 5, 9, 16, 31, 55, 94, 163, 271, 432, 673, 993, 1346, 1605, 1369, -320]
+Orbit matrix [[1, 0, -1, -2, -1, -1], [0, 1, 1, 1, 0, 0], [1, 2, 0, 0, 1, 0], [-1, -1, 0, 0, 0, 0], [-1, 0, -1, 0, 0, 0], [1, 0, 0, 0, 0, 0]]
+Uncancelled cofactor and determinant (1, -1, 0, -1, 1) (1, -2, 0, -2, 4, 2, 1)
+Low-degree Betti table
+3 [5, 0, 0] 5
+7 [55, 0, 0] 55
+9 [163, 0, 0] 163
+10 [273, 2, 0] 271
+11 [444, 12, 0] 432
+16 [4191, 2822, 0] 1369
+17 [6352, 6672, 0] -320
+20 [21394, 68696, 4] -47298
+Exact elimination and Euler identity OK, return shifts agree through 100
+Raw generators from model labels [12, 7, 8, 5, 7, 4, 5, 3] 308 288721
+K7 quotient: 85 cycle coordinates, 84 unit pivots, gcd 3 join cycle coordinate 1

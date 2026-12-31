@@ -272,3 +272,15 @@ papers: $(DRAFT_TARGETS)
 
 check-papers:
 	sh paper/check-builds.sh
+
+REVIEW_PATH = research/reviews/three-row-ade4516
+.PHONY: check-three-reviews
+check-three-reviews:
+	$(PYTHON) -B -c 'import sys; __debug__ or sys.exit("Run with assertions enabled")'
+	$(PYTHON) -B $(REVIEW_PATH)/algebra/audit.py
+	$(PYTHON) -B $(REVIEW_PATH)/algebra/components.py 150
+	$(PYTHON) -B $(REVIEW_PATH)/geometry/audit.py
+	$(PYTHON) -B $(REVIEW_PATH)/geometry/filtered_tests.py
+	$(PYTHON) -B $(REVIEW_PATH)/refutation/finite_certificate.py
+	$(PYTHON) -B $(REVIEW_PATH)/refutation/second_order.py
+	$(PYTHON) -B $(REVIEW_PATH)/refutation/arithmetic.py

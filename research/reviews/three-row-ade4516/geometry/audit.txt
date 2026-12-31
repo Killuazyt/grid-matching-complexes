@@ -1,0 +1,41 @@
+B per-mask compression, determinant and principal minor verified
+G_17 total and signed 16841658983944 -320
+n=0..40 vertex deletion and full column polynomial agree, a[0:18] [1, 1, 2, 5, 9, 16, 31, 55, 94, 163, 271, 432, 673, 993, 1346, 1605, 1369, -320]
+P, Q, R, specialization t=-1 verified
+n 1 size-graded ranks {1: 1} sign 1
+n 2 size-graded ranks {2: 2} sign 2
+n 3 size-graded ranks {3: 5} sign 5
+n 7 size-graded ranks {7: 55} sign 55
+n 9 size-graded ranks {9: 163} sign 163
+n 10 size-graded ranks {10: 273, 11: 2} sign 271
+n 11 size-graded ranks {11: 444, 12: 12} sign 432
+n 16 size-graded ranks {16: 4191, 17: 2822} sign 1369
+n 17 size-graded ranks {17: 6352, 18: 6672} sign -320
+n 20 size-graded ranks {20: 21394, 21: 68696, 22: 4} sign -47298
+State recurrence and positive return counts agree through 150
+Raw T-state counts 308 288721
+K7 integral unit pivots 84 residual gcd 3 tracked cycle 1
+All eight n=3 link lists and connectedness verified
+Dimension inequalities spot-tested up to ell=999, r=0..5
+Direct edge cancellation n=1, peak after reduction 2, terminal integral ranks [(1, 1)]
+Direct edge cancellation n=2, peak after reduction 5, terminal integral ranks [(2, 2)]
+Direct edge cancellation n=3, peak after reduction 9, terminal integral ranks [(3, 5)]
+Direct edge cancellation n=4, peak after reduction 16, terminal integral ranks [(4, 9)]
+Direct edge cancellation n=5, peak after reduction 35, terminal integral ranks [(5, 16)]
+Direct edge cancellation n=6, peak after reduction 68, terminal integral ranks [(6, 31)]
+Direct edge cancellation n=7, peak after reduction 121, terminal integral ranks [(7, 55)]
+Direct edge cancellation n=8, peak after reduction 227, terminal integral ranks [(8, 94)]
+Direct edge cancellation n=9, peak after reduction 415, terminal integral ranks [(9, 163)]
+Direct edge cancellation n=10, peak after reduction 730, terminal integral ranks [(10, 273), (11, 2)]
+Direct edge cancellation n=11, peak after reduction 1310, terminal integral ranks [(11, 444), (12, 12)]
+Direct edge cancellation n=12, peak after reduction 2320, terminal integral ranks [(12, 717), (13, 44)]
+Different edge order n=9, peak 415, terminal integral ranks [(9, 163)]
+Different edge order n=10, peak 730, terminal integral ranks [(10, 273), (11, 2)]
+Different edge order n=11, peak 1310, terminal integral ranks [(11, 444), (12, 12)]
+Different edge order n=12, peak 2320, terminal integral ranks [(12, 717), (13, 44)]
+Terminal rank-one block, Smith divisor 1, size 11 to 10
+G10 extension [] [(27, 30), (28, 30), (29, 30)] size ranks [(10, 8), (11, 294)] required lower bound (11, 2)
+G10 extension [(30, 31), (31, 32)] [(27, 30), (27, 32), (28, 31), (29, 30)] size ranks [(11, 506), (12, 24)] required lower bound (12, 2)
+G10 extension [(30, 31), (31, 32), (30, 32)] [(27, 31), (28, 31), (29, 31)] size ranks [(11, 546), (12, 4)] required lower bound (12, 4)
+G10 extension [(30, 31), (31, 32), (30, 32)] [(27, 30), (28, 31), (29, 32)] size ranks [(11, 612), (12, 36)] required lower bound (12, 4)
+All assertions passed

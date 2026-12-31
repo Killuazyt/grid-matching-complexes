@@ -1,0 +1,2 @@
+Integral comparisons of all 168 lower-ideal intervals for 44 transitions
+All 7392 tests passed. Every terminal differential vanishes.

@@ -1,5 +1,10 @@
 # Status · 2026-12-31 UTC
 
+The [new independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
+The [record of earlier work](docs/three-row-literature.md) identifies
+the same signed obstruction at 17 in an earlier public source.
+No first-solution claim is made.
+
 | Tag | Statement | Evidence |
 |---|---|---|
 | [REFUTED] | Conjecture 4.1 on one sphere dimension | [Hand calculation at length 17](research/proofs/euler.md) |

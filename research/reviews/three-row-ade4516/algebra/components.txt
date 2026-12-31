@@ -1,0 +1,35 @@
+G17 matching polynomial low to high (1, 82, 3131, 73990, 1213254, 14670204, 135705291, 983422178, 5671456211, 26299138902, 98683115957, 300610026338, 743832542246, 1492301759048, 2417213225106, 3140060555020, 3240516582626, 2623141236488, 1637901413455, 771690463170, 266389495731, 64707711602, 10433398782, 1019521332, 51340341, 913458) sum 16841658983944
+Signed transfer, determinant and independent deletion recurrence through 40 OK
+Polynomial identities, sample table, sign and support through 150 OK
+forward n 0 shapes 2 largest 3 active classes 1 seconds 0.0
+forward n 10 shapes 31 largest 95 active classes 17 seconds 0.007
+forward n 20 shapes 71 largest 202 active classes 73 seconds 0.041
+forward n 30 shapes 111 largest 365 active classes 169 seconds 0.115
+forward n 40 shapes 151 largest 520 active classes 305 seconds 0.234
+forward n 50 shapes 191 largest 682 active classes 481 seconds 0.413
+forward n 60 shapes 231 largest 845 active classes 697 seconds 0.759
+forward n 70 shapes 271 largest 1000 active classes 953 seconds 1.116
+forward n 80 shapes 311 largest 1162 active classes 1249 seconds 1.453
+forward n 90 shapes 351 largest 1325 active classes 1585 seconds 1.854
+forward n 100 shapes 391 largest 1480 active classes 1961 seconds 2.312
+forward n 110 shapes 431 largest 1642 active classes 2377 seconds 2.843
+forward n 120 shapes 471 largest 1805 active classes 2833 seconds 3.547
+forward n 130 shapes 511 largest 1960 active classes 3329 seconds 4.426
+forward n 140 shapes 551 largest 2122 active classes 3865 seconds 5.239
+forward n 150 shapes 587 largest 2266 active classes 4441 seconds 6.059
+reverse n 10 shapes 30 largest 63 active classes 17 seconds 0.005
+reverse n 20 shapes 70 largest 127 active classes 73 seconds 0.03
+reverse n 30 shapes 110 largest 225 active classes 169 seconds 0.082
+reverse n 40 shapes 150 largest 323 active classes 305 seconds 0.162
+reverse n 50 shapes 190 largest 424 active classes 481 seconds 0.276
+reverse n 60 shapes 230 largest 525 active classes 697 seconds 0.425
+reverse n 70 shapes 270 largest 623 active classes 953 seconds 0.606
+reverse n 80 shapes 310 largest 724 active classes 1249 seconds 0.827
+reverse n 90 shapes 350 largest 825 active classes 1585 seconds 1.107
+reverse n 100 shapes 390 largest 923 active classes 1961 seconds 1.591
+reverse n 110 shapes 430 largest 1024 active classes 2377 seconds 2.192
+reverse n 120 shapes 470 largest 1125 active classes 2833 seconds 2.775
+reverse n 130 shapes 510 largest 1223 active classes 3329 seconds 3.218
+reverse n 140 shapes 550 largest 1324 active classes 3865 seconds 3.708
+reverse n 150 shapes 586 largest 1414 active classes 4441 seconds 4.217
+Graph ranks from both directions and the relative image in the forward computation agree through 150

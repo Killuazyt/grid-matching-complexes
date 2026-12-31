@@ -9,6 +9,10 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **结论**　猜想恰在 $1\le n\le9$ 成立。所有长度的同伦型、各维球面个数的公式和证明，见[英文论文和源码](paper)。论文的主证明不依赖有限样本的外推。
 
+[三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。尚无人类同行独立评审。
+
+**优先权说明**　[标注日期为 2026 年 10 月 11 日的 SCOPE 记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已经给出可直接反驳猜想的 17 列数值。我们不主张首解。第 10 列首次失败、各维整数秩及全长同伦分类是分别核查的结论。[文献对照](docs/three-row-literature.md)
+
 ### 九篇研究稿
 
 只想核对反例，可以先看[六状态手算](research/proofs/euler.md)。

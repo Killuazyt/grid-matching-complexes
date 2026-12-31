@@ -4,6 +4,12 @@
 $P_3\square P_{17}$ is $-320$. Consequently [Conjecture 4.1 of Chauhan,
 Sharma and Shukla](https://arxiv.org/pdf/2609.27366v1#page=22) is **[REFUTED]**.
 
+The [SCOPE half-turn calculation](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85) already
+gives this sign obstruction. [Read's 1982 formula](https://doi.org/10.1007/BF02193034)
+also specializes to the same series. See the
+[historical comparison](../../docs/three-row-literature.md).
+The following proof is an independent derivation.
+
 ## Proof
 
 Write $m_k$ for the number of matchings with $k$ edges in $G_n$, including
