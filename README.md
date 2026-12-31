@@ -155,7 +155,10 @@ uses a [cellular product test](research/lemmas/product-obstructions.md)
 for fourteen remaining pairs.
 
 **[PROVED, computer-assisted]** We have
-[wedge decompositions through twenty columns](research/proofs/four-row-geometric-pairs.md).
+[wedge decompositions through twenty-three columns and at twenty-five](research/proofs/four-row-extended.md).
+At twenty-four the [integral table](experiments/results/four-row-extended.csv)
+gives five free groups. The argument still needs sphere representatives
+in dimension 33.
 For example, the [ranks at twenty](experiments/results/four-row-pair-ranks.csv)
 are 257,916, 25,485,879, 1,212,899 and 89 in dimensions 26 to 29.
 The [geometric argument](research/reviews/four-geometry.md)

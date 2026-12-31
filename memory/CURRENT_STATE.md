@@ -183,3 +183,9 @@ Both tensor orders work. Reversing each internal basis as well can
 fail the path test. See [the audit](../research/reviews/four-product.md).
 Use `make check-four-product`. These checks start from the public
 basis certificate and require no saved process.
+
+After 3cd5786 [integral ranks through length 25](../research/proofs/four-row-extended.md)
+now give the wedge theorem through 23 and at 25. The two seam
+constructions agree on 25,816 integral pair results. The single
+missing dimension at length 24 is 33. Use `make check-four-extended-compare`
+to verify both presentations from scratch. No job needs to be resumed.

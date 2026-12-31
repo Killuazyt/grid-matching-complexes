@@ -89,7 +89,9 @@ $2q^2+2q+1$ 个球面。两条公式都有[不同消元顺序的独立验证](re
 [奇数列的证明](research/proofs/four-row-odd-second-spheres.md)用一个
 [胞腔乘积判据](research/lemmas/product-obstructions.md)处理最后 14 个例外情形。
 
-**[PROVED，计算机辅助]** 已证明[前二十列全部是球面楔和](research/proofs/four-row-geometric-pairs.md)。
+**[PROVED，计算机辅助]** 已证明[前 23 列及 25 列都是球面楔和](research/proofs/four-row-extended.md)。
+24 列的[五个非零同调群](experiments/results/four-row-extended.csv)都是自由群，
+这一证明还缺少第 33 维的球面代表。
 例如，20 列在第 26 至 29 维的[球面重数](experiments/results/four-row-pair-ranks.csv)依次是
 257,916、25,485,879、1,212,899、89。13 列还单独计算了
 [Steenrod 平方](research/proofs/four-row-sq2.md)，得到另一条证明。

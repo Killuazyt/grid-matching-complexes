@@ -169,6 +169,17 @@ disjoint-label product tests. The main program took 69.5 seconds
 and approximately 210 MiB with Python 3.9.6. Also see the
 [extra binary tests and controls](../research/reviews/four-product.md).
 
+### The extension through length 25
+
+With Python 3.9+ and Clang or GCC, run `make check-four-extended`.
+Use `make check-four-extended-compare` for both presentations of
+all 25,816 pairs. The [driver](verification/check_four_row_extended.py)
+builds both ends from the previous integral certificate and supplies
+a [compiled checker](verification/four_row_batch.cpp) with the signed
+basis data. Both commands verify [the table](results/four-row-extended.csv).
+The [details](../research/proofs/four-row-extended.md) include resource
+measurements and the effect of switching the order of one pair.
+
 ## Five covers for area-zero graph flows
 
 Run `make check-grids`. The [script](verification/check_grid_area.py)

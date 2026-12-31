@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-square check-grids check-depth check-complete paper paper-depth
+.PHONY: check check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-extended check-four-extended-compare check-four-square check-grids check-depth check-complete paper paper-depth
 check:
 	$(PYTHON) experiments/verification/check_euler.py
 	$(PYTHON) experiments/verification/check_strip.py
@@ -41,6 +41,18 @@ check-four-second:
 check-four-product:
 	$(PYTHON) experiments/verification/check_four_row_odd_second_spheres.py
 	$(PYTHON) research/reviews/four_product_order.py
+
+tmp/four/batch: experiments/verification/four_row_batch.cpp
+	mkdir -p tmp/four
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -pedantic $< -o $@
+
+check-four-extended: tmp/four/batch
+	$(PYTHON) experiments/verification/check_four_row_extended.py $< > tmp/four/extended.csv
+	cmp tmp/four/extended.csv experiments/results/four-row-extended.csv
+
+check-four-extended-compare: tmp/four/batch
+	$(PYTHON) experiments/verification/check_four_row_extended.py $< --compare > tmp/four/extended-compare.csv
+	cmp tmp/four/extended-compare.csv experiments/results/four-row-extended.csv
 
 check-four-square:
 	$(PYTHON) experiments/verification/check_four_row_sq2.py

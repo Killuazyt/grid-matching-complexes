@@ -92,3 +92,7 @@
 * Proved the geometric splitting one degree below the four-row
   top at odd lengths. Tested the obstruction criterion on the
   fourteen wider cases in two different tensor orders.
+
+* Extended the four-row rank table to length 25 with checked
+  integer arithmetic. Combined the top and bottom splittings
+  to classify lengths 21, 22, 23 and 25.
