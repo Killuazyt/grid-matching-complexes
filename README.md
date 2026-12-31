@@ -34,7 +34,9 @@ The proof needs only three eight-cycles and two short paths. It
 comes with a [Lean check of the cochain obstruction](formalization/lean).
 The [sign test at 17](research/proofs/euler.md) is another short proof.
 The full classification in the first manuscript is independent of the
-finite homology experiments. The [sign distribution proof](research/proofs/sign-runs.md)
+finite homology experiments. A separate [verification for arbitrary indices](research/proofs/uniform-columns.md)
+checks the integral maps, inverses and homotopies behind the rank formula.
+The [sign distribution proof](research/proofs/sign-runs.md)
 was written after that manuscript.
 
 | Manuscript | Pages | Proof and reproduction guide |

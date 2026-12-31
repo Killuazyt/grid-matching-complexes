@@ -45,6 +45,15 @@ No mathematical blocker. The second edge calculation used Euclidean
 reduction in masks 0 and 2 at 22. A distinct CW search obtained the
 ten-column model with 402 internal nodes. Run `make check-three-revision`.
 
+A [finite-word calculation](../research/proofs/uniform-columns.md)
+now verifies the three infinite rows of Proposition 4.1 by integral
+labelled retractions for all indices. `make check-three-uniform`
+also covers the six exceptional inputs. `make check-three-uniform-review`
+uses a [fresh implementation](../research/reviews/three-uniform) for
+the infinite rows. Both passed on Python 3.9.6 and 3.12.14. This is a
+computer-assisted proof with an additional mathematical explanation.
+The topological arguments still require separate verification.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),

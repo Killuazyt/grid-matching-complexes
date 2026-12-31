@@ -266,3 +266,7 @@
 
 * Identified two public pushes in GH Archive independently of commit
   dates and verified the earlier disproof and both certificate digests.
+
+* Verified the integral contractions in every index of the three
+  unbounded transition families by exact weighted automata. Added
+  an independent suffix-space check and deliberate error tests.

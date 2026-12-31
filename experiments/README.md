@@ -95,6 +95,13 @@ The [transition audit](../research/lemmas/transition-audit.md) constructs
 an integral quotient isomorphism and checks every coefficient for each
 specified input state. The extended check uses `--through 100`.
 
+For an [unbounded parameter calculation](../research/proofs/uniform-columns.md),
+run `make check-three-uniform`. It constructs the maps and homotopies
+explicitly. The [independent check](../research/reviews/three-uniform) in
+`make check-three-uniform-review` verifies the word arithmetic, the
+models and the maps. See also `make check-three-revision` for a second
+finite lifting computation and a different ten-column deletion tree.
+
 ## Returns and a torsion example
 
 ~~~sh

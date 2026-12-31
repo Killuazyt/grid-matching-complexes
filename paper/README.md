@@ -27,7 +27,8 @@ classification in the [source audit](../docs/three-row-audit). The
 [short proof](../research/proofs/ten-column-witness.md) gives a
 direct geometric obstruction and describes the separate finite
 check at ten. Theorem 1.1 has an all-length proof independent of
-the finite checks.
+the finite checks. A [separate calculation](../research/proofs/uniform-columns.md)
+verifies the maps in Proposition 4.1 for all input indices.
 
 From the repository root, with Tectonic 0.17.0 on the path, run
 

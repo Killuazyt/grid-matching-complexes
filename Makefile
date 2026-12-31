@@ -317,3 +317,17 @@ check-three-revision:
 	$(PYTHON) -B $(REVISED_PATH)/geometry/deletion.py
 	$(PYTHON) -B $(REVISED_PATH)/algebra/check_lifts.py --through 100
 	$(PYTHON) -B $(REVISED_PATH)/algebra/check_counts.py --direct 22 --paths 150
+
+UNIFORM_PATH = experiments/verification/three_uniform
+UNIFORM_REVIEW = research/reviews/three-uniform
+.PHONY: check-three-uniform check-three-uniform-review
+check-three-uniform:
+	$(PYTHON) -B $(UNIFORM_PATH)/check.py
+	$(PYTHON) -B $(UNIFORM_PATH)/examples.py
+
+check-three-uniform-review:
+	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_words.py $(UNIFORM_PATH)
+	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_models.py $(UNIFORM_PATH)
+	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_witnesses.py $(UNIFORM_PATH)
+	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_retractions.py $(UNIFORM_PATH)
+	$(PYTHON) -B $(UNIFORM_REVIEW)/verify_negative.py $(UNIFORM_PATH)

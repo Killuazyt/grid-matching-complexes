@@ -62,6 +62,8 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 十七维的秩为 6672，相减恰好得到前述 $-320$。公式与 150 列以内的逐项计算一致。
 另有[逐系数检查](research/lemmas/transition-audit.md)验证具体的链映射。
 
+**[PROVED，计算机辅助]** [对任意参数的转移验证](research/proofs/uniform-columns.md)把矩阵下标编码为带标记的词，利用有限维向量空间检验恒等式，对三族的全部参数同时验证整数链映射及其同伦逆。[独立复算](research/reviews/three-uniform)从相反方向读取词，并检查模型、边界及故意加入的错误。这项检查覆盖命题 4.1 的代数部分。拓扑实现仍需书面证明。
+
 **[PROVED，内部复核]** [几何实现](research/proofs/homotopy-type.md)给出了全部同伦型的证明。
 它解释了为什么这些整数恰好是楔和中各维球面的个数。见[首轮复核](research/reviews/first-review.md)和[第二轮逐项复核](research/reviews/manuscript-review.md)。
 

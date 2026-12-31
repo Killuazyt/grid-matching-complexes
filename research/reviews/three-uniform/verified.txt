@@ -1,0 +1,52 @@
+verified A, k = 0 mod 3
+verified A, k = 1 mod 3
+verified A, k = 2 mod 3
+verified B, k = 0 mod 3
+verified B, k = 1 mod 3
+verified B, k = 2 mod 3
+verified C, k = 0 mod 3, k>=1
+verified C, k = 1 mod 3, k>=1
+verified C, k = 2 mod 3, k>=1
+All nine parameter classes passed by exact finite-word identities.
+Verified the six exceptional inputs as individual integral equivalences.
+Compared 38 instances (5124 raw cells) with direct matching chains.
+verified A, k = 0 mod 3
+verified A, k = 1 mod 3
+verified A, k = 2 mod 3
+verified B, k = 0 mod 3
+verified B, k = 1 mod 3
+verified B, k = 2 mod 3
+verified C, k = 0 mod 3, k>=1
+verified C, k = 1 mod 3, k>=1
+verified C, k = 2 mod 3, k>=1
+{'T': 39, '__add__': 4224, '__matmul__': 6195, '__rmul__': 937, '__sub__': 110, 'guarded_residuals': 3459, 'hadamard': 76, 'independent_suffixes': 60941, 'max_comparison_size': 108, 'max_suffix_rank': 21, 'representations': 2394, 'tested': 15059, 'with_noninteger_coordinates': 112}
+Rejected both long-delay and malformed-word negative controls.
+{'boundary': 6192, 'objects': 63, 'support': 874}
+{'independent_suffixes': 15922, 'max_comparison_size': 340, 'max_suffix_rank': 29, 'representations': 120, 'tested': 7066, 'with_noninteger_coordinates': 0}
+{'blank_power_tests': 148, 'matrix_tests': 1872, 'nonzero_coefficients': 22645, 'parameter_cases': 72}
+verified A, k = 0 mod 3
+verified A, k = 1 mod 3
+verified A, k = 2 mod 3
+verified B, k = 0 mod 3
+verified B, k = 1 mod 3
+verified B, k = 2 mod 3
+verified C, k = 0 mod 3, k>=1
+verified C, k = 1 mod 3, k>=1
+verified C, k = 2 mod 3, k>=1
+{'block_tests': 9596, 'map_blocks': 2537, 'matrix_identities': 282, 'retractions': 27, 'vertical_isomorphisms': 9}
+{'independent_suffixes': 57617, 'max_comparison_size': 5040, 'max_suffix_rank': 76, 'representations': 549, 'tested': 5002, 'with_noninteger_coordinates': 12}
+verified A, k = 0 mod 3
+accepted swapped extras when forgetting the filtration
+rejected swapped extras, frozen via labels
+rejected swapped extras, independent via filtration
+rejected N=38 only, frozen via nonzero series
+rejected N=38 only, independent via dF
+rejected wrong homotopy sign, frozen via FG+dL+Ld
+rejected wrong homotopy sign, independent via FG+dL+Ld
+rejected wrong cone boundary, frozen via d^2
+rejected wrong cone boundary, independent via d squared
+rejected wrong cone boundary, manuscript via boundary
+rejected path H=5 orientation via chain map
+rejected B exceptional filling via chain map
+rejected spurious duplicate row mark via nonzero series
+negative checks passed: 12
