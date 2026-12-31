@@ -74,6 +74,11 @@ $2\times2\times2\times n$，还给出了首层删点或添加悬挂边后各个�
 此时挠子群恰为 $\mathbb Z/3$。运行 `make check-first` 可复核。
 [任意维度的显式上界](research/proofs/annihilator-upper.md)有独立的纯数学证明。
 
+对平面图的最小统一零化整数，已证 $\log\log b_i^{\rm pl}=\Theta(i)$。
+实现非平凡有限阿贝尔群 $A$ 的 Moore 楔和因子只需
+[$O(\log |A|)$ 个顶点](research/proofs/logarithmic-torsion.md)。
+即使限于普通匹配和路径宽有界、最大度不超过三的平面二分图，下界依然成立。
+
 ## 用平面图实现任意有限复形的悬挂
 
 **[PROVED，内部复核]** 对任意非空有限单纯复形 $K$，存在最大度不超过三、

@@ -99,3 +99,19 @@ is particularly relevant. His calculation includes the smallest
 example in our characterization. We did not find a general
 first-homology classification or an effective answer to Question 8.1
 in these searches. This is a limited search finding.
+
+## Size of a prescribed Moore summand
+
+For the [quantitative result](../research/proofs/logarithmic-torsion.md)
+we use [Juntao Jin, Zhun Xiao, Xuting Li and Jingtao Lei,
+*Torsion in flag complexes and the size of Moore spaces*](https://arxiv.org/abs/2612.38458v1)
+(23 December 2026), specifically Lemma 4.1 in their Section 4.
+The two-loop binary model, its flag triangulation and the 46-vertex
+layer bound are theirs. We use the intermediate layered complex to
+keep the independence graph local by a succession of complete
+bipartite replacements. Their main minimization problem concerns
+the size of a flag complex in a fixed dimension. We seek a
+suspended Moore summand in the matching complex of a small planar
+graph and allow the dimension to grow. [Andrew Newman, *Small
+simplicial complexes with prescribed torsion in homology*](https://arxiv.org/abs/1707.09271v2),
+Section 3, describes the earlier doubling telescope idea.

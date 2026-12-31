@@ -268,3 +268,12 @@ are 40 exceptional simple graphs. Every one has exactly seven
 nonisolated vertices. Next exploit the pentagon transfer to quantify
 the planar lower bound, and check the fundamental group in the
 small matching-number cases.
+
+After 3ba7dd1, see the [logarithmic transfer](../research/proofs/logarithmic-torsion.md).
+It combines [Jin et al., Lemma 4.1](https://arxiv.org/pdf/2612.38458v1#page=8)
+with successive complete bipartite replacements. For a cyclic order
+$q$ it uses $O(\log q)$ vertices and a plane drawing of bounded
+strip width. This supplies the lower bound for the planar annihilator.
+Run `make check-pentagon` for the optional sample checks.
+The separate cylinder integral check now reaches 20. Its proof and
+scripts are in preparation.

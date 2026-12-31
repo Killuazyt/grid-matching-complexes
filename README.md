@@ -142,6 +142,13 @@ is $b_i\le 2^{2^{200p^3}}$. For planar graphs $2^{2^{1400p}}$ suffices
 as an upper bound on the least integer. The proof specifies actual
 annihilators by finite products. It uses no computer calculation.
 
+**[PROVED, internal review]** For the least planar annihilator,
+$\log\log b_i^{\rm pl}=\Theta(i)$. For every finite nontrivial abelian
+group $A$, a [graph of order $O(\log |A|)$](research/proofs/logarithmic-torsion.md)
+suffices to realize a Moore space for $A$ as a wedge summand.
+Even the lower bound on the annihilator holds on subcubic planar
+bipartite graphs of bounded pathwidth with ordinary matchings.
+
 ## From a pentagon to arbitrary finite complexes
 
 **[PROVED, internal review]** For every nonempty finite simplicial

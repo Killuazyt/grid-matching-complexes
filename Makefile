@@ -98,6 +98,7 @@ check-first:
 
 check-pentagon:
 	$(PYTHON) experiments/verification/check_pentagon.py
+	$(PYTHON) experiments/verification/check_layered.py
 	$(PYTHON) experiments/verification/check_universal_split.py
 
 check-cubic: tmp/plane/scan

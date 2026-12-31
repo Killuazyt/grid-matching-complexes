@@ -137,3 +137,7 @@
 * Answered both parts of Ai–Ramos–Shi Question 8.1 internally.
   Proved the exact seven-point criterion for first torsion and
   effective upper bounds for the unrestricted and planar problems.
+
+* Proved the planar annihilator has double exponential order on
+  the logarithmic scale by constructing Moore summands with graph
+  size logarithmic in the group order.

@@ -32,8 +32,9 @@
 5. Extend the formal signed count to recurrence consequences,
    including nonvanishing and the sign distribution.
 6. Quantify the [pentagon construction](../research/proofs/universality.md).
-   Aim for graphs of logarithmic size in the cyclic order. Compare
-   the fixed-degree annihilator in Ai, Ramos and Shi, Question 8.1.
+   The [logarithmic upper bound](../research/proofs/logarithmic-torsion.md)
+   is sharp in order for almost all primes. Reduce the gap in the
+   [general annihilator](../research/proofs/annihilator-upper.md).
    Test minimality of [the planar examples](../research/proofs/planar-torsion.md)
    by a full census. Check whether nonzero torsion in subgraphs
    can appear in links of ordinary grids.

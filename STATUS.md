@@ -44,6 +44,7 @@
 | [PROVED, internal review] | Any finite complex up to suspension as a wedge summand for planar bipartite graphs of maximum degree three and arbitrarily large girth | [Pentagon transfer](research/proofs/universality.md), [complete splitting](research/proofs/pentagon-splitting.md), [sources](docs/universality.md) |
 | [PROVED, computer-assisted] | Ai–Ramos–Shi Question 8.1, $b_1=3$ and exact first torsion criterion for all capacities | [Proof](research/proofs/first-torsion.md), [two finite checks](experiments/verification/check_first_torsion.py) |
 | [PROVED, internal review] | Explicit upper bounds on $b_i$ for all graphs and all capacities, with a sharper planar bound | [Hall reductions](research/proofs/annihilator-upper.md) |
+| [PROVED, internal review] | Double exponential growth of the least planar annihilator and logarithmic size for prescribed Moore factors | [Quantitative theorem](research/proofs/logarithmic-torsion.md), [layer check](experiments/verification/check_layered.py) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
