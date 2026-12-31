@@ -344,3 +344,7 @@ check-three-cutoff-regenerate:
 	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
 	$(PYTHON) -B $(CUTOFF_PATH)/generate.py > "$$d/maps.txt"; \
 	cmp $(CUTOFF_PATH)/maps.txt "$$d/maps.txt"
+
+.PHONY: check-three-cutoff-review
+check-three-cutoff-review:
+	$(PYTHON) -B research/reviews/three-cutoff/audit.py $(CUTOFF_PATH)/maps.txt --flips

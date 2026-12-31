@@ -64,7 +64,7 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 
 **[PROVED，计算机辅助]** [对任意参数的转移验证](research/proofs/uniform-columns.md)把矩阵下标编码为带标记的词，利用有限维向量空间检验恒等式，对三族的全部参数同时验证整数链映射及其同伦逆。[独立复算](research/reviews/three-uniform)从相反方向读取词，并检查模型、边界及故意加入的错误。这项检查覆盖命题 4.1 的代数部分。拓扑实现仍需书面证明。
 
-同一批映射也有[有限证书](research/proofs/finite-columns.md)。Lean 证明了两类矩阵分别查到尺寸 17 和 29 就够，Python 用整数运算核验了界内的 120 例。这里的尺寸是矩阵位置数，网格的列数没有上界。
+同一批映射也有[有限证书](research/proofs/finite-columns.md)。Lean 证明了两类矩阵分别查到尺寸 17 和 29 就够，Python 用整数运算核验了界内的 120 例。这里的尺寸是矩阵位置数，网格的列数没有上界。[独立审稿人](research/reviews/three-cutoff)仅从符号表重建了验证程序，还逐一翻转每个非零项的符号，全部 3,837 次错误均被程序检出。
 
 **[PROVED，内部复核]** [几何实现](research/proofs/homotopy-type.md)给出了全部同伦型的证明。
 它解释了为什么这些整数恰好是楔和中各维球面的个数。见[首轮复核](research/reviews/first-review.md)和[第二轮逐项复核](research/reviews/manuscript-review.md)。

@@ -60,7 +60,10 @@ the standalone integer verifier on all 120 required cases.
 `make check-three-cutoff-lean` proves the bound on the sizes of the
 arrays, with the general product argument. The concrete checks are
 still in Python. `make check-three-cutoff-regenerate` reproduces
-the signs from the word calculation.
+the signs from the word calculation. The [independent replay](../research/reviews/three-cutoff)
+uses only this table, verifies the cone lifts and the six exceptional
+inputs, and detects every individual sign change. Run
+`make check-three-cutoff-review`.
 
 ## Earlier handoff
 

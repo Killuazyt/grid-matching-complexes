@@ -154,6 +154,10 @@ the lower bounds with two blanks and at least one mark already present.
 
 ## The certificate and its equations
 
+The tag `C0` denotes a positive index divisible by three. It does
+not refer to the exceptional complex $C_0$. In `cutoffC` the residue
+argument is $(r+1)\bmod 3$, which is the residue of $N$.
+
 Each line of [maps.txt](../../experiments/verification/three_cutoff/maps.txt)
 gives a family and residue, a map, a row type, a column type, a sign
 and the patterns carrying that sign. A pattern `<abc` or `>abc`
@@ -217,4 +221,7 @@ or minimization are needed here.
 The finite numbers in this section do not refer to the length of
 the final grid. The cases $J_7,J_3,D,E,G,C_0$ in Proposition 4.1
 are separate finite calculations. See the [written proof](../../paper/states.tex)
-and `make check-three-uniform`.
+and `make check-three-uniform`. The [independent audit](../reviews/three-cutoff)
+checks all six on the unreduced complexes and repeats the finite proof
+from just the table. Run `make check-three-cutoff-review`. Its report
+also explains the limitations of the two abstract bounds.
