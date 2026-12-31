@@ -60,3 +60,14 @@ even with arbitrary attachments on the last column. The [verification](../resear
 includes a separate raw enumeration. The integral table ends at 13,
 the resulting [wedge argument](../research/proofs/four-row-short.md)
 at 12. No process is required to maintain these data.
+
+After 8b6e90e, the [projection criterion](../research/proofs/detection.md)
+detects spherical classes even after completing a graph, whenever it
+is tiled by cycles of lengths two modulo three and three-vertex paths
+with at most one unused vertex. It gives the upper bound on depth
+in every dimension for a product of paths with at least two nontrivial
+factors. A [signed area calculation](../research/proofs/grid-area.md)
+gives the exact image under a further projection to graph flows in
+two dimensions for $mn\equiv2\pmod3$. This does not give the full rank
+of the map to the complete graph. Run `make check-grids` for the five
+small covers. No running job is needed.

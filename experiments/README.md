@@ -115,3 +115,13 @@ with a smaller `--through` value suffices to check an initial segment.
 The algorithm uses sparse unit cancellation. It fails if any terminal
 differential survives, and checks the alternating sum against a signed
 transfer that does not use the chain calculation.
+
+## Five covers for area-zero graph flows
+
+Run `make check-grids`. The [script](verification/check_grid_area.py)
+parses the covers from the [proof](../research/proofs/grid-area.md),
+checks that each rim is a single eight-cycle, verifies the complementary
+paths and computes the ranks 11 and 23 modulo three after reflection and
+translation. It also tests the sign quotient on four vertices and sign
+conventions for up to 17 triples. All these checks are optional. The
+proof of the infinite family is by hand.

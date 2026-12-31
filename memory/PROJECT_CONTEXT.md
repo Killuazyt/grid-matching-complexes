@@ -17,3 +17,10 @@ rectangles belong in this repository. Follow the historical questions
 in [the rectangular comparison](../docs/rectangular-literature.md).
 Keep the dimension of a face, the size of its matching, and the
 shifted connectivity degree distinct.
+
+Inclusion into the complete graph is useful for detecting classes in
+the grid. Use [detection](../research/proofs/detection.md) and the
+[sign coordinates](../research/proofs/grid-area.md). Distinguish the
+rank of the map to graph flows, the rank under completion and the
+rank of the source homology. The first two can give lower bounds on
+the third. Keep track of the coefficient ring when doing this.

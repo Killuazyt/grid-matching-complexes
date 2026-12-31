@@ -14,6 +14,8 @@
 | [PROVED, computer-assisted] | Four rows, exact homotopical depth and support, even top rank $F_{m+1}$ | [Link estimate](research/proofs/four-row-support.md), [Fibonacci basis](research/proofs/four-row-top.md), [verification](research/reviews/four-checks.md) |
 | [PROVED] | Geometric pattern summands in four rows, also after graph attachments | [Splitting](research/proofs/four-row-splitting.md) |
 | [PARTIAL] | Four-row wedge decomposition through length 12 | [Proof](research/proofs/four-row-short.md), [integral ranks through 13](experiments/results/four-row-ranks.csv) |
+| [PROVED, internal review] | Sphere classes survive all edge additions on the same grid vertices, including the even four-row top group modulo three | [Detection theorem](research/proofs/detection.md) |
+| [PROVED, internal review] | For $mn\equiv2\bmod3$, $m,n\ge4$, the image in graph cycles is the signed-area-zero hyperplane over $\mathbb F_3$ | [Configuration space proof and ladder case](research/proofs/grid-area.md) |
 | [OPEN] | Wedge of spheres with unrestricted dimensions for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

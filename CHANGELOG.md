@@ -34,3 +34,8 @@
   attachments to another graph. Added checks from the raw face sets
   and integral ranks through 13. These imply a wedge decomposition
   through 12 columns.
+
+* Proved nonvanishing under graph completion for products of paths
+  and determined the exact signed area obstruction for the projection
+  to graph cycles on rectangles. Added five independently checked
+  path covers.

@@ -103,6 +103,20 @@ $F_{m+1}$, where $F_1=F_2=1$. These classes give actual
 We have [wedge decompositions through twelve columns](research/proofs/four-row-short.md).
 The homotopy type of the remainder for general lengths is open here.
 
+## How much survives adding edges?
+
+**[PROVED, internal review]** In any product of paths on $N$ vertices with
+at least two nontrivial factors, an integral sphere class in dimension
+$\lceil(N-4)/3\rceil$ stays nonzero even in the complete graph. The
+[same proof](research/proofs/detection.md) shows that the whole top group
+of an even four-row strip injects after reduction modulo three.
+
+When $mn\equiv2\pmod3$ a [map to ordinary graph cycles](research/proofs/grid-area.md)
+detects exactly the cycles with signed area zero modulo three on an
+$m\times n$ grid with $m,n\ge4$. The proof uses the winding number of
+two moving points and five explicit covers. This gives an image of
+dimension $(m-1)(n-1)-1$. There may be other homology classes in the kernel.
+
 ## Reproduce the results
 
 ~~~sh

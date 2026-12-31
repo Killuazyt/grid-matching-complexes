@@ -51,6 +51,16 @@ $\lceil(4n-4)/3\rceil$ 到 $\lfloor3n/2\rfloor-1$，对整数和任意域都成�
 [几何分裂](research/proofs/four-row-splitting.md)把这些类实现为球面楔和分量。
 [前十二列的完整同伦型](research/proofs/four-row-short.md)已经确定，任意长度的余项仍需研究。
 
+## 加边后仍然存在的同调类
+
+**[PROVED，内部核查]** 对有 $N$ 个顶点、至少两个方向长度大于一的任意维长方体网格，
+在 $\lceil(N-4)/3\rceil$ 维都存在一个球面类，即使补成完全图也仍然非零。
+[证明](research/proofs/detection.md)还表明，四行偶数列网格的最高维同调在模三系数下全部保留。
+
+当 $mn\equiv2\pmod3$ 且 $m,n\ge4$ 时，把匹配同调映到网格的普通循环空间，
+[像恰好由有向面积模三为零的循环组成](research/proofs/grid-area.md)，维数为
+$(m-1)(n-1)-1$。这是像的维数，同调本身可能更大。
+
 ## 复现
 
 用 Python 3.9 或更新版本在仓库根目录运行
