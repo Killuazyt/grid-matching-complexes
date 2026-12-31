@@ -135,3 +135,19 @@ grid links and suspension by vertex splitting. No result with these
 simultaneous conclusions was located. The constructed graphs have
 explicit Hamilton cycles. There is no assertion here about
 Hamiltonicity of arbitrary cubic bipartite polyhedra.
+
+## Suspensions and the comparison with claw-free graphs
+
+[The iterated suspension theorem](../research/proofs/suspension.md)
+uses the same contractible star cluster as Barmak's Lemma 3.2 and
+the connectivity arguments in his Section 5. His
+[Theorem 5.5 and Corollary 5.14](https://arxiv.org/pdf/1007.0418#page=14)
+give connectivity bounds. The present slice proof identifies a
+quotient with a smash product. It also distinguishes the question
+of a space being a suspension from that of finding another space
+in a graph class *after* suspending. [The homotopy type comparison](../research/proofs/claw-free.md)
+gives the page and source for the two classes question. The search
+on 31 December covered suspension, desuspension, cup products,
+co-H-spaces, matching complexes and claw-free independence complexes.
+It located the earlier connectivity bounds but no prior version of
+the general suspension thresholds. Priority remains uncertain.

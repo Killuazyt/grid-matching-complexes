@@ -300,3 +300,10 @@ gives a single Hamiltonian cubic bipartite planar graph of each
 large even order with double exponential torsion in a whole interval
 of degrees. There is a [separate grid link realization](../research/proofs/box-links.md).
 Use `make check-hosts` for the auxiliary finite checks.
+
+[PROVED, internal review] The [claw-free comparison](../research/proofs/claw-free.md)
+separates the homotopy types by components even for multigraphs.
+For connected spaces the current comparison is with **simple**
+matching graphs only. The [slice lemma](../research/proofs/suspension.md)
+gives an actual iterated suspension model. In particular $\nu\ge4$
+gives a suspension, sharp at the 3 by 4 chessboard.

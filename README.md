@@ -36,6 +36,15 @@ nontrivial 3-edge cuts. A [link in a fixed-width rectangular grid](research/proo
 can likewise have double exponential torsion order. This leaves
 the homology of the whole grid undecided in general.
 
+**Which spaces occur?** The two classes in [Barmak's question](research/proofs/claw-free.md)
+differ. A short proof classifies the disconnected cases. A torus
+wedged with a two-sphere separates the connected classes for simple
+matching complexes. Every claw-free independence complex with
+independence number at least four is a [suspension](research/proofs/suspension.md).
+For matching complexes the number of guaranteed suspensions grows
+at least logarithmically with the matching number and at least
+linearly at bounded degree.
+
 ## A short counterexample
 
 **[REFUTED]** At $n=17$ the reduced Euler characteristic is $-320$.

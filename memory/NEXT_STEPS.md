@@ -51,3 +51,9 @@
    three-term relations. Test on the 5 by 5 chessboard over several
    primes. Use [the fundamental group theorem](../research/proofs/first-homotopy.md)
    when the first relative cells are loops.
+
+9. Improve the [suspension thresholds](../research/proofs/suspension.md)
+   in the absence of a degree bound. Investigate connected
+   independence complexes of claw-free graphs which cannot arise
+   even from multigraph matchings. The parallel-copy torus example
+   separates only the simple connected classes.
