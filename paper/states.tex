@@ -1,0 +1,404 @@
+\section{The labelled transitions}\label{sec:states}
+
+For $k\ge0$ put
+\[
+ s_k=\left\lfloor\frac{2k+2}{3}\right\rfloor,\qquad
+ b_k=s_k+1,\qquad c_k=\left\lfloor\frac{2k}{3}\right\rfloor .
+\]
+Here $b_k$ is a rank for a single state. We reserve the two indices
+$b_{n,j}$ for the final multiplicities in \eqref{eq:main}.
+
+\begin{proposition}\label{prop:transitions}
+The families $A_k,B_k,C_k$ and intermediate states $D,E,G$ defined
+below satisfy the labelled chain equivalences
+\begin{equation}\label{eq:transitions}
+\begin{aligned}
+ TJ_7 &= A_0,\\
+ TA_k &\simeq A_{k+1}[1]\oplus(J_3\oplus J_6)^{\oplus s_k}[2],\\
+ TJ_3 &\simeq D\oplus J_6[1],\\
+ TD   &\simeq E[2],\\
+ TE   &\simeq G\oplus J_3[1],\\
+ TG   &\simeq B_0[1]\oplus C_0[2],\\
+ TB_k &\simeq B_{k+1}[1]\oplus(C_0\oplus\br C_0)^{\oplus s_k}[2],\\
+ TC_k &\simeq C_{k+1}[1]\oplus J_7^{\oplus c_k}[2].
+\end{aligned}
+\end{equation}
+Reflections give all other required transitions. On forgetting labels,
+$A_k$ and $B_k$ have homology $\Z^{b_k}$ in degree one, $G$ has
+$\Z$ in degree one, $E$ and $J_S$ have $\Z$ in degree zero, and $C_k,D$
+are acyclic. No other homology groups occur.
+\end{proposition}
+
+The remainder of this section proves Proposition~\ref{prop:transitions}.
+For $A_k,B_k$ use the parameters
+\[
+ \lambda=k\bmod 3,\qquad p=\left\lfloor\frac{2k+1}{3}\right\rfloor,
+ \qquad l=\mathbf 1_{\lambda=1},\qquad
+ I=\begin{cases}
+   \{0,\ldots,p\}&\lambda=2,\\
+   \{1,\ldots,p\}&\lambda=0,1 .
+ \end{cases}
+\]
+Thus $|I|=s_k$ and $p+1+\mathbf 1_{\lambda=2}=b_k$. At $k=0$
+we have $p=l=0$ and $I=\varnothing$. At $\lambda=1$ we always have
+$p\ge1$. We refer to degree-zero generators as vertices. We write $\delta$ for the
+differential \eqref{eq:reduction} throughout this section.
+
+\subsection{The family \texorpdfstring{$A_k$}{A}}
+In degree zero take $v_0,\ldots,v_p$ with label $0$, except that
+$v_0$ has label $2$ for $\lambda=1$. Use the following generators
+in degree one.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Generator & Range & Mask & Differential\\
+\midrule
+$\alpha_i$ & $1\le i\le p$ & $3$ & $v_i-v_{i-1}$\\
+$\beta_i$ & $i\in I$ & $5$ & $v_i$\\
+$\gamma_i$ & $1\le i\le p$ & $6$ & $v_{i-1}$\\
+$\mu$ & & $3$ & $v_p$\\
+$\nu$ & & $6$ & $v_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In degree two take $r_1,\ldots,r_p$, all of label $7$, with
+$d r_i=\alpha_i-\beta_i+\gamma_i$. This is a complex since each
+displayed boundary is a cycle at the next step. The two verticals
+alone give $A_0=TJ_7$.
+
+\paragraph{Restrictions.}
+Use the two fillings of $v_i$ given by
+\[
+ a_i=\mu-\sum_{j=i+1}^p\alpha_j,\qquad
+ g_i=\begin{cases}\gamma_{i+1}&i<p,\\ \nu&i=p.\end{cases}
+\]
+In $M=H_1(A_k)$ take
+\begin{equation}\label{eq:w}
+ w_i=[g_i-a_i]\quad(0\le i\le p),\qquad
+ w_{-1}=[\beta_0-a_0]\quad(\lambda=2).
+\end{equation}
+These are an integral basis. Eliminate $\beta_i$ for $i\ge1$ with the
+relations $d r_i$ and use the $a_i$ as a basis mapping isomorphically
+to degree zero. The remaining cycles are \eqref{eq:w} and there is no
+other homology. For every $i\in I$ one has
+\begin{equation}\label{eq:beta}
+ [\beta_i-a_i]=w_{i-1},
+\end{equation}
+by the definition for $i=0$ and by $a_i-a_{i-1}=\alpha_i$ and $d r_i$
+for $i\ge1$.
+
+The restrictions at masks $3,6$ are acyclic, with filling bases
+$a_i,g_i$ respectively. At $5$ the $\beta_i$ fill all allowed vertices
+except $v_0$ for $\lambda=0$. Masks $0,1,4$ have only the vertices
+$v_l,\ldots,v_p$. Mask $2$ has all vertices and nothing else.
+
+\paragraph{The reduced horizontal differential.}
+Lemma~\ref{lem:horizontal} gives the following groups and labels.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Degree & Mask & Basis or group\\
+\midrule
+1 & 0 & $M$\\
+1 & 2 & $z=(v_0,2)$ if $\lambda=0$\\
+2 & 3 & $a'_i$, $l\le i\le p$\\
+2 & 5 & $b'_i$, $0\le i\le p$\\
+2 & 6 & $g'_i$, $l\le i\le p$\\
+3 & 7 & $r'_i$, $l\le i\le p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the negatives of the representatives $(v_i,H)$ in degrees two
+and three. For projection to $M$ use the fillings $a_i$ in the full
+complex. When $\lambda=0$ set $w_{-1}=z$ just in the following display.
+For all generators that occur,
+\begin{equation}\label{eq:anew}
+\begin{aligned}
+ \delta a'_i&=w_i-w_{i-1}, & \delta b'_i&=w_i, & \delta g'_i&=w_{i-1},\\
+ \delta r'_i&=a'_i-b'_i+g'_i .
+\end{aligned}
+\end{equation}
+To see this, use fillings $g_i,\beta_i,a_i$ at horizontal singleton
+masks $1,2,4$ respectively, with zero filling for the residual $z$.
+These refer to old restrictions at the complementary masks.
+For the negative representative of a pair of bits $u<v$, the second
+term of \eqref{eq:reduction} projects the filling at $u$ minus that at
+$v$. Thus \eqref{eq:beta} gives the stated differential for $i\ge1$
+and for $i=0$ in residue two. At residue one only $b'_0$ occurs at
+index zero, and it maps to $w_0$. At residue zero the first term of
+\eqref{eq:reduction} gives $-z$ on $a'_0$ and $+z$ on $g'_0$.
+The second gives $w_0$ and zero on these two generators. Ordinary
+alternating deletion on the triple gives the last line.
+
+\paragraph{Reassembling the state.}
+After translating down by one, the new vertices in order are
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$\lambda$ & New vertices & New residue & New index for $i$ in \eqref{eq:anew}\\
+\midrule
+0 & $z,w_0,\ldots,w_p$ & 1 & $i+1$\\
+1 & $w_0,\ldots,w_p$ & 2 & $i$\\
+2 & $w_{-1},w_0,\ldots,w_p$ & 0 & $i+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This identifies \eqref{eq:anew} with $A_{k+1}$ except for its two end
+generators $\mu,\nu$. Each vertical edge contributes a generator over
+each basis element of $M$ with that differential. There is no vertical
+copy of $z$, since its label $2$ meets both verticals. Keep the two
+generators over $w_p$ as $\mu,\nu$. In the retained state the degree-one
+generators of mask $3$ map bijectively as a basis to the vertex group,
+as do those of mask $6$. From each remaining vertical generator subtract
+the combination of retained generators of its own mask with its
+differential. No higher differential uses these surplus generators.
+This leaves $b_k-1=s_k$ copies of each of $J_3[2],J_6[2]$ in the
+original grading, proving the $A_k$ transition.
+
+\newpage
+\subsection{The family \texorpdfstring{$B_k$}{B}}
+In degree zero take $v_l,\ldots,v_p$, all with mask $0$. For $\lambda=1$
+use the convention $v_0=0$. In degree one take
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Generator & Range & Mask & Differential\\
+\midrule
+$\alpha_0$ & $l=0$ only & $1$ & $v_0$\\
+$\alpha_i$ & $1\le i\le p$ & $1$ & $v_i-v_{i-1}$\\
+$\beta_i$ & $i\in I$ & $2$ & $v_i$\\
+$\gamma_i$ & $1\le i\le p+1$ & $4$ except below & $v_{i-1}$\\
+$L_6$ & & $6$ & $v_l$\\
+$R_3$ & & $3$ & $v_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $\lambda=1$, the generator $\gamma_1$ has mask $5$ and zero
+differential. In degree two put one generator of mask $7$ whose
+boundary is the specified cycle, one for each entry of
+\begin{equation}\label{eq:brel}
+ \alpha_i-\beta_i+\gamma_i\quad(1\le i\le p),\qquad
+ \alpha_l-L_6,\qquad \gamma_{p+1}-R_3 .
+\end{equation}
+
+\paragraph{Restrictions and their maps.}
+Let $a_i=\sum_{j=l}^i\alpha_j$ and $g_i=\gamma_{i+1}$ for
+$0\le i\le p$, with $a_0=0$ for $l=1$. The group $M=H_1(B_k)$
+again has basis \eqref{eq:w} and satisfies \eqref{eq:beta}. Indeed
+use \eqref{eq:brel} to eliminate $\beta_i$ for $i\ge1$, $L_6$ and
+$R_3$, then use the filling basis $a_l,\ldots,a_p$.
+This also proves vanishing in all other degrees.
+
+The maps on homology from each two-bit restriction to $B_k$ are
+particularly useful.
+\begin{itemize}
+\item At $3$ the $a_i$ for $i\ge l$ fill the vertices. The remaining
+cycles $\beta_i-a_i$ for $i\in I$ and $R_3-a_p$ map to $w_{i-1}$ and
+$w_p$. These form the whole basis.
+\item At $6$ use the $g_i$ for $i\ge l$. The remaining cycles
+$\beta_i-g_i$ for $i\in I$ and $L_6-g_l$ map to $w_{i-1}-w_i$ and
+$-w_l$. The consecutive differences and one specified basis vector
+form an integral basis. In the exceptional case $l=1$ the cycle
+$\gamma_1$ is absent at this mask.
+\item At $5$ the $a_i$ for $i\ge l$ fill the vertices. The remaining
+cycles $g_i-a_i$ for $0\le i\le p$ map to $w_0,\ldots,w_p$.
+\end{itemize}
+Thus the first two inclusions are homology isomorphisms. The third
+is injective with degree-one image $M'=\langle w_0,\ldots,w_p\rangle$.
+Masks $1,4$ are acyclic. At $2$ the only possible homology is a
+degree-zero class of $v_0$ for $\lambda=0$. Mask $0$ consists of
+the vertices.
+
+\paragraph{The reduced horizontal differential.}
+The new horizontal generators are as follows.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Degree & Mask & Basis or group\\
+\midrule
+1 & 0 & $M$\\
+2 & 1 & $e_1(M)$\\
+2 & 2 & $e_2(M')$\\
+2 & 4 & $e_4(M)$\\
+2 & 5 & $z=(v_0,5)$ if $\lambda=0$\\
+3 & 7 & $u_i=(v_i,7)$ for $l\le i\le p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The symbols $e_j$ use the homology inclusions above, taking the
+\emph{negative} of each degree-one representative in the old
+restriction. Then $\delta e_j(w)=w$. At horizontal masks $6,5,3$ choose
+the respective fillings $a_i,\beta_i,g_i$ of $v_i$. Here $\beta_0$
+means zero filling when the residual $z$ occurs. For degree-one
+projection at horizontal masks $1,4$ use fillings $g_i,a_i$ respectively,
+with one exception. When $\lambda=0$ fill $v_0$ at horizontal mask $1$
+by $L_6$ in place of $g_0$. This is allowed in $B_k(6)$ since
+$dL_6=v_0$. Now $\delta z=[a_0-L_6]=0$ by \eqref{eq:reduction} and
+\eqref{eq:brel}.
+
+For $i\in I$ the result is
+\begin{equation}\label{eq:unew}
+ \delta u_i=e_1(w_i-w_{i-1})-e_2(w_i)+e_4(w_{i-1}).
+\end{equation}
+In fact the first deletions at mask $7$ have signs $+,-,+$ at
+$6,5,3$. The second deletions in \eqref{eq:reduction} give
+$\beta_i-g_i,\ g_i-a_i,\ a_i-\beta_i$ at $1,2,4$, before the sign
+change defining $e_j$. Equations \eqref{eq:w} and \eqref{eq:beta}
+give \eqref{eq:unew}. At $\lambda=0$ there is one further differential
+\begin{equation}\label{eq:u0}
+ \delta u_0=e_1(w_0)-e_2(w_0)-z.
+\end{equation}
+The first deletion gives $-z$. The second term of \eqref{eq:reduction}
+has chains $-g_0,g_0-a_0,a_0$ before projection. At mask $1$ the
+special filling gives $[-g_0+L_6]=-w_0$. At mask $2$ the class is $w_0$,
+and at mask $4$ the projection is zero. This proves \eqref{eq:u0}.
+
+\paragraph{Reassembling the state.}
+Order the new vertices as follows.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$\lambda$ & New vertices & First index & New residue\\
+\midrule
+0 & $w_0,\ldots,w_p$ & 1 & 1\\
+1 & $w_0,\ldots,w_p$ & 0 & 2\\
+2 & $w_{-1},w_0,\ldots,w_p$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first new vertex $v'_j$ use $\alpha'_j=e_1(v'_j)$.
+At every later vertex use $\alpha'_j=e_1(v'_j-v'_{j-1})$. Set
+$\beta'_j=e_2(v'_j)$ where prescribed, and
+$\gamma'_{j+1}=e_4(v'_j)$. In the first row set $\gamma'_1=-z$.
+These are integral bases, since passing to successive differences
+with the first vector retained is unimodular. In the last row $w_{-1}$
+is absent from $M'$, accounting for the missing $\beta'_0$.
+Equations \eqref{eq:unew} and \eqref{eq:u0} give the first set of
+relations of \eqref{eq:brel} for $B_{k+1}[1]$, with index $i$ for
+the middle row and $i+1$ for the other two.
+
+For each basis vector $w$ of $M$, the vertical of mask $6$ adds
+$\vcon6 w$ of mask $6$ with differential $w$, and $\vcon6 e_1(w)$
+of mask $7$ with differential $e_1(w)-\vcon6 w$. Mask $3$ gives the
+same construction with $e_4(w)$. Retain the first pair for $6$ and
+the last pair for $3$. They supply the missing end generators and
+relations in \eqref{eq:brel}. The retained subcomplex is
+$K=B_{k+1}[1]$. In every other pair negate the higher generator to
+make its coefficient on the lower generator $+1$. The other terms
+lie in $K$. Since $K(3)$ and $K(6)$ map isomorphically on homology
+to $K$, Lemma~\ref{lem:pair} applies with $m=2$.
+
+Define $C_0$ to be the two-term complex mapping a generator of label $7$
+in degree one by $+1$ to a generator of label $3$ in degree zero.
+The separated pairs are copies of $C_0[2]$ and its reflection,
+$b_k-1=s_k$ of each. This gives the $B_k$ transition.
+
+\subsection{The path family \texorpdfstring{$C_k$}{C}}
+For $k\ge1$ take an ordered path with $k$ vertices, coloured by the
+first $k$ entries of a cyclic word with period $1,2,4$. Start at $4,1,2$
+according as $k\equiv1,2,0\pmod3$. For example the first four words
+are $4$, $12$, $241$, $4124$. Give each vertex degree zero and label
+its colour. Each path edge has degree one, label the union of its
+endpoint masks, and differential the difference of its endpoints.
+Add one degree-one generator of label $7$ mapping to a chosen vertex.
+The choice of vertex can be changed by adding path edges. Each $C_k$
+is acyclic, including $C_0$ defined above.
+
+For $C_0$ the only nonzero restriction homology is at $3$.
+The horizontal reduction gives one generator in degree one with
+mask $4$. Its vertical copy of label $7$ gives $C_1[1]$.
+
+Suppose $k\ge1$. The full restriction is acyclic. Every proper
+restriction is the induced subgraph of the path on its allowed
+vertices. Its homology is free in degree zero, with basis the
+connected components. The horizontal reduction therefore has two
+types of generators.
+\begin{itemize}
+\item For each singleton horizontal mask $a$ there is one degree-one
+generator per maximal nonempty run of the word avoiding $a$.
+Each run retains the label $a$.
+\item For each two-bit horizontal mask $H$ there is one degree-two
+generator per vertex of colour $H^c$. Its differential is the
+difference of the two runs containing that vertex, one for each bit
+of $H$.
+\end{itemize}
+There is no second-order contribution because all restriction homology
+is in old degree zero. The resulting incidence graph is a path with
+$k$ edges in the order of the old vertices. Consecutive old vertices
+share exactly one run, namely the one missing the third colour. No run
+contains three consecutive vertices. Every run occurs in this graph,
+and two distinct runs cannot share both their vertices. For $k=1$ the
+new path has colours $1,2$. For an old word $q_1,\ldots,q_k$ with
+$k\ge2$, the first new colour is $q_2$, the interior colours are
+the missing colours of successive pairs, and the last is $q_{k-1}$.
+This is the prescribed word for $k+1$.
+
+A new vertex of colour 1 or 4 receives one vertical generator of label
+$7$ mapping to it. The new word has exactly $\lceil k/3\rceil$ vertices
+of colour 2 by inspection of the three residues. Retain one vertical,
+which exists, and use it and path edges to clear the differentials of
+all other verticals. This leaves $C_{k+1}[1]$ and
+$k-\lceil k/3\rceil=c_k$ copies of $J_7[2]$.
+
+\subsection{The intermediate states}
+In the following lists, subscripts are masks. Denote the intermediate
+states by $D,E,G$. In this section the unsubscripted $G$ is a labelled
+chain complex, while the grid is always written $G_n$.
+\begin{itemize}
+\item In $D$ a degree-zero point $x_0$ is the boundary of $e_4$ and
+$e_3$ in degree one. A generator of label $7$ in degree two has
+boundary $e_4-e_3$.
+\item In $E$ take degree-zero generators $x_5,x_6$ and one degree-one
+generator of mask $7$ with boundary $x_6-x_5$.
+\item In $G$ take a degree-zero point $x_0$, three degree-one generators
+$e_1,e_2,e_6$ mapping to $x_0$, and a degree-two generator of mask $7$
+with boundary $e_1-e_6$.
+\end{itemize}
+Their ordinary homologies are read off directly. We check all the
+remaining transitions.
+
+\paragraph{Input \texorpdfstring{$J_3$}{J3}.}
+The horizontal complex has $x_0$ and $e_4$ mapping to it. The vertical
+of mask $3$ completes $D$. From the vertical generator of mask $6$
+mapping to $x_0$ subtract $e_4$, splitting off $J_6[1]$.
+
+\paragraph{Input \texorpdfstring{$D$}{D}.}
+The restriction $D(S)$ is acyclic if $S$ contains $4$ or contains
+both bits of $3$. Otherwise it consists of the point alone. The
+horizontal reduction thus has two generators of masks $5,6$ in
+degree two and one of mask $7$ in degree three, mapping to the
+generator of mask $6$ minus the one of mask $5$. No vertical copy is
+allowed. This is $E[2]$.
+
+\paragraph{Input \texorpdfstring{$E$}{E}.}
+The only nonzero restriction homologies are one degree-zero class
+in each of $7,5,6$. Both inclusions into the whole induce isomorphisms.
+The horizontal reduction gives $x_0,e_1,e_2$. The vertical of mask
+$6$ completes $G$. The vertical of mask $3$ supplies one more
+generator mapping to $x_0$, from which subtract $e_1$ to split off
+$J_3[1]$.
+
+\paragraph{Input \texorpdfstring{$G$}{G}.}
+Degree-one homology is generated by $[e_1-e_2]=[e_6-e_2]$.
+Masks $3,6$ each give a copy mapping isomorphically onto it.
+Masks $4,0$ each give one degree-zero class. The remaining proper
+restrictions are acyclic. Thus the horizontal reduction has a generator
+in degree one of label $0$, two degree-two generators of labels $1,4$
+mapping to it after sign choices, another degree-two generator $y$
+of label $3$, and a degree-three generator $u$ of label $7$.
+The coefficient of $y$ in $\delta u$ is $+1$ from deleting bit 4. The
+verticals together with the generators of labels $0,1,4$ give
+$K=B_0[1]$. Since $K(3)\to K$ is a homology isomorphism, the pair
+$u,y$ separates by Lemma~\ref{lem:pair} as $C_0[2]$. This uses no assumption on the vanishing of second-order terms.
+
+For clarity one can see those terms explicitly. Write $w=[e_1-e_2]$,
+$a=-(e_6-e_2,1)$, $c=-(e_1-e_2,4)$, $y=(x_0,3)$ and $u=(x_0,7)$.
+Fill $x_0$ at horizontal masks $1,2,5,6$ by $e_6,e_1,e_2,e_1$
+respectively. Formula \eqref{eq:reduction} gives $\delta y=0$ and
+$\delta u=y+a-c$. With $V=\vcon3 w$ we have
+$d(\vcon3 c)=c-V$. Therefore $u'=u+\vcon3 c$ and $y'=y+a-V$
+satisfy $du'=y'$, with $y'$ supported in mask $3$.
+
+This completes the proof of Proposition~\ref{prop:transitions}.
+In particular each iteration of $T$ yields a finite direct sum up
+to labelled chain homotopy. Its integral homology is free.

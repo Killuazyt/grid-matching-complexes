@@ -22,3 +22,9 @@
   its internal mathematical review.
 * Extended the signed transfer check to compare all coefficients of
   the matching polynomial through 40 against vertex deletion.
+
+* Completed a second internal manuscript audit, including reflected
+  transitions, sublevels, desuspension and an independent grid sweep.
+  Added the 19-page manuscript and source, the arbitrary attachment
+  theorem and a direct check of a torsion example. The uniform proof
+  of the three-row homotopy type has passed internal review.

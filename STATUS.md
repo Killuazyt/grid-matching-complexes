@@ -9,7 +9,8 @@
 | [PROVED, computer-assisted] | Over the integers or any field, all and only degrees $n-1$ through $n-1+\lfloor n/10\rfloor$ occur. At $n=10q$ the highest rank is $2^q$. | [Support](research/proofs/support.md) and [top rank](research/proofs/top-rank.md) |
 | [COMPUTATIONAL] | Signed counts through 40, uncompressed integral homology through 22 and compressed integral homology through 150 | [Reproduction](experiments/README.md) |
 | [PROVED, internal review] | Free integral homology and a rational formula for every rank | [Integral calculation](research/proofs/graded-series.md), [transition audit](research/lemmas/transition-audit.md) |
-| [PROOF-CANDIDATE] | The full homotopy type of the three-row matching complex | [Geometric realization](research/proofs/homotopy-type.md), [internal review](research/reviews/first-review.md) |
+| [PROVED, internal review] | The full homotopy type of the three-row matching complex | [Geometric realization](research/proofs/homotopy-type.md), [first review](research/reviews/first-review.md), [manuscript audit](research/reviews/manuscript-review.md) |
+| [PROVED, internal review] | Wedge summands after arbitrary attachments, including a 3-torsion example | [Theorem 7.1 and Corollary 7.2](output/pdf/three-row-matching-complexes.pdf), [explanation](research/proofs/continuations.md) |
 | [OPEN] | The analogous statement for arbitrary rectangles | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses

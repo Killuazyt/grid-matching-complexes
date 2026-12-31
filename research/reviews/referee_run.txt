@@ -1,0 +1,18 @@
+All eight disjointness links are correct and connected.
+Transition maps 0..64, including reflections, 400 cases, 58158 columns, 4.39s
+Euler specialization (x - 1)**2*(x**2 + x + 1)/(x**6 + 2*x**5 + 4*x**4 - 2*x**3 - 2*x + 1)
+n=1   {0: 1}   live=3   peak=0   elapsed=0.00s
+n=2   {0: 2}   live=8   peak=9   elapsed=0.00s
+n=3   {0: 5}   live=11   peak=15   elapsed=0.00s
+n=4   {0: 9}   live=27   peak=29   elapsed=0.00s
+n=5   {0: 16}   live=58   peak=64   elapsed=0.00s
+n=6   {0: 31}   live=105   peak=121   elapsed=0.00s
+n=7   {0: 55}   live=205   peak=220   elapsed=0.00s
+n=8   {0: 94}   live=388   peak=417   elapsed=0.00s
+n=9   {0: 163}   live=697   peak=759   elapsed=0.00s
+n=10   {0: 273, 1: 2}   live=1257   peak=1349   elapsed=0.01s
+n=11   {0: 444, 1: 12}   live=2238   peak=2422   elapsed=0.02s
+n=12   {0: 717, 1: 44}   live=3919   peak=4305   elapsed=0.04s
+n=13   {0: 1137, 1: 144}   live=6855   peak=7594   elapsed=0.08s
+n=14   {0: 1772, 1: 426}   live=11976   peak=13437   elapsed=0.17s
+n=15   {0: 2739, 1: 1134}   live=20959   peak=23791   elapsed=0.45s

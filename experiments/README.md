@@ -79,3 +79,20 @@ python3 experiments/verification/check_transitions.py --through 45
 The [transition audit](../research/lemmas/transition-audit.md) constructs
 an integral quotient isomorphism and checks every coefficient for each
 specified input state. The extended check uses `--through 100`.
+
+## Returns and a torsion example
+
+~~~sh
+python3 experiments/verification/check_continuations.py
+~~~
+
+This test compares all 460 nonzero return counts through length 100
+with the powers of $R/Q_0$. On the complete graph on seven vertices
+it constructs the simplicial boundaries and verifies the order of a
+specific cycle by integer elimination. See the [attachment theorem](../research/proofs/continuations.md)
+for the argument that applies to all joining edges.
+
+The standard-library checks can be run together with `make check`.
+This short suite includes the map test through 12. A [separate audit](../research/reviews/manuscript-review.md)
+includes an optional checker with SymPy 1.14.0 and Python 3.12 for
+a second calculation of the maps, including reflected states.

@@ -1,6 +1,6 @@
 # From labelled chains to the homotopy type
 
-**[PROOF-CANDIDATE]** For every $n\ge1$ the matching complex of
+**[PROVED, internal review]** For every $n\ge1$ the matching complex of
 $P_3\square P_n$ is homotopy equivalent to
 
 $$
@@ -10,7 +10,8 @@ $$
 
 with $P,Q_0,R$ given in the [integral calculation](graded-series.md).
 A wedge of zero copies is a point. The coefficient notation applies to
-the entire rational function. See the [internal checklist](../reviews/first-review.md)
+the entire rational function. See the [internal checklist](../reviews/first-review.md),
+[manuscript audit](../reviews/manuscript-review.md)
 and [background on realization](../../docs/realization-background.md).
 No finite homology computation is needed
 for this argument.

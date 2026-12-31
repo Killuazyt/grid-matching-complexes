@@ -1,0 +1,171 @@
+\section{Keeping the boundary labels}\label{sec:chains}
+
+We now grade augmented chains by size. In the original simplicial
+complex, degree $q$ in this grading corresponds to reduced homology
+in dimension $q-1$. The empty matching gives a generator in degree zero.
+For the rest of the proof encode subsets of the three rows by
+\emph{bit masks}, with weights $1,2,4$ from top to bottom. For example
+$3$ is the top pair, $5$ the two outer rows, and $7$ all three rows.
+In mask expressions use inclusion and union of subsets, and put
+$S^c=7-S$.
+
+\subsection{The column operation}
+Use finite free chain complexes over $\Z$ with homogeneous labelled
+bases. A differential may send a generator of label $S$ only to terms
+with labels contained in $S$. Denote the subcomplex with labels
+contained in $U$ by $X(U)$. Require all chain maps and homotopies
+in a labelled chain equivalence to respect the same containment.
+An ordinary chain contraction can destroy information needed at the
+next column. A labelled contraction restricts to all $X(U)$.
+
+Write $J_S$ for a single generator in degree zero with label $S$.
+Write $X[r]$ for translation of degrees by $r$ with matrices unchanged
+and $\br X$ for reflection interchanging the bits 1 and 4. Our
+translation convention is isomorphic to the usual signed one.
+
+To append a column, let $H$ be the chosen horizontal edges across the
+cut, identified with their row mask. Let $V$ be the new vertical edge,
+if present. The old label $S$ records the occupied vertices of the old
+last column. A choice is allowed precisely when $S\cap H=\varnothing$
+and $H\cap V=\varnothing$. The new occupied set is $H\cup V$.
+
+\begin{figure}[hbp]
+\centering
+\begin{tikzpicture}[x=1.11cm,y=.58cm,line cap=round,line join=round]
+  \draw[slate!65,densely dashed] (2.5,-.52)--(2.5,2.46);
+  \foreach \i in {0,1,2,3}{\draw[slate!45,line width=.6pt] (\i,0)--(\i,2);}
+  \foreach \j in {0,1,2}{\draw[slate!45,line width=.6pt] (0,\j)--(3,\j);}
+  \draw[teal,line width=2.8pt] (0,2)--(0,1) (0,0)--(1,0)
+    (1,2)--(2,2) (1,1)--(2,1);
+  \draw[clay,line width=2.8pt] (2,0)--(3,0) (3,2)--(3,1);
+  \foreach \i in {0,1,2,3}{\foreach \j in {0,1,2}{\fill[ink] (\i,\j) circle (2pt);}}
+  \node[below,teal,font=\small] at (1,-.33) {old matching};
+  \node[below,clay,font=\small] at (3.14,-.33) {new};
+  \node[anchor=west,align=left,font=\small] at (4.05,.96)
+     {$S=3$\quad occupied on the left\\[2pt]
+      $H=4$\quad horizontal choice\\[2pt]
+      $V=3$\quad vertical choice};
+\end{tikzpicture}
+\caption{One transition. The two new edges occupy all three rows of
+the new column. The old occupied set restricts the horizontal choice.}
+\label{fig:step}
+\end{figure}
+
+The operation $T$ first forms a horizontal complex $Y$. For each
+mask $H$, take a copy of $X(H^c)$. For $x$ of old degree $q$ write
+$(x,H)$ for the new generator in degree $q+|H|$ with label $H$. Put
+\begin{equation}\label{eq:horizontal}
+ d(x,H)=(d_Xx,H)+(-1)^q\partial(x,H),
+\end{equation}
+where $\partial$ deletes one bit of $H$ with alternating signs
+starting with $+$ in increasing bit order. The deletion uses the
+inclusion into the next old subcomplex. For each $V=3,6$ add a copy
+of $Y(V^c)$ shifted up by one. For a generator $y$ in this copy put
+\begin{equation}\label{eq:vertical}
+ \operatorname{label}(\vcon V y)=V\cup\operatorname{label}(y),
+ \qquad d(\vcon V y)=y-\vcon V d y .
+\end{equation}
+The verticals meet, so this finishes the construction. Orient a matching
+with the new vertical first, then the old edges, then the new horizontals.
+This gives exactly \eqref{eq:horizontal} and \eqref{eq:vertical}. At
+the first step $J_7$ forbids horizontals. Consequently $T^nJ_7$ is
+the labelled augmented chain complex of $M_n$ in the size grading.
+
+\begin{lemma}\label{lem:functor}
+The operation $T$ preserves direct sums and labelled chain homotopy
+equivalences. It commutes, up to labelled isomorphism, with translation
+and reflection.
+\end{lemma}
+\begin{proof}
+Lift a homogeneous labelled map $f$ of degree $a$ to the horizontal
+copies by acting on $x$ without changing $H$. The two terms with
+$\partial$ cancel in the graded commutator $df-(-1)^afd$.
+On a vertical copy use $\vcon V y\mapsto(-1)^a\vcon V f(y)$, giving
+the same cancellation for the term from the base of the cone.
+The lift respects composition, identity maps and sums. These checks
+for $a=0,1$ lift both maps and the homotopies exhibiting their inverse
+relations. Translation by $r$ changes the horizontal sign by $(-1)^r$.
+Multiplication on each horizontal copy by $(-1)^{r|H|}$ compensates
+for that change. Extend the isomorphism to vertical copies.
+Reflection only requires the sign of the reordering of the horizontals.
+\end{proof}
+
+Eliminating unit pairs during incremental assembly is familiar, for
+example from Bar-Natan~\cite[Lemma~4.2]{BarNatan}. Poset-graded
+reductions also occur in connection matrix theory~\cite{HMS}. Here
+both integral invertibility and compatibility with future boundary
+conditions enter the argument.
+
+\subsection{Reducing the horizontal part}
+The following calculation isolates the only term we need beyond a
+single horizontal deletion. It is a finite instance of homological
+perturbation~\cite[Section~2.4]{Crainic}. We give a direct proof
+for the unshifted input states.
+All have old degrees $0,1,2$ and each $X(U)$ has free homology supported
+in degrees $0,1$. The verifications are given in Section~\ref{sec:states}.
+
+In every copy $X(H^c)$ choose integral representatives of a homology
+basis and split the remaining basis into pairs $\ell,d_X\ell$.
+This is possible because the boundary groups are free and the homology
+groups are free. Write $i$ for inclusion of the representatives, $\pi$
+for projection, and $h$ for the operator sending $d_X\ell$ to $\ell$
+and vanishing on the other basis vectors. The choices may differ between
+the copies since every generator of one copy has the same new label.
+For any old degree-one chain $u$, the projection is the class of the
+cycle $u-hd_Xu$.
+
+\begin{lemma}\label{lem:horizontal}
+The complex $Y$ is labelled chain homotopy equivalent to the direct
+sum of groups
+\[
+ H_q(X(H^c))\quad\text{in degree }q+|H|\text{ and label }H
+\]
+with differential
+\begin{equation}\label{eq:reduction}
+ \delta=(-1)^q\pi\partial i+\pi\partial h\partial i .
+\end{equation}
+The second term vanishes on old degree one. The vertical operation
+\eqref{eq:vertical} may be applied after this reduction.
+\end{lemma}
+\begin{proof}
+Replace each $d_X\ell$ in the basis by the full $d\ell$ of
+\eqref{eq:horizontal}. This change is triangular in $|H|$ and respects
+labels in both directions. The pairs $\ell,d\ell$ span a labelled
+contractible subcomplex $K$. Let $Z$ denote the quotient, and write
+the differential in the graded splitting $K\oplus Z$ as
+$\left(\begin{smallmatrix}d_K&f\\0&d_Z\end{smallmatrix}\right)$.
+If $h_K$ contracts the pairs, the quotient map has chain section
+$z\mapsto(-h_K fz,z)$, since $d_Kf+fd_Z=0$. The identity minus this
+section composed with projection is the boundary of the homotopy
+$(k,z)\mapsto(h_Kk,0)$. These maps respect labels.
+
+In the quotient each old boundary $d_X\ell$ is replaced by
+$-(-1)^{\deg_X\ell}\partial\ell$, and each lift $\ell$ is zero.
+Each replacement increases the old degree by one. Contributions of
+old degree at least two eventually vanish since there are no
+representatives there. Starting with a degree-zero boundary the sign of
+the replacement is positive. This gives the two terms of
+\eqref{eq:reduction}. The vertical part of Lemma~\ref{lem:functor}
+applies to the resulting equivalence.
+\end{proof}
+
+\subsection{Separating a two-term summand}
+We also need to split pairs whose labels differ. These pairs must be
+retained as summands even when they are acyclic after forgetting labels.
+
+\begin{lemma}\label{lem:pair}
+Enlarge a labelled complex $K$ by a generator $y$ of degree $m$ and
+label $S$ and a generator $u$ of degree $m+1$ and label $7$. Suppose
+$dy\in K$ and $du=y+z$ for $z\in K$. If $K(S)\to K$ induces an
+injection on $H_{m-1}$ and a surjection on $H_m$, the enlargement is
+labelled isomorphic to the direct sum of $K$ and a pair $u'\mapsto y'$
+with the specified degrees and labels.
+\end{lemma}
+\begin{proof}
+Since $dy=-dz$ bounds in $K$, choose $a\in K(S)$ with $da=dy$.
+Represent the class of $z+a$ by a cycle $b\in K(S)$, and write
+$dw=z+a-b$ with $w\in K$. Put $y'=y-a+b$ and $u'=u-w$. Then
+$dy'=0$ and $du'=y'$. These integral changes of basis are triangular
+and respect labels. The construction applies to any number of pairs
+at once if all corrections lie in the common subcomplex $K$.
+\end{proof}

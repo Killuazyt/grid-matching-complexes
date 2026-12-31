@@ -1,0 +1,66 @@
+\section{A signed count}\label{sec:sign}
+
+Put $m_k(G)=\#\{\text{matchings of size }k\text{ in }G\}$, including
+$m_0=1$. A face of size $k$ has dimension $k-1$. Thus
+\[
+ a_n=(-1)^{n-1}\widetilde\chi(M_n)
+     =(-1)^n\sum_{k\ge0}(-1)^k m_k(G_n).
+\]
+We also use $a_0=1$. If $M_n$ were a wedge of $r$ spheres of dimension
+$n-1$, then $a_n=r\ge0$. The opposite sign disproves that assertion.
+This argument is logically independent of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:sign}
+The first negative term of $(a_n)_{n\ge0}$ is $a_{17}=-320$.
+\end{proposition}
+\begin{proof}
+In a column, let $S$ be the rows occupied by incoming horizontal
+edges, and let $T$ be the rows used by outgoing horizontal edges.
+For $S\cap T\ne\varnothing$ the weight is zero. Otherwise put
+\[
+ A_{T,S}=(-1)^{1+|T|}
+ \left(1-\mathbf 1_{\{1,2\}\cap(S\cup T)=\varnothing}
+          -\mathbf 1_{\{2,3\}\cap(S\cup T)=\varnothing}\right).
+\]
+Here the rows are numbered $1,2,3$ from top to bottom. The two
+vertical edges meet, so one can use at most one of the available
+pairs. Charge each horizontal edge at its start, each vertical edge
+in its own column, and one minus sign per column. A matching and
+only one matching is specified by the successive masks and the
+vertical choices. Starting and ending with the empty mask gives
+$a_n=(A^n)_{\varnothing,\varnothing}$.
+
+Reflection interchanges rows 1 and 3. Retain the value \emph{per mask}
+in each orbit, using representatives $\varnothing,1,2,12,13,123$ in
+this order. Here $12$ denotes the subset $\{1,2\}$. The initial vector
+is the first coordinate vector $e$, and the update on column vectors is
+\[
+ B=\begin{pmatrix*}[r]
+ 1&0&-1&-2&-1&-1\\
+ 0&1&1&1&0&0\\
+ 1&2&0&0&1&0\\
+ -1&-1&0&0&0&0\\
+ -1&0&-1&0&0&0\\
+ 1&0&0&0&0&0
+ \end{pmatrix*}.
+\]
+The first entries of $e,Be,\ldots,B^{16}e$ are
+\[
+ 1,1,2,5,9,16,31,55,94,163,271,432,673,993,1346,1605,1369 .
+\]
+Since $B^{16}e=(1369,-5739,-5151,1932,1371,1605)^{\mathsf T}$, the
+next first entry is $1369+5151-2(1932)-1371-1605=-320$.
+\end{proof}
+
+Transfer matrices for matching counts have a substantial history.
+See Jonsson~\cite[Theorem~2.2]{Jonsson} for rationality with fixed
+cross-section and Oh~\cite[Theorem~1]{Oh} for the weighted counting
+method. Here the upper left cofactor and determinant of $I-xB$ give
+\begin{equation}\label{eq:euler}
+ \sum_{n\ge0}a_nx^n
+ = e^{\mathsf T}(I-xB)^{-1}e
+ = \frac{(1-x)(1-x^3)}{1-2x-2x^3+4x^4+2x^5+x^6}.
+\end{equation}
+The sign test alone misses the first seven counterexamples.
+For instance $a_{10}=271$ cannot distinguish $271$ nine-spheres
+from $273$ nine-spheres and two ten-spheres.

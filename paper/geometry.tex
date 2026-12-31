@@ -1,0 +1,285 @@
+\section{Realizing the transitions}\label{sec:geometry}
+
+In general the cellular chains of a space do not determine its
+homotopy type. For instance $\mathbb{CP}^2$ and $S^2\vee S^4$ have
+the same cellular boundary matrices, while their degree-two
+cohomology generators have different cup squares. Here every individual transition has a
+vanishing property at the labels of the highest cells. This will allow
+us to realize the chain equivalences.
+
+\subsection{A labelled realization lemma}
+Let the labels form a finite poset. Consider based CW complexes with
+one basepoint, all other cells in dimensions at least two, and a
+label on every nonbasepoint cell. An attaching map of a cell labelled
+$s$ must land in the subcomplex $X(s)$ consisting of the basepoint and
+the cells labelled $\le s$. All sublevels are simply connected. Use
+reduced cellular chains on the nonbasepoint cells.
+A labelled map preserves the basepoint and all sublevels. A
+\emph{level equivalence} is such a map inducing a homotopy equivalence
+on each sublevel. The essential requirement is that the map on a cell
+is chosen once, at its own label. For a related description of cellular
+diagrams see Filakovsk\'y and Vok\v r\'\i nek~\cite[Sections~3.5 and 3.9]{FV}.
+
+\begin{lemma}\label{lem:realization}
+Let $C$ be a finite based free labelled chain complex with
+label-nonincreasing differential, concentrated in $[d,d+2]$ for
+$d\ge2$. Assume that
+\begin{equation}\label{eq:vanish}
+ H_d(C(s))=0\qquad
+ \text{for every label $s$ of a generator of degree $d+2$.}
+\end{equation}
+Then $C$ has a labelled CW realization $W$ with the indicated cells
+and based attaching maps. For any such realization $W$ and any labelled
+based CW complex $Y$ as above, every labelled chain map
+\[
+ f:C\longrightarrow\CC_*^{\rm cell}(Y)
+\]
+inducing homology isomorphisms at all sublevels is realized by a
+labelled cellular level equivalence $W\to Y$.
+\end{lemma}
+
+\begin{proof}
+Start with a wedge of $d$-spheres. Attach each $(d+1)$-cell by its
+prescribed vector of degrees on the permitted spheres. At the label
+$s$ of any $(d+2)$-cell, the resulting $(d+1)$-skeleton is
+$(d-1)$-connected and has zero $H_d$ by \eqref{eq:vanish}.
+It is $d$-connected by Hurewicz. The prescribed boundary of the
+$(d+2)$-cell is a top cycle in this skeleton and so is represented by a
+sphere map by Hurewicz again. Since top cycles have no incoming
+boundaries in this skeleton, the cellular boundary is exactly the
+specified one. Choose based attaching maps throughout. This constructs
+$W$.
+
+For the map assertion, write $Y_s^i=Y(s)^{(i)}$ for the $i$-skeleton.
+The homology of $Y(s)$ vanishes in positive degrees below $d$, and
+the same holds in $Y_s^d$. It follows from simple connectivity and
+successive Hurewicz isomorphisms that $Y_s^d$ is $(d-1)$-connected.
+On every bottom sphere of label $s$, realize its specified $f$-cycle
+by a map into $Y_s^d$. Again the equality of top homology classes in
+this skeleton is equality of the cellular chains.
+
+Now extend over cells of dimension $i=d+1$ and then $i=d+2$.
+For a cell $e$ of label $s$, the space $Y_s^{i-1}$ is
+$(i-2)$-connected. In the second step this uses exactly
+$H_d(Y(s))=H_d(C(s))=0$. The pair $(Y_s^i,Y_s^{i-1})$ is
+$(i-1)$-connected by cellular approximation. The Hurewicz maps in
+the diagram
+\[
+ \begin{array}{ccc}
+ \pi_i(Y_s^i,Y_s^{i-1})&\xrightarrow{\partial}&\pi_{i-1}(Y_s^{i-1})\\
+ \downarrow\cong &&\downarrow\cong\\
+ H_i(Y_s^i,Y_s^{i-1})&\xrightarrow{\partial}&H_{i-1}(Y_s^{i-1})
+ \end{array}
+\]
+are isomorphisms~\cite[Theorems~4.32 and 4.37]{Hatcher}. The lower
+skeleton is simply connected, so the fundamental group action in
+relative Hurewicz is trivial. The diagram commutes by taking the
+boundary of the relative fundamental class of an oriented disk.
+
+Regard $f(e)$ as an element of the lower left group. Its boundary
+agrees with the homology class of the attaching map followed by the
+map already constructed. Both are represented by the cellular cycle
+$f(de)$ in the lower skeleton. Thus the relative representative of
+$f(e)$ has boundary homotopic to the required one. Inserting the
+boundary homotopy in a collar gives exact agreement without changing
+the relative class. This extends the labelled cellular map as required.
+Doing this at each cell's own label ensures that the choices apply on
+all larger sublevels. By the homological Whitehead theorem
+\cite[Corollary~4.33]{Hatcher} the resulting map is a homotopy
+equivalence on every sublevel.
+\end{proof}
+
+\subsection{The topological column operation}
+Label cells by subsets of the active graph vertices. For a new edge
+with endpoint set $e$, let $D$ be the subcomplex of cells whose labels
+avoid $e$. Attach the reduced cone on $D$ by the inclusion. The cone
+cell over a cell with label $S$ receives label $S\cup e$. Old labels
+stay unchanged. A bit may be forgotten by removing it from every label.
+We may introduce fresh bits which are initially absent from every label.
+
+These operations are functorial on labelled based maps. For a level
+$U$ not containing $e$ the space is unchanged. For $U\supseteq e$ it
+becomes the reduced mapping cone of
+$Y(U\setminus e)\hookrightarrow Y(U)$. A level equivalence induces a
+level equivalence on the cones by the homology sequences and simple
+connectivity. Forgetting a bit amounts to allowing it in each old
+sublevel. Introducing an unoccupied bit also preserves level
+equivalences. All the operations commute with based wedges.
+
+Orient the cone coordinate first to get $d(ez)=z-e\,dz$ on cellular
+chains. Add the horizontals in the order $4,2,1$, forget the previous
+column and add the two verticals. Call this operation $\T$. On chains
+it is precisely $T$ up to choice of orientations. For horizontal set $H$
+the new cone coordinates are first in increasing order. Moving them
+past an old cell of degree $q$ gives the sign $(-1)^{q|H|}$, producing
+\eqref{eq:horizontal}. Keep the vertical coordinate first, giving
+\eqref{eq:vertical}. For a uniform degree translation use
+Lemma~\ref{lem:functor}.
+
+\begin{lemma}\label{lem:comparison}
+Let $S^2_7$ denote a single two-sphere with cell label $7$.
+For $n\ge1$ there is a zigzag of level equivalences from
+$\T^n S^2_7$ to $\Sigma^2|S^0*M_n|$, with the join taken simplicially.
+One suspension pole is chosen as basepoint.
+\end{lemma}
+\begin{proof}
+For any simplicial complex $K$ containing the empty face, define
+$\sus K=\Sigma^2|S^0*K|$, with both outer suspensions reduced.
+There is one nonbasepoint cell of dimension $k+2$ for each face of
+size $k$. Before the two outer suspensions the other pole represents
+the empty face and the remaining cells are the open simplices times
+the open suspension interval. In particular
+$\sus\{\varnothing\}=S^2$. A subcomplex gives a based CW subcomplex.
+For a matching complex label each face cell by the active vertices
+occupied by that face. In a genuine grid the empty-face cell has
+label zero. At a new edge the compatible complex is exactly the
+sublevel avoiding both endpoints.
+
+Adding a matching edge to $K$ enlarges it to $K\cup(e*D)$, where $D$
+is the compatible simplicial subcomplex. Before the two outer
+suspensions, this gives
+\[
+ |S^0*K|\ \cup_{|S^0*D|}\ |e*(S^0*D)|.
+\]
+Collapse the arc from the new cone vertex to the basepoint. The result
+is the reduced mapping cone of $|S^0*D|\to|S^0*K|$. At any sublevel
+allowing the new edge the arc is a contractible subcomplex of the
+simplicial join triangulation. Its collapse is a homotopy equivalence.
+Other sublevels are unchanged. In the coarser CW description the arc
+is half of the one-cell of the new vertex. The quotient map is still
+cellular because the cell of $\{e\}\cup\sigma$ maps into the cone
+on the closed suspended face of $\sigma$. The two outer reduced
+suspensions commute with the reduced cone construction. This comparison
+also holds when $D$ consists only of the empty face.
+
+Start from the two-sphere of the empty matching, with all bits of a
+fictitious previous column occupied. This forbids all three initial
+horizontal edges. Forgetting those bits gives the sphere with label
+zero. The two verticals produce the first genuine column. Since every
+new edge preserves level equivalences, the comparisons iterate.
+\end{proof}
+
+\subsection{The width check}
+Realize each individual state shifted up by at least two degrees by
+Lemma~\ref{lem:realization}. This is possible since every unshifted
+state with a degree-two generator has that generator at label $7$
+and has zero ordinary degree-zero homology. Other states have width
+at most one, where width means highest minus lowest cell degree.
+
+We must check the \emph{whole output} in each line of
+\eqref{eq:transitions}. The bounds below precede the common shift.
+The homology in the last column refers to the full mask.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Input & Output degrees & Check when the width is two\\
+\midrule
+$J_7$ & $[0,1]$ & \\
+$A_k$ & $[1,3]$ & All degree-three labels $7$, $H_1=0$\\
+$J_3$ & $[0,2]$ & All degree-two labels $7$, $H_0=0$\\
+$D$ & $[2,3]$ & \\
+$E$ & $[0,2]$ & All degree-two labels $7$, $H_0=0$\\
+$G$ & $[1,3]$ & All degree-three labels $7$, $H_1=0$\\
+$B_k$ & $[1,3]$ & All degree-three labels $7$, $H_1=0$\\
+$C_k$ & $[1,2]$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries follow from the models and the ordinary homologies in
+Proposition~\ref{prop:transitions}. For example, the $B_k$ output
+has $B_{k+1}[1]$ with homology only in degree two, together with
+acyclic shifted copies of $C_0$ and its reflection. In each of these
+summands the degree-three generators have full label. Reflection
+preserves all the checks.
+
+Take the wedge $W$ of the indicated output realizations, restoring
+the common shift. Its chain complex is the right-hand side of the
+transition. Let $Y$ be $\T$ of the input realization. The labelled
+chain homotopy equivalence supplies a map \emph{from} the small
+complex $\CC_*(W)$ \emph{to} $\CC_*(Y)$ inducing homology isomorphisms
+at all sublevels. The table verifies \eqref{eq:vanish} with $d$
+equal to the left endpoint plus the common shift. Therefore
+Lemma~\ref{lem:realization} gives a level equivalence $W\to Y$.
+The target may have cells in a much larger range of dimensions.
+
+Apply this argument one input summand at a time. Since $\T$ preserves
+wedges and level equivalences, the result is a zigzag of level
+equivalences to a wedge of state realizations after any number of
+columns. We never require the width bound for the entire sum after
+many steps.
+
+On forgetting labels each state realization is simply connected and
+has reduced homology either zero or free in one degree. Hurewicz and
+homological Whitehead identify it with a point or a wedge of spheres.
+For $n\ge1$ the space $|S^0*M_n|$ is homotopy equivalent to the reduced
+suspension of $|M_n|$ by collapsing the interval over a chosen vertex.
+Lemma~\ref{lem:comparison} thus gives a sphere decomposition of
+$\Sigma^3|M_n|$, with the multiplicities of
+Theorem~\ref{thm:series} shifted in dimension by three.
+
+\subsection{Desuspension}
+We include an elementary verification of simple connectivity. This also
+follows from~\cite[Theorem~1.3]{CSS}. We recall the graph case of
+Haxell, Narins and Szab\'o~\cite[Theorem~1.2]{HNS} with a short proof.
+For a graph with a specified matching of size $q\ge1$, the matching
+complex is at least
+\[
+ c(q)=\left\lfloor(q-1)/2\right\rfloor-1
+\]
+connected, where $-1$ means nonempty. This holds for $q=1,2$.
+For $q\ge3$ start with the simplex on that matching and add the other
+edges as complex vertices. Each new cone attaches along the matching
+complex of the previous graph with the two new endpoints removed.
+At least $q-2$ specified edges survive. Induction makes the attaching
+space $(c(q)-1)$-connected. Attaching this cone preserves
+$c(q)$-connectivity by connectedness, van Kampen and the homology
+sequence followed by Hurewicz in the respective ranges. A path
+snaking through $G_n$ gives $q=\lfloor3n/2\rfloor$, enough for simple
+connectivity at $n\ge4$.
+
+For $n=3$ number the vertices $1,\ldots,9$ in row-major order and
+denote an edge by its endpoint digits. Start with the simplex
+$47,89,12,56$. In the following order, the previously inserted edges
+disjoint from each new edge form the list at right.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}
+\toprule
+Edge & Link vertices & Edge & Link vertices\\
+\midrule
+$14$ & $89,56$ & $45$ & $89,12,23,36$\\
+$23$ & $47,89,56,14$ & $58$ & $47,12,14,23,36$\\
+$25$ & $47,89,14$ & $69$ & $47,12,14,23,25,45,58$\\
+$36$ & $47,89,12,14,25$ & $78$ & $12,56,14,23,25,36,45,69$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read down the left half first. Joining disjoint pairs within each list
+gives a connected graph. Simple connectivity follows by van Kampen.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For $n\ge3$ the space $M_n$ is simply connected and its reduced
+homology vanishes below $n-1$. Successive Hurewicz isomorphisms give
+$(n-2)$-connectivity. A matching has at most $\lfloor3n/2\rfloor$
+edges, so each nonzero reduced homology degree $i$ satisfies
+\[
+ i\le\dim M_n\le\lfloor3n/2\rfloor-1\le2n-3 .
+\]
+Freudenthal suspension~\cite[Corollary~4.24]{Hatcher} makes
+$\pi_i(M_n)\to\pi_{i+1}(\Sigma M_n)$ surjective throughout this
+range, including the endpoint. Each additional suspension increases
+the required degree by one and the surjectivity bound by two. Thus
+the sphere maps giving a homology basis of $\Sigma^3M_n$ lift through
+all three suspensions. Naturality of homology suspension shows that
+the lifted maps represent a homology basis of $M_n$. Their wedge is
+a homology equivalence of simply connected CW complexes, hence a
+homotopy equivalence.
+
+Finally $M_1$ is two points. At $n=2$ there are three perfect
+matchings, giving three triangles in $M_2$. Each has a free edge
+since a two-edge matching leaves two vertices and admits at most
+one completion. Collapse these triangles to obtain a graph. It is
+connected by the preceding estimate with $q=3$ and has first Betti
+number two by Theorem~\ref{thm:series}. This gives the remaining two
+cases.
+\end{proof}

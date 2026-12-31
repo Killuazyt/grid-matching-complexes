@@ -24,10 +24,11 @@ and all 1,215 nonzero ranks through 150 agree. In addition to the
 [mathematical audit](../research/reviews/first-review.md),
 308 individual transitions were checked on 288,721 generators.
 
-[PROOF-CANDIDATE] The [homotopy type](../research/proofs/homotopy-type.md)
+[PROVED, internal review] The [homotopy type](../research/proofs/homotopy-type.md)
 uses a relative Hurewicz realization lemma and the simple connectivity
 paragraph of the propagation note. It has no dependence on the computed pair.
-A broader review should concentrate on its sublevel compatibility.
+The [second audit](../research/reviews/manuscript-review.md) checks the
+sublevels, natural relative Hurewicz maps and compression separately.
 
 [FORMALIZED] The [Lean file](../formalization/lean) checks the Euler
 enumeration from the grid constraints, using only Lean 4.37.1 and Std.
@@ -36,3 +37,16 @@ It is independent of the 150-column computation. See the scope note there.
 The enumerator check now compares all matching sizes at every length
 from 0 through 40 by two methods. The manuscript review prompted this
 additional test after 9ccca5a.
+
+The [19-page manuscript](../output/pdf/three-row-matching-complexes.pdf)
+and [source](../paper) consolidate the proof and add a theorem for
+[arbitrary attachments](../research/proofs/continuations.md). In the
+paper $Q$ denotes the polynomial called $Q_0$ in the proof notes.
+[PROVED, internal review] A visit to $J_7$ blocks every joining edge.
+The return series is $tR/Q_0$. Separate dimension bounds desuspend
+the wedge summand. This applies to torsion as well. The complete
+graph example is checked by integral elimination.
+
+The last pre-manuscript commit was 81242bc. Both `make check` and
+the independent SymPy test passed. The manuscript build instructions
+are in [paper](../paper). No external review has been obtained.

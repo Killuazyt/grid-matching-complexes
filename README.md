@@ -1,11 +1,19 @@
 # Matching complexes of three-row grids
 
-[中文摘要](README.zh-CN.md) · [Proof](research/proofs/euler.md) · [Status](STATUS.md) · [Literature](docs/literature_review.md)
+[中文摘要](README.zh-CN.md) · [Manuscript (PDF)](output/pdf/three-row-matching-complexes.pdf) · [Short proof](research/proofs/euler.md) · [Status](STATUS.md) · [Literature](docs/literature_review.md)
 
 For the open rectangular grid $P_3\square P_n$, take one vertex for each
 grid edge and one simplex for each matching. Is this space always a wedge
 of $(n-1)$-spheres? This is [Chauhan, Sharma and Shukla, Conjecture 4.1
 (2026)](https://arxiv.org/pdf/2609.27366v1#page=22).
+
+**No.** The first failure is at ten columns. In fact the
+[manuscript](paper) gives the full homotopy type for every $n\ge1$.
+There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
+dimensions. The classification has passed two stages
+of internal review. The second also covers the attachment theorem. See the [scope of the second audit](research/reviews/manuscript-review.md).
+
+## A short counterexample
 
 **[REFUTED]** At $n=17$ the reduced Euler characteristic is $-320$.
 A wedge of $16$-spheres has nonnegative reduced Euler characteristic.
@@ -61,12 +69,23 @@ For example, at length 17 this gives ranks 6,352 and 6,672 in dimensions
 The formula agrees with the 150-column table. The [transition audit](research/lemmas/transition-audit.md)
 also checks the actual chain maps.
 
-**[PROOF-CANDIDATE]** The [geometric realization argument](research/proofs/homotopy-type.md)
+**[PROVED, internal review]** The [geometric realization argument](research/proofs/homotopy-type.md)
 gives a wedge of spheres with exactly these multiplicities. See the
 [internal review](research/reviews/first-review.md) for the extra hypotheses
 needed to pass from cellular chains to a homotopy equivalence.
 
-## Reproduce in a few seconds
+## Attaching another graph
+
+**[PROVED, internal review]** Attach any finite simple graph $H$ by
+any set of edges to the last column of the ten-column grid. Two
+copies of $\Sigma^{11}\mathcal M(H)$ still split off. For edgeless
+$H$ each copy means $S^{10}$. In particular,
+for $H=K_7$, reduced integral homology in degree 12 contains
+$(\mathbb Z/3)^2$ as a direct summand for every choice of edges.
+The [general theorem](research/proofs/continuations.md) counts the
+guaranteed summands for every prefix length at least ten.
+
+## Reproduce the results
 
 ~~~sh
 python3 experiments/verification/check_euler.py
@@ -76,7 +95,11 @@ python3 experiments/verification/check_support.py
 python3 experiments/verification/check_graded_series.py
 ~~~
 
-Python 3.9+ with the standard library suffices. The first check compares two
+Python 3.9+ with the standard library suffices. For the complete
+short suite, including the torsion and return checks, run `make check`.
+To rebuild the manuscript, use `make paper` with [Tectonic](paper).
+
+The first check compares two
 enumerations, one by column transitions and one by vertex deletion, against
 [the saved tables](experiments/results). The latter method counts
 16,841,658,983,944 matchings, including the empty one, by size for $n=17$.

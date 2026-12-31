@@ -1,11 +1,13 @@
 # 三行网格图的匹配复形
 
-[English](README.md) · [证明](research/proofs/euler.md) · [研究状态](STATUS.md) · [文献核查](docs/literature_review.md)
+[English](README.md) · [论文 PDF](output/pdf/three-row-matching-complexes.pdf) · [简短反例](research/proofs/euler.md) · [研究状态](STATUS.md) · [文献核查](docs/literature_review.md)
 
 在三行 $n$ 列的普通矩形网格上，每条边代表复形的一个顶点。
 任意一组两两不共端点的边构成一个单形。这个空间是否总与若干个
 $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 于 2026 年提出的猜想 4.1](https://arxiv.org/pdf/2609.27366v1#page=22)。
+
+**结论**　猜想恰在 $1\le n\le9$ 成立。所有长度的同伦型、各维球面个数的公式和证明，见[英文论文和源码](paper)。论文的主证明不依赖有限样本的外推。
 
 **[REFUTED] 猜想有反例。** 当 $n=17$ 时，约化欧拉示性数为 $-320$，
 而任意多个 16 维球面的有限楔和的约化欧拉示性数都非负。
@@ -31,8 +33,13 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 十七维的秩为 6672，相减恰好得到前述 $-320$。公式与 150 列以内的逐项计算一致。
 另有[逐系数检查](research/lemmas/transition-audit.md)验证具体的链映射。
 
-**[PROOF-CANDIDATE]** [几何实现](research/proofs/homotopy-type.md)进一步给出了全部同伦型的候选证明。
-它解释了这些整数何以恰好是球面楔和中各维球面的个数。见[内部审查记录](research/reviews/first-review.md)。
+**[PROVED，内部复核]** [几何实现](research/proofs/homotopy-type.md)给出了全部同伦型的证明。
+它解释了为什么这些整数恰好是楔和中各维球面的个数。见[首轮复核](research/reviews/first-review.md)和[第二轮逐项复核](research/reviews/manuscript-review.md)。
+
+**[PROVED，内部复核]** 将任意有限简单图 $H$ 用任意一组边接到三行十列网格的末列，
+匹配复形仍然能分出两份 $\Sigma^{11}\mathcal M(H)$。当 $H$ 没有边时，每份按 $S^{10}$ 理解。例如 $H=K_7$ 时，
+十二维约化整数同调必含 $(\mathbb Z/3)^2$ 直和项。
+[一般形式](research/proofs/continuations.md)还计算了更长网格中保证存在的分量数。
 
 用 Python 3.9 或更新版本在仓库根目录运行
 
@@ -44,5 +51,6 @@ python3 experiments/verification/check_support.py
 python3 experiments/verification/check_graded_series.py
 ~~~
 
+也可用 `make check` 一次运行上述计算、链映射检查与扭元验证。用 `make paper` 重新编译论文，需安装 Tectonic。
 程序用逐列转移和删顶点递归两种算法交叉验证。另有三套整数链计算核验十列情形。项目使用人工智能辅助研究，
 目前没有外部数学研究者的独立审稿，也没有宣称首次发现。

@@ -1,0 +1,123 @@
+\section{Attaching an arbitrary graph}\label{sec:tail}
+
+The two high spheres at ten columns admit a stronger interpretation
+than their multiplicity alone suggests. The return to the fully
+occupied label produces pieces which persist when the grid is joined
+to an arbitrary graph at its last column.
+
+\begin{theorem}\label{thm:tail}
+Let $\ell\ge10$. Start with $G_\ell$ and a disjoint finite simple
+graph $H$. Add any set of edges from the last column of $G_\ell$
+to vertices of $H$, obtaining a graph $G$. Put
+\[
+ d_{\ell,j}=[x^\ell]\left(\frac{R(x)}{Q(x)}\right)^j.
+\]
+Then $\M(G)$ has a wedge summand homotopy equivalent to
+\begin{equation}\label{eq:tail}
+ A=\bigvee_{j=1}^{\lfloor\ell/10\rfloor}
+     \bigvee^{d_{\ell,j}}\Sigma^{\ell+j}\M(H).
+\end{equation}
+If $H$ has no edges, take each displayed suspended factor to mean
+$S^{\ell+j-1}$. In particular for $\ell=10$ this gives two copies
+of $\Sigma^{11}\M(H)$.
+\end{theorem}
+
+\begin{proof}
+Regard the direct sums in \eqref{eq:transitions} as choices of
+successive labelled states, keeping multiplicities. A path with $p$
+steps and total degree shift $u$ has weight $x^pt^{u-p}$. A return
+is a visit to $J_7$ after at least one step. To compute the weights
+up to the first return, let the continuation at such a return have
+weight $y$ instead of $F$. Only $TC_k$ can produce this return.
+Hence replace $C=xtcF$ by $C=xtcy$ in \eqref{eq:families} and
+\eqref{eq:elim}, keeping the left side $F$ of the first equation
+of \eqref{eq:elim} as the new output. This gives
+\[
+ \frac{P}{Q}+t\frac{R}{Q}\,y .
+\]
+The coefficient of $y$ counts first returns, since the calculation
+stops at the first positive-time visit to $J_7$. Paths ending at
+$J_7$ after $j$ returns concatenate $j$ such paths. Therefore
+$T^\ell J_7$ has $d_{\ell,j}$ copies of $J_7[\ell+j]$ in this
+decomposition. The two shortest returns
+are given by the following path and the one obtained by reflecting
+its suffix starting at $J_3$. We omit the shifts.
+\[
+ J_7\longrightarrow A_0\longrightarrow A_1\longrightarrow J_3
+ \longrightarrow D\longrightarrow E\longrightarrow G
+ \longrightarrow C_0\longrightarrow C_1\longrightarrow C_2
+ \longrightarrow J_7 .
+\]
+
+Use the lifted transitions of Section~\ref{sec:geometry}. Each of
+the indicated copies now gives a sphere with cell label $7$ in
+dimension $\ell+j+2$. Introduce the vertices of $H$ and install the
+joining edges first. They add no nonbasepoint cells on this sphere,
+since the label blocks each of their endpoints on the grid side.
+Forget the grid bits and install the edges of $H$. The reduced cone
+operation commutes with suspension. A two-sphere with empty label
+would give $\sus\M(H)$ by the comparison in Lemma~\ref{lem:comparison}.
+Thus a sphere of dimension $\ell+j+2$ gives its $(\ell+j)$-fold
+suspension. The argument respects the other wedge summands throughout.
+Writing $X=\M(G)$, we have obtained a wedge summand $\Sigma^3 A$
+of $\Sigma^3 X$. For edgeless $H$ use $\sus\{\varnothing\}=S^2$.
+
+We verify that this summand descends to $X$. Let $r$ be the matching
+number of $H$, and set
+\[
+ m=\lfloor3\ell/2\rfloor,\qquad h=\lfloor(3\ell+3)/2\rfloor,\qquad
+ c=\lfloor(m+r-1)/2\rfloor-1,\qquad a=\ell+\lfloor(r-1)/2\rfloor .
+\]
+The matching number of $G$ lies between $m+r$ and $h+r$.
+For the upper bound a matching can use at most three joining edges.
+One using $s$ of them uses at most
+$\lfloor(3\ell-s)/2\rfloor$ more grid edges. By the connectivity
+estimate in Section~\ref{sec:geometry}, $X$ is at least $c$-connected
+and $A$ at least $a$-connected, also when $r=0$. The dimension bounds
+are
+\[
+ \dim A\le \ell+r+\lfloor\ell/10\rfloor-1\le 2c+1,\qquad
+ \dim X\le h+r-1\le 2a+1,\qquad
+ \dim X<a+c+2.
+\]
+Indeed $m\ge\ell+\lfloor\ell/10\rfloor+2$, $h\le2\ell$ and
+$a+c+2\ge\ell+r+\lfloor(m-1)/2\rfloor\ge h+r$ for $\ell\ge10$.
+For the last inequality use $h\le m+2$ and
+$\ell+\lfloor(m-1)/2\rfloor-m-2=\lceil\ell/4\rceil-3\ge0$.
+
+For a based finite CW complex $D$ and a $b$-connected based CW
+complex $Z$, $b\ge1$, suspension
+$[D,Z]_*\to[\Sigma D,\Sigma Z]_*$ is surjective for
+$\dim D\le2b+1$. Indeed the unit $Z\to\Omega\Sigma Z$ is
+$(2b+1)$-connected by Freudenthal. Apply cellular compression to its
+reduced mapping cylinder, relative to the basepoint
+\cite[Lemma~4.6 and Corollary~4.24]{Hatcher}. The bound continues to
+hold under simultaneous suspension. Hence the suspended section and
+retraction lift to maps $s:A\to X$ and $p:X\to A$. The composite
+$ps$ induces the identity in homology by naturality. It is a homotopy
+equivalence, so adjust $p$ by an inverse to make $ps\simeq\id_A$.
+
+Finally take $s$ cellular and let $C_s$ be its mapping cone, with map
+$q:X\to C_s$. The cone is simply connected by van Kampen, and its
+reduced homology is a quotient of that of $X$ since $s_*$ splits.
+Thus $C_s$ is $c$-connected. The pair
+$(A\times C_s,A\vee C_s)$ has quotient $A\wedge C_s$. Its relative
+homology vanishes below degree $a+c+2$ by the reduced K\"unneth
+formula~\cite[Section~3.B]{Hatcher}. Both spaces in the pair are
+simply connected. Successive relative Hurewicz isomorphisms give the
+same relative homotopy vanishing. Since $\dim X<a+c+2$, cellular
+compression factors $(p,q)$ up to homotopy through $A\vee C_s$.
+The factor is a homology isomorphism by the split cofiber sequence.
+All spaces are simply connected, so it is a homotopy equivalence.
+\end{proof}
+
+\begin{corollary}
+Join the last column of $G_{10}$ to the complete graph $K_7$ by
+any set of edges. For the resulting graph $G$, the group
+$\HH_{12}(\M(G);\Z)$ contains $(\Z/3)^2$ as a direct summand.
+\end{corollary}
+\begin{proof}
+Bouc's theorem, in the form of~\cite[Theorem~4.2]{JonssonExact} with
+$r=2$, gives $\HH_1(\M(K_7);\Z)\cong\Z/3$. Apply
+Theorem~\ref{thm:tail} and the suspension isomorphism.
+\end{proof}

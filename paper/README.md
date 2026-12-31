@@ -1,0 +1,38 @@
+# Matching complexes of three-row grids
+
+[Read the 19-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
+[Source](main.tex) · [Bibliography](references.bib) ·
+[Computations](../experiments/README.md) · [Internal audit](../research/reviews/manuscript-review.md)
+
+Research draft dated 31 December 2026. The mathematical proof is
+self-contained apart from the cited general results. There has been
+no external peer review. The project has made no submission.
+
+| Pages | Result | Source |
+|---|---|---|
+| 1–2 | The classification and comparison with previous work | [Introduction](introduction.tex) |
+| 2–3 | A counterexample independent of the classification | [Signed count](signed.tex) |
+| 3–5 | A reduction preserving all eight boundary restrictions | [Chains](chains.tex) |
+| 5–11 | Closed families of labelled chain complexes | [States](states.tex) |
+| 11–12 | The integral rank series | [Series](series.tex) |
+| 12–15 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
+| 16–17 | Arbitrary attachments, including a torsion example | [Continuations](continuations.tex) |
+| 17–19 | Computational checks, limitations and references | [Verification](verification.tex) |
+
+From the repository root, with Tectonic 0.17.0 on the path, run
+
+~~~sh
+./paper/build.sh
+~~~
+
+The script invokes TeX and BibTeX in a new temporary directory, cleans
+that directory on exit and writes the PDF under `output/pdf`. Tectonic
+may download missing TeX packages on the first run. The default
+`SOURCE_DATE_EPOCH` fixes the PDF timestamp at noon UTC on the draft
+date. Two successive local builds with the same toolchain gave identical
+bytes. The pages use Latin Modern fonts. The only figure is drawn in
+TikZ from the edge data in the source.
+
+For a short verification run, use `make check`. To check the arithmetic
+in Lean see the [formalization](../formalization/lean). The additional
+referee script has its own optional dependency, listed in the audit.

@@ -8,7 +8,10 @@
 - [x] Seek a uniform mechanism for its propagation.
 - [x] Prove the support interval over every field and the exact top rank at multiples of ten.
 - [x] Prove a full integral rank series and freeness.
-- [ ] Complete the geometric classification audit.
-- [ ] Prepare and check a manuscript, with reproducible computational evidence.
+- [x] Complete the geometric classification audit.
+- [x] Prepare and check a manuscript, with reproducible computational evidence.
+- [x] Determine what persists after the last column is joined to any graph.
+- [ ] Investigate modified boundaries and periodic ends.
+- [ ] Determine support, depth and endpoint ranks for four rows.
 
 See [strategy](docs/research_strategy.md) and [status](STATUS.md).
