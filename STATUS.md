@@ -6,8 +6,9 @@
 | [PROVED] | First negative normalized Euler characteristic at 17 | Same calculation |
 | [PROVED, computer-assisted] | At length 10 the two nonzero reduced groups are $\mathbb Z^{273}$ in dimension 9 and $\mathbb Z^2$ in dimension 10 | [Labelled chains](research/lemmas/strip-chains.md) and [independent Morse check](research/lemmas/morse-check.md) |
 | [PROVED, computer-assisted] | The prediction holds exactly for $1\le n\le9$. Each ten columns carry two shifted copies of the remaining strip as wedge summands. | [Propagation proof](research/proofs/propagation.md) with finite input |
-| [COMPUTATIONAL] | Signed counts through 40 and integral homology through 12 | [Reproduction](experiments/README.md) |
-| [OPEN] | Exact highest degree, torsion, and the general wedge question allowing mixed dimensions | [Next steps](memory/NEXT_STEPS.md) |
+| [PROVED, computer-assisted] | Over the integers or any field, all and only degrees $n-1$ through $n-1+\lfloor n/10\rfloor$ occur. At $n=10q$ the highest rank is $2^q$. | [Support](research/proofs/support.md) and [top rank](research/proofs/top-rank.md) |
+| [COMPUTATIONAL] | Signed counts through 40, uncompressed integral homology through 22 and compressed integral homology through 150 | [Reproduction](experiments/README.md) |
+| [OPEN] | Full rank formula, torsion, and the general wedge question allowing mixed dimensions | [Next steps](memory/NEXT_STEPS.md) |
 
 Tags describe internal verification. The computer-assisted proof uses
 finite integer arithmetic and a mathematical argument for arbitrary length.

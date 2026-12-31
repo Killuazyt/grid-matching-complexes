@@ -34,3 +34,25 @@ python3 experiments/verification/check_morse.py > experiments/results/morse.txt
 For the mathematical justification see the [sign test](../research/proofs/euler.md),
 [strip reduction](../research/lemmas/strip-chains.md) and [independent
 Morse computation](../research/lemmas/morse-check.md).
+
+## Edge sweeps and the finite inputs for the bounds
+
+~~~sh
+python3 experiments/verification/check_support.py
+python3 experiments/verification/check_edges.py --only 10
+python3 experiments/verification/check_edges.py --through 22 > /tmp/grid-edge-ranks.csv
+cmp experiments/results/edge-ranks.csv /tmp/grid-edge-ranks.csv
+python3 experiments/verification/check_components.py --through 150 > /tmp/grid-component-ranks.csv
+cmp experiments/results/component-ranks.csv /tmp/grid-component-ranks.csv
+~~~
+
+The small checker handles the 18 initial graphs of the [induction](../research/proofs/support.md)
+and the eight terms of a [cut](../research/proofs/top-rank.md). It checks
+the initial graphs with a separate greedy matching as well. The
+[edge sweeps](../research/lemmas/edge-verification.md) use opposite orders.
+The larger uncompressed calculation takes about a minute on a local arm64
+machine. The [direct sum computation](../research/lemmas/component-compression.md)
+reuses labelled summands and finishes through 150 in seconds on the same
+machine. Both drivers write complete lengths incrementally to standard
+output. Each run can simply be repeated. Change the temporary paths above
+if in use. No generated data is required for any of the three checks.

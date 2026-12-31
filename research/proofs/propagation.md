@@ -18,8 +18,8 @@ Here wedge summand means that the space is homotopy equivalent to a wedge
 of the displayed space and some CW complex. In particular for each
 $0\le j\le\lfloor n/10\rfloor$ the group
 $\widetilde H_{n+j-1}(M_n;\mathbb Z)$ contains a direct summand
-$\mathbb Z^{2^j}$. This is a lower bound. It imposes no vanishing in higher
-degrees.
+$\mathbb Z^{2^j}$. The lower bound here combines with a separate
+[vanishing theorem](support.md) to determine the exact interval.
 
 ## 1. The splitting on ten columns
 

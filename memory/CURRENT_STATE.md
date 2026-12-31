@@ -7,10 +7,13 @@ ten-column graph with three right pendant edges, relative to its ordinary
 subcomplex. Its relative homology is free in dimension 10 alone. This splits
 the two high classes and allows a seam map.
 
-[PROVED, computer-assisted] Verified integral homology through 12 by
-label-preserving unit pivots. A separate Morse calculation verifies the
-cases through 10, including the pair. Reproduction instructions are in
-[experiments](../experiments/README.md). No long-running computation.
+[PROVED, computer-assisted] The [support theorem](../research/proofs/support.md)
+uses six boundary graphs to give all the degrees, and the [top rank](../research/proofs/top-rank.md)
+at length $10q$ is $2^q$ over any field. Earlier proofs use integral
+labelled chains and a separate Morse calculation through 10, including
+the pair. Two sweeps give matching data through 22. Direct sum reuse
+extends exact integral results to 150. See [experiments](../experiments/README.md).
+No long-running computations are required.
 
-First version: `2b36c41`. Read the latest version with
+First two commits `2b36c41` and `6b28870`. Read the latest version with
 `git log -1 --format='%h %cs %s'`, then [the journal](../journal/daily).

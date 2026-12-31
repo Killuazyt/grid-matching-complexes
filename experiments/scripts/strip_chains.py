@@ -53,7 +53,7 @@ class Complex:
                 require(type(a) is int and a != 0, "not a nonzero integer")
                 require(t in self.live and s in self.rows[t], "bad row index")
                 require(self.degree[t]+1 == self.degree[s], "bad grading")
-                require(self.label[t] & ~self.label[s] == 0, "label increased")
+                require((self.label[t] & self.label[s]) == self.label[t], "label increased")
                 for u, b in self.columns[t].items():
                     square[u] += a*b
             require(not any(square.values()), "nonzero boundary squared")

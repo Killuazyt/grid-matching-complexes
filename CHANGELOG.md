@@ -8,3 +8,6 @@
 * Determined the exact threshold via labelled chains, checked by a
   separate Morse algorithm. Established a suspension summand giving
   counterexamples at every length from 10 onwards.
+* Proved the exact interval of nonzero degrees and the top rank at
+  multiples of ten. Added two edge orders, a small-graph audit, and a
+  compression algorithm computing integral ranks through length 150.

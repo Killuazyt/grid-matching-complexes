@@ -29,12 +29,28 @@ See the [proof for all lengths](research/proofs/propagation.md) and the
 [finite calculation](research/lemmas/strip-chains.md). The first obstruction
 is invisible to the sign test since $273-2=271$ is positive.
 
+## Exactly which degrees occur?
+
+**[PROVED, computer-assisted]** Over the integers and over every field,
+the reduced homology is nonzero in precisely the degrees
+
+$$
+n-1,\ n,\ \ldots,\ n-1+\lfloor n/10\rfloor.
+$$
+
+At $n=10q$ the highest group is free of rank $2^q$. A
+[six-family induction](research/proofs/support.md) bounds the degrees and
+a [seven-column cut](research/proofs/top-rank.md) controls the highest
+rank. Both arguments give inequalities without assuming that all the
+attaching maps vanish.
+
 ## Reproduce in a few seconds
 
 ~~~sh
 python3 experiments/verification/check_euler.py
 python3 experiments/verification/check_strip.py
 python3 experiments/verification/check_morse.py
+python3 experiments/verification/check_support.py
 ~~~
 
 Python 3.9+ with the standard library suffices. The first check compares two
@@ -42,7 +58,8 @@ enumerations, one by column transitions and one by vertex deletion, against
 [the saved tables](experiments/results). The latter method counts
 16,841,658,983,944 matchings, including the empty one, by size for $n=17$.
 
-The other two checks use labelled chains and an independent Morse matching.
+The other checks use labelled chains, a Morse matching and edge attachments.
+Larger computations give the [integral ranks through 150](experiments/results/component-ranks.csv).
 See [reproducibility notes](experiments/README.md).
 
 ## Research record

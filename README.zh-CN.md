@@ -18,13 +18,20 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 见[统一证明](research/proofs/propagation.md)和[有限引理](research/lemmas/strip-chains.md)。
 
+**[PROVED，计算机辅助]** 已确定全部非零同调所在的维数。对整数系数和任意域系数，
+它们恰为 $n-1$ 至 $n-1+\lfloor n/10\rfloor$ 的所有整数。
+当 $n=10q$ 时，最高维整数同调群是秩为 $2^q$ 的自由阿贝尔群。
+见[六组图的归纳证明](research/proofs/support.md)和[最高维秩的证明](research/proofs/top-rank.md)。
+另有[前 150 列的计算表](experiments/results/component-ranks.csv)。
+
 用 Python 3.9 或更新版本在仓库根目录运行
 
 ~~~sh
 python3 experiments/verification/check_euler.py
 python3 experiments/verification/check_strip.py
 python3 experiments/verification/check_morse.py
+python3 experiments/verification/check_support.py
 ~~~
 
-程序用逐列转移和删顶点递归两种算法交叉验证。另有两套独立的整数链计算核验十列情形。项目使用人工智能辅助研究，
+程序用逐列转移和删顶点递归两种算法交叉验证。另有三套整数链计算核验十列情形。项目使用人工智能辅助研究，
 目前没有外部数学研究者的独立审稿，也没有宣称首次发现。
