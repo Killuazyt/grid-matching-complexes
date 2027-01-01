@@ -1,5 +1,11 @@
 # State · 2027-01-01 UTC
 
+The [periodic refinement](../research/reviews/three-row-interaction/periods/report.md)
+uses the paper at `1286621`. Run `make check-three-periodic`.
+Keep the direct term $x^6SL$ for the C family even when the other
+families start earlier. The best general estimate here takes the
+pointwise minimum of all available sufficient bounds.
+
 The revised main paper is pinned at `1286621`. Use `make check-three-54`
 and `make check-length-adjacent` for the subsequent independent tests.
 Both logs match on Python 3.9.6 and 3.12.14.

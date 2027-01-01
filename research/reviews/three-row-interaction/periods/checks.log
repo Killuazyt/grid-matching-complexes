@@ -1,0 +1,11 @@
+A/B partitions 58
+end fragments 2994
+local profiles 78125
+local profiles with slack 0 1
+local profiles with slack 4 3
+rounding 100000
+individual cut tests 155418
+relations on (2, 4) 205
+relations on (2, 8) 548
+relations on (4, 4) 1089
+relations on (2, 2, 4) 10931

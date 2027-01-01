@@ -601,3 +601,11 @@ check-three-54:
 .PHONY: check-length-adjacent
 check-length-adjacent:
 	$(PYTHON) -B $(THREE_INTERACTION)/adjacent/audit.py
+
+.PHONY: check-three-periodic
+check-three-periodic:
+	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_further.py
+	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_periodic.py
+	$(PYTHON) -B $(THREE_INTERACTION)/periods/check.py
+	$(PYTHON) -B $(THREE_INTERACTION)/periods/cone.py
+	$(PYTHON) -B $(THREE_INTERACTION)/last-cut/check.py

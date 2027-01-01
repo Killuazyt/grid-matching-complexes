@@ -87,6 +87,10 @@ Run `make check-three-long-review` to reproduce the 39-page readers'
 checks on the classification, integral maps and board formula.
 An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
+[A further supplement](../research/reviews/three-row-interaction) uses
+periodic relations to reduce the leading constant of Theorem 9.6
+to $8/19$. Its tests run with `make check-three-periodic`.
+
 ## Other manuscripts
 
 * [Three exterior vertices on a three-row grid](tails) finds all

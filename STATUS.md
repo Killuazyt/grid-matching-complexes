@@ -1,5 +1,10 @@
 # Status · 2027-01-01 UTC
 
+[PROVED, internal review] The [periodic relation argument](research/reviews/three-row-interaction)
+gives $15+\lceil8M/19\rceil$ for simple joins. Theorem 9.6 retains
+its shorter proof. The [final count](research/reviews/three-row-interaction/last-cut/review.md)
+includes both ways to reach the path family.
+
 [The fresh review](research/reviews/three-row-3b40443) led to two wording changes.
 The first manuscript [answers the variable-dimension question](docs/three-row-audit/questions.md)
 on MathDB affirmatively. The database cites the paper containing the

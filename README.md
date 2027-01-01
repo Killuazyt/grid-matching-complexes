@@ -118,6 +118,10 @@ the integral image. A path admits neither. The
 [calculator](research/reviews/three-tails/calculator) also works
 on arbitrary subfamilies.
 
+A [further cutoff argument](research/reviews/three-row-interaction) gives the
+sufficient length $15+\lceil8M/19\rceil$ for simple joins in
+Theorem 9.6. At 100 exterior matchings this is 58 columns.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).

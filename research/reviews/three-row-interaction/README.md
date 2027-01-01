@@ -16,6 +16,36 @@ map statistics over these coefficients. At $M=100$ this changes the
 sufficient length from 316 to 64. This is an upper bound. The number
 of exterior matchings can itself be exponential in the number of edges.
 
+## Subsequent improvement for simple joins
+
+**[PROVED, internal AI review]** For the same six groups one may
+also use the bound $15+\lceil8M/19\rceil$, or take the minimum
+with the bounds above and below. At $M=100$ it gives 58. This
+separate argument is unnecessary for Theorem 9.6.
+
+1. [Four disjoint counts](cuts/further.md) in the first two families
+   together with an incidence estimate in the third give
+   $\max\{16,15+\lfloor6M/13\rfloor\}$.
+2. [Periodic relations](cuts/periodic.md) replace the third count
+   by conditions on a path of groups. Whole periods control the
+   possible kernels and a twelve-node cycle gives shorter returns.
+3. [An independent reader](periods/report.md) checked both steps.
+   Counting the end fragments before rounding eliminates most of the
+   boundary cost. For simple joins the only remaining possibility
+   at the proposed bound is $M=26,k=11$, handled separately in §7.
+4. [A second reader](last-cut/review.md) verified the classification
+   of that exceptional configuration. In the final summation the
+   third family enters twice, with combined multiplier
+   $x^6 S(L+2xS)$ of degree twelve. Using only the indirect term
+   would incorrectly lower the stated bound by one.
+
+Run `make check-three-periodic` with Python 3.9 or later. The five
+tests use the standard library. See the [extra matrix checks](cuts/further.log),
+[period comparisons](cuts/periodic.log), [cut calculations](periods/checks.log),
+[integral cone checks](periods/cone.log) and [small cases](last-cut/checks.log).
+A parallel-join variant of the count is discussed separately in
+the first report. The bound is a sufficient inspection length.
+
 ## Which argument was read
 
 All the reports are internal AI work from 1 January 2027.
