@@ -176,6 +176,11 @@ combines the fifteen matrix proofs with fifteen proofs that the cells
 and signed boundaries agree with [the separate model](ColumnModels.lean).
 The [mathematical guide](../../research/proofs/column-certificate.md)
 lists the exact conclusions and the remaining mathematical steps.
+[ColumnComplete.lean](ColumnComplete.lean) then assembles `full_columns`
+and `full_grading`, the retractions of the whole column on integer chains
+at each sublevel with checks of degrees. These include the two cone
+extensions and the change of basis between their coordinates and those
+of the fourth table object.
 Run from the repository root with Lean 4.37.1 and Python 3.9 or later.
 
 ~~~sh

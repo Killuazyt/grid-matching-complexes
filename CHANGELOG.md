@@ -6,6 +6,10 @@
   defined models, output multiplicities and all sixteen ordinary
   matrix equations at every sublevel and index in Lean. Added an
   independent integer comparison covering all 636 live layers.
+* Extended the proof to the full retractions acting on integer chains.
+  Verified all signs, degrees, vertical cone lifts and change of
+  addresses in Lean. A separate semantic review and calculation of
+  368 restrictions at the preceding revision is included.
 
 ## 2026-12-31
 

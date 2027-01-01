@@ -1,7 +1,7 @@
 """Build a fresh proof of all the integer equations and model comparisons.
 
 Use --case A0 to replay just one book. With no case option the final
-module combines all 30 theorems. No cached project imports are used.
+modules combine all 30 theorems and check the action on chains. No cached project imports are used.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -18,11 +18,13 @@ import lean_proof
 ROOT = Path(__file__).resolve().parents[3]
 LEAN = ROOT / "formalization" / "lean"
 BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
-        "ThreeRanks", "ColumnStatement", "ColumnModels", "ColumnCounts", "ColumnRestriction")
+        "ThreeRanks", "ColumnStatement", "ColumnModels", "ColumnCounts", "ColumnRestriction",
+        "ColumnBijection", "ColumnActions", "ColumnCones", "ConeCodes",
+        "ConeReindex", "ConeRows", "ColumnMaps", "ColumnGrading")
 
 
 def generate(work, tags):
-    for name in (*BASE, "ColumnConclusion"):
+    for name in (*BASE, "ColumnConclusion", "ColumnComplete"):
         shutil.copyfile(LEAN / (name + ".lean"), work / (name + ".lean"))
     for directory, generator in (("logs", lean_proof), ("sites", lean_models)):
         (work / directory).mkdir()
@@ -68,9 +70,11 @@ def main():
                 compile_one(work, "logs/" + tag)
         if not args.models_only and not args.case:
             compile_one(work, "ColumnConclusion")
-            print("Complete proof of all_equations, all_models and all_sublevels.")
+            compile_one(work, "ColumnComplete")
+            print("Complete proof of all_equations, all_models, all_sublevels, "
+                  "full_columns and full_grading.")
         else:
-            print("Partial replay only. ColumnConclusion was skipped.")
+            print("Partial replay only. Final assembly was skipped.")
 
 
 if __name__ == "__main__":

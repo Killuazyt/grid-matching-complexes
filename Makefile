@@ -374,3 +374,7 @@ check-three-tables-review:
 	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
 	cp formalization/lean/ThreeColumnData.lean $(CUTOFF_PATH)/maps.txt "$$d"; \
 	$(PYTHON) -B research/reviews/three-tables/check_columns.py "$$d"
+
+.PHONY: check-three-cones-review
+check-three-cones-review:
+	$(PYTHON) -B research/reviews/three-cones/semantic_check.py

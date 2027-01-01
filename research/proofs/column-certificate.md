@@ -12,7 +12,9 @@ mathematical reasoning.
 ## Reading the result
 
 Read [ColumnConclusion.lean](../../formalization/lean/ColumnConclusion.lean)
-first. Its three theorems have no certificate hypothesis. The quantifier
+first. Its three theorems have no certificate hypothesis. The two
+further statements in [ColumnComplete.lean](../../formalization/lean/ColumnComplete.lean)
+act directly on integer chains. The quantifier
 $s$ ranges over the states in [ThreeRanks.lean](../../formalization/lean/ThreeRanks.lean),
 including all $A_k,B_k,C_k$ with $k\in\mathbb N$. As in the paper,
 only representatives up to top-bottom reflection are needed. The input
@@ -23,6 +25,8 @@ letters `J` and `U` denote $J_7$ and $J_3$.
 | `all_models` | At every ordered pair of positions, decoding the cells and differential entries gives the named lists up to permutation, with the exact signs and multiplicities. |
 | `all_equations` | The arrows are typed. Each indicated signed sum of ordinary matrix products is the required coordinate of zero or identity. This includes unused coordinates. |
 | `all_sublevels` | The same equations hold on retaining only the rows and columns allowed by any mask. |
+| `full_columns` | At every state the section, projection and homotopy give a retraction of the raw column to the small output on every sublevel. |
+| `full_grading` | The differentials lower degree by one, both maps preserve degree, and the homotopy raises it by one. |
 
 The verifier uses only Lean 4.37.1 with its standard library. The
 printed dependencies of the closed theorems are `propext`,
@@ -128,9 +132,16 @@ the same cell type at different positions remain distinct.
    $\lfloor2k/3\rfloor$. These are `counted_AB` and `counted_C`,
    using the same functions `s` and `c` as the [rank proof](normalized-ranks.md).
 
-## Using the equations in the paper
+## Chain maps on the entire column
 
-The remaining passage is easy to check by hand. For a singleton
+A separate [review of the original table proof](../reviews/three-cones)
+points out the need to check precisely which generator a differential
+wire names. [ColumnBijection.lean](../../formalization/lean/ColumnBijection.lean)
+rules out the default name zero and proves uniqueness within an object
+and position. Combined with typing, this makes the omission of degree
+and mask in a wire harmless.
+
+Here is the calculation to be verified. For a singleton
 use $J,Q,K$ directly. Otherwise extend $J,Q$ to the cones over each
 permitted subcomplex, acting on $c_vx$ by $c_vJx,c_vQx$. Extend
 $K$ by **minus** $c_vKx$. All three lifts are defined by the mask
@@ -147,6 +158,32 @@ composite $1_B$ on the small object. On the large object the
 difference from its identity is the boundary of $\widehat K$.
 The [independent report](../reviews/three-tables/report.md)
 spells out the interpretation and ordinary homology of the states.
+
+**[FORMALIZED]** The additional proof acts on arbitrary integer
+vectors, with support on the live coordinates and zero padding.
+The space of chains in $V(Y)$ consists of triples $(x,u,v)$ with $x$
+a chain of $Y$, $u$ supported on masks contained in $4$ and $v$ on
+masks contained in $1$. For a restriction to $U$, all three are
+supported in $U$ and the two extra components are zero unless $U$
+contains the corresponding vertical. The differential is
+$(d_Yx+u+v,-d_Yu,-d_Yv)$. This formula exhibits the role of the sign.
+
+| File | Purpose |
+|---|---|
+| [ColumnActions](../../formalization/lean/ColumnActions.lean) | Multiply arbitrary integer vectors using the sixteen equations. Show that the padded identities act as identities on the designated vectors. |
+| [ColumnCones](../../formalization/lean/ColumnCones.lean) | Give the triple formulas and prove that the lifted retraction respects the differential and every mask. |
+| [ConeCodes](../../formalization/lean/ConeCodes.lean) | Compare all layers of $W$ with $V(Z)$ using an explicit change of addresses. |
+| [ConeReindex](../../formalization/lean/ConeReindex.lean) | Prove that conversion in either direction preserves every mask and that the functions are inverse on live vectors. |
+| [ConeRows](../../formalization/lean/ConeRows.lean) | Prove that change of address commutes with the two differentials, using the signed row comparisons. |
+| [ColumnMaps](../../formalization/lean/ColumnMaps.lean) | Compose the section and projection and verify additivity, both chain equations, the inverse and homotopy equations, and three vanishing composites. |
+| [ColumnGrading](../../formalization/lean/ColumnGrading.lean) | Check degrees for every homogeneous integer chain, including cone components. |
+
+Run [the full replay](../../formalization/lean/README.md#all-column-tables)
+to check all five conclusions. The comparison of $W$ and $V(Z)$
+is needed only in the split cases. In the singleton cases the
+conclusion uses the original arrays directly.
+
+## Scope
 
 The model lists need to be read against the definitions in the
 paper. This includes the naming of the two copies of a surplus pair,

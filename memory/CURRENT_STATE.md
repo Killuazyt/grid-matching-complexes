@@ -73,7 +73,15 @@ with the table generator and `make check-three-tables-review` for
 the [independent reading](../research/reviews/three-tables) of the
 literal arrays and all 19,248 required pairs of positions. The
 model comparison includes the next principal state, surplus cells
-and their exact counts, with a separate proof for the empty path.
+and their exact counts, with a separate proof for the empty path. A second
+[independent audit](../research/reviews/three-cones) at `e81b142`
+checked semantic details and identified the hand steps at the cones.
+`make check-three-cones-review` repeats the 368 restrictions. The
+[extension](../formalization/lean/ColumnComplete.lean) now checks
+`full_columns` and `full_grading` unconditionally for all indices and
+all sublevels with the homotopy and actual chain maps. Use the same
+full replay command. Reflection, shifts of the whole column, terminal
+homology and topological use still have written arguments.
 
 The [recurrence proof](../research/proofs/normalized-ranks.md)
 formalizes the two different terminal rules of the first paper.
