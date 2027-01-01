@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Classified [the two connected three-vertex tails](paper/tails),
+  including the distinction between graded and spatial retractions
+  and the fewest exterior vertices for failure.
+
 * Added the [marker paper](paper/markers) with the fourth-diagonal
   kernel, the sharp asymptotic rank and all checks at width fourteen.
 

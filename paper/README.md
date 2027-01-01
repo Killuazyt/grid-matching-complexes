@@ -83,6 +83,9 @@ An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
 ## Other manuscripts
 
+* [Three exterior vertices on a three-row grid](tails) finds all
+  groups, Moore spaces and natural image criteria for two fixed tails.
+
 * [Maximal matchings and cohomology](markers) computes the rank of
   facet evaluations on four diagonals and asymptotically for each excess.
 

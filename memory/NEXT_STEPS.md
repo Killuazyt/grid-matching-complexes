@@ -1,5 +1,10 @@
 # Next steps
 
+For [attached paths and triangles](../paper/tails), distinguish
+retractions in graded homology, natural maps in the based homotopy
+category and strictly commuting maps. Test additional four-vertex
+tails, keeping the full Boolean lattice when counting minimal cells.
+
 For [maximal cochains](../paper/markers) seek an all-length formula for
 $n=10j+4$. At $j=1$ the difference is 52. The empirical seam ranks
 $38,46,46,52$ count only pairs with the whole triple of horizontal

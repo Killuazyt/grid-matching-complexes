@@ -1,0 +1,80 @@
+\section{Reproduction and scope}\label{sec:checks}
+The \href{\proofpack}{proof and calculation package} contains
+\href{\proofpack/calculator}{a calculator}, the predecessor arguments,
+independent reports and the signed checks. From the repository root
+use Python 3.9 or newer with assertions enabled.
+\begin{quote}\small\ttfamily
+make check-three-tails\\
+make check-three-tails-long\\
+make check-three-tails-selected\\
+make check-three-tails-extended
+\end{quote}
+The first target checks the terminal computations, the square
+obstruction and the signed matrices. At each of 31 terminal states
+the triangle comparison is checked on 512 boards and 2304 covering
+inclusions. The second builds actual grid chains column by column,
+cancelling unit pairs with equal occupied masks, before appending
+tail edges. An independent construction enumerates all matchings
+through five columns. The third compares the two-colour criterion
+with field equations on the local profiles of 724260 diagrams of
+one lower board and two incomparable upper ones. It also checks
+the examples on raw chains. In the five-board example in degree
+eight, the common old image drops from rank 94 to 92 in the colimit
+over each of $\F_2,\F_3,\F_5$. In the three-board example with
+codes $252,253,254$ the corresponding ranks are $90,92,90$
+from a common 92.
+
+The extended target recomputes the integral groups and image ranks
+on every board through twelve columns, and checks the torsion map
+on the four positive boards and two controls. For the full boards
+we obtain the following integral free ranks and numbers of cyclic
+torsion factors.
+\begin{center}\small
+\begin{tabular}{r@{\quad}rr@{\qquad}rr@{\qquad}r}
+\toprule
+&\multicolumn{2}{c}{Triangle}&\multicolumn{2}{c}{Path}&Both\\
+$n$&$n$&$n+1$&$n$&$n+1$&Order three in $n$\\\midrule
+7&278&0&294&0&0\\
+8&438&16&484&10&2\\
+9&662&84&761&54&8\\
+10&1010&264&1206&174&18\\
+11&1526&752&1892&510&36\\
+12&2270&1980&2907&1386&68\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the direct calculation the relative groups for
+the empty-board inclusion are free. In degree $i$, write $a_i$,
+$b_i$ and $r_i$ for the source, target and relative free ranks.
+The exact sequence gives the image rank recursively as
+$b_i+a_{i-1}-r_i-\rank I_{i-1}$. The injection of the target
+modulo the image into relative homology puts all torsion in the
+image. The proof for unbounded lengths is in Sections~\ref{sec:states}
+through~\ref{sec:matrices}.
+
+\paragraph{Interpreting a calculation.}
+Use the board codes from Section~\ref{sec:forks} as arguments to
+\texttt{tails.py}. With input \texttt{8 252 253 254}, each path
+board has one doubled row and its old source loses free rank
+two. There is a spatial inclusion for the selected diagram but
+no spatial retraction. In characteristic three the graded
+retraction exists. For the triangle the calculator applies
+the intersection rule to active boards only. The two tails
+share the triple count and can still give different answers.
+Passing the flag \texttt{-{}-all} tests all 512 boards together,
+even when only the full board is printed.
+
+\paragraph{Questions.}
+What happens with a fourth tail vertex and arbitrary internal
+edges? Which of the compatible maps in the based homotopy category
+admit strict representatives on a common diagram? In particular
+the spatial results leave open the cost of choosing strict maps.
+We do not impose tail automorphisms. Some changes under relabelling
+are treated in the \href{\proofpack/spatial}{supplement}.
+
+\paragraph{Research record.}
+This is an AI-assisted research draft with internal AI reviews.
+The grid input is cited at a fixed revision. See the
+\href{\repo/blob/3b640c29c3fd76d78ae60ecca618c002906827a1/docs/three-row-audit/tails.md}{comparison
+with prior work}. There has been no independent human peer review
+or submission.

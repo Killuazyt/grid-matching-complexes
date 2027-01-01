@@ -1,0 +1,160 @@
+\section{A chain model that preserves all board inclusions}\label{sec:lifts}
+A label is the smallest board on which a generator occurs.
+The exact layer at $F$ is the quotient of its chains by the sum
+over proper subboards. The exact layers are free on the cells
+having precisely the indicated label.
+
+\begin{lemma}\label{lem:comparison}
+For each terminal copy, a complex with the following generators
+and the differential below computes every board simultaneously.
+\begin{enumerate}
+\item At the empty label take the augmentation kernel on the
+tail edges tensored with $H_*(W)$, shifted up one.
+\item For the path only, at $g_r$ take $H_*(W(7-r))$ shifted up one.
+\item At each joining pair leaving row $i$ take the unfilled
+vertices of $W(i)$ in size two.
+\item At each triple take the vertices of $W(0)$ in size three.
+\end{enumerate}
+The comparison remains an isomorphism on homology after tensoring
+with any coefficient group.
+\end{lemma}
+
+\begin{proof}
+Only matching labels occur. In the exact layer, each used join
+contributes one to size. The other factors are a permitted state
+and the residual tail matching complex in augmented chains.
+At a leaf join or a triangle join there is a tail point, giving
+a contractible complex. At a path centre and at pairs and triples
+the residual tail has no edges. This proves the list for homology
+of the layers. It remains to verify how they fit together.
+
+Choose cycle representatives at the empty label and at centre
+labels, using $(g_r-b)u$ on a centre cycle $u$. In any state
+admitting pairs the full $H_0(W)$ is zero. For each relevant
+vertex $v$ choose $\partial t_v=v$ in $W$. For a join $e$
+compatible with $v$, define $L_e$ and $\delta_e$ as follows.
+\begin{itemize}
+\item If $e$ is a triangle join or path leaf join, let $q_e$ be
+the unique tail edge disjoint from $e$. Set
+\[
+ L_e=q_e e v-(q_e-b)t_v,\qquad \delta_e=0.
+\]
+\item At a path centre choose a linear representative $z_e(v)$
+of the class of $v$ in the allowed two-bit sublevel, zero for
+a boundary. Take $\partial T_e=v-z_e(v)$ there and put
+\[
+ L_e=-(e-b)T_e,\qquad \delta_e=(e-b)z_e(v).
+\]
+\end{itemize}
+Thus $ev=bv+\delta_e+\partial L_e$ in either case.
+For a pair $e<f$ in row order put
+\[
+ P_{ef}=efv+L_e-L_f,\qquad \partial P_{ef}=\delta_f-\delta_e.
+\]
+Use this as lift and differential for the unfilled pair generators.
+For a filled face choose $t$ with $\partial t=v$ in the permitted
+singleton level. Then both $\delta$'s vanish and
+\[
+ P_{ef}-\partial(ef t)=\lambda_e(t)-\lambda_f(t),\qquad
+ \lambda_e(t)=L_e+(e-b)t .
+\]
+The $\lambda$'s are cycles. The first type represents
+$(q_e-b)[t-t_v]$, by subtracting $\partial(q_e e t)$. The second
+represents $(e-b)[t-T_e]$. No disjointness of $q_e$ from $f$
+is used.
+
+At a triple $(f,g,h)$ in row order take the pair sum for $gh,fh,fg$
+with signs $+,-,+$. It equals $\partial(fghv)$ since the $L$'s
+cancel. The differential in our complex uses the unfilled pair
+symbols and replaces the filled terms by the preceding differences
+of classes. A lift of the triple is $fghv$ minus the signed $ef t$
+for the filled faces, further corrected by primitives of the
+differences between $\lambda$-cycles and the chosen representatives
+of their classes. Each primitive exists at the corresponding pair
+board or below. This constructs a chain map inducing the indicated
+homology isomorphism on every exact layer. Filtering by the number
+of joins proves the assertion on every board. All homology groups
+of the layers are free, so their chain complexes split into free
+homology and contractible pairs. The same comparison works after
+any coefficient change.
+\end{proof}
+
+\subsection{Counting all terms away from the old relations}
+A pair has at most one completion in the entire board lattice.
+Modulo terms at the empty and singleton labels, each column with
+an unfilled face therefore has a private pair with entry $\pm1$.
+Here a column means a triple and one specified vertex. These columns
+give unit pivots at every board containing the triple. Only $B_k$
+has columns with all three faces filled.
+
+Let $N_i$ count pairs leaving row $i$ unused. In the pair quotient
+the free ranks in size two, obtained by counting unfilled pair
+vertices and subtracting one for each column using such a vertex,
+are as follows. Write $U_W$ for the indicated number.
+\[
+\begin{array}{c|l}
+ W& U_W\\\midrule
+ A_k &(p+1-l)(N_1+N_4-t)+(p+1)N_2\\
+ D&N_1+N_2-t\\
+ G&N_4-t\\
+ C_k&\sum_{i=1}^k N_{\chi_i}\\
+ B_k&\1_{3\mid k}(N_2-t)\\
+ J_u,E&0
+\end{array}
+\]
+For a triangle this gives the entire free complement in size two.
+In fact there is a natural direct sum decomposition of its chain
+model. In each column with an unfilled face choose the first such
+pair in row order. Add the signed old part of the column to that
+pair basis vector, choosing the sign to absorb the old part.
+This change is allowed at the pair label itself, whether or not
+the full triple is present. No other column uses that pair for
+this vertex. There remains a block of pairs with private pivots,
+and an old block containing only the all-filled columns and the
+old generators. In size one $J_u,E$ each contribute two old
+generators. In size two $A_k,G$ contribute $2b_k,2$ old generators
+respectively. Only $B_k$ requires a further computation.
+
+\paragraph{The lower connecting homomorphism for the path.}
+Let $R=\{r:g_r\in F\}$. Modulo empty and singleton labels
+the pair and triple calculation is unchanged. Each unfilled
+pair maps into size one by $\delta_f-\delta_e$. At most one
+centre occurs in a pair. Its value is zero or a signed coordinate
+by the two-bit calculation. Thus the image is primitive.
+At each board the kernel is free and splits off after lifting
+a basis. The following are the entire path results outside $B_k$,
+with $h_i$ the free rank in normalized size $i$.
+\[
+\begin{array}{c|ccc}
+ W&h_1&h_2&\text{old rank and size}\\\midrule
+ J_u&1+\#\{r\in R:r\notin u\}&0&1\ (1)\\
+ E&1+|R\cap\{1,2\}|&0&1\ (1)\\
+ D&0&U_D&0\\
+ G&0&1+|R\cap\{1,4\}|+U_G&1\ (2)\\
+ A_k&e-e'&b_k+U_{A_k}-e'&b_k\ (2)\\
+ C_0&\1_{4\in R}&0&0\\
+ C_k,\ k\ge1&u-u'&U_{C_k}-u'&0
+\end{array}
+\]
+Here $r\notin u$ tests bit containment. Put $e=\1_{2\in R,\ 3\mid k}$.
+Set $e'=e$ if either outer row contains a leaf join and zero
+otherwise. Indeed $[v_0]$ at the middle omission can be hit by
+exactly such a pair when it occurs. For $C_k$ count all nonempty
+maximal runs avoiding colour $r$, summed over $r\in R$, obtaining
+$u$. A run is hit when one of its colours $i$ has a leaf join
+in the row distinct from $r,i$. Let $u'$ count the hit runs.
+This counts exactly the component coordinates in the induced
+forests. All unlisted groups outside $B_k$ vanish.
+
+\paragraph{The inclusion adding the edge $c$.}
+Treat $c$ as one additional variable label on the path model.
+At $\{c\}$ add $(c-b)H_*(W)$ raised one. At $\{c,g_r\}$ add
+$H_*(W(7-r))$ raised two with differential
+\[
+       (g_r-b)[u]-(c-b)i_*[u],
+\]
+where $i$ includes the sublevel in $W$. Indeed
+$\partial(cg_ru)=g_ru-cu$ on cycles. If $\partial t=u-\widehat{i_*[u]}$
+for the chosen representative, subtract $(c-b)t$ from $cg_ru$.
+No further exact layers occur because $c$ meets both leaf columns.
+This establishes the comparison for the inclusion as well.

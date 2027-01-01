@@ -1,0 +1,93 @@
+\section{The least number of cells at each label}\label{sec:cells}
+A labelled CW model has a smallest board of occurrence for each
+cell. Require a zigzag of maps preserving labels downwards and
+inducing homotopy equivalences at every board. Write $M_n(U)$ for
+the grid complex allowing only rows in $U$ to be used in the last
+column. Write $\beta_i$ for rank of augmented homology and
+$M_n=M_n(7)$.
+
+\begin{theorem}\label{thm:cells}
+On the full Boolean lattice the following counts of nonbasepoint
+$q$-cells at each exact label are simultaneously attainable and
+minimal.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Label & Count\\\midrule
+Empty & $(|E(H)|-1)\beta_{q-1}(M_n)$\\
+Path centre singleton in row $r$ & $\beta_{q-1}(M_n(7-r))$\\
+Pair leaving row $i$ & $\beta_{q-2}(M_n(i))$\\
+Triple & $\beta_{q-3}(M_n(0))$\\
+Other & $0$\\
+\bottomrule\end{tabular}
+\end{center}
+The exact ranges of dimensions are
+\[
+ K_3:\ [n,n+1+\lfloor(n-1)/10\rfloor],\qquad
+ P_3:\ [n-\1_{3\mid n-1},n+1+\lfloor(n-1)/10\rfloor].
+\]
+\end{theorem}
+
+\begin{proof}
+Put $X_{<F}=\bigcup_{E\subsetneq F}X_E$ with the basepoint at
+the empty label. Level equivalences preserve
+$H_q(X_F,X_{<F})$ since intersections are sublevels at meets
+and finite CW gluing gives an equivalence on the union.
+Relative chains count exactly the cells at this label.
+
+For a nonempty matching $F$ let $L_F$ be the matching complex
+of the fixed graph with endpoints of $F$ deleted. The new piece
+is $\Delta(F)*L_F$ along $\partial\Delta(F)*L_F$. Removing the
+specified edges from surviving simplices gives
+\[
+ H_q(X_F,X_{<F})=\HH_{q-|F|}(L_F).
+\]
+Use augmented degree $-1$ for the empty residual complex. The
+residual tail has either a single edge or none. This proves
+the table of lower bounds. A nonmatching adds nothing.
+
+For attainment use the cone on the attaching space, with cone
+point the barycentre of $\Delta(F)$. Start at the empty label
+with the wedge for the source. Proceed in order of increasing
+cardinality of $F$. Whenever the attaching space is a wedge
+of spheres up to homotopy, choose a comparison from such a
+wedge and lift the attaching map up to homotopy through the
+equivalence already defined on the union. Attach a disk over
+each sphere by this lift. Use the homotopy on a collar followed
+by the cone map to extend the comparison. The separate disks
+give the same homotopy type as a cone on the wedge, since
+collapsing their radial tree over the common point, or the
+corresponding single radius of the cone, gives the same reduced
+cone. CW gluing now proves the equivalence. A contractible
+attaching space adds no cells. An empty attaching space adds a
+vertex, and $S^0$ adds one interval with its two ends treated
+individually. All choices persist at larger boards.
+
+For $n\ge4$ each grid restriction is a wedge by the labelled
+geometric input and Lemma~\ref{lem:moore}, since restriction
+homology on each copy is free in at most two adjacent degrees.
+At $n=3$ the zero level is $M_2$, and a one-bit level adds a
+cone on a tree. In a two-bit level the two outer horizontals
+kill both fundamental loops by the explicit two-column tree
+calculation of \cite[\S10]{Grid}. For an adjacent pair the
+new vertical cones off $M_2$, which still surjects on fundamental
+groups. The table of $A_2,J_3,J_6$ gives free homology only
+possibly in dimension two. At $n=2$ the two-bit levels are
+trees. The zero and one-bit levels have contractible components
+and occur after at least one suspension. At $n=1$ the residual
+grid possibilities are two points, a point and the empty complex,
+so again the construction applies.
+
+The empty label forces dimension $n$. A triple for $n\ge2$
+sees $M_{n-1}$ and forces the indicated interval from $n+1$
+through its top by \cite[Theorem~1.1]{Grid}. The lone extra low
+possibility is $v_0$ at the middle path centre on the no-return
+$A_{n-1}$ when $3\mid n-1$. A copy with $j$ returns contributes
+at most dimension $n+j+1$ by the exact layers, and $n\ge10j$.
+If $n=10j$ the only endpoint with $j$ returns is $J_7$, giving
+just dimension $n+j$. The one-column count follows directly.
+\end{proof}
+
+For example at $n=11$ every one of the six triple labels forces
+two 13-cells. These bounds concern the complete Boolean diagram.
+On the full triangle board alone at $n=1$ the six triple disks
+can all be dispensed with. Fourteen circles suffice.

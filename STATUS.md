@@ -1,5 +1,10 @@
 # Status · 2027-01-01 UTC
 
+[The 18-page draft](paper/tails) includes the conditions for arbitrary
+selected boards and the minimum for a single change of tail. The
+[direct arrow tests](research/reviews/three-tails/selected/arrows.py)
+and the checks through length twelve have been replayed.
+
 [PROVED, internal review] [Two fixed tails](research/reviews/three-tails)
 produce elementary three-torsion and distinguish a natural image
 projection from a spatial image. The [calculator](research/reviews/three-tails/calculator)

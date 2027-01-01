@@ -1,0 +1,130 @@
+\section{Small diagrams and the least possible tail}\label{sec:forks}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:natural}]
+The triangle projection, both short-length results and both
+spatial obstructions were proved in Sections~\ref{sec:spaces}
+and~\ref{sec:projection}. For the path at $n\ge8$ take the
+no-return $B_1$ in dimension $n$. Start at $g=(2,z)$ with
+\[
+ \eta=(g-b)(t_4-t_1).
+\]
+Add $(1,x),(4,y)$ in one branch and $(1,y),(4,x)$ in the other.
+By \eqref{eq:lift} the images of $[\eta]$ are $(a-b)w_0$ and
+$(a-b)(w_1-w_0)$ respectively. The old maps inject at each branch
+since $d=0$ there. A retraction at the common board is forced
+to have different $w_1$ coordinates on any nonzero coefficient
+of $[\eta]$. This argument remains valid in the whole grid by
+including the chosen copy and projecting to its image.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth]
+\newcommand{\drawboard}[4]{%
+\begin{scope}[shift={(#1,#2)},x=.42cm,y=.42cm]
+\foreach \k in {0,1,2,3}{
+\draw[slate,thin] (\k,0)--(\k,3) (0,\k)--(3,\k);}
+\foreach \i in {0,1,2} {
+\node[above,font=\sffamily\scriptsize] at (\i+.5,3) {\ifcase\i\relax $x$\or $y$\else $z$\fi};
+\node[left,font=\sffamily\scriptsize] at (0,2.5-\i) {\ifcase\i\relax 1\or 2\else 4\fi};}
+\foreach \x/\y in {#3} {\fill[teal] (\x+.5,2.5-\y) circle (2.8pt);}
+\node[below,text=ink] at (1.5,-.18) {#4};
+\end{scope}}
+\drawboard{0}{.55}{2/1}{32}
+\drawboard{3.35}{1.78}{0/0,2/1,1/2}{161}
+\drawboard{3.35}{-.68}{1/0,2/1,0/2}{98}
+\drawboard{6.75}{.55}{0/0,1/0,2/1,0/2,1/2}{227}
+\drawboard{10.1}{.55}{0/0,1/0,2/0,0/1,1/1,2/1,0/2,1/2,2/2}{511}
+\draw[->,thick,slate] (1.48,1.4)--(2.86,2.28);
+\draw[->,thick,slate] (1.48,.96)--(2.86,.13);
+\draw[->,thick,slate] (4.82,2.28)--(6.22,1.4);
+\draw[->,thick,slate] (4.82,.13)--(6.22,.96);
+\draw[->,thick,slate] (8.25,1.18)--(9.6,1.18);
+\end{tikzpicture}
+\caption{A path obstruction. At eight columns the free image rank
+is 94 at the first board and on both branches, 92 at their union
+and 90 at the full board. The incompatibility is already present
+on the leftmost three boards.}\label{fig:fork}
+\end{figure}
+
+Use bit $3i+j$ with $i,j=0,1,2$ in the indicated row and
+column orders to encode a board (Figure~\ref{fig:fork}). The union of
+the two branch complexes is the complex of board 227 because
+each extra join on one branch meets each extra join on the other.
+This equality need not hold in arbitrary diagrams.
+
+\paragraph{Three objects can be enough or too few.}
+A failure of the spatial \emph{inclusion} is always witnessed by
+two selected boards mapping to a common selected upper board.
+Indeed at $s=1$ the active boards are just the full board and
+its single-cell deletions for the triangle, or its three
+centre-cell deletions for the path together with the full board.
+In either case two distinct such deletions below the full board
+witness failure. If $s\ge2$ occurs in the triangle, so does
+$s=1$. When the full board is selected, the latter test allows
+at most one selected four-triple board. Each selected three-triple
+board must share all three triples with every other active board,
+or give a witness under the full board. When the full board is
+absent each four-triple board is maximal. On a comparability path,
+comparable three-triple boards have identical triples. For any two
+three-triple boards joined through a four-triple board the same
+holds unless the three objects witness failure. Thus the triples
+persist along each component.
+
+In contrast, for the graded path retraction consider
+\[
+ 161\longleftarrow33\longrightarrow35
+       \longleftarrow34\longrightarrow98.
+\]
+At $n\ge8$ all five have $d=0$. Only the end boards have a
+mark at $g_2$, and the colours are opposite. Deleting any one
+object breaks the obstruction, by Proposition~\ref{prop:colour}.
+Every totally ordered family passes both tests. The active portion
+has a least board, and at a centre each marked orientation persists
+until the centre is doubled, after which it cannot force another
+colour.
+
+On the full ideal of subboards of $F$ for $n\ge8$ the path has
+a spatial image exactly when $F$ is proper. A retraction additionally
+requires $d(F)=0$ since otherwise both single-triple orientations
+are present. The triangle requires a proper board for $n=8$ and
+$t(F)\le3$ for $n\ge9$. Indeed any board with four triples omits
+one cell. Remove another cell in a different row and column in
+two different ways, obtaining two three-triple boards with at most
+two triples in common. At $t=3$ all active subboards retain the
+same three triples.
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Zero tail vertices give only an identity. With one vertex no
+joining pair occurs. In the old degree of $J_u,E,G,B_k$ every
+class comes from the old group since the relevant lower
+restriction homology vanishes. In $A_k$ the one-join quotient
+has no size-two homology and has free size-one homology. Split
+the integral injection at the largest board by dual cocycles
+and restrict them to all subboards, using coefficients in $D$
+after the construction. Other states have zero old homology.
+A tail with exactly one edge has contractible old source.
+
+For an edgeless tail, \cite[Theorem~11.1]{Grid} gives the
+retractions for $2\le n\le10$ with all the specified coefficients.
+At $n=1$ or $n\ge11$ a copy $A_0$ occurs initially or just
+after a return at $n-1$, by the positive coefficients of $U$
+from degree ten on. With two isolated vertices take a middle
+join $g$ to one of them. In this state $v$ has mask zero and
+the two verticals $\mu,\nu$ of masks $3,6$ both fill it.
+The old difference is
+\[
+               \nu-\mu=(\nu-gv)+(gv-\mu).
+\]
+Adding a top or bottom join to the other vertex kills the
+corresponding first or second term by the boundary of the
+joining pair with its compatible vertical correction.
+The old difference remains primitive by the duals $-\mu^*$
+and $\nu^*$ respectively. Each term would therefore have to
+project to zero while the sum is fixed.
+
+The connected cases on three vertices are the two tails already
+treated. The upper bound for $2\le n\le7$ follows from the fixed
+$C_4$ obstruction in \cite[Theorem~11.2]{Grid}, valid in degree
+$n$ for every nonzero $D$. This proves the minimum in all cases.
+\end{proof}

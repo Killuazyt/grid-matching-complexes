@@ -1,0 +1,132 @@
+\begingroup\small\leftskip=.7em\rightskip=.7em
+\noindent\textbf{Abstract.}
+Attach a path or triangle on three new vertices to the last column
+of an open three-row grid. We compute the matching complexes and
+the image of the unjoined complex for every choice of joins.
+The spaces are wedges of spheres and mod-three Moore spaces.
+All torsion belongs to the image, with first occurrence at eight
+columns. For a triangle the image always splits naturally in
+graded homology, even though a compatible spatial inclusion
+fails from length eight on. For a path a separate two-colour
+test decides graded splitting. We give necessary and sufficient
+conditions on arbitrary subfamilies of the 512 boards, construct
+simultaneously minimal cell models and determine the least number of
+exterior vertices needed for failure of a natural retraction.
+\par\endgroup
+
+\section{Three questions about a homological image}\label{sec:main}
+
+Write $\M(G)$ for the simplicial complex of matchings of a finite
+simple graph. Let $G_n=P_3\square P_n$, with $n\ge1$ and the
+paths indexed by their numbers of vertices. For a disjoint graph
+$H$, called the tail, a \emph{board} $F$ is any set of edges
+from the last column to $V(H)$. We study
+\[
+ X_F=\M(G_n\sqcup H+F),\quad
+ I_i(F;D)=\im\big(\HH_i(X_\varnothing;D)\tos\HH_i(X_F;D)\big).
+\]
+The source is the simplicial join $\M(G_n)*\M(H)$.
+We use reduced homology, a base vertex in the grid complex and
+integral coefficients unless specified. A board inclusion induces
+an inclusion of spaces and a surjection between their images.
+The empty board always defines the image, even on a subfamily
+omitting it. The questions are as follows.
+\begin{enumerate}
+\item What are the individual spaces and the actual images?
+\item Do degree-preserving retractions of homology onto $I_*$ exist
+that commute with the inclusions of boards?
+\item Is there a diagram $V_F$ with a natural map $s_F:V_F\to X_F$
+inducing an integral homology isomorphism onto $I_*(F;\Z)$?
+Can one also arrange a natural $r_F$ with $r_Fs_F=\id$?
+\end{enumerate}
+In the last question we work in the based homotopy category.
+We call such an $s$ a \emph{spatial image}. No strict commutation
+on points is required. The tail is fixed and its vertices are
+labelled, unless we specify a different category.
+
+\subsection{The results}
+Take $H=P_3$ on edges $a=zx,b=zy$ or $H=K_3$ with the additional
+edge $c=xy$. Number the rows from the top by bits $1,2,4$.
+A triple is a matching of three joins. Write $t$ for their number,
+$g_r=(r,z)$ and $B(F)$ for the set of rows $r$ in which $g_r$
+has both possible triple completions. Put $d=|B(F)|$.
+The 512 boards have $t=0,1,2,3,4,6$ with respective frequencies
+$265,150,69,18,9,1$, by the six permutation tests.
+
+\begin{theorem}\label{thm:point}
+Every $X_F$ is homotopy equivalent to a wedge of spheres and
+Moore spaces $M(3,q)=S^q\cup_3 e^{q+1}$. The integral image is
+a direct summand and contains all torsion. For any abelian group $D$,
+$I_*(F;D)$ is the image of $I_*(F;\Z)\otimes D$ under the canonical
+injection, again a direct summand. For $D\ne0$ the following
+conditions are exact.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Tail&Old source fails to inject&Integral torsion occurs\\\midrule
+$P_3$&$n\ge8,\ d\ge1$&$n\ge8,\ d\ge2$\\
+$K_3$&$n\ge8,\ t\ge1$&$n\ge8,\ t\ge4$ or $n\ge9,\ t=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the four path boards with $d\ge2$ the inclusion obtained by
+adding $c$ induces an isomorphism on integral torsion.
+\end{theorem}
+
+The formulas in Sections~\ref{sec:lifts}--\ref{sec:matrices}
+give every multiplicity. For instance at $n=8$ the full boards have
+\[
+\begin{array}{c|ccc}
+ & \HH_8 & I_8 & \HH_9\\\midrule
+ K_3&\Z^{438}\oplus(\Z/3)^2&\Z^{180}\oplus(\Z/3)^2&\Z^{16}\\
+ P_3&\Z^{484}\oplus(\Z/3)^2&\Z^{90}\oplus(\Z/3)^2&\Z^{10}
+\end{array}
+\]
+with no other homology and no other old image.
+
+\begin{theorem}\label{thm:natural}
+On the entire board lattice the triangle admits a natural graded
+retraction for every $D$. The path admits one for a nonzero $D$
+exactly when $n\le7$. For either tail a spatial image exists
+exactly when $n\le7$, in which case there is also a natural
+retraction in the based homotopy category.
+\end{theorem}
+
+On any selected family, a componentwise intersection test
+characterizes spatial images (Theorem~\ref{thm:intersection}).
+For the triangle it also gives a spatial retraction. For the path
+there is an additional two-colour condition that decides all
+graded retractions and, over the integers, the remaining spatial
+question (Proposition~\ref{prop:colour}).
+
+\begin{theorem}\label{thm:min}
+For $D\ne0$ let $m_D(n)$ be the fewest vertices of a fixed simple
+tail for which the graded retraction fails on its entire board
+lattice. Counting isolated vertices, one has
+\[
+ m_D(n)=
+ \begin{cases}
+ 2& n=1\text{ or }n\ge11,\\
+ 4& 2\le n\le7,\\
+ 3& 8\le n\le10.
+ \end{cases}
+\]
+\end{theorem}
+
+\subsection{Earlier work and inputs}
+Matsushita \cite{Matsushita} studied the two-row grid and
+Chauhan, Sharma and Shukla \cite{CSS} the three-row grid.
+Bouc's earlier three-torsion for complete graphs, including
+$K_7$, is recalled in \cite[Theorem~1.3]{SW}. Natural splittings
+for independence complexes have substantial precedent, for example
+\cite[Theorem~4.1]{Ada}. The image of a morphism of filtrations
+is studied in image persistence \cite{BS}. Here boards can be
+incomparable, coefficients need not be a field and we also ask
+for spatial maps.
+
+Our input on ordinary grids is the fixed revision of \cite{Grid}.
+We use its labelled calculation, the geometric comparison and two
+retraction theorems. We include each needed statement below. The
+new calculations concern the attached path and triangle, the
+minimum, and variations of the category of arrows.

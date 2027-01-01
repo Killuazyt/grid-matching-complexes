@@ -1,0 +1,119 @@
+\section{The labelled grid input}\label{sec:states}
+
+Grade augmented oriented simplices by size, one above dimension.
+A terminal state $W$ is a based free chain complex with a subset
+of the last three rows on each basis element. Its sublevel $W(U)$
+uses labels contained in $U$. Encode subsets by sums of row bits.
+Reflection interchanges $1,4$. The state $J_u$ has just one
+degree-zero generator with label $u$.
+
+Start at $J_7$, append $n$ columns and sum over the resulting
+paths with multiplicity. The following table records the terminal
+copies with their degree shifts, by \cite[Proposition~4.1]{Grid}.
+A bar reflects all row bits. Apply the reflected rules to reflected
+inputs. Write
+\[
+ s=s_k=\left\lfloor\tfrac{2k+2}3\right\rfloor,\quad
+ b_k=s+1,\quad p=\left\lfloor\tfrac{2k+1}3\right\rfloor,\quad
+ l=\1_{k\equiv1\ (3)},\quad c_k=\left\lfloor\tfrac{2k}3\right\rfloor .
+\]
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Input & Output\\\midrule
+$J_7$ & $A_0$\\
+$A_k$ & $A_{k+1}[1]\oplus (J_3\oplus J_6)^{\oplus s}[2]$\\
+$J_3$ & $D\oplus J_6[1]$\\
+$D$ & $E[2]$\\
+$E$ & $G\oplus J_3[1]$\\
+$G$ & $B_0[1]\oplus C_0[2]$\\
+$B_k$ & $B_{k+1}[1]\oplus(C_0\oplus\br C_0)^{\oplus s}[2]$\\
+$C_k$ & $C_{k+1}[1]\oplus J_7^{\oplus c_k}[2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $D$ as a state name is unrelated to the coefficient group.
+Each return to $J_7$ counts once. For $j$ returns the total shift
+is $r=n+j-a(W)$, where $a=1$ on $A_k,B_k,D,G$ and zero otherwise,
+as is checked on each arrow. Normalized size $i$ contributes
+in simplicial dimension $r+i-1$.
+
+For each copy take all products $\sigma u$ with $\sigma$ an
+exterior matching (tail edges and joins) and $u$ allowed on
+the remaining grid rows. Use
+\[
+ \partial(\sigma u)=(\partial\sigma)u+(-1)^{|\sigma|}\sigma\partial u .
+\]
+Translation may be made with unchanged differentials by a sign
+choice. The labelled chain equivalence extends to these products
+simultaneously for every board \cite[\S9]{Grid}. Indeed maps
+preserving sublevels act on $u$, and a chain homotopy acts with
+sign $(-1)^{|\sigma|}$, cancelling the exterior deletion terms.
+Thus even the whole arrow from the empty board is a direct sum
+on homology. For $n\ge4$ there is a corresponding wedge of based
+terminal spaces, natural in board inclusions up to based homotopy,
+by \cite[Proposition~6.2 and Lemma~7.2]{Grid}. Each has these
+relative cellular chains and no nonbasepoint cells below dimension
+two. For $n\le3$ we use the chain statement and check the spaces
+separately.
+
+\subsection{The required restrictions}
+The full states $J_u,E$ have just one degree-zero class.
+The states $A_k,B_k,G$ have only degree-one homology, with ranks
+$b_k,b_k,1$. The remaining states are acyclic.
+At a single permitted row $i$, the only homology is freely
+generated in degree zero by the vertices without a filling
+(a chain $t$ with $\partial t=v$). Put
+\[
+ I_k=\{1,\ldots,p\}\cup
+ \begin{cases}\{0\}&k\equiv2\pmod3,\\ \varnothing&\text{otherwise}.\end{cases}
+\]
+The following entries follow by restricting the generator tables
+of \cite[\S4]{Grid}. At mask zero there are only the vertices
+shown. The right column lists further vertices at singleton levels.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+State&Mask zero&Rows filling such a vertex&Additional vertices\\\midrule
+$A_k$&$v_l,\ldots,v_p$&none&$v_0$ in row 2 if $l=1$\\
+$B_k$&$v_l,\ldots,v_p$&all for $i\in I_k$, else 1 and 4&none\\
+$G$&$x_0$&1 and 2&none\\
+$D$&$x_0$&4&none\\
+$C_k,\ k\ge1$&none&none&each vertex at its colour\\
+$C_0,J_u,E$&none&none&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $C_k$, $k>0$, take the first $k$ entries of the repeating
+word $1,2,4$ starting at $4,1,2$ according as $k\equiv1,2,0$
+modulo three. Denote them by $\chi_i$. A proper sublevel is the
+induced path forest, with no augmentation. For $C_0$ only
+mask 3 has nonzero restriction homology, a single vertex class.
+
+At the two-bit level $7-r'$ omitting row $r'$, the following is
+the complete list of nonzero groups outside $C_k$.
+For $J_u$ there is a degree-zero class if $u$ omits $r'$.
+For $E$ the same occurs for $r'=1,2$. In $A_k$ there is only
+$[v_0]$ in degree zero at $r'=2,\ 3\mid k$. For $G$ there is one
+degree-one class for $r'=1,4$. For $B_k$ the degree-one group
+maps isomorphically to the full group at $r'=1,4$ and injects
+with rank $p+1$ at $r'=2$.
+
+More precisely the $B_k$ singleton fillings at $v_i$ are
+$t_1=a_i=\sum_{h=l}^i\alpha_h,\ t_2=\beta_i,\ t_4=\gamma_{i+1}$
+when present. Put $a_0=0$ if $l=1$. In this case $\gamma_1$ has
+label 5 and boundary zero, so gives no singleton filling.
+The consecutive full basis is
+\[
+ w_i=[\gamma_{i+1}-a_i]\ (0\le i\le p),\qquad
+ w_{-1}=[\beta_0-a_0]\quad(k\equiv2\bmod3).
+\]
+The middle omission gives precisely $w_0,\ldots,w_p$.
+At each $i\in I_k$, $[t_2-t_1]=w_{i-1}$ by the degree-two
+relation $\alpha_i-\beta_i+\gamma_i$ for $i>0$ and by definition
+for $i=0$. Also $[t_4-t_1]=w_i$. From now on renumber this basis
+$w_0,\ldots,w_s$ in increasing order. The filled triples
+correspond to adjacent pairs in this order.

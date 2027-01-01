@@ -1,0 +1,145 @@
+\section{Two small integer presentations}\label{sec:matrices}
+
+Only $B_k$ remains. We use its consecutive basis $w_0,\ldots,w_s$.
+For an all-filled column write $w_{i-1}=[t_2-t_1]$ and
+$w_i=[t_4-t_1]$, $1\le i\le s$. Direct deletion yields
+\begin{equation}\label{eq:lift}
+\begin{aligned}
+ &\partial(fghv-fg t_4+fh t_2-gh t_1)\\
+ &\qquad=f(t_4-t_2)+g(t_1-t_4)+h(t_2-t_1).
+\end{aligned}
+\end{equation}
+A leaf or triangle join multiplying a cycle can be replaced by
+its disjoint edge, since their difference times this cycle is a
+boundary.
+
+\subsection{The triangle}
+Its old relations are
+\[
+             (q_h-q_f)w_{i-1}+(q_f-q_g)w_i .
+\]
+Denote their cokernel in the old group by $L_s(t)$.
+For $s=0$ it is $\Z^2$. For $s>0$ we obtain
+\begin{equation}\label{eq:tri}
+ L_s(t)=
+ \begin{cases}
+ \Z^{2s+2}&t=0,\\
+ \Z^{s+2}&t=1,\\
+ \Z^2&t=2,\\
+ \Z&t=3,\ s=1,\\
+ \Z/3&t=3,\ s\ge2\ \text{or }t\in\{4,6\}.
+ \end{cases}
+\end{equation}
+The whole size-two group is $L_s(t)\oplus\Z^{U_{B_k}}$.
+The size-three group is free of rank $st-2(s+1)+\rank L_s(t)$.
+There is no further homology in this copy.
+
+For the calculation choose one triple as the identity if $t>0$.
+Put $A=q_h,B=q_f,C=q_g$, $X=A-B,Y=B-C$ for this triple,
+and index by $w_j$. The identity equations eliminate
+$Y_i=-X_{i-1}$ for $i\ge1$. Define $X_{-1}=-Y_0$.
+The two nonidentity even permutations each give
+$X_i+X_{i-2}=X_{i-1}$. The three odd permutations give,
+in some order,
+\[
+ X_i=2X_{i-1},\qquad X_{i-2}=2X_{i-1},\qquad X_i=X_{i-2}.
+\]
+Each single family leaves two free generators by eliminating
+successively in the appropriate direction. Three placements of one
+parity cover the entire board, so at $t=3$ use the minority parity
+as identity. Any two odd families force
+$X_i=X_{i-2}=2X_{i-1}$. At $s=1$ this leaves one free generator.
+For $s\ge2$ two consecutive instances give $3X_0=0$ and all
+generators are multiples of $X_0$. At $t=4,6$ there are both two
+odd families and a nonidentity even family after choosing the
+identity suitably. The even equation gives $3X_0=0$ already at
+$s=1$. The assignment $X_i\mapsto(-1)^i$ modulo three shows the
+order is exact. Counting the free kernel of the $st$ columns gives
+the stated top rank.
+
+\subsection{The path}
+Let $c_0$ be the number of rows admitting at least one completion
+of $g_r$, so $t=c_0+d$. In \eqref{eq:lift} retain the centre as
+$b+(g_r-b)$, writing $w_i$ also for $(a-b)w_i$ in the old path
+group. The first completion gives primitive independent pivots in
+its centre summand. The second completion, after subtracting the
+first, gives the old relations shown here up to sign.
+\[
+\begin{array}{c|cc}
+ r&\text{centre part before the tail factor}&
+          \lambda_{ri}\text{ if both completions occur}\\\midrule
+ 1&w_i-w_{i-1}&w_{i-1}+w_i\\
+ 2&-w_i&2w_{i-1}-w_i\\
+ 4&w_{i-1}&2w_i-w_{i-1}
+\end{array}
+\]
+The outer two-bit inclusions are isomorphisms. Consecutive
+differences extend to a basis by adjoining $w_0$. At the middle
+omission the right endpoints lie in the image even when its
+first coordinate is missing. This proves the assertion about the
+$sc_0$ pivots. The lower connecting map vanishes here.
+Write $J_s(d)$ for the old group after the remaining relations.
+One family leaves a free cyclic group for $s>0$ by forward or
+backward substitution. The first row is the sum of the other two.
+Any two impose $w_i=-w_{i-1}$ and $3w_{i-1}=0$. Alternating
+signs modulo three again show exactness. Thus
+\[
+ J_s(d)=\begin{cases}
+ \Z^{s+1}&s=0\text{ or }d=0,\\
+ \Z&s>0,\ d=1,\\
+ \Z/3&s>0,\ d\ge2 .
+ \end{cases}
+\]
+In size two the free complement to $J_s(d)$ has rank
+\[
+ (s+1)|R\cap\{1,4\}|+(p+1)\1_{2\in R}-sc_0+U_{B_k}.
+\]
+The top group is free of rank $sd-(s+1)+\rank J_s(d)$ in size
+three. All other groups vanish in this copy.
+
+\subsection{Coefficients, thresholds and the comparison map}
+Each old quotient sits as a direct summand with free complement.
+The integral source has free homology. By naturality of universal
+coefficients the actual old image is therefore $I\otimes D$
+inside the tensor summand, itself an objectwise direct summand
+by the split universal coefficient sequence. The upper degree
+can also gain $D[3]=\ker(3:D\to D)$ for each cyclic factor.
+Each first old relation has a unit coordinate, so kills a nonzero
+old element for every $D\ne0$.
+
+A copy of $B_1$ first occurs at $n=8$. In every longer length
+one can exit $A_{n-7}$ to $J_3$ and follow $D,E,G,B_0,B_1$.
+A $B_k$ with $s\ge2$ first occurs at nine, by extending to $B_2$.
+This proves all injectivity and torsion thresholds. If $d\ge2$,
+all six leaf joins and at least two centre joins must occur.
+These conditions also suffice and give four boards with $t=4,6$.
+In the triangle alternating assignment $Y_j$ has the same value
+as $X_j$ modulo three. The path difference $a-b$ is one of
+$\pm X,\pm Y,\pm(X+Y)$. Its product with any $w_j$ is nonzero
+in the triangle quotient. The square of inclusions with the
+empty boards commutes, so this computes the actual map on each
+torsion factor and proves it is an isomorphism on these boards.
+
+\paragraph{All torsion multiplicities.}
+Set $S=(x+x^2)/((1-x)(1-x^3))$. The first-return series to
+$J_7$ from Section~\ref{sec:states} is
+\[
+ U=\frac{2x^8 S^2(1+2xS)}{1-x-x^3}.
+\]
+For $t=3$ in the triangle put $e=1$. Put $e=0$ for $t\ge4$
+in the triangle or $d\ge2$ in the path. On every such board
+the multiplicity in dimension $n+j$ is
+\begin{equation}\label{eq:torsion}
+ [x^n]U^j\frac{2x^{7+e}S}{(1-x-x^3)(1-x)},\qquad j\ge0 .
+\end{equation}
+It is zero in every other case. Indeed the stages from $J_7$
+to $J_3,J_6$, then to $G$ or its reflection, to $B_0$ and
+through at least $1+e$ more $B$-steps have respective weights
+$2x^2S,x^3/(1-x-x^3),x,x^{1+e}/(1-x)$.
+The denominator in the second stage counts the loops of one or
+three steps before reaching $G$. To return to $J_7$ instead,
+the exit from $G$ to the $C$ family has weight $x(1+2xS)$
+including the possible $B$ segment, and the remaining weight
+is $x\sum c_kx^k=x^2 S$. This gives $U$. The first nonzero
+term in \eqref{eq:torsion} occurs at $8+10j+e$ with
+multiplicity $2^{j+1}$.

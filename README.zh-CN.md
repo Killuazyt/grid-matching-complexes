@@ -29,6 +29,8 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **极大匹配能检测多少同调类**　对 $n=10j+r$ 列的网格，在 $n+j-1$ 维记录所有极大匹配的系数。当 $r=0,1,2$ 时，这些系数可以唯一确定同调类。当 $r=3$ 时，恰有 $(j+1)2^j$ 个独立方向无法检出。[论文](paper/markers)给出了核的整数基和固定 $j$ 时的渐近公式。十四列时，16,238 项检测在 426 维中只能区分 374 维，另有 52 个二项余循环可补齐。[复算](research/reviews/three-markers) · [文献核查](docs/three-row-audit/markers.md)
 
+**三点外接图**　[研究稿](paper/tails)分别求出三点路径和三角形的 512 种接法在所有长度下的同伦型。两类图最早在第八列出现三阶挠元。从第八列起，对三角形，可以在分次同调上相容地投影到接边前复形的同调像，却找不到一族相容的空间映射实现这一同调像。三点路径连前一种投影也不存在。这里同时要求对全部接法相容。[计算器](research/reviews/three-tails/calculator)还能判定任意选取的一组接法。
+
 ### 各篇研究稿
 
 两份[外接图审稿与推广](research/reviews/three-attachments)进一步计算了原网格传到外接图的同调类。举例说，11 列时原有 12 个十一维类，其中 10 个在任意接法下都能保留。给上下两行各接一个不同的新顶点时，像秩恰为 10，新复形的十一维总秩则是 496。[单独的检索报告](docs/three-row-audit/attachments.md)列出了这部分与以往工作的关系。[两份新审稿](research/reviews/three-direct)核查了从四列直接起步的证明，给出了将 821 个相对胞腔约化到 27 个的独立整数证书，并用原始匹配复形复算了 1,600 种带编号接法的核。
@@ -50,6 +52,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 | [完全图与棋盘复形的奇素主群](output/pdf/odd-primary-homology.pdf) | 52 | [源码与说明](paper/complete/README.md) |
 | [三行网格的对称性、固定点与商空间](output/pdf/three-row-symmetries.pdf) | 15 | [源码与说明](paper/symmetry/README.md) |
 | [极大匹配能检测哪些同调类](output/pdf/marked-spheres.pdf) | 15 | [源码与说明](paper/markers/README.md) |
+| [三点外接图的同伦型、三阶挠元与自然收缩](output/pdf/three-row-tails.pdf) | 18 | [源码与说明](paper/tails/README.md) |
 
 ### 三行网格的证明
 

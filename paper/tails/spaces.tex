@@ -1,0 +1,86 @@
+\section{Individual spaces and the first natural maps}\label{sec:spaces}
+We first complete the proof of Theorem~\ref{thm:point}.
+At $n\ge4$ each enlarged terminal space is simply connected.
+Its homology from the tables lies in at most two adjacent
+dimensions $m,m+1$, $m\ge2$, with the upper group free.
+The assertion applies separately to each copy. For example
+the full triangle at $n=18$ has homology in dimensions 18, 19
+and 20, from paths with zero and one return.
+
+\begin{lemma}\label{lem:moore}
+A simply connected CW complex with reduced integral homology
+concentrated in $m,m+1$ for $m\ge2$, finitely generated with
+free upper group, has a sphere and Moore space decomposition
+with multiplicities given by the lower group and upper rank.
+\end{lemma}
+\begin{proof}
+By Hurewicz the space is $(m-1)$-connected. Represent a basis
+and cyclic generators in degree $m$ by sphere maps. Extend the
+torsion maps across cells of the corresponding degrees by
+the same Hurewicz isomorphism. Call the resulting wedge $A$,
+with map to the given space $Y$. Use the mapping cylinder for
+the pair $(Y,A)$. It is $m$-connected. The group
+$H_{m+1}(Y,A)$ is $H_{m+1}(Y)$ since $H_{m+1}(A)=0$ and
+$H_m(A)\to H_m(Y)$ is an isomorphism. Relative Hurewicz gives
+relative sphere classes. They lift to absolute ones by injectivity
+on $\pi_m$. Adjoin these sphere maps and apply homological
+Whitehead \cite[\S4.2]{Hatcher}.
+\end{proof}
+
+\paragraph{The small lengths.}
+At $n=2,3$ the initial grid complex is connected and its join
+with the tail points is simply connected. A matching of $i$ joins
+adds its simplex joined with the residual complex along the
+boundary joined with that complex. A single triangle or leaf join
+has contractible residual complex. At a path centre join the
+two-column residual complexes are the three trees of
+\cite[\S10]{Grid}. With three columns each contains the connected
+two-column complex and every additional edge avoids a vertical
+in the first column. For a pair the attaching space is a suspension
+of a nonempty complex, and for a triple it is a join with a circle.
+New pieces at a given stage meet inside the preceding one.
+Van Kampen gives simple connectivity. The lists $A_1[1]$ and
+$A_2[2]\oplus(J_3\oplus J_6)[3]$ give free homology in dimension
+$n$ only. Thus these are wedges of $n$-spheres.
+
+At $n=1$ a matching of size two has at most one completion on
+six graph vertices. Collapse each triangle of $X_F$ across a
+private edge. We obtain a graph. In the path case the only
+possible extra component is the isolated middle centre join
+when present without any outer leaf join, exactly the case
+$e-e'=1$. This follows from its conflicts and the calculated
+rank of $\HH_0$. The wedge then includes an $S^0$ with the
+basepoint in the original component. The triangle case is
+connected. This proves the remaining claim of Theorem~\ref{thm:point}.
+
+\subsection{A graded retraction for the triangle}\label{sec:triproj}
+In the two blocks of Section~\ref{sec:lifts}, take in each
+terminal copy the identity on the old quotient and zero on the
+complement. In the block with old relations this means taking
+zero on all the size-three homology, including the extra
+$D[3]$ terms. These are genuine natural maps with every coefficient
+group. All generators, pair changes and inclusions come from one
+labelled complex. This also gives commutation with homomorphisms
+of coefficient groups. Projection to the entire old block of
+\emph{chains} would retain its upper homology and would in general
+give a different image.
+
+For later use, through length seven the triangle has no
+all-filled columns. The old source consequently admits a
+homological left inverse at the full board. For $2\le n\le7$
+the source and target are wedges of $n$-spheres by the table and
+\eqref{eq:torsion}, so the required left inverse is realized by
+degrees. At $n=1$ fix the old graph. Send each join vertex to
+its opposite tail edge. A join paired with a compatible grid
+edge now gives the corresponding old edge, while pairing with
+its opposite tail edge collapses. Send every joining pair along
+the path through one fixed grid vertex. The boundary of each
+triple maps into that tree and extends. These are all cases, since
+a pair of joins leaves too few vertices for a grid or tail edge.
+This gives a retraction also at one column.
+
+Restrict the full-board left inverse to all smaller boards.
+For a path compose its inclusion into that full triangle with
+this left inverse and fold the third old tail point onto one of
+the other two. These maps and the natural source inclusions
+give spatial retractions for both tails through length seven.

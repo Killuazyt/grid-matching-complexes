@@ -103,6 +103,14 @@ fourteen columns, 16,238 tests on 426 dimensions have rank 374.
 See the [proof and checks](research/reviews/three-markers) and
 [the comparison with prior counting results](docs/three-row-audit/markers.md).
 
+**Path and triangle attachments.** The [three-vertex paper](paper/tails)
+computes all 512 labelled attachments of either tail. On the full
+lattice, from eight columns on, a triangle admits a natural graded
+image retraction but no diagram of spaces mapping in and realizing
+the integral image. A path admits neither. The
+[calculator](research/reviews/three-tails/calculator) also works
+on arbitrary subfamilies.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
@@ -139,6 +147,7 @@ was written after that manuscript.
 | [Odd-primary groups of complete graphs and chessboards](output/pdf/odd-primary-homology.pdf) | 52 | [Source and guide](paper/complete/README.md) |
 | [Symmetries and orbit spaces of three-row grids](output/pdf/three-row-symmetries.pdf) | 15 | [Source and guide](paper/symmetry/README.md) |
 | [Maximal matchings and cohomology on a three-row grid](output/pdf/marked-spheres.pdf) | 15 | [Source and guide](paper/markers/README.md) |
+| [Three exterior vertices and a homological image](output/pdf/three-row-tails.pdf) | 18 | [Source and guide](paper/tails/README.md) |
 
 All documents are AI-assisted research drafts. [Status](STATUS.md) identifies
 computer-assisted steps, limitations and open cases. No external human

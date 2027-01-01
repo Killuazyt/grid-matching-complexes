@@ -1,0 +1,103 @@
+% A short alternative when only the minimum and the graded dichotomy are needed.
+\begin{proposition}
+Fix a nonzero abelian group $D$ and allow the inclusion poset of all
+joining boards on a fixed labelled finite simple tail.  For a triangle
+the graded old image is a natural retract in every length.  For the
+three-vertex path it is a natural retract precisely through length
+seven.  Counting isolated vertices, the least number of tail vertices
+obstructing such a retraction is
+\[
+ \begin{cases}
+ 2&\ell=1\text{ or }\ell\ge11,\\
+ 4&2\le\ell\le7,\\
+ 3&8\le\ell\le10.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Work on one unshifted terminal $W$ by the natural decomposition of
+the entire arrow on chains.  This also permits testing any proposed
+retraction by including one target copy and projecting to its image.
+
+For the triangle let $V$ be the integral lattice of differences
+of its three edges.  Filter by the number of joins.  At zero joins
+the homology is $V\otimes H(W)$ raised by one.  A singleton leaves a
+contractible tail factor.  A pair leaving row $i$ unused gives
+$H(W(i))$ raised by two, and a triple gives $H(W(0))$ raised by
+three.  Both unshifted restrictions here have homology only in size zero.  In the
+singleton masks use the cumulative fillings at row $1$ of $B_k$,
+as in Section~\ref{sec:targets-ranks}.  The pair generators are
+the unfilled vertices of those levels.  The states $J_u,E$ have
+only the old group.  In the other cases $H_0(W)=0$.
+
+For every relevant vertex $v$ choose a whole-state filling
+$\partial t_v=v$.  For a pair $f,h$ in row order let $q_f,q_h$
+be their respective disjoint tail edges.  The cycle
+\[
+ Z(f,h,t_v)=fhv+q_f f v-q_h h v+(q_h-q_f)t_v
+\]
+lifts the pair generator.  If the pair has a singleton filling
+$t_i$ at $v$, its class is $(q_h-q_f)[t_v-t_i]$, since
+$Z(f,h,t_i)$ bounds $fh t_i+q_f f t_i-q_h h t_i$.  Hence through
+the pair stage size two is the sum of the old group
+$O=V\otimes H_1(W)$ and the unfilled pair generators.  The
+triple relations are the signed sums of the three pair expressions
+because
+\[
+ Z(g,h,t_v)-Z(f,h,t_v)+Z(f,g,t_v)=\partial(fghv).
+\]
+These statements follow from the successive exact sequences,
+also after taking coefficients in $D$ since the layers have
+split free homology.
+
+Whenever such a column contains an unfilled pair, absorb its old
+part in the first such pair with the appropriate sign.  Make this
+change on the full board and restrict to all smaller boards.
+Each pair has just one possible completion, and its correction
+is available already at its own label.  The remaining old
+relations come solely from fully filled columns.  Project in size
+two to their cokernel in $O$, the actual old image, and in size
+three take zero.  This proves naturality for the triangle.
+
+Fully filled columns occur only in $B_k$ with $k\ge1$, first at
+length eight.  Through length seven the triangle thus has a left
+inverse on the entire old group at the full board.  Include each
+path board there and fold the third point of the old triangle
+matching complex onto either original point.  The resulting path
+left inverses are compatible.
+
+For $\ell\ge8$ a no-return $B_1$ is reached by exiting $A_{\ell-7}$
+to $J_3$.  Write $v=v_1$, $t_1=\alpha_1$, $t_2=\beta_1$,
+$t_4=\gamma_2$, with differences $[t_2-t_1]=w_0$ and
+$[t_4-t_1]=w_1$.  Use path edges $a=zx,b=zy$ and the centre join
+$g=(2,z)$.  Add $f=(1,x),h=(4,y)$ in one branch and exchange
+$x,y$ in the other.  The boundary
+\[
+ \partial(fghv-fg t_4+fh t_2-gh t_1)
+ =h(t_2-t_1)+f(t_4-t_2)-g(t_4-t_1)
+\]
+sends the class of $(g-b)(t_4-t_1)$ to $(a-b)w_0$ and
+$(a-b)(w_1-w_0)$, respectively, since each leaf join on its cycle
+can be replaced by its disjoint tail edge.  Both branches are
+injective on the old path coordinates.  Indeed completing each
+tail to a triangle gives the sole relation
+$(q_h-q_f)w_0+(q_f-xy)w_1$, with a unit on the new coordinate
+$(xy-b)w_1$.  Thus any nonzero coefficient forces two different
+values of the old $w_1$ coordinate in degree $\ell$.
+
+With zero tail vertices the only arrow is the identity.
+With one vertex no
+disjoint pair occurs.  In $J_u,E,G,B_k$ the old degree consists
+entirely of old classes by the two-bit restrictions.  In $A_k$
+the relative layer has zero size-two homology and free size-one
+homology, so the integral injection splits at the full board.
+Restrict dual cocycles to all boards to obtain left inverses over
+$D$.  The other states have no old group.  A single tail edge
+gives a contractible old source irrespective of isolates.
+Theorem~\ref{thm:vary} handles independent vertices, with a
+two-vertex obstruction at length one and from length eleven on.
+The two remaining three-vertex tails were treated above.
+For lengths two through seven the four-cycle of
+Theorem~\ref{thm:tails} supplies the upper bound.
+\end{proof}

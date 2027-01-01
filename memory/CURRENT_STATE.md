@@ -1,5 +1,13 @@
 # State · 2027-01-01 UTC
 
+## Three-vertex draft
+
+The [paper](../paper/tails) uses the earlier input at `3b40443` with
+certificates at `b86ad2e`. PDF SHA-256
+`00575df8da1bf366ea5addb1e7bb0573b098fb131955c1a460a72364f00402c7`.
+For all 512 boards on both tails use `make check-three-tails-extended`
+and for the arrow tests `make check-three-tails-selected`.
+
 [The manuscript on detection](../paper/markers) uses the certificates at
 `1e2e425` plus the extra width-fourteen calculation. PDF SHA-256
 `4730638c97138bbd43e4253ad49de74602123415deea05ab202d2b1a9482bb82`.

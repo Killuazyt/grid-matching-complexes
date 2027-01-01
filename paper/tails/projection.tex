@@ -1,0 +1,109 @@
+\section{When can the old image be realized?}\label{sec:projection}
+
+Take any subset $\PP$ of the boards with the induced order. Use
+each positive $s=s_k$ that occurs in a terminal $B_k$. Call
+a board active for this $s$ under the rule
+\[
+ \begin{array}{c|c}
+ K_3,\ s=1&t\ge4\\
+ K_3,\ s\ge2&t\ge3\\
+ P_3&d\ge2 .
+ \end{array}
+\]
+These are precisely the boards with torsion in this copy. Join
+comparable active boards in $\PP$ by undirected edges.
+
+\begin{theorem}\label{thm:intersection}
+A spatial image exists on $\PP$ if and only if each connected
+component of each such graph has active intersection. The
+intersection need not be in $\PP$. For a triangle this condition
+also suffices for a spatial image with natural retraction.
+\end{theorem}
+
+\begin{proof}
+Necessity matters only for $n\ge8$. Fix a contributing $B_k$ copy
+$Y_F$ in dimensions $m,m+1$. On its active boards let
+$L_F\cong\Z/3$ be the old group in degree $m$ and
+$K_F=H_{m+1}(Y_F;\Z)$. The upper old image in this copy is zero.
+The maps on $L_F$ are isomorphisms, identifying it with a fixed
+cyclic group through the map to the full board. Multiplication
+by three gives a natural exact sequence
+\begin{equation}\label{eq:section}
+ 0\longrightarrow K_F/3K_F\longrightarrow
+ H_{m+1}(Y_F;\F_3)\xrightarrow{\ \partial\ } L_F[3]
+ \longrightarrow0 .
+\end{equation}
+
+Even the map $s_F$ alone would give a natural section. Lift
+$z\in L_F[3]$ to the unique integral class of $V_F$ mapping to
+the old class in this copy alone. It is killed by three. Lift once
+more under the coefficient connecting map of $V_F$. Now map to
+$X_F$ and project to this copy in mod-three homology. Two choices
+of the second lift differ by the reduction of an integral class,
+whose image projects to zero in upper degree. Hence the answer
+is well defined, additive and natural. This argument allows all
+possible mixing of terminal copies in the proposed diagram.
+
+In Lemma~\ref{lem:comparison} the middle group of
+\eqref{eq:section} is literally a kernel on the triple symbols.
+There are no higher generators in this copy. A column with an
+unfilled face has a private pair, so cannot occur in a top cycle.
+Each arrow includes the remaining kernel by coordinates.
+A section on a component must take a fixed generator to the
+same vector in the full-board kernel. Its support is in every
+board of the component. This vector is therefore a cycle at the
+intersection. If the intersection is inactive the coefficient
+connecting map there is zero, contradicting naturality of the
+connecting maps to the active boards.
+
+Conversely suppose every intersection passes the test. The case
+$n\le7$ was established above. For a fixed $B_k$ copy with $s>0$
+the inactive boards have free bottom homology and zero upper
+homology by the rank formulas. Take a wedge of $m$-spheres there
+representing just the old summand. On each active component
+choose a map from $M=M(3,m)$ at the intersection realizing the
+cyclic group, possible by Lemma~\ref{lem:moore}. Push this map
+forward throughout the component and use identity transitions
+on $M$. From a free model choose the unique homotopy class with
+the required map on bottom homology. This is possible by
+Hurewicz and also proves compatibility and composition for arrows
+starting in the free region. No arrow leaves the active region.
+
+For the triangle choose at the full board a map to $M$ inducing
+the graded projection of Section~\ref{sec:triproj}. Such a map
+exists by the individual wedge decomposition, choosing the map
+on each bottom sphere by degrees, the Moore summand by its
+generator and the upper spheres trivially. Restrict it back to
+the component. Its composite with the propagated inclusion is one
+fixed self-equivalence of $M$. Compose with the inverse once on
+this component. Its bottom map can be chosen to be the identity
+on the prescribed generator throughout. On the free region
+realize the graded projection by degrees. Compatibility follows
+by Hurewicz from the graded identities since these sources are
+wedges of bottom spheres. The same argument works whenever the
+component projection extends compatibly to the full board.
+For the triangle it does, by the global graded projection.
+
+Other copies have zero old source or a split injection from
+the old source even at the full board. For the latter take the
+actual old inclusion. On the full space collapse the spheres
+outside the old dimension and use the integral degrees of a
+left inverse there. Its composite is the identity on a wedge of
+spheres in a single dimension up to homotopy. Restrict this map
+back to all boards and take wedges. The construction is transported
+through the natural zigzag of equivalences in Section~\ref{sec:states}.
+\end{proof}
+
+\paragraph{Small witnesses.}
+At $n\ge8$ a $B_1$ occurs. In the triangle take two boards
+omitting different cells in the same row, each mapping to the
+full board. They have four triples each but only two in common.
+In the path omit two distinct centre cells, one per board.
+Then the two smaller boards each have two doubled rows, and
+the intersection has one. Both tests fail. In particular a
+graded retraction for the triangle, even when natural in all
+coefficient homomorphisms, need not commute with coefficient
+connecting maps. In fact any natural projection induced by chain
+maps up to homotopy would give a section in \eqref{eq:section}
+by acting as zero on the left and identity on the right, after
+inclusion of and projection to the chosen copy.
