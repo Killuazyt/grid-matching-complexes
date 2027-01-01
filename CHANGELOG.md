@@ -23,6 +23,9 @@
   ranks in Lean. Added a separate basis proof and 528 integer tests.
 * Gave two positive finite sums for the three-row formula question,
   plus top-dimensional polynomials. Cross-checked both through 180.
+* Obtained a sharp simultaneous summand for attachment maps. Added
+  two reviews, a prior-art comparison, a table of the old images and
+  integral comparisons for 4,290 grid and edge-pattern cases.
 
 ## 2026-12-31
 

@@ -391,3 +391,9 @@ check-three-terminal-review:
 check-three-finite-review:
 	$(PYTHON) -B research/reviews/three-finite/verify.py 180
 	$(PYTHON) -B research/reviews/three-finite/alternate.py 180
+
+.PHONY: check-three-attachments-review
+check-three-attachments-review:
+	$(PYTHON) -B research/reviews/three-attachments/arrow/check_rows.py --through 24 --direct 7
+	$(PYTHON) -B research/reviews/three-attachments/maps/check_images.py --through 12
+	$(PYTHON) -B research/reviews/three-attachments/graph_images.py --through 13 --vertices 4

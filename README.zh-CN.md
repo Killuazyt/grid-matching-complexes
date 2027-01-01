@@ -17,6 +17,8 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 ### 九篇研究稿
 
+两份[外接图审稿与推广](research/reviews/three-attachments)进一步计算了原网格传到外接图的同调类。举例说，11 列时原有 12 个十一维类，其中 10 个在任意接法下都能保留。给上下两行各接一个不同的新顶点时，像秩恰为 10，新复形的十一维总秩则是 496。[单独的检索报告](docs/three-row-audit/attachments.md)列出了这部分与以往工作的关系。
+
 可以先看[十列的几何反例](research/proofs/ten-column-witness.md)。用三个八边形和两条短路径，可以手工构造出两个十维球面。[Lean 复核](formalization/lean)覆盖整数余循环和有限递归证书。另有[十七列的六状态手算](research/proofs/euler.md)。第一篇证明了所有列数的同伦型。各稿均由 AI 辅助完成，
 尚未经外部同行评议。[研究状态](STATUS.md)逐项标出证明范围和计算机辅助步骤。
 可用 `make check-papers` 从当前提交的干净副本重建九篇文稿并逐字节比对。

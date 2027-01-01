@@ -1,5 +1,7 @@
 # What had been solved before the three-row manuscript?
 
+For the strengthened attachment theorem see the [separate comparison](attachments.md), 1 January 2027. The sharp map calculation is distinct from the general theory of star clusters and the gluing arguments used to prove it.
+
 **31 December 2026 UTC.** We checked [the 19-page draft at ade4516](https://github.com/Killuazyt/grid-matching-complexes/tree/ade4516f1cee6a24dbf0e8c1431e78666d61885f/paper).
 The object is the ordinary matching complex $M_n$ of the Cartesian grid
 $P_3\square P_n$ on $3n$ vertices, with both boundaries open.

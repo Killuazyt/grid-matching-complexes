@@ -1,5 +1,20 @@
 # State · 2027-01-01 UTC
 
+## Attachment maps in the first manuscript
+
+At `09f7480` the 23-page paper proved an objectwise attachment
+result. The [strengthening](../research/reviews/three-attachments)
+identifies a natural summand of the inclusion and proves its image
+bound is attained, allowing isolated new vertices in the tail. The
+[review of prior work](../docs/three-row-audit/attachments.md)
+records the earlier tools and nearby statements. Two independent
+calculations of the restricted row counts and the kernel agree.
+Run `make check-three-attachments-review`. Compare [the proposed
+four-column start](../research/reviews/three-attachments/arrow/report.md)
+with the suspended proof in `d8f3c69`. It also needs independent
+review in the revised typeset text. Investigate the entire target for
+edgeless tails, distinguishing it from the old homology image.
+
 ## First manuscript re-examination
 
 Three [independent AI reports](../research/reviews/three-row-ade4516) on `ade4516`
