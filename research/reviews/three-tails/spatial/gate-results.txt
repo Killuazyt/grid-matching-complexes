@@ -1,0 +1,15 @@
+permanent histogram [(0, 265), (1, 150), (2, 69), (3, 18), (4, 9), (6, 1)]
+distinct triple sets 50
+s = 1 all signed matrix tests passed
+s = 2 all signed matrix tests passed
+s = 3 all signed matrix tests passed
+s = 4 all signed matrix tests passed
+s = 5 all signed matrix tests passed
+s = 6 all signed matrix tests passed
+s = 7 all signed matrix tests passed
+s = 8 all signed matrix tests passed
+incompatible torsion pairs and smallest size of an upper board
+K, s=1 36 9
+K, s=2 297 8
+P, s=1 3 9
+all tests passed

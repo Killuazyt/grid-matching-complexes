@@ -1,5 +1,10 @@
 # Status · 2027-01-01 UTC
 
+[PROVED, internal review] [Two fixed tails](research/reviews/three-tails)
+produce elementary three-torsion and distinguish a natural image
+projection from a spatial image. The [calculator](research/reviews/three-tails/calculator)
+handles arbitrary selected boards.
+
 [PROVED, internal review] The [15-page paper](paper/markers) gives
 an explicit integral basis of the kernel on the fourth diagonal.
 [COMPUTATIONAL] The [width-fourteen extension](research/reviews/three-markers/original/fourteen.md)

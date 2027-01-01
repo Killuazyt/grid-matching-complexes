@@ -554,3 +554,27 @@ check-markers-fourteen:
 .PHONY: check-markers-levels
 check-markers-levels:
 	$(PYTHON) -B $(THREE_MARKERS)/original/levels374.py
+
+THREE_TAILS = research/reviews/three-tails
+.PHONY: check-three-tails check-three-tails-long
+check-three-tails:
+	$(PYTHON) -B $(THREE_TAILS)/minimum/verify.py
+	$(PYTHON) -B $(THREE_TAILS)/square/verify.py 6
+	$(PYTHON) -B $(THREE_TAILS)/spatial/gate_check.py
+
+check-three-tails-long:
+	$(PYTHON) -B $(THREE_TAILS)/second/grid_check.py 10
+	$(PYTHON) -B $(THREE_TAILS)/second/torsion_map.py 11
+	$(PYTHON) -B $(THREE_TAILS)/spatial/direct_check.py
+
+.PHONY: check-three-tails-selected
+check-three-tails-selected:
+	$(PYTHON) -B $(THREE_TAILS)/selected/direct_grid.py
+	$(PYTHON) -B $(THREE_TAILS)/selected/selected_boards.py
+	$(PYTHON) -B $(THREE_TAILS)/calculator/check.py
+
+.PHONY: check-three-tails-extended
+check-three-tails-extended:
+	$(PYTHON) -B $(THREE_TAILS)/selected/direct_grid.py 12 9
+	$(PYTHON) -B $(THREE_TAILS)/second/grid_check.py 12
+	$(PYTHON) -B $(THREE_TAILS)/second/torsion_map.py 12

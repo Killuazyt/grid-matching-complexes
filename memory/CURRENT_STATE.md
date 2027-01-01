@@ -772,3 +772,10 @@ of the uniform proofs.
 settles nonvanishing, the sharp 22-term window, the lengths of all
 sign runs and the sign densities. Use `make check` for the new rational
 certificates. Lean still covers the original count and sign test only.
+
+## Three exterior vertices
+
+Use [the proof guide](../research/reviews/three-tails) with first-paper
+revision `3b40443` and `make check-three-tails-selected`. The old image
+is defined from the empty board even for a selected subposet omitting
+that board. Spatial statements are in the based homotopy category.

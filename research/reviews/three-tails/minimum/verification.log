@@ -1,0 +1,55 @@
+Smith implementation matched determinantal divisors on 200 test matrices.
+Shifted path counts, A0/B1 thresholds and torsion series agree through 60
+Full-board torsion counts, j=0, n=8..18: [2, 8, 18, 36, 68, 118, 196, 318, 502, 778, 1192]
+Direct grid without terminal-state identification.
+Extra partial-board grid checks in lengths 7 and higher: (499, 500, 501, 504, 506, 507, 508, 510)
+  length 1 reduced cells 3 P3 source rank 1 full/fork losses 0 0 K3 full (simplicial degrees) {1: (14, ())}
+  length 2 reduced cells 8 P3 source rank 2 full/fork losses 0 0 K3 full (simplicial degrees) {2: (22, ())}
+  length 3 reduced cells 11 P3 source rank 5 full/fork losses 0 0 K3 full (simplicial degrees) {3: (34, ())}
+  length 4 reduced cells 27 P3 source rank 9 full/fork losses 0 0 K3 full (simplicial degrees) {4: (66, ())}
+  length 5 reduced cells 58 P3 source rank 16 full/fork losses 0 0 K3 full (simplicial degrees) {5: (110, ())}
+  length 6 reduced cells 105 P3 source rank 31 full/fork losses 0 0 K3 full (simplicial degrees) {6: (170, ())}
+  length 7 reduced cells 205 P3 source rank 55 full/fork losses 0 0 K3 full (simplicial degrees) {7: (278, ())}
+  length 8 reduced cells 388 P3 source rank 94 full/fork losses 4 2 K3 full (simplicial degrees) {8: (438, (3, 3)), 9: (16, ())}
+  length 9 reduced cells 697 P3 source rank 163 full/fork losses 18 10 K3 full (simplicial degrees) {9: (662, (3, 3, 3, 3, 3, 3, 3, 3)), 10: (84, ())}
+  length 10 reduced cells 1257 P3 source rank 273 full/fork losses 44 26 K3 full (simplicial degrees) {10: (1010, (3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)), 11: (264, ())}
+K3 boards by number of complete triples: {0: 265, 1: 150, 2: 69, 3: 18, 4: 9, 6: 1}
+  K3 J3 full cells 10 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 J6 full cells 10 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 J7 full cells 4 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 D full cells 82 pair lifts 12 512 homology matrices and 2304 covers passed
+  K3 E full cells 24 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 G full cells 104 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 A0 full cells 66 pair lifts 18 512 homology matrices and 2304 covers passed
+  K3 A1 full cells 122 pair lifts 24 512 homology matrices and 2304 covers passed
+  K3 A2 full cells 156 pair lifts 36 512 homology matrices and 2304 covers passed
+  K3 A3 full cells 226 pair lifts 54 512 homology matrices and 2304 covers passed
+  K3 A4 full cells 282 pair lifts 60 512 homology matrices and 2304 covers passed
+  K3 A5 full cells 316 pair lifts 72 512 homology matrices and 2304 covers passed
+  K3 A6 full cells 386 pair lifts 90 512 homology matrices and 2304 covers passed
+  K3 A7 full cells 442 pair lifts 96 512 homology matrices and 2304 covers passed
+  K3 B0 full cells 118 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 B1 full cells 154 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B2 full cells 256 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B3 full cells 350 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 B4 full cells 386 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B5 full cells 488 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B6 full cells 582 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 B7 full cells 618 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B8 full cells 720 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 B9 full cells 814 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 C0 full cells 14 pair lifts 0 512 homology matrices and 2304 covers passed
+  K3 C1 full cells 26 pair lifts 6 512 homology matrices and 2304 covers passed
+  K3 C2 full cells 58 pair lifts 12 512 homology matrices and 2304 covers passed
+  K3 C3 full cells 90 pair lifts 18 512 homology matrices and 2304 covers passed
+  K3 C4 full cells 122 pair lifts 24 512 homology matrices and 2304 covers passed
+  K3 C5 full cells 154 pair lifts 30 512 homology matrices and 2304 covers passed
+  K3 C6 full cells 186 pair lifts 36 512 homology matrices and 2304 covers passed
+P3 full-board detector equations and primitive source images on 512 boards for 13 positive-case states passed.
+B1 path fork passed over the integers, including both signs and the K3 shortcut.
+P3 boards by number of doubly completed centre rows {0: 469, 1: 39, 2: 3, 3: 1}
+P3 full homology and old quotient matrices passed on 512 boards for 31 states.
+Edgeless image, detector and nesting checks: 14024 boards, 60204 covers.
+Edgeless two-vertex A0 fork passed.
+C4 two-branch signs, old injection and initial coordinates passed for A0 through A9.
+All requested checks passed.

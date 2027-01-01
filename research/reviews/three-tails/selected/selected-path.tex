@@ -1,0 +1,167 @@
+% Optional insertion after the presentations and the spatial-image criterion.
+% The spatial assertion uses the preceding criterion for a natural inclusion.
+\paragraph{Selected boards for the path.}
+Let $x,y$ be the leaves of the path and $z$ its centre.  Write
+$a=zx$, $b=zy$ and $g_r=(r,z)$.  A triple containing $g_r$ has
+colour zero if its two leaf rows in increasing order use $x,y$,
+and colour one if they use $y,x$.  Let $B(F)$ be the set of rows
+whose centre joins admit both colours in $F$.
+
+Fix any set $\mathcal P$ of boards, ordered by inclusion.  For each
+$r$ form two undirected graphs.
+\begin{itemize}
+\item In $A_r$ use the boards $F\in\mathcal P$ containing $g_r$
+with $B(F)=\varnothing$.  Join comparable boards.
+\item In $\Gamma_r$ use the pairs $(F,p)$ with $F\in\mathcal P$,
+$g_r\in F$, $p\ne r$ and $B(F)\subseteq\{p\}$.  Join comparable
+boards at the same $p$.  If $B(F)=\varnothing$ and some
+$G\in\mathcal P$ above $F$ has $B(G)=\{r\}$, also join the two
+vertices at $F$.
+\end{itemize}
+Mark a vertex by the colour at $g_r$ in its board whenever one
+is present.  These vertices have at most one mark each.  A graph
+passes the test if no component has both marks.
+
+\begin{proposition}
+Fix $\ell\ge8$ and a nonzero abelian coefficient group $D$.
+On $\mathcal P$ the graded image from the empty path board has
+a natural retraction precisely when all three $A_r$ pass if
+$3D=0$, or all three $\Gamma_r$ pass if $3D\ne0$.
+A spatial image with retraction exists in the based homotopy
+category precisely when all three $\Gamma_r$ pass and the
+intersection condition for a spatial image holds.
+The image is always defined using the empty board, whether or
+not that board belongs to $\mathcal P$.
+\end{proposition}
+
+\begin{proof}
+In a terminal $B_k$ with $s>0$ number the old generators
+$w_0,\ldots,w_s$, absorbing the factor $a-b$.  Use the old lattice
+$O$ and the following vectors for $1\le j\le s$.
+\[
+ \lambda_{1j}=w_{j-1}+w_j,\qquad
+ \lambda_{2j}=2w_{j-1}-w_j,\qquad
+ \lambda_{4j}=2w_j-w_{j-1}.
+\]
+Thus $\lambda_{1j}=\lambda_{2j}+\lambda_{4j}$.
+Let $O_F$ be $O$ modulo all $\lambda_{pj}$ for $p\in B(F)$.
+The actual old group in this copy is $O_F\otimes D$.
+
+Recall the three fillings $t_1,t_2,t_4$ at a fully filled vertex
+with successive classes $[t_2-t_1]=w_{j-1}$ and
+$[t_4-t_1]=w_j$ before the tail factor.  Use the following
+coordinates whenever the respective centre join is present.
+\[
+\begin{aligned}
+ u_{1j}&=(g_1-b)(t_4-t_2)+w_{j-1},\\
+ u_{2j}&=w_{j-1}-(g_2-b)(t_4-t_1),\\
+ u_{4j}&=w_j-(g_4-b)(t_2-t_1).
+\end{aligned}
+\]
+The signed triple boundary gives exactly
+\[
+ u_{rj}=\epsilon\lambda_{rj}
+ \quad\text{for each colour $\epsilon$ present at $g_r$}.
+\]
+Indeed $x$ can be replaced by $b$ on its cycle and $y$ by $a$,
+where the leaf letter denotes the join.  The centre parts of
+these coordinates extend to integral bases in their respective
+centre summands.  They are consecutive differences or endpoint
+subsets.  Reflection may interchange both colours at a row,
+which preserves the tests.
+
+We record why no further coordinate obstructs retraction.
+In residue zero a partially filled column occurs at $v_0$.
+Its only unfilled pair $P$ uses the two outer rows.  If $P$
+contains the centre join, the other part of this column is
+supported on the empty board and that centre.  It can be absorbed
+in the pair symbol at $P$ itself.  Otherwise write $P=fh$ in
+row order and let $q_f,q_h$ be the opposite tail edges.  With
+$\partial a_0=\partial\gamma_1=v_0$, use the pair cycle
+\[
+ Z=fhv_0+q_f f v_0-q_h h v_0+(q_h-q_f)a_0 .
+\]
+The boundary of $fg_2hv_0-fg_2\gamma_1-g_2h a_0$ gives
+\[
+ [Z]=(q_f-b)[\gamma_1-a_0]-(g_2-b)[\gamma_1-a_0]
+\]
+when the triple is present.  Subtract the first term already at
+$P$.  The second is the unused middle-centre coordinate at index
+zero.  Send it and the adjusted pair to zero.  Every pair has
+only one possible completion.  This argument also works at
+$s=0$, with no fully filled columns.  Other unused coordinates
+can be sent to zero.  In the remaining terminals the old source
+is either zero or split injective at the full board, so one
+left inverse there works by restriction.
+
+For necessity take the no-return $B_1$ and a coefficient
+$z'\in D$.  Projecting a putative retraction to this copy,
+let $y_F$ be its value on $u_{r1}$ with coefficient $z'$.
+These values project to one another under the maps of $O_F$.
+If $3D=0$, two marks on a component of $A_r$ are impossible
+by choosing $z'\ne0$, since $\lambda_{r1}$ has a unit coordinate.
+
+If $3D\ne0$ choose $z'$ with $3z'\ne0$.  The three quotient
+functionals at $s=1$, in the basis $w_0,w_1$, are
+\[
+ L_1=(1,-1),\qquad L_2=(1,2),\qquad L_4=(2,1).
+\]
+For $p\ne r$ put $\sigma_{pr}=L_p(\lambda_{r1})/3\in\{1,-1\}$.
+At $(F,p)$ the value $\sigma_{pr}L_p(y_F)$ is defined and is
+constant on edges at fixed $p$.  On an edge joining the two
+vertices at $F$ we have $L_r(y_F)=0$ by projection to $G$.
+The kernel of $L_r$ over $D$ is precisely $\lambda_{r1}D$, so
+the two signed values agree there too.  The marks prescribe
+$0$ and $3z'$, proving necessity.
+
+Conversely assign one colour to each component of the required
+graphs, extending all marks.  When $3D=0$, send $u_{rj}$ at
+$B(F)=\varnothing$ to the component colour times $\lambda_{rj}$
+and at every other board to zero.  Indeed in any one-row quotient
+all three relation vectors are multiples of three, including
+the zero vector.
+
+When $3D\ne0$, the following choices are integral.  For
+$B(F)=\varnothing$ let $p,q$ be the other rows, and write
+$\lambda_{rj}=\alpha\lambda_{pj}+\beta\lambda_{qj}$ with
+$\alpha,\beta\in\{1,-1\}$.  If $e_p,e_q$ are the two component
+colours at $F$, send $u_{rj}$ to
+\[
+ e_q\alpha\lambda_{pj}+e_p\beta\lambda_{qj}.
+\]
+For $B(F)=\{p\}$ with $p\ne r$ use $e_p\lambda_{rj}$.
+In all remaining cases use zero.  These values satisfy every
+marked relation.  On passing to a one-row quotient at $p\ne r$
+only the prescribed $p$ value remains.  On passing from the empty
+set of doubled rows to $\{r\}$ the two colours agree by the extra
+edge.  Two doubled rows annihilate all the relation vectors.
+This proves compatibility on every arrow.  Fixing the old
+coordinates and taking zero on the top homology gives the
+required retractions, also after changing coefficients.
+
+For the spatial statement, necessity follows by taking integral
+homology and applying the criterion for a spatial inclusion.
+For sufficiency use the integral choices just made.  Every
+torsion-free $B_k$ block here is a wedge of bottom spheres,
+since the upper rank is zero.  Its maps to the old models are
+determined by bottom homology.  On a torsion component choose the
+Moore inclusion at the intersection and propagate it forwards.
+At the full board choose a map of the enlarged block to the Moore
+space inducing the prescribed old projection.  Such a map exists
+by the individual wedge decomposition and Hurewicz.  Restrict
+it to this component.  Its composite with the propagated
+inclusion is one fixed homotopy equivalence.  Compose with
+the inverse once for the whole component.  Every map from
+a free block into this component satisfies the required identities
+by Hurewicz, and no arrow goes from a torsion block to a free one.
+On the other terminals use a spatial left inverse at the full
+board by projection to spheres in the old dimension and the
+integral dual degrees.  This proves both naturality identities.
+\end{proof}
+
+For example, take the two centre joins in rows $1,2$ and all
+four leaf joins in rows $2,4$.  Enlarge by either leaf join
+in row $1$.  Each of these three boards has $B(F)=\{1\}$.
+The two upper boards impose opposite colours at $g_2$.
+Thus a natural graded retraction on this fork exists exactly
+when $3D=0$.

@@ -1,0 +1,16 @@
+t counts [(0, 265), (1, 150), (2, 69), (3, 18), (4, 9), (6, 1)]
+d counts [(0, 469), (1, 39), (2, 3), (3, 1)]
+joint counts [((0, 0), 265), ((1, 0), 150), ((2, 0), 48), ((2, 1), 21), ((3, 0), 6), ((3, 1), 12), ((4, 1), 6), ((4, 2), 3), ((6, 3), 1)]
+torsion boards 10 bad pairs 36 smallest upper size 9
+torsion boards 28 bad pairs 297 smallest upper size 8
+torsion boards 4 bad pairs 3 smallest upper size 9
+rooted forks 724260
+row 1 profiles 191 results {(True, True): 175, (False, False): 2, (False, True): 14}
+row 2 profiles 182 results {(True, True): 166, (False, False): 2, (False, True): 14}
+row 4 profiles 177 results {(True, True): 161, (False, False): 2, (False, True): 14}
+family [32, 98, 161] retractions (3D != 0, 3D = 0) (False, False)
+family [252, 253, 254] retractions (3D != 0, 3D = 0) (False, True)
+family [255, 479, 511] retractions (3D != 0, 3D = 0) (True, True)
+family [511] retractions (3D != 0, 3D = 0) (True, True)
+family [0, 511] retractions (3D != 0, 3D = 0) (True, True)
+sample results {(False, False): 54, (False, True): 6, (True, True): 225}
