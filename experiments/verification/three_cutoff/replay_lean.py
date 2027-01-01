@@ -73,6 +73,16 @@ def bridge_test(work):
                    cwd=work, check=True)
 
 
+def reading(work):
+    for folder, names in (("three-bridge", ("Check", "Probes", "Application")),
+                          ("three-grid", ("Direct", "GroupChecks", "Probe"))):
+        for name in names:
+            shutil.copyfile(ROOT / "research" / "reviews" / folder / (name + ".lean"),
+                            work / (name + ".lean"))
+            compile_one(work, name)
+    print("Checked the graph, group and sign supplements.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=lean_proof.CASES, action="append",
@@ -85,9 +95,13 @@ def main():
                         help="compare an export of the compiled tables and stop")
     parser.add_argument("--recheck", action="store_true",
                         help="after the full proof, replay the imports with leanchecker")
+    parser.add_argument("--review", action="store_true",
+                        help="also check the reviewers' supplementary Lean declarations")
     args = parser.parse_args()
+    if args.review and (args.case or args.models_only or args.emit or args.bridge_only):
+        parser.error("use --review only with a full proof")
     if args.recheck and (args.case or args.models_only or args.emit or args.bridge_only):
-        parser.error("run --recheck on its own")
+        parser.error("use --recheck only with a full proof")
     if args.bridge_only and (args.case or args.models_only or args.emit):
         parser.error("run --bridge-only on its own")
     tags = list(dict.fromkeys(args.case or lean_proof.CASES))
@@ -116,6 +130,8 @@ def main():
                   "full_columns, full_grading, input_complex, terminal_homology, "
                   "full_windows, start_filling, next_inputs, move_column, "
                   "state_sum, grid_retraction and GridPresentation.classification.")
+            if args.review:
+                reading(work)
             if args.recheck:
                 subprocess.run(["leanchecker", "-v", "--fresh", "GridTheorem"],
                                cwd=work, check=True, env=dict(

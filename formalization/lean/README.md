@@ -14,6 +14,13 @@ and [GridQuotient](GridQuotient.lean). The proof concerns chain
 complexes. The homotopy equivalence with a wedge of spheres
 requires the geometric proof in the manuscript.
 
+A [separate reading](../../research/reviews/three-grid) derives
+the equivalent result using coefficient functions, proves the
+group laws and independently recomputes the first ten cases.
+Use `make check-three-grid-review` for the finite programs and
+`make check-three-grid-lean` for the full proof, supplemental
+theorems and a second kernel pass.
+
 ## Two independent classes at ten
 
 **[FORMALIZED]** [StripWitness.lean](StripWitness.lean) imports only

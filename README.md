@@ -23,7 +23,9 @@ These are AI reviews. There has been no independent human peer review.
 **[FORMALIZED]** [Lean now proves the integral homology formula](research/proofs/grid-homology.md)
 for all lengths and all degrees from the graph definition, including
 torsion-freeness and both ranks at ten. The [final theorem](formalization/lean/GridTheorem.lean)
-has no hypotheses. Passing from groups to a wedge of spheres
+has no hypotheses. An [independent statement review](research/reviews/three-grid)
+checks a second presentation, group laws and a different integral
+calculation at ten. Passing from groups to a wedge of spheres
 uses the topological argument in §6 of the paper.
 
 **The disproof was already public.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)

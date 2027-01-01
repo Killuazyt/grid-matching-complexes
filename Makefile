@@ -441,3 +441,11 @@ check-three-effective-review:
 .PHONY: check-three-bridge-review
 check-three-bridge-review:
 	$(PYTHON) -B $(CUTOFF_PATH)/replay_lean.py --bridge-only
+
+.PHONY: check-three-grid-review check-three-grid-lean
+check-three-grid-review:
+	lean -j1 -DElab.async=false -DwarningAsError=true research/reviews/three-grid/Small.lean
+	lean -j1 -DElab.async=false -DwarningAsError=true research/reviews/three-grid/Morse.lean
+
+check-three-grid-lean:
+	$(PYTHON) -B $(CUTOFF_PATH)/replay_lean.py --review --recheck

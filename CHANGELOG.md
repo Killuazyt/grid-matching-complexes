@@ -57,6 +57,10 @@
   iteration and the actual quotient of cycles by boundaries. Added
   two readings and supplementary Lean checks of signs and indexing.
 
+* Added a semantic review of the all-length theorem, a second
+  formal presentation of homology and independent Lean programs
+  for direct simplicial and critical-cell computations.
+
 ## 2026-12-31
 
 * Established the project and source audit. Wrote a hand-checkable

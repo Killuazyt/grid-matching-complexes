@@ -44,6 +44,12 @@ proves the wedge equivalence. Lean checks its [local degree and filling
 conditions](column-windows.md). It does not construct the spaces, maps,
 or homotopies of that argument.
 
+The [independent review](../reviews/three-grid) gives the
+[direct coefficient-function formulation](../reviews/three-grid/Direct.lean)
+and proves the [group axioms](../reviews/three-grid/GroupChecks.lean).
+Run `make check-three-grid-lean` to include those supplements
+and the rechecker, or use the shorter commands below.
+
 ## What is being quotiented
 
 Read [ColumnEdges](../../formalization/lean/ColumnEdges.lean),

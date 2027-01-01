@@ -33,6 +33,13 @@ cover several components, with their additional Lean tests. Run
 minutes. All sublevels share the retraction, the rank formula uses
 the full level. The statements do not formalize CW realization.
 
+For the revision at `a4c1f95` the [statement review](../research/reviews/three-grid)
+provides additional formal proofs on integer coefficient functions.
+The independent discrete Morse calculation stops with 364, 94 and
+1 cells in sizes 10, 11 and 12. Check the calculations with
+`make check-three-grid-review`. The expanded formal replay is
+`make check-three-grid-lean`.
+
 ## Connecting the tables
 
 After `156c553` the [occurrence proof](../research/proofs/column-iteration.md)
