@@ -1,0 +1,143 @@
+\section{A library of marked spheres}\label{sec:letters}
+A \emph{letter} of width $w$ consists of a layout of the pieces,
+a sphere and a marker. We first give the letters of size $w+1$.
+Call these large. We write the free rows as a bit mask with
+$a,b,c$ assigned $1,2,4$. The table uses the following vertex
+orders, with $a1$ denoting $a_1$. Close the lists of length
+eight and fourteen.
+\begin{center}
+\small\ttfamily
+\begin{tabular}{ll@{\qquad}ll}
+L&b3 b2 a2 a1 b1 c1 c2 c3&A&a1 a2 a3\\
+R&c2 c3 b3 a3 a2 b2 b1 c1&B&b1 b2 b3\\
+Q&b1 b2 b3 b4 c4 c3 c2 c1&I&a1 b1 c1\\
+X&a1 a2 b2&Y&b1 c1 c2\\
+Z&\multicolumn{3}{l}{a1 b1 b2 b3 c3 c4 b4 b5 b6 a6 a5 a4 a3 a2}
+\end{tabular}
+\end{center}
+Lower case reflects the order across the middle row. In
+\tagg{Q4.147} the first column of the order is moved to column
+four and edges $1,4,7$ are marked, starting at index zero.
+Digits \tagg{A}, \tagg{C} and \tagg{D} stand for $10,12,13$.
+Use each row of Table~\ref{tab:letters} followed immediately by
+its reflection. The rightmost column is reserved for
+Section~\ref{sec:factor}. It gives new marks for the same pieces
+in the same order.
+
+\begin{table}[htbp]
+\centering\small\ttfamily
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rll}\toprule
+\textrm{No.}&\textrm{Layout and marks}&\textrm{Alternate marks}\\\midrule
+00 & L1.147 A3.1 Q4.147 A6.1 Q8.035 A9.1 & 025,1,136,1,035,1\\
+01 & I1.1 l2.025 a4.1 q5.147 a7.1 r9.025 & 1,025,1,136,1,025\\
+02 & l1.147 a3.1 q4.257 a6.1 y8.1 Q9.035 A10.1 & 025,1,136,1,1,035,1\\
+03 & q1.257 a1.0 x4.0 A5.0 Q6.147 A8.0 R10.035 & 035,1,1,1,035,0,035\\
+04 & q1.025 a1.1 a4.1 q5.147 a7.1 q9.035 a10.1 & 035,1,1,136,1,035,1\\
+05 & I1.1 l2.025 a4.1 q5.147 a7.1 q9.035 a10.1 & 1,025,1,136,1,035,1\\
+06 & I1.0 q2.257 a2.0 a5.0 q6.136 a8.0 r10.035 & 0,025,0,0,136,0,035\\
+07 & I1.1 I2.0 l3.035 a5.0 q6.136 a8.0 r10.035 & 1,0,036,0,136,0,035\\
+08 & Z4.1469C l1.146 r10.025 a3.0 a8.1 & 258AD,147,035,1,0\\
+09 & L1.035 A3.0 Q4.147 A6.0 R8.035 & 025,1,136,1,025\\
+10 & L1.147 A3.1 Q4.257 A6.1 Y8.1 r9.025 & 025,1,136,1,1,025\\
+11 & q1.257 a1.0 a4.0 q5.147 a7.0 r9.035 & 035,1,1,136,1,025\\
+12 & l1.147 x3.1 A4.1 Q5.147 A7.1 Q9.035 A10.1 & 147,1,1,136,1,035,1\\
+13 & l1.147 a3.1 q4.136 a6.1 y8.1 Y9.0 r10.035 & 147,1,136,1,1,0,035\\
+14 & q1.025 a1.1 a4.1 q5.257 a7.1 y9.1 R10.025 & 035,1,1,136,1,1,025\\
+15 & y1.0 x1.1 l3.025 a5.1 q6.147 a8.1 r10.025 & 0,1,025,1,136,1,025\\
+16 & I1.0 l2.035 x4.0 A5.0 Q6.147 A8.0 R10.035 & 0,036,0,0,035,0,035\\
+17 & I1.1 l2.025 a4.1 q5.257 a7.1 y9.1 R10.025 & 1,025,1,136,1,1,025\\
+18 & l1.035 x3.0 A4.0 Q5.147 A7.0 R9.035 & 147,1,1,136,1,025\\
+19 & l1.147 x3.1 X4.1 a5.1 q6.147 a8.1 r10.025 & 025,1,0,0,147,0,035\\
+20 & l1.147 x3.1 A4.1 Q5.257 A7.1 Y9.1 r10.025 & 147,1,1,025,1,1,025\\
+\bottomrule\end{tabular}
+\caption{The fixed letters. Row 08 contains a fourteen-cycle.
+Only row 09 has width ten. Its two versions differ by reflection.}
+\label{tab:letters}
+\end{table}
+
+\subsection{Four families of arbitrary length}
+The next table has a prefix, an inserted group and a suffix. Use
+each family also in reflection. For $q\ge1$ repeat the middle
+group $q$ times, shifting it right by $0,3,\ldots,3(q-1)$ columns.
+Shift the suffix right by $3q$. The widths are $w_0+3q$.
+\begin{center}
+\scriptsize\ttfamily
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rclll}\toprule
+$i$&$w_0$&\textrm{Prefix}&\textrm{Repeat}&\textrm{Suffix}\\\midrule
+0&10&L1.035&A3.0 B4.1 a4.0&A3.0 Q4.147 A6.0 R8.035\\
+1&11&q1.257&A5.0 B5.1 a1.0&a1.0 a4.0 q5.147 a7.0 r9.035\\
+2&11&l1.035 x3.0&A4.0 B5.0 a5.1&A4.0 Q5.147 A7.0 R9.035\\
+3&12&q1.257 a1.0 x4.0&A5.0 B6.0 a6.1&A5.0 Q6.147 A8.0 R10.035\\
+\bottomrule\end{tabular}
+\end{center}
+In the fixed table insert family 3 after row 03, then append
+families 0, 1, 2 after row 20 in that order. Within each family
+use increasing $q$ with each reflection immediately following
+the original.
+
+\begin{lemma}\label{lem:letters}
+These large letters meet the following specifications.
+\begin{enumerate}
+\item Each covers its rectangle by disjoint factors. Its mark is a
+maximal matching of size $w+1$. Its left free set is contained in
+$\{a,c\}$ and its right free set in $\{b\}$. Call a letter special
+if it covers the entire left column by marked edges.
+\item For a pair in the specified order, some marked edge of
+the earlier letter is absent from the support of the later one
+and has an endpoint in the first $h$ columns, where $h$ is the
+width of the later letter.
+\item The width series of all letters, of the special ones, and
+of those with no right free vertex are respectively
+\[
+\begin{aligned}
+ B&=2x^{10}+10x^{11}+30x^{12}+W,\qquad W=2x^{13}(1+x)^2/C,\\
+ D&=2x^{10}+4x^{11}+2x^{12}+W,\qquad
+ D'=6x^{11}+20x^{12}.
+\end{aligned}
+\]
+No letter counted by $D'$ is special. A special letter marks a
+horizontal edge across cut one. Every large letter marks a horizontal
+edge on some cut from two through six.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here and below cut $i$ lies between columns $i$ and $i+1$.
+In part 2 the allowed witness includes an edge crossing cut $h$.
+For a direct finite test, store one symbol in each column recording
+the support and the marked edges whose leftmost endpoint is there,
+as well as the free rows. Compare local edges relative to the column.
+The test for part 2 is exactly that in the first $\min(w,h)$
+symbols some earlier marked set fails to be contained in the later
+support set.
+
+For families 0 through 3 the starting columns of the three
+path intervals are $(3,4,4)$, $(5,5,1)$, $(4,5,5)$ and
+$(5,6,6)$ respectively.
+The intervals have length $3q$. For $q\ge3$ one may delete
+symbols 6 through 8 and obtain precisely the word at $q-1$.
+Indeed in each row the initial five symbols are unchanged since
+the interval start $s$ satisfies $s+3(q-1)\ge7$, and for a symbol
+at or after 6 one compares with the old symbol three columns
+later since $s\le6$. Fixed vertical edges in the prefix and
+translated suffix obey the same rule. Hence for $q\ge2$ a word
+has a fixed head of length five, $q-2$ copies of a fixed
+three-symbol block and a fixed tail. The disjoint coverage follows
+also by inserting one path in each row. All pairs of consecutive
+symbols have occurred by $q=4$, which suffices for the matching
+and free-vertex checks. Size increases by three with each repetition.
+
+A failure of part 2 between two repeated words with both parameters
+at least three remains a failure after deleting that period in both.
+This preserves order even within one family. Reduce until one width
+is at most 18. For the other word, a parameter exceeding seven may
+now be replaced by seven since its first twenty symbols have
+stabilized. Fixed rows have width at most twelve. Thus $42+56=98$
+cases suffice, including both reflections. Direct expansion by the
+two tables gives the stated masks and counts and verifies all
+$\binom{98}{2}=4753$ comparisons. In the repeated rows every
+letter is special and has a free middle vertex at the right.
+See \href{\certroot/original/marker_certificate.py}{the finite check}
+and \href{\certroot/boundary.py}{the boundary tests}.
+\end{proof}

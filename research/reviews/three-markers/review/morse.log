@@ -1,0 +1,5 @@
+Critical counts {13: 1518, 14: 525}
+All 1518 critical coboundaries give 381 integral pivots. Seconds 7.71
+Additional pivots 140 remaining rank 4 examined 140
+Signed elimination column supports {0: 1137, 1: 192, 2: 137, 4: 29, 5: 27, 3: 63, 6: 26, 8: 14, 7: 11, 14: 2, 9: 5, 10: 4, 12: 6, 11: 3, 17: 1, 13: 1}
+Recursive projections CacheInfo(hits=2394114, misses=3378828, maxsize=220000, currsize=220000) seconds 9.66

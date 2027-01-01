@@ -1,0 +1,135 @@
+\section{Spheres and tests supported on disjoint pieces}\label{sec:local}
+We write $a_i,b_i,c_i$ for the vertices of column $i$, in order.
+Edges of the grid are vertices of its matching complex.
+Given disjoint vertex sets of a graph and a sphere in the matching
+complex on each set, take their simplicial join. It is again a
+sphere, embedded in the whole complex even in the presence of extra
+graph edges. Size adds under joins of top simplices. For oriented
+simplex chains with the first list of edges before the second,
+\[
+ \partial(x*y)=(\partial x)*y+(-1)^{|x|}x*(\partial y),
+\]
+where $|x|$ denotes size. Thus joins also act on reduced homology.
+
+\begin{lemma}\label{lem:deletion}
+Suppose $K$ is a finite simplicial complex with connected
+one-skeleton. Suppose $S_i$ are triangulated spheres of dimensions
+$d_i\ge2$ in $K$ with facets $F_i$ maximal in $K$. If the ordering
+has $F_i\notin S_h$ for $i<h$, deleting the open facets splits off
+$\bigvee_i S^{d_i}$ up to homotopy. Within each dimension the
+corresponding coefficient matrix is unit triangular after orientations.
+\end{lemma}
+
+\begin{proof}
+In the ordered case, at the time of each deletion its sphere is
+intact. The sphere with its open top simplex removed is contractible
+by radial retraction from the punctured sphere. Hence the attaching
+map of the simplex to the remainder is nullhomotopic. The
+one-skeleton is unchanged, so restoration gives the wedges. Each
+marked simplex occurs with coefficient $\pm1$.
+\end{proof}
+
+For $n\ge3$ the grid has a matching of four edges. Two incident
+edges meet at most three of them, so there is an edge disjoint
+from both. This proves connectivity of the one-skeleton of $M_n$.
+Deleting facets in decreasing dimensions preserves every lower
+dimensional sphere we will need.
+
+\subsection{Local models}
+The support of a construction is the set of grid edges in its
+pieces. To exclude an earlier marker from a later sphere it is
+enough to find one marked edge missing from the later support.
+
+A path on three vertices gives a copy of $S^0$, with either edge
+available as a mark. On an eight-cycle with edges numbered from zero
+in circuit order, take the triangles
+\[
+ \{i,i+2,i+5\}\pmod 8\quad(0\le i<8),\qquad
+ 024,\ 046,\ 135,\ 157.
+\]
+These form a square antiprism with triangulated caps
+\cite{He,Grid}. Indeed the even and odd four-cycles of labels
+bound the caps and the other eight triangles form the intervening
+annulus. All triples are matchings. Any marked triple with circular
+gaps $2,3,3$ occurs on the annulus.
+
+We use a marked version of the edge subdivision giving a suspension
+of independence complexes \cite{Cso}. Work in the conflict graph,
+whose vertices are edges and whose adjacencies mean a shared
+endpoint. Replace an edge $uv$ by $u\,a\,b\,c\,v$, retaining the
+other incidences. Suppose $S$ is a sphere subcomplex of independent
+sets containing the vertex $u$. Suspend $S$ with apices $a,b$
+and stellarly subdivide the simplicial edge $au$ with the new
+vertex $c$. The result is a sphere of independent sets of the new
+graph. Indeed the subdivision removes the forbidden pair $au$.
+All neighbors of $c$ in the sphere lie in $\{a,u\}\cup
+\operatorname{lk}_S(u)$, which excludes $b,v$. The pair $ab$
+was absent from the start. This describes the embedded sphere,
+including which top simplices remain available.
+
+On a cycle choose $u,v$ to be the two unmarked labels in a
+three-gap. The old marked simplex joined with $b$ is untouched
+and that gap becomes two three-gaps. Applying this twice gives
+a four-sphere in the matching complex of a fourteen-cycle. Rotate
+the construction to include any prescribed five labels with
+circular gaps $2,3,3,3,3$. The intermediate eleven-cycle is only
+an abstract conflict graph. Different choices of labels may use
+different triangulated spheres on the same support.
+
+\subsection{The limits of eight-cycles at width twelve}
+\begin{proposition}\label{prop:short}
+In $\HH_{12}(M_{12};\Z)$ the joins from vertex partitions into
+three eight-cycles and four three-vertex paths span a direct
+summand of rank $42$. The full rank is $44$.
+\end{proposition}
+
+\begin{proof}
+Here are the finite data, with complete enumerations in
+\href{\certroot/original/rank42.py}{\texttt{rank42.py}} and a
+separate boundary calculation in
+\href{\certroot/review/check\_covers.py}{\texttt{check\_covers.py}}.
+Enumerate the paths by a middle vertex and an unordered pair of
+neighbors. Enumerate the cycles by starting at their least vertex,
+never revisiting a vertex and identifying reversals. The counts
+are $130,68$. Branch on the piece containing the least unused
+vertex, retaining the prescribed numbers of each piece. There are
+50 partitions into such edge supports. There is only one choice
+of the local homology generator up to sign on each piece. For an
+eight-cycle the only extra maximal faces in its matching complex
+are the two alternating tetrahedra in place of the caps. Each
+collapses onto its two selected cap triangles relative to its rim.
+
+Fix the following four pieces in a partition, closing the two
+lists of length eight:
+\[
+\begin{array}{ll}
+ b_3 b_2 c_2 c_1 b_1 a_1 a_2 a_3,&c_3 c_4 c_5,\\
+ b_4 b_5 b_6 b_7 a_7 a_6 a_5 a_4,&c_6 c_7 c_8 .
+\end{array}
+\]
+Exactly eight partitions extend the prescription. The two
+coordinate reflections and their product give four pairwise
+disjoint groups of eight including the original group. Each
+group factors by joining with a fixed cycle through the fourth
+homology of the remaining fourteen-vertex graph. The numbers of
+matchings of sizes zero through seven there are
+\[
+ 1,\ 20,\ 149,\ 523,\ 901,\ 718,\ 219,\ 15 .
+\]
+Deleting one edge in all possible ways from size five and size
+six gives binary boundary ranks $508,204$. They bound the
+rational ranks from below, so the local homology rank is at most
+$718-508-204=6$. Thus the total rank is at most $50-4(8-6)=42$.
+
+The construction in Sections~\ref{sec:letters}--\ref{sec:terminal}
+uses 44 words here. Removing the two words with a fourteen-cycle
+leaves 42 of the prescribed type with a unit triangular pairing.
+This also proves primitivity, since the ambient group is free.
+Independently, across the 50 supports there are 2235 distinct
+marked size-thirteen faces after imposing maximality in the whole
+grid. The binary marker matrix has rank 42. For this check a
+maximal matching on such a support must meet each local factor
+maximally. Its size forces one edge on each path and three
+edges on each cycle. Retain only unions whose uncovered set is
+independent in the whole grid.
+\end{proof}

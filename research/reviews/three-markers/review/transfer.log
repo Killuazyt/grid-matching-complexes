@@ -1,0 +1,10 @@
+restricted False unfolded 22 folded 15
+D1(1) -36
+A maximal positive stretches {'A': 24, 'O': 12} maximal final 2
+O maximal positive stretches {'A': 24, 'O': 12} maximal final 2
+restricted True unfolded 26 folded 17
+D1(1) -16
+A maximal positive stretches {'A': 8, 'O': 8} maximal final 2
+O maximal positive stretches {'A': 8, 'O': 8} maximal final 2
+full-word series coefficients verified through 24
+Counter({'whole-word pair tests': 36367491, 'main exclusions including distinct widths': 1062153, 'direct maximal examples': 110664, 'whole words checked': 23566, 'terminal exclusions': 17248, 'width-six excursion with special follower': 12544, 'bottom markers': 12420, 'ordered large-letter exclusions': 4753, 'finite excursion exclusions': 980, 'deleted-period identities': 40}) seconds 0.635

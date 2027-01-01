@@ -1,0 +1,5 @@
+cycles, paths, coverings 68 130 50
+local signed unit pivots 5 508
+local signed unit pivots 6 204
+candidate unions {False: 404648, True: 4952} markers 2235 binary rank 42
+triangular unit minor 42 seconds 0.31

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 DRAFT_TARGETS := paper paper-depth paper-cylinders paper-four paper-paths \
-                 paper-connectivity paper-torsion paper-universality paper-complete paper-symmetry
+                 paper-connectivity paper-torsion paper-universality paper-complete paper-symmetry paper-markers
 
 .PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-seams-review check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-four paper-paths check-paths paper-complete check-boundary check-boundary-review paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
@@ -522,6 +522,10 @@ check-three-interaction:
 	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_lengths.py
 	$(PYTHON) -B $(THREE_INTERACTION)/relations/verify.py
 
+.PHONY: paper-markers
+paper-markers:
+	./paper/build-draft.sh markers
+
 THREE_MARKERS = research/reviews/three-markers
 .PHONY: check-markers check-markers-review check-markers-all
 check-markers:
@@ -542,3 +546,11 @@ check-markers-review:
 check-markers-all: check-markers check-markers-review
 	$(PYTHON) -B $(THREE_MARKERS)/original/rank140.py
 	$(PYTHON) -B $(THREE_MARKERS)/review/check_morse.py
+
+.PHONY: check-markers-fourteen
+check-markers-fourteen:
+	$(PYTHON) -B $(THREE_MARKERS)/original/extension374.py
+
+.PHONY: check-markers-levels
+check-markers-levels:
+	$(PYTHON) -B $(THREE_MARKERS)/original/levels374.py

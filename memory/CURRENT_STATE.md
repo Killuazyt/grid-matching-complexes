@@ -1,5 +1,12 @@
 # State · 2027-01-01 UTC
 
+[The manuscript on detection](../paper/markers) uses the certificates at
+`1e2e425` plus the extra width-fourteen calculation. PDF SHA-256
+`4730638c97138bbd43e4253ad49de74602123415deea05ab202d2b1a9482bb82`.
+The full enumeration at width fourteen uses the upper-member cache.
+The first cache, which kept lower members, was too small and was
+retired. Use `make check-markers-levels` for the full seam computation.
+
 ## Marker classes
 
 The [marker package](../research/reviews/three-markers) is a separate project result

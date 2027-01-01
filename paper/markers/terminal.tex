@@ -1,0 +1,135 @@
+\section{Choosing the gaps between letters}\label{sec:terminal}
+The next pieces have size equal to their width. They consist of
+three-vertex paths. The marks in the table are specified
+by their two endpoints, in the same order as the paths.
+\begin{center}
+\small
+\begin{tabular}{c@{\quad}llc}
+\toprule
+Piece&Paths&Marks&Free masks\\\midrule
+$G$ & the three horizontal rows & $a_2a_3,b_1b_2,c_2c_3$&$5,2$\\
+$E$ & $b_1a_1a_2,c_1c_2c_3,b_2b_3a_3$ & $a_1a_2,c_1c_2,b_2b_3$&$2,5$\\
+$R$ & $a_1a_2a_3,c_1b_1b_2,c_2c_3c_4,b_3b_4a_4$ &
+$a_2a_3,b_1b_2,c_2c_3,b_3b_4$ &$5,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $R$ in this table is a four-column piece, distinct from the
+eight-cycle code \tagg{R}. For $U_1$ take the vertical path in
+one column, marking the bottom edge. For $U_m$ with $m\ge2$ begin
+with $b_1a_1a_2,c_1c_2b_2$, marking the verticals, or with the
+reflection of this pair. Continue with vertical paths in all
+remaining columns, the free outer row alternating from the second
+column on. There are two choices. No support edge crosses a cut
+after the first cut within such a run.
+
+Use an auxiliary sequence $U_m E^b$ or $R E^b$ with $m\ge1,b\ge0$.
+Its series is
+\[
+ V=\frac{(x+x^2)/(1-x)+x^4}{C},\qquad
+ V_6=V-\sum_{i=0}^5 x^i[x^i]V.
+\]
+Use the following rule for words of excess $j$.
+\begin{enumerate}
+\item Take $j$ segments. Each begins with $G^a$ for some $a\ge0$.
+Follow it by a large letter, or by an auxiliary sequence of
+width at least six and a special large letter.
+\item End with $G^a$, optionally followed by any auxiliary
+sequence. There is one further option, a bare $E^b$, $b>0$,
+when $j=0$ or when the last large letter has no free right vertex.
+\end{enumerate}
+All seams are legal. In the first step, for example, $G$ or a large
+letter leaves at most the middle row free on the right. An auxiliary
+sequence begins with only outer rows free and ends with only outer
+rows free. A special letter after it has no free vertex on the left.
+
+\begin{proposition}\label{prop:lower}
+Put
+\[
+ A=\frac{B+D V_6}{C},\qquad T=\frac{1+V}{C},\qquad
+ W_0=T+\frac{x^3}{C},\quad
+ W_j=A^jT+A^{j-1}\frac{D'x^3}{C^2}\quad(j\ge1).
+\]
+The words give a unit triangular family of $[x^n]W_j$ pairs for
+each $n,j$. For $n\ge3$ these give simultaneous wedge summands.
+\end{proposition}
+
+\begin{proof}
+The series follow from the two rules. In the extra option when
+$j\ge1$ the final large letter is not special, hence the last
+segment contributes $D'/C$ before $E^b$.
+
+For fixed $n,j$ compare segments from the left. Within a segment
+use the first difference among large letters, $R,G,U_m$ in that
+order, using Lemma~\ref{lem:letters} internally for the large
+letters. The marker of $R$ crosses cut three, where $G$ ends.
+It excludes $U_m$ by $b_1b_2$, as does $G$. Every large marker
+excludes the support of $G$ and also that of $E$ by the same
+column test as in the lemma, with $h=3$.
+
+A large marker excludes $U_m$ for $m\ge6$ by its horizontal
+edge across a cut from two through six. The remaining comparisons
+against an auxiliary sequence of width at least six use this table.
+The prefix in the right column already lacks a required marked edge
+with an endpoint there.
+\begin{center}
+\small
+\begin{tabular}{ll}\toprule
+Beginning&Prefix to test\\\midrule
+$R E^b$ or $U_m E^b$, $m=4,5$ & through the first $E$\\
+$U_m E^b$, $m=1,2,3$ and $b\ge2$ & through the second $E$\\
+$U_3 E$ & include three columns of the special follower\\
+\bottomrule\end{tabular}
+\end{center}
+This table follows by inserting the displayed path supports,
+taking both orientations for $m\ge2$ and comparing with the large
+letters of Table~\ref{tab:letters} and the four families for
+$q=1,\ldots,4$. The longest prefix needed is nine symbols and
+$q=4$ already gives eleven stable initial symbols. The same
+bound applies to the special follower. The test is included in
+\href{\certroot/boundary.py}{\texttt{boundary.py}}.
+
+Compare runs with $U_1$ first. For two runs of length at least
+two, compare orientations before lengths. Opposite orientations
+each lack a marked vertical of the other. With a fixed orientation
+take shorter runs first. The next factor after the shorter run is
+$E$ or a special letter and marks a horizontal across its own first
+cut. This cut lies after the first cut of the longer run and no
+later than its right seam. For equal runs, or two copies of $R$,
+take fewer $E$'s first, since a special marker excludes $E$.
+
+Apply the same comparisons at the end, placing an initial bare
+$E$ after $G$ and before $U_m$. Here $G$ excludes $E$ by $b_1b_2$,
+$R$ does the same, and $E$ excludes a run by $b_2b_3$. This last
+edge is also absent from $U_1 E^b$. A shorter terminal run with a
+longer competitor is necessarily followed by $E$, since remaining
+widths agree. This covers all cases. In different sizes delete
+larger facets first and apply Lemma~\ref{lem:deletion}.
+\end{proof}
+
+\paragraph{Sharpness through two extra columns.}
+By the formula for $P,Q,R$ in \cite[Theorem 1.1]{Grid}, write
+\[
+ b_{10j+r,j}=2^j[x^r]\,F(x)K(x)^j,\quad
+ F=P/Q,\qquad K=R/(2x^{10}Q).
+\]
+The first terms are
+\[
+ F=1+x+2x^2+5x^3+O(x^4),\qquad K=1+5x+15x^2+42x^3+O(x^4).
+\]
+Through degree two $T$ agrees with $F$, and $A/(2x^{10})$ agrees
+with $K$ and $(1-x)^{-5}$. The extra terms of $W_j$ do not affect
+these coefficients. Thus the pairings fill all the groups in the
+first three columns of Theorem~\ref{thm:diags}. In particular at
+$n=12,j=1$ we use 30 letters of width twelve, $10$ of width
+eleven followed by $U_1$, and the two of width ten followed by
+either choice of $U_2$. Only the two reflections of row 08 use a
+fourteen-cycle. This completes the proof of Proposition~\ref{prop:short}.
+
+\paragraph{Growth of the lower bound.}
+At $x=1$ the leading terms of $T,A$ are
+$\frac29(1-x)^{-3}$ and $\frac{16}{27}(1-x)^{-4}$, respectively.
+At either other cube root of unity their pole orders are at most
+two and three. The extra terms have lower pole order. There are
+no other poles. Partial fractions give the first asymptotic of
+Theorem~\ref{thm:limit} as a lower bound.

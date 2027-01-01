@@ -1,0 +1,137 @@
+\section{Relations and an upper bound}\label{sec:count}
+
+\subsection{Removing two configurations}
+Let a maximal matching contain $a_i b_i$ with $a_{i-1},a_{i+1}$
+both free and $c_i$ occupied. Remove $a_i b_i$. The free vertices
+now span a three-edge star at $a_i$ and isolated vertices. Indeed
+$b_{i-1},b_{i+1}$ were necessarily occupied and the old free
+vertices were independent. Each edge of that star completes a
+maximal matching. Thus the coboundary of the shortened simplex
+cochain expresses the given test as a signed sum of the two
+others. Each uses one fewer vertical. By induction the tests
+avoiding this configuration and its reflection span integrally.
+Write $g_{n,j}$ for the number of markers avoiding both. In
+every coefficient system under consideration,
+\[
+ [x^n]W_j\le m_{n,j}\le g_{n,j}\le f_{n,j}.
+\]
+
+\subsection{A transfer with nonnegative costs}
+Before scanning a column record three masks $(p,r,z)$, for incoming
+horizontal edges, the former column's free sites and an extra
+forbidden free site. Choose disjoint masks $v\in\{0,3,6\}$ and
+$h\subseteq7$ for a vertical and outgoing horizontals, both
+disjoint from $p$. The free set $f$ is the complement of
+$p\cup v\cup h$. It has no adjacent bits and avoids $r\cup z$.
+Move to $(h,f,z')$. When $f=0$, $v=3$ and $1\in r$ set $z'=1$,
+and in the reflected case set $z'=4$. Otherwise $z'=0$. This
+forbids exactly the configurations used in the coboundary argument.
+Start at $(0,0,0)$ and accept any state with $p=0$. To count all
+markers omit $z$ entirely.
+
+A horizontal is counted when it starts. The excess cost is
+$|h|+\mathbf1_{v\ne0}-1$. Add the potential of the source and
+subtract that of the target from Table~\ref{tab:walks}. On
+accepting walks the new costs again sum to $j$. Reflect all three
+masks simultaneously, choosing the lexicographically smaller
+of the two triples. Both representatives have the same transition
+multiplicities to each orbit, so counting parallel arrows still
+counts all matchings. The table is obtained by the three vertical
+and eight horizontal choices above. In particular $j$ cannot be
+negative.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccclc@{\hspace{17pt}}ccclc}
+\toprule
+&$prz$&$\phi$&Cost 0&Cost 1&&$prz$&$\phi$&Cost 0&Cost 1\\\midrule
+A&000&0&CCFFLNNPQ&--&J&200&1&EII&O\\
+B&001&0&CFFNPQ&--&K&210&1&I&O\\
+C&010&0&CFGNPQ&--&L&250&0&O&--\\
+D&020&0&CCFFLNNQ&--&M&300&2&--&CF\\
+E&050&0&GGPQ&--&N&340&1&F&--\\
+F&100&1&HKM&A&O&500&1&DJ&--\\
+G&104&1&HM&A&P&520&1&J&--\\
+H&120&1&KM&A&Q&700&2&--&A\\
+I&140&1&HM&B&&&&&\\
+\bottomrule
+\end{tabular}
+\caption{All reachable states up to reflection. Repeated letters
+give multiplicities. For the unrestricted count omit states B and G,
+replacing targets B and G by A and F respectively in all other rows.
+The state names are independent of the names for the pieces.}
+\label{tab:walks}
+\end{table}
+
+\subsection{All bottom markers}
+\begin{proof}[Proof of Theorem~\ref{thm:bottom}]
+Use the zero-cost arrows. In this paragraph write $250$ for the
+three consecutive \emph{outgoing} masks, and use $u,l$ for the two
+verticals. The layouts $G,E,R$ have marks $250,520,2520$,
+respectively, and $U_m$ is an alternating vertical run.
+
+From A the only first steps that can lead to acceptance go to C,
+L or P. L forces O, followed by D or J. Arrival at D completes
+$250$ and permits the same choices as A except P. Going to J
+forces E, completing $2520$. From P take J and E, giving $520$.
+After E the only possible continuation to acceptance repeats
+$520$. The two arcs to C start a vertical run, and the loop at C
+alternates it. The only other viable exit from C is through P.
+All these identifications follow by the incoming mask and the free
+set, without forgetting the actual choice of the outer row.
+
+Consequently all such markers are precisely the terminal sequences
+in Section~\ref{sec:terminal} at $j=0$, with both choices for $U_1$
+now allowed. For $G^a U_1 E^b$ erase the vertical. The remaining
+free vertices induce a star with center the middle vertex of that
+column, together with isolated vertices. Both verticals occur in
+the star. If $a>0$ or $b>0$ there is also the corresponding horizontal
+towards the left or right. Those completions give respectively
+$G^{a-1}R E^b$ and $G^a R E^{b-1}$. The coboundary relation
+therefore eliminates the additional vertical choice with unit
+coefficient. Each extra marker occurs in exactly its own relation.
+The retained markers are independent by Proposition~\ref{prop:lower},
+so all relations are obtained this way. The eliminated series is
+$x/C^2$. At $n=1$ the relation is the augmented coboundary. The empty
+grid gives the constant term.
+\end{proof}
+
+\subsection{Counting the walks of highest order}
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+The zero-cost graph has just four cyclic strongly connected
+components. In reachability order these are the simple cycles
+\[
+  (\mathrm{D,L,O}),\quad(\mathrm C),\quad
+  (\mathrm{E,P,J}),\quad(\mathrm{H,K,I}).
+\]
+A walk of cost $j$ has $j$ positive steps and $j+1$ intervening
+zero-cost portions, including its two ends. Each portion can visit
+four cycles except the last, which can visit only the first three
+because the fourth has no zero-cost route to acceptance. Removing
+full turns leaves finitely many possibilities for fixed $j$.
+A remaining path visiting $s$ cycles, counted across portions, has
+series a monomial times $\prod_{i=1}^s(1-x^{\ell_i})^{-1}$ for
+their lengths $\ell_i$. Thus only $s=4j+3$ can affect the term of
+degree $4j+2$ in the asymptotic count.
+
+For that maximum the initial entry is via L. Later portions can
+also start at O. From D there are two arcs to C, and from C the
+route to the third cycle goes through P. To reach the fourth
+cycle there are four choices, twice via E,G,H and twice via J,I.
+The positive step must then be H to A or K to O in order to
+reach the first cycle again. In particular I to B does not work.
+In the last portion finish at E, with only the two choices at D.
+This gives $2\cdot16^j$ paths with full turns removed.
+
+For unrestricted matchings the route from E via F may go to H or
+K, each with multiplicity two. Together with the two choices via
+J,I this makes six. Also I to A is now allowed, giving three
+choices for the end of a nonfinal portion. Hence the count becomes
+$2\cdot36^j$. The common denominator for maximal visits is
+$(1-x)^{j+1}(1-x^3)^{3j+2}$. Its pole at one is strictly larger
+than the other two. Leading coefficients give the stated
+asymptotics for $g_{n,j}$ and $f_{n,j}$. The lower bound in
+Section~\ref{sec:terminal} has the same leading term as $g_{n,j}$,
+giving the result for $m_{n,j}$.
+\end{proof}

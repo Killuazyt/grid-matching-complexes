@@ -1,0 +1,169 @@
+\section{Four diagonals and a three-column obstruction}\label{sec:factor}
+We now prove the last column of Theorem~\ref{thm:diags}.
+We give a direct ordering, with the thirteen-column input proved
+in Section~\ref{sec:base}. An independent argument by two
+commuting projections is described in
+\href{\certroot/diagonal.md}{the accompanying proof}.
+
+\subsection{A cycle invisible to every facet}
+Use $X_i=a_i b_i,Y_i=b_i c_i$ for vertical edges and $A_i,B_i,C_i$
+for outgoing horizontals in rows $a,b,c$. Put
+\[
+ I_i=X_i-Y_i,\qquad D_i=(X_i-A_i)*(Y_{i+1}-C_i),\qquad
+ \alpha=I_1*I_2*I_3+D_1*I_3+I_1*D_2 .
+\]
+The factors of every product use disjoint vertex sets and each
+summand is a cycle. In the sum both alternating vertical triples
+cancel, and no term uses a $B_i$. The four maximal matchings of
+size three are precisely those two triples and $A_1 C_1 B_2$,
+$B_1 A_2 C_2$. Thus every surviving simplex of $\alpha$ can
+be extended within these three columns. Nevertheless
+\[
+ \eta=[A_1,C_1,X_3]^\vee+[B_1,C_1,X_3]^\vee,\qquad
+ \delta\eta=0,\qquad \langle\eta,\alpha\rangle=1.
+\]
+Both faces extend only to $[A_1,B_1,C_1,X_3]$, with opposite
+incidence signs. The first occurs with sign $+1$ in $D_1*I_3$.
+
+Write $L$ for either version of row 09 in Table~\ref{tab:letters}
+with the alternate marks, namely
+\[
+ \tagg{L1.025 A3.1 Q4.136 A6.1 R8.025}
+\]
+and its reflection in the middle row. Here $L$ denotes an entire
+ten-column pair. Its free masks are $2,0$. Write $R$ for its
+column reversal with masks $0,2$. Reversal preserves each
+support as a set. Both orientations give a pair of spheres with
+diagonal unit pairing. Call the displayed row positive.
+With independent choices in every factor form the products
+\[
+ L^p*\alpha*R^{j-p},\qquad 0\le p\le j,
+\]
+where a paired letter in a chain denotes the fundamental cycle
+of its sphere. Each is invisible by the internal extension
+property of $\alpha$. Replace $\alpha$ by $\eta$ and the other
+factors by their marker cochains, extending the product by zero
+off these concatenated simplices. Every seam is covered on at
+least one side. Thus any extension must be internal to the
+three-column piece. The result is a cocycle.
+
+At equal positions the signs are distinguished by private verticals
+including $b_7c_7$ in the positive $L$. Suppose the cochain has its
+three-column piece later than the cycle does. At the earlier
+position the positive $L$ marker abuts a three-column piece and a
+ten-column support shifted right by three. The edge $a_{10}b_{10}$
+is absent from the shifted positive support, and $b_7c_7$ is absent
+from the shifted negative one. Reflection handles the negative
+marker. This triangular test proves that $(j+1)2^j$ independent
+classes, forming a primitive subgroup, escape detection.
+
+\subsection{Pieces with marks crossing both end cuts}
+For $i=1,2$ let $L_i$ use all the letters of width $10+i$ in the
+fixed table with the alternate marks. Write $R_i$ for column reversal.
+There are $10,30$ choices respectively. We need the following
+local facts.
+\begin{enumerate}
+\item Each list in table order, including both reflections, is
+unit triangular. Both $L_1,L_2$ mark an edge across cut ten and
+$L_2$ also marks across cut eleven.
+\item An $L_1$ marker covers the last column. An $L_2$ marker
+leaves at most its middle vertex uncovered there.
+\end{enumerate}
+These are direct checks from the last field in Table~\ref{tab:letters},
+also recorded in \href{\certroot/boundary.py}{the verifier}. In row 08
+choose the fourteen-cycle sphere for the new marked set $258AD$.
+Only the support must be preserved.
+
+For $h\ge2$ put $k=h-2$. Let $U(h)$ be the concatenation of
+the following three lists of pairs of width $10h+3$ and excess $h$.
+\[
+ \begin{array}{ll}
+ L_2\,R^k\,R_1, & 30\cdot 2^k\cdot10,\\
+ L_1\,L^k\,R_2, & 10\cdot 2^k\cdot30,\\
+ L_1\,Z_k\,R_1, & 10\cdot(5k+1)2^k\cdot10 .
+ \end{array}
+\]
+Here $Z_k$ is the triangular family already constructed for width
+$10k+1$ and excess $k$, including $U_1$ at $k=0$.
+The boundary conditions ensure maximality at every seam even
+for $k=0$. The first list excludes the next two via the eleventh
+cut from the left, and the second excludes the last via the
+eleventh cut from the right. Within a list use lexicographic
+order on the factors. In particular $U(h)$ is triangular, has
+$(700+500k)2^k$ members, and every marker crosses the cuts ten
+columns from either end.
+
+\subsection{Assembling the fourth diagonal}
+For $j=0$ use the four pairs in three columns. For $j\ge1$
+denote by $K_0,\ldots,K_{139}$ the thirteen-column list of
+Lemma~\ref{lem:thirteen}, and by $\mathcal J$ the same list
+with the eight specified pairs omitted. Keep their original
+indices. Take two groups
+\begin{equation}\label{eq:both}
+\begin{aligned}
+ L^p U(h) R^q &\qquad (h\ge2,\quad p+q=j-h),\\
+ L^p K_i R^q &\qquad (p+q=j-1,\quad K_i\in\mathcal J
+                                     \text{ if }q>0).
+\end{aligned}
+\end{equation}
+Here and below exponents are nonnegative. The end letters
+guarantee the seam condition. Put the first group first, ordered
+by decreasing $h$. Regard a word in the second group as having
+$h=1$. For different triples $(h,p,q)$ and $(h',p',q')$ with
+$h\ge h'$ and $h\ge2$, either $p<p'$ or $q<q'$. In the first
+case the earlier central marker crosses the cut after $10(p+1)$
+columns where the other has a seam. In the second case count
+$10(q+1)$ from the right. At equal triples in the first group
+use the central order and break ties by the signs.
+
+The second group needs a separate order. For indices starting
+at zero, read $w_i$ one digit at a time in the following string
+continued on the second line.
+\begin{center}
+\small\ttfamily
+\input{weights}
+\end{center}
+Order by increasing $2p+w_i$, with arbitrary tie breaking.
+If $p'\ge p+2$, compare the $(p+2)$-nd $L$ in the longer prefix
+with the first $R$ in the other word. They overlap in seven
+columns, the $L$ beginning three columns earlier. Each has a
+marked edge missing from the competing support within the
+overlap or across its seam. One direction follows from the
+shifted comparison used for $\alpha$, and the other by column
+reversal.
+
+At equal positions ignore any comparison in which corresponding
+ten-column signs differ, as these exclude one another.
+Only $K_i$ against $K_{i'}$ remains. At $p'=p+1$ the relevant
+local words are $K_i R$ and $L K_{i'}$, with $K_i\in\mathcal J$.
+With $d=p'-p\in\{0,1\}$, whenever the first local marker is
+contained in the second support the weights satisfy
+\[
+             w_{i'}+2d < w_i.
+\]
+The reverse containment gives the reverse strict inequality.
+Only distinct local pairs need be considered. The finite check
+uses each unordered pair of $140$ indices at equal positions,
+then all $132\cdot140\cdot4$ choices at adjacent positions.
+There are 352 distinct constraints. They are verified by
+\href{\certroot/review/check_order.py}{\texttt{check\_order.py}}.
+Thus every potential containing sphere occurs earlier.
+This proves the required triangularity at all lengths.
+
+The size of \eqref{eq:both}, including the convention at $j=0$, is
+\[
+ N_j=4\cdot2^j+132j\,2^{j-1}
+   +\sum_{h=2}^j(j-h+1)2^{j-h}(700+500(h-2))2^{h-2}.
+\]
+Indeed when $q=0$ the second group uses the eight extra pairs.
+For $j\ge2$, applying $u_j-4u_{j-1}+4u_{j-2}$ to either $N_j$
+or $b_{10j+3,j}$ gives $(700+500(j-2))2^{j-2}$. For the latter
+this is $2^j[x^3]F K^{j-2}(K-1)^2$ by the earlier expansions.
+The starting values are $4,140$ versus $5,144$.
+Thus $N_j=b_{10j+3,j}-(j+1)2^j$. The invisible classes give the
+matching upper bound. Both the visible pairings and the tests
+with $\eta$ are unit triangular, with zero from every marker on
+every invisible cycle. The resulting full pairing is unimodular.
+This proves the integral basis assertions and, by base change,
+the field statements. Lemma~\ref{lem:deletion} also gives the
+simultaneous geometric splitting.

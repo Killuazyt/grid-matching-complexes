@@ -1,0 +1,139 @@
+\section{Verification and limits}\label{sec:checks}
+All finite inputs through width thirteen are in the
+\href{\repo/tree/1e2e425841522734a87cae14cc434b062194cadd/research/reviews/three-markers}{proof package
+at \texttt{1e2e425}}. Use the Python standard library with assertions
+enabled. From the project root run
+\begin{quote}\small\ttfamily
+make check-markers\\
+make check-markers-review\\
+make check-markers-all
+\end{quote}
+The first command includes the orders, both marking choices,
+the rank bound at twelve and the two triangular lists at thirteen.
+For the $140$ weights in Section~\ref{sec:factor} one can simply
+test the given string. To recover it, initialize all entries at six.
+For each constraint $w_i<w_{i'}+2d$ replace $w_i$ by the minimum
+of its current value and $w_{i'}+2d-1$. The program makes 140
+passes in sorted order, then checks every inequality directly.
+
+The second command uses an independent column encoding and
+an enumeration of cycles as boundaries of sets of squares.
+It also checks 23566 complete words through width 24, all bottom
+markers through width 66, and all pairs within the $700,2400,6800,
+17600$ two-ended constructions for $h=2,3,4,5$. A separate
+determinant check of the two transfers gives
+\[
+ [z^0]\det(I-x(P_0+zP_1))=(1-x)(1-x^3)^3 ,
+\]
+with $P_i$ the cost-$i$ arrow matrices. At $x=1$ the coefficient
+of $z$ is $-36$ for all markers and $-16$ with the exclusions.
+These tests check the formulas independently of the path proof.
+
+\subsection{An integer calculation and one further width}
+The third command includes two signed calculations on actual
+matchings at $n=13$. One tests all $11626$ maximal matchings of
+size fourteen. The second uses a selected list of $140$ after
+calculating the full critical coboundary. At width fourteen run
+\texttt{make check-markers-fourteen} in the
+\href{\repo/tree/main/research/reviews/three-markers/original}{extended package}.
+The following are finite results.
+\begin{center}
+\small
+\begin{tabular}{r@{\quad}rr@{\quad}r@{\quad}rrr@{\quad}r}
+\toprule
+$n$&\multicolumn{2}{c}{Critical counts}&$\rank\delta$&
+$f_{n,1}$&$b_{n,1}$&$m_{n,1}$&Difference\\
+&size $n$&size $n+1$&&&&&\\\midrule
+13&1518&525&381&11626&144&140&4\\
+14&2613&1267&841&16238&426&374&52\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility we give the signed reduction. In a residual
+set of possible edges choose $e$ of minimum closed neighborhood
+size in the conflict graph, breaking ties by increasing index.
+Order its neighbors other than $e$ by decreasing closed neighborhood
+size, then decreasing index. Match by toggling $e$ whenever no
+neighbor is present. In each remaining class fix the first
+neighbor present, remove its closed neighborhood and all earlier
+neighbors of $e$, and repeat on the residual set. The empty
+residual set is critical. The initial toggle pairing has no
+alternating circuit. A deletion followed by a new choice cannot
+move in both directions between the first-neighbor classes in
+such a circuit. Equivalently, in the dual substitution below an
+alternative addition that changes an ancestral choice can only
+move to an earlier neighbor. Otherwise it descends into a child
+or terminates at a lower member. This proves acyclicity by
+recursion.
+
+Use increasing-edge incidence signs. Quotient the cochains by
+the lower members and their coboundaries. On the paired upper
+coordinates the matrix of these relations is triangular with unit
+diagonal up to signs, so the removed subcomplex is contractible.
+To express a row in the quotient send a lower member to zero, a
+critical one to its own coordinate and an upper $F=C\cup\{e\}$
+to
+\[
+ -[F:C]\sum_{\substack{G\supset C,\ |G|=|F|\\G\ne F}}[G:C]P(G)
+\]
+where $P$ denotes the same substitution. Apply $P$ to the
+coboundaries of critical generators and then to the markers.
+There are no further critical degrees. Each row is eliminated
+to zero or with a unit pivot, certifying the ranks over every
+field and the free integral quotients.
+
+At width fourteen the 52 missing dual coordinates admit
+two-term representatives. Take a matching $F$ of size sixteen
+containing consecutive horizontal edges $e,f$ in the ordering,
+at one cut in two adjacent rows. Require that both deletions
+extend uniquely to $F$. Then
+\[
+      [F-e]^\vee+[F-f]^\vee
+\]
+is closed by the opposite signs. The
+\href{\repo/blob/main/research/reviews/three-markers/original/extension374.py}{fourteen seeds}
+and their indicated reflections give 52 such cochains. Their
+images supply the last 52 unit pivots. This verifies an integral
+basis, without assuming the existence of a compatible sphere
+layout for every test at this width.
+
+\subsection{Which cuts supply the extra cochains?}
+For this question restrict to the preceding two-term cochains with
+\emph{all three} horizontal edges at cut $i$ present in $F$.
+Group them by $s=\min(i,14-i)$. Work modulo the span of maximal
+cochains and include every group up to $s$ when taking ranks.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}\toprule
+$s$&1&2&3&4\\\midrule
+New cochains&11260&7656&5336&3672\\
+Cumulative rank&38&46&46&52\\
+\bottomrule\end{tabular}
+\end{center}
+To see why the enumeration is exhaustive, remove the two columns
+occupied by the three edges. The two remaining rectangles have
+total width twelve. The restriction to each is maximal since
+an internal extension would also extend a deletion. By the
+nonnegative costs in Section~\ref{sec:count} each side has size
+at least its width. The sizes add to thirteen, so exactly one
+side has one extra edge. Combine the two choices and check
+uniqueness after each deletion. At each stage insert the listed
+seeds at this distance, verify unit pivots and reduce every
+candidate to zero. The command \texttt{make check-markers-levels}
+replays this calculation. The plateaux and increments concern
+only the indicated family at width fourteen.
+
+\paragraph{Questions.}
+It remains to determine the full rank on later diagonals and
+the lower order terms for fixed excess. It would also be useful
+to know when individual facet tests can always be selected as
+an integral basis of their span, and whether any characteristic
+dependence occurs for these grids.
+
+\paragraph{Research record.}
+These arguments and computations were developed and reviewed
+with AI assistance. The geometric proof and finite certificates
+have no independent human peer review. The project has made no
+submission. See the
+\href{\repo/blob/1e2e425841522734a87cae14cc434b062194cadd/docs/three-row-audit/markers.md}{comparison with earlier work}.

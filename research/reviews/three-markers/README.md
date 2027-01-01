@@ -72,3 +72,15 @@ A finite binary calculation in the search for spheres only selects
 supports. The direct exclusions in the final certificate verify the
 unit triangular property over the integers. The supplementary
 Morse reduction is independent of that selection.
+
+## One more length
+
+The [new paper](../../../paper/markers) assembles the proofs.
+The [second reading](review/report.md) covers the geometric arguments
+through the fourth diagonal. At fourteen use the
+[rank and complementary pivots](original/fourteen.md) and the
+[restricted family at each distance](original/levels374.md). Run
+`make check-markers-fourteen` or `make check-markers-levels`. Both start
+from the actual graph and enumerate all 16238 relevant maximal
+matchings. The latter also checks the restricted family. No saved
+pivots are required.

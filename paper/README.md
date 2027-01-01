@@ -83,6 +83,9 @@ An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
 ## Other manuscripts
 
+* [Maximal matchings and cohomology](markers) computes the rank of
+  facet evaluations on four diagonals and asymptotically for each excess.
+
 * [Symmetries of three-row grid matching complexes](symmetry)
   gives the three separate equivariant types and their fixed and
   quotient spaces. It uses the labelled results of §§3–6.

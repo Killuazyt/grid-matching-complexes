@@ -1,5 +1,10 @@
 # Next steps
 
+For [maximal cochains](../paper/markers) seek an all-length formula for
+$n=10j+4$. At $j=1$ the difference is 52. The empirical seam ranks
+$38,46,46,52$ count only pairs with the whole triple of horizontal
+edges present. They do not give a decomposition by joins.
+
 The [symmetry paper](../paper/symmetry) leaves the joint integral
 Klein four-group action and the orbit space by both mirrors open.
 Any proposed common signed basis must confront the obstruction at

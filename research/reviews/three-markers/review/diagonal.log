@@ -1,0 +1,8 @@
+14-cycle mark change (1, 4, 6, 9, 12) to (2, 5, 8, 10, 13)
+14-cycle mark change (1, 4, 6, 9, 12) to (2, 5, 8, 10, 13)
+alpha support 16 all extendible. eta coboundary Counter({1052: 0}) pairing +1.
+k 0 full fourth-diagonal test count 700
+k 1 full fourth-diagonal test count 2400
+k 2 full fourth-diagonal test count 6800
+k 3 full fourth-diagonal test count 17600
+Counter({'diagonal triangular pairs': 181121352, 'alpha off-diagonal tests': 44128, 'local port tests': 42})

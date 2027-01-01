@@ -2,6 +2,9 @@
 
 ## 2027-01-01
 
+* Added the [marker paper](paper/markers) with the fourth-diagonal
+  kernel, the sharp asymptotic rank and all checks at width fourteen.
+
 * Incorporated the [comparison with He](paper/witness.tex) and reduced
   the [simultaneous computation length](paper/uniform.tex) to
   $\max\{16,15+\lfloor(M-1)/2\rfloor\}$. Included independent checks of the

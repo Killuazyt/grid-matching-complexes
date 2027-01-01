@@ -1,0 +1,5 @@
+All 140 triangular pairs verified, including the 8 prescribed pairs.
+Zero-based indices in the order returned by fixed(): [4, 118, 68, 100, 119, 5, 69, 101]
+352 strict constraints verified. Order by increasing 2p + w[i].
+Weights, one per extension.check() pair in list order
+00005511663311001144344535443634455466664545220011114533443335545456665665661221445566664456456521125566665566666622336655555555666666666666

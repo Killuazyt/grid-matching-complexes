@@ -95,6 +95,14 @@ degree seven has eleven copies of $\mathbb Z/2$. See
 [the checks](research/reviews/three-symmetry) and
 [earlier work](docs/three-row-audit/symmetry.md).
 
+**Detection by maximal matchings.** For $n=10j+r$, do coefficients
+on maximal simplices determine a class in dimension $n+j-1$?
+[The answer](paper/markers) is yes for $r=0,1,2$. For $r=3$ the
+kernel has rank $(j+1)2^j$ with an explicit integral basis. At
+fourteen columns, 16,238 tests on 426 dimensions have rank 374.
+See the [proof and checks](research/reviews/three-markers) and
+[the comparison with prior counting results](docs/three-row-audit/markers.md).
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
@@ -130,8 +138,9 @@ was written after that manuscript.
 | [Universality and smallest planar examples](output/pdf/planar-and-regular-matching-complexes.pdf) | 39 | [Source and guide](paper/universality/README.md) |
 | [Odd-primary groups of complete graphs and chessboards](output/pdf/odd-primary-homology.pdf) | 52 | [Source and guide](paper/complete/README.md) |
 | [Symmetries and orbit spaces of three-row grids](output/pdf/three-row-symmetries.pdf) | 15 | [Source and guide](paper/symmetry/README.md) |
+| [Maximal matchings and cohomology on a three-row grid](output/pdf/marked-spheres.pdf) | 15 | [Source and guide](paper/markers/README.md) |
 
-All ten are AI-assisted research drafts. [Status](STATUS.md) identifies
+All documents are AI-assisted research drafts. [Status](STATUS.md) identifies
 computer-assisted steps, limitations and open cases. No external human
 peer review or priority claim is implied. Run `make check-papers` to
 rebuild the committed drafts from a clean archive and compare their bytes.

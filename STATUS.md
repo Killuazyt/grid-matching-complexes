@@ -1,5 +1,10 @@
 # Status · 2027-01-01 UTC
 
+[PROVED, internal review] The [15-page paper](paper/markers) gives
+an explicit integral basis of the kernel on the fourth diagonal.
+[COMPUTATIONAL] The [width-fourteen extension](research/reviews/three-markers/original/fourteen.md)
+exhibits an integral basis with 374 one-term and 52 two-term cocycles.
+
 The [marker calculations](research/reviews/three-markers) give the exact rank
 at the bottom, on the first four diagonals and asymptotically at each
 fixed excess. These are independent of conjectural priority.
