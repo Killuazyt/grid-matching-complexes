@@ -93,6 +93,9 @@ to $8/19$. Its tests run with `make check-three-periodic`.
 
 ## Other manuscripts
 
+* [Hilbert functions modulo powers of a prime](profiles) solves
+  the inverse problem for the second differences of graded lengths.
+
 * [Three exterior vertices on a three-row grid](tails) finds all
   groups, Moore spaces and natural image criteria for two fixed tails.
 

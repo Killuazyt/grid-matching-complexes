@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Proved the [coefficient realization and size theorems](paper/profiles)
+  and the [further periodic bound](research/reviews/three-row-interaction/periods/report.md)
+  for the first paper.
+
 * Distinguished the mixed-dimension question listed on MathDB from
   Conjecture 4.1. Applied the [54-page referee's clarifications](research/reviews/three-row-3b40443)
   to the initial state and the row-block argument.

@@ -1,0 +1,5 @@
+Prime-power presentation checks, seed 12991
+Counter({'lengths': 13300, 'drop': 308})
+Counter({'lengths': 13517, 'interval': 228})
+Counter({'lengths': 14350, 'scalar': 510})
+PASS 1046 presentations, 41167 lengths

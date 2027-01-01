@@ -1,0 +1,55 @@
+\section{Verification, scope and open cases}\label{sec:checks}
+
+\paragraph{Small example.}
+For $p=2$, $a=1$, $S=2$, $r=1$, the constructions in
+\S\ref{sec:build} give the following values. Each tuple lists
+$f_j(0),\ldots,f_j(3)$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Size & $j=1$ & $j=2$ & $j\ge3$\\
+\midrule
+$(2,1,2,4)$ & $(2,2,2,3)$ & $(4,3,4,5)$ & $(4,4,4,5)$\\
+$(3,0,3,3)$ & $(3,3,3,4)$ & $(5,5,6,7)$ & $(6,6,6,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both series of onsets begin $2,1,2$. At the middle level the
+first construction has $\mu_{1,2}=2$ and the second has
+$\mu_{1,2}=1$. Figure~\ref{fig:three} gives the second construction
+up to cyclically permuting and naming its sites.
+
+\paragraph{Independent procedures.}
+The \href{\proofpack}{proof notes and tests} for the initial
+constructions and the \href{\repo/tree/80be8e82f68f714eea642492ed7943f353eb5c3f/research/reviews/three-row-interaction/adjacent}{further check}
+of the adjacent changes are public. Run from the repository root
+with Python 3.9 or later, standard library only, assertions enabled.
+\begin{quote}\small\ttfamily
+make check-length-profiles\\
+make check-length-profile-review\\
+make check-length-adjacent
+\end{quote}
+The first target computes orders by elimination on actual homogeneous
+relation matrices. The isolated, separated and arbitrary examples
+together cover 4,110 presentations and 185,968 lengths, counting
+repeated inputs. The second uses finite subgroups and path counts.
+It checks 13,106 subgroups in 17 ambient groups, two constructions
+on 1,132 scalar inputs each, 244 interval presentations, 74 tests
+of the drop by walks and 215 by direct matrices. The third uses
+integral lattice indices with B\'ezout operations at each level.
+It checks 704 presentations after a drop, 255 cyclic presentations,
+39 separated and six varying cases, as well as 842,000 choices of
+nested sets in the placement calculation. All targets passed with
+CPython 3.9.6 and 3.12.14. These finite tests are independent of the
+arguments proving the universal claims.
+
+\paragraph{Limitations.}
+The proof gives no general minimum number of generators for arbitrary
+adjacent changes. Inequality \eqref{eq:changes} uses every threshold
+$m$. It would be useful to determine which of these simultaneous
+constraints can be attained, and when the single-unit condition has
+a further cost. Likewise we have left open the minimum $c_1$ for
+an arbitrary array with several units at a level. Prescribing the
+affine part would introduce further constraints such as concavity
+of $j\mapsto f_j(m)$ for every $m$. No geometric realization result
+or independent human review is claimed.

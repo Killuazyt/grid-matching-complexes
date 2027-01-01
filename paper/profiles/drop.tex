@@ -1,0 +1,87 @@
+\section{A drop and an immediate recovery}\label{sec:drop}
+
+We first bound the number of generators when the positive indices
+change inside one interval. For $m\ge0$ let $H_{j,m}$ be the
+degree-$m$ discrepancy group of $\pow j$. At a level with $s_j>m$,
+Proposition~\ref{prop:torsion} and the reduction used for
+Lemma~\ref{lem:rank} give
+\[
+ \dd(H_{j,m})=\dim_{\F_p}C_j/(E_m+pC_j)\ge s_j-m.
+\]
+Here $E_m$ is computed at level $j$. The reduced filtration has
+at least $s_j-m$ further strict steps.
+
+\begin{proposition}\label{prop:changes}
+Suppose $s_{a-1}=0$ and $s_a>m$. Let $J$ range over the maximal
+intervals of $j\ge a$ on which $s_j>m$. Then
+\begin{equation}\label{eq:changes}
+ \sum_J\max_{j\in J}(s_j-m)
+ \ \le\ \lambda_a(W_m)
+ \ \le\ (m+1)b_0+mb_1-m(s_a+1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply the common-kernel argument of \eqref{eq:direct} to
+$H_{j,m}$. Each interval $J$ uses cyclic factors of $W_m$ with
+order exponents in $J$, with the same interpretation for an infinite
+last interval. Taking the maximum of the generator bounds within
+each interval proves the first inequality.
+
+At level $a$ the subgroup $T_a$ of $Q_a$ reduces to zero in
+$Q_{a-1}$. Thus $\ell Q_a-\ell Q_{a-1}\ge B_a+r_a$, now with
+level indices as in \eqref{eq:weights}. Subtract the two formulas
+\eqref{eq:pathlen}, observing $k_{a-1}=0$. The result is
+\[
+ \lambda_a(W_m)\le (m+1)\lambda_a(X)+mb_1
+ -\sum_h\mu_{h,a}\big(m(h+1)-(m-h)_+\big).
+\]
+All terms in parentheses are nonnegative. At $h=s_a$ we have
+at least one contribution of $m(s_a+1)$, and $\lambda_a(X)\le b_0$.
+\end{proof}
+
+\subsection{Lower bounds for Theorem~\ref{thm:drop}}
+
+Set $m=r$. There are two intervals in \eqref{eq:changes}, giving
+\[
+ 2(S-r)\le(r+1)b_0+r b_1-r(S+1).
+\]
+As $b_0\ge S$, put $k=b_0-S$. Then $(r+1)k+r b_1\ge S-r$,
+or $b_1\ge g_k$. Lemma~\ref{lem:rank} at the permanent level yields
+\[
+ c_1\ge S+1+b_1\ge S+1+g_k.
+\]
+Also $c_0\ge b_0$. The first $k$ permitting $g_k=0$ is
+$\lceil(S-r)/(r+1)\rceil=\lfloor S/(r+1)\rfloor=k_0$.
+For $0\le k<k_0$ the positive $g_k$ decrease by at least one
+at each step. Thus the proposed sizes are incomparable, with
+$k+g_k\ge k_0$, and no larger $k$ could be minimal if the size
+at $k_0$ is attained.
+
+\paragraph{The single-unit condition.}
+Here $C_a$ is elementary of dimension $S$. By \eqref{eq:defect}
+choose $y_S\in F\cap E_S$ outside $E_{S-1}$ and take a path
+\[
+ 0\longrightarrow y_1\longrightarrow\cdots\longrightarrow y_S
+ \longrightarrow0 .
+\]
+Each $y_i$ belongs to $E_i\setminus E_{i-1}$ since otherwise one
+can shorten the path to $y_S$. The $y_i$ form a basis and $E_r$
+is spanned by the first $r$ of them. Hence
+$v^r y_{r+1},\ldots,v^r y_S$ are independent in the actual module.
+For $0\le h\le r$ we have
+\[
+ u^h v^{r-h}y_i=v^r y_{i+h},
+ \qquad y_l=0\quad(l>S).
+\]
+The surviving windows $r-h+1\le i\le S-h$ cover all indices.
+Therefore no nonzero element of $C_a$ is killed by $\I^r$.
+
+The image of $C_{a+2}$ at $a$ factors through $C_{a+1}$, killed
+by $\I^r$ since its degree-$r$ discrepancy vanishes. Thus this
+image is zero, and $C_{a+2}\subseteq p^a X_{a+2}$. By
+Lemma~\ref{lem:rank}, $X$ has at least $S$ cyclic factors of
+order exponent at least $a+1$. Moreover multiplication by $p$
+from $C_a$ into $C_{a+1}$ loses at most $m_a(X)$ dimensions on
+the $a$-th layer of $X$. Since $\ell C_{a+1}=r$,
+$m_a(X)\ge S-r$. Together these bounds give $b_0\ge2S-r$.
+In both problems the last change forces exponent at least $p^{a+2}$.

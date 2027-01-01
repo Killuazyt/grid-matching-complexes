@@ -1,0 +1,109 @@
+\section{Presentations attaining the bounds}\label{sec:build}
+
+We begin with $a=1$. Give each degree-zero generator its own
+diagonal order relation. As before a triple $(x,y,z)$ means
+$ux-vy+z$.
+
+\subsection{Positive values of the excess row count}
+
+Let $1\le k\le S-r$, $t=S-k$ and $h=\lceil t/r\rceil$. This range
+contains $1,\ldots,k_0$ and the single-unit choice $k=S-r$.
+Arrange $t$ active sites on a circle of $S+1$ sites, in $h$ strings
+of lengths
+\[
+ r,\ldots,r,\quad t-(h-1)r .
+\]
+Insert the $k+1$ inactive sites at as many different cyclic boundaries
+of the strings as possible. Put any remaining sites beside a gap.
+The number of boundaries still between adjacent active sites is
+$(h-k-1)_+=g_k$. Name two distinct inactive sites $0,\delta$.
+Use independent cyclic generators as in the table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Site & Distinguished element $y_i$ & Orders of generators\\
+\midrule
+Active & $x_i$ & $p^2$\\
+$0$ & $p z_0$ & $p^3$ for $z_0$\\
+$\delta$ & $x_\delta$ & $p$\\
+Other inactive & $x_i+p z_i$ & $p$ for $x_i$, $p^3$ for $z_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The generator count in degree zero is $t+2+2(k-1)=S+k$.
+Use all $S+1$ cyclic columns $(y_i,y_{i+1},0)$. At each boundary
+still requiring a cut, from $i$ to $i+1$, add a separate shifted
+row $e$ and one column
+\[
+                 (p y_i,0,p^2 e).
+\]
+Multiplication by $p$ gives $p^3 e=0$. These are all the columns.
+
+\begin{itemize}
+\item At level one only $y_0$ vanishes and all the other $y_i$
+have order $p$. The extra columns vanish. One length-$S$ string
+remains.
+\item At level two exactly the active sites have order $p^2$,
+the rest order $p$. The cyclic edges multiplied by $p$ give the
+active arcs. Each extra pair adds $(p y_i,0)$ and hence, by
+subtraction, $(0,p y_{i+1})$, splitting the designated boundary.
+A combination with second coordinate in the span of the active
+$p y_i$ must have all cyclic coefficients divisible by $p$. The
+extra pairs are supported on this span. Backward induction from
+zero shows these are precisely the intended strings, of maximum
+length $r$.
+\item At every level $j\ge3$ all sites except $\delta$ have order
+$p^2$ and $y_\delta$ has order $p$. The shifted condition forces
+each extra coefficient to be divisible by $p$, so the corresponding
+unshifted part vanishes. The same target argument as at level two
+now gives exactly one string of length $S$.
+\end{itemize}
+
+When $k=S-r$ the middle level has one string of length $r$. This
+attains the single-unit lower bound.
+
+\subsection{Using only \texorpdfstring{$S$}{S} ordinary rows}
+
+Here $g=g_0=\lceil S/r\rceil-1\ge1$. Take $x_1,\ldots,x_S$ of
+order $p^2$ and shifted generators $e_1,\ldots,e_g$. Use
+\begin{align*}
+ &(0,x_1,0),\qquad (x_i,x_{i+1},0)\quad(1\le i<S),\\
+ &(x_S,0,p e_1),\qquad (p x_{tr},0,p^2 e_t)\quad(1\le t\le g).
+\end{align*}
+Each shifted generator is killed by $p^3$. At level one the result
+is one length-$S$ string. At level two the shifted condition forces
+the coefficient of the $x_S$ column to be divisible by $p$.
+To have second coordinate in $pX$ all the first $S$ coefficients
+must also be divisible by $p$. Thus all states of returning paths
+lie in $pX$. On $pX$ the scaled string is cut after each of
+$r,2r,\ldots,gr$, giving maximum length $r$.
+
+For $j\ge3$ each extra column with $t>1$ makes zero unshifted
+contribution when the shifted coordinates vanish. For coefficients
+$d$ of the terminal column and $b$ of the first extra column, the
+shared shifted row gives $d+pb\equiv0\pmod{p^{j-1}}$. The resulting
+terminal pairs are precisely the multiples of $(p(x_S-x_r),0)$.
+Again all returning paths lie in $pX$. To see the full length
+recovery, set $d'=S-r$ and put
+\[
+ w_i=p x_i-p x_{i-d'},\qquad x_l=0\quad(l\le0).
+\]
+These form a triangular basis of $pX$. Subtract the scaled edge at
+index $i-d'$ from the one at $i$, using the initial edge at index
+zero and zero edges at negative indices. This gives
+$(w_i,w_{i+1})$ for $1\le i<S$. The initial and new terminal edges
+are $(0,w_1)$ and $(w_S,0)$. By triangularity the new edges span
+the restricted relation, including when $p=2$.
+
+\subsection{Delaying the first change}
+
+For any $a$ increase each ordinary order exponent by $a-1$.
+Multiply every entry of each degree-one column, including the
+shifted entries, by $p^{a-1}$. Below $a$ the relation is zero.
+For $j\ge a$ the previous ambient group at level $j-a+1$ maps
+isomorphically onto the $p^{a-1}$-multiple subgroup of the enlarged
+ambient group at level $j$. This holds on ordinary and shifted
+coordinates separately. Under this identification the relation
+images agree and every returning path stays in the subgroup. The
+shifted orders now divide $p^{a+2}$. This gives all minimal sizes
+with the required exponent and completes Theorem~\ref{thm:drop}.

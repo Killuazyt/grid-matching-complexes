@@ -12,6 +12,7 @@ case "$1" in
     paths) output=planar-path-spheres ;;
     complete) output=odd-primary-homology ;;
     symmetry) output=three-row-symmetries; export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1798761600} ;;
+    profiles) output=hilbert-lengths; export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1798761600} ;;
     tails) output=three-row-tails; export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1798761600} ;;
     markers) output=marked-spheres; export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1798761600} ;;
     *) echo "Unknown draft" >&2; exit 2 ;;

@@ -1,0 +1,99 @@
+\section{What a finite interval costs}\label{sec:lower}
+
+Two kinds of cyclic factors enter the lower bounds. In degree zero,
+a return path needs states of suitable orders. In large degrees,
+the group of paths itself requires enough cyclic factors. We give
+a finite-group argument for both requirements.
+
+For a finite abelian $p$-group $G$, let $m_n(G)$ count the factors of
+order exactly $p^n$, and put
+\[
+ \lambda_j(G)=\ell(p^{j-1}G/p^jG)=\sum_{n\ge j}m_n(G).
+\]
+Fix an interval $[a,z]$ with $\mue_{a-1}=\mue_{z+1}=0$.
+Its interior data need not be constant. For $a\le j\le z$ set
+\begin{equation}\label{eq:w}
+ w_j(n)=
+ \begin{cases}
+ \min(n-a+1,j-a+1,z+1-n,z+1-j),&a\le n\le z,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:cyclic}
+In every degree $m\ge0$, with $D=W_m$,
+\begin{align}
+ \sum_{n=a}^z w_j(n)m_n(D)&\ge\sum_h\mu_{h,j}(h-m)_+,\label{eq:direct}\\
+ \sum_{n=a}^z w_j(n)m_n(D)&\ge\sum_h\mu_{h,j}(m-h)_+.\label{eq:dual}
+\end{align}
+For the first inequality it suffices that the discrepancy groups
+in degree $m$ vanish at the two outside levels.
+\end{proposition}
+\begin{proof}
+Reduction to level $a-1$ and multiplication by $p^{z+1-j}$ into
+level $z+1$ preserve irrelevant torsion. Thus the discrepancy group
+in $D/p^jD$ is in the common kernel. On a cyclic summand of order
+$p^n$ its coordinate is divisible by
+$p^{\max(a-1,\min(n,z+1)+j-z-1)}$, or zero. The available length
+is exactly \eqref{eq:w}. Proposition~\ref{prop:torsion} gives
+\eqref{eq:direct}.
+
+For the other direction, use $A,P_m',\psi$ of \S\ref{sec:paths}.
+Both $\psi_{a-1}$ and $\psi_{z+1}$ are injective on their indicated
+domains by \eqref{eq:twosums}. There is a surjection
+\begin{equation}\label{eq:sur}
+ \frac{D[p^j]}{D[p^{a-1}]+p^{z+1-j}D[p^{z+1}]}
+ \longrightarrow K_j(m),\qquad D[p^0]=0 .
+\end{equation}
+For $w\in D[p^j]$ lift to $\widehat w\in P_m'$ and choose
+$\rho\in Q^m$ such that $p^j\widehat w=\psi\rho$. Send $w$ to the
+image of $\rho$ modulo $p^j A$. For the same lift, two choices
+differ by an element of $Q^m\cap\ker\psi$, contained in $p^{z+1}A$
+by injectivity at $z+1$. Changing the lift by $\psi\sigma$ adds
+$p^j\sigma$ to a choice of $\rho$. This defines an additive map.
+Every kernel vector lifts to a $\rho$ with $\psi\rho\in p^jP_m'$,
+proving surjectivity.
+
+If $p^{a-1}w=0$, choose $\psi\sigma=p^{a-1}\widehat w$. Then
+$\sigma\in p^{a-1}A$ by injectivity, so that
+$\rho=p^{j-a+1}\sigma$ maps to zero. For $w=p^{z+1-j}w'$ with
+$p^{z+1}w'=0$, scale a lift of $w'$ and use injectivity at $z+1$.
+This proves \eqref{eq:sur}. In a cyclic summand of order $p^n$,
+subtracting the larger denominator length from $\min(n,j)$ gives
+exactly $w_j(n)$. Formula \eqref{eq:twosums} proves \eqref{eq:dual}.
+\end{proof}
+
+At an infinite right endpoint omit the multiplication condition in
+the first argument. The available factors have $n\ge a$ and lengths
+$(\min(n,j)-a+1)_+$. For either type of interval, $C_a$ is
+elementary. Thus the interval consumes at least $B_a$ factors of
+$X$ with order exponents in it, and $c_1\ge B_a+r_a$ by the elementary
+subgroup $T_a$ of $Q_a$. At a finite right endpoint the corresponding
+statements hold with $z$ in place of $a$.
+
+\subsection{Counting what must survive a right endpoint}
+
+Write $d_j$ for the eventual slope of $f_j$, $d_0=0$, and
+$\alpha_j=d_j-d_{j-1}$. Since
+$\lambda_j(W_m)=f_j(m)-f_{j-1}(m)$, division by $m$ and passage
+to the limit shows that the integers $\alpha_j$ are nonnegative
+and nonincreasing. At a finite right endpoint $z$ all weights in
+the interval are one. Applying \eqref{eq:dual} at $j=z$, dividing by
+$m$ and letting $m$ tend to infinity yields
+\begin{equation}\label{eq:alphagap}
+ \alpha_a-\alpha_{z+1}\ge r_z .
+\end{equation}
+There is also a cost beyond the endpoint. Subtracting
+\eqref{eq:pathlen} at $z$ from its value at $z+1$ gives
+\[
+ (m+1)\lambda_{z+1}(X)+mb_1
+  =\lambda_{z+1}(W_m)+k_z(m)+m(\ell Q_{z+1}-\ell Q_z).
+\]
+Here $k_{z+1}=0$ and $Q_{z+1}\to Q_z$ is onto. Consequently
+\begin{equation}\label{eq:later}
+ b_1+\sum_{n>z}m_n(X)\ge r_z+\alpha_{z+1}.
+\end{equation}
+For several intervals \eqref{eq:alphagap} can be summed over all
+later finite intervals to bound the last term from below. These two
+inequalities account for the additional generators in the next
+theorem.

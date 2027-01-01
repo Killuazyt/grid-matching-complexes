@@ -35,6 +35,8 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **外接图的进一步上界**　[独立补充证明](research/reviews/three-row-interaction)保留周期两端的截断位置，证明在接边没有重边时还可以用 $15+\lceil 8M/19\rceil$ 列。$M=100$ 时这给出 58 列。可与正文界逐项取最小值，尚未证明最优。
 
+**系数变化的代数问题**　第一篇第 9 节引出一个独立问题。在零次和一次生成及给出关系、各次分量均为有限阿贝尔 $p$ 群的条件下，模 $p^j$ 后长度函数开始呈线性的次数，可以形成任意最终恒定的非负整数序列。若最大值为 $S>0$，最少需要 $S+1$ 个一次关系。[论文与复核](paper/profiles)还给出了若干情形下全部最小表示。任意这些表示能否由图实现，仍需另行研究。
+
 ### 各篇研究稿
 
 两份[外接图审稿与推广](research/reviews/three-attachments)进一步计算了原网格传到外接图的同调类。举例说，11 列时原有 12 个十一维类，其中 10 个在任意接法下都能保留。给上下两行各接一个不同的新顶点时，像秩恰为 10，新复形的十一维总秩则是 496。[单独的检索报告](docs/three-row-audit/attachments.md)列出了这部分与以往工作的关系。[两份新审稿](research/reviews/three-direct)核查了从四列直接起步的证明，给出了将 821 个相对胞腔约化到 27 个的独立整数证书，并用原始匹配复形复算了 1,600 种带编号接法的核。
@@ -57,6 +59,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 | [三行网格的对称性、固定点与商空间](output/pdf/three-row-symmetries.pdf) | 15 | [源码与说明](paper/symmetry/README.md) |
 | [极大匹配能检测哪些同调类](output/pdf/marked-spheres.pdf) | 15 | [源码与说明](paper/markers/README.md) |
 | [三点外接图的同伦型、三阶挠元与自然收缩](output/pdf/three-row-tails.pdf) | 18 | [源码与说明](paper/tails/README.md) |
+| [模素数幂的希尔伯特函数](output/pdf/hilbert-lengths.pdf) | 13 | [源码与说明](paper/profiles/README.md) |
 
 ### 三行网格的证明
 

@@ -1,10 +1,9 @@
 """Independent bounded enumeration for the small-slack proof. Python 3."""
 
 from collections import Counter
-from itertools import product, combinations, permutations
+from itertools import product, permutations
 
 rows = range(3)
-pairs = tuple(combinations(rows, 2))
 directed = tuple(permutations(rows, 2))
 
 
@@ -46,7 +45,7 @@ def profiles():
     target = {(0, 0, 0, 0, 0, 0, 2): (13, 12, 4, 0)}
     for m in (3, 5, 6):
         target[tuple(int(i in (m, 7)) for i in range(1, 8))] = (10, 8, 4, 4)
-    assert result == target
+    assert count == 4069 and result == target
     print("Labelled Venn profiles examined", count)
     print("Small-slack profiles", Counter(result.values()))
 
@@ -79,17 +78,38 @@ def endpoints():
     # A missing join induces the acyclic unit interval at that summand.
     joins = tuple(product("abc", range(2)))
     cases = Counter()
+    coarse_failures = 0
     for bits in product(range(2), repeat=7):  # six joins and the internal edge
         small = {j for j, bit in zip(joins, bits) if bit}
         for c in visits:
             if len(small) < 6:
-                for j in set(joins) - small:
+                # Each unmarked double assignment has two internal matchings.
+                U = {
+                    d: 2
+                    * sum(
+                        (d[0], x) in small and (d[1], 1 - x) in small for x in range(2)
+                    )
+                    for d in ("ab", "ac", "bc")
+                }
+                coarse_fails = all(c[i] - 1 < 4 for i in "abc") and all(
+                    c[d] - 1 < 2 + U[d] for d in U
+                )
+                repeated = next(d for d in U if c[d] == 5)
+                missing = set(joins) - small
+                assert coarse_fails == (
+                    len(missing) == 1 and next(iter(missing))[0] not in repeated
+                )
+                coarse_failures += int(coarse_fails)
+                for j in missing:
                     assert c[j[0]] - 1 >= 2
                 cases["missing"] += 1
             else:
                 assert all(c[d] - 1 >= 2 for d in ("ab", "ac", "bc"))
                 cases["all"] += 1
+    assert cases == {"missing": 756, "all": 12}
+    assert coarse_failures == 24
     print("Smaller attachments times oriented phases", cases)
+    print("Cases requiring the finer test", coarse_failures)
 
 
 if __name__ == "__main__":

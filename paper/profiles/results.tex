@@ -1,0 +1,147 @@
+\begingroup
+\leftskip=.65em\rightskip=.65em\small
+\noindent\textbf{Abstract.}
+Fix a prime $p$. Let $W$ be a graded $\Z[u,v]$-module presented in
+degrees zero and one with finite abelian $p$-groups as graded pieces.
+For each $j\ge1$ take second differences in the graded degree of the
+Hilbert lengths modulo $p^j$. The possible columns form exactly the
+eventually constant sequences of finitely supported nonnegative
+integer vectors. For prescribed affine starting indices with positive
+maximum $S$, the least number of degree-one relations is $S+1$, even
+at minimum exponent with no shifted generators. We determine all
+minimal sizes for separated constant intervals. For indices
+$0,\ldots,0,S,r,S,S,\ldots$ with any number of initial zeros and
+$1\le r<S$, the least number of generators is
+$S+\lfloor S/(r+1)\rfloor$. When each nonzero column must have just
+one unit entry and all its other entries zero, the minimum is $2S-r$.
+The proofs count paths in relations on finite abelian groups.
+\par\endgroup
+
+\section{The two indices of a Hilbert function}\label{sec:results}
+
+Let $P=\Z[u,v]$ with $\deg u=\deg v=1$. Consider a graded presentation
+\begin{equation}\label{eq:presentation}
+ P^{c_0}\oplus P(-1)^{c_1}\longrightarrow
+ P^{b_0}\oplus P(-1)^{b_1}\longrightarrow W\longrightarrow0
+\end{equation}
+with finite ranks. Each $W_m$ is required to be a finite abelian
+$p$-group for one fixed prime $p$. We count rows and columns as
+$(b_0,b_1,c_0,c_1)$. In particular a degree-one column can have
+integer entries on the $b_1$ shifted rows. Count these columns even
+if their entries on the ordinary rows vanish.
+
+Put $\pow j=W/p^jW$ and $\ell G=\log_p|G|$. The two indices play
+different roles. For $m\ge0$ and $h,j\ge1$ define
+\begin{equation}\label{eq:lengths}
+ f_j(m)=\ell(\pow j_m),\qquad
+ \mu_{h,j}=f_j(h-1)-2f_j(h)+f_j(h+1).
+\end{equation}
+We write $\mue_j=(\mu_{h,j})_{h\ge1}$ for a column of data. Let $s_j$
+be the least nonnegative integer from which $f_j$ agrees with an
+affine function, including the value at $s_j$ itself. We shall see
+that $s_j=\max\{h:\mu_{h,j}>0\}$, with empty maximum zero. We
+allow the affine part to vary freely in the optimization problems,
+subject to the existence of a presentation.
+
+\begin{theorem}\label{thm:arrays}
+The possible sequences $(\mue_j)_{j\ge1}$ are exactly the eventually
+constant sequences of finitely supported vectors of nonnegative
+integers. They can be realized with $b_1=0$ and all the graded
+components of $H^0_{(u,v)}(\pow j)$ elementary abelian. For nonzero
+data let $E$ be the least positive index from which the columns are
+constant. The least possible exponent of $W$ is $p^E$.
+\end{theorem}
+
+\begin{theorem}\label{thm:scalar}
+For any eventually constant sequence of nonnegative integers $(s_j)$
+with $S=\max s_j>0$, the minimum $c_1$ is $S+1$. It can be attained
+with $b_1=0$, the least possible exponent, and just one unit in
+position $s_j$ of each nonzero column, all other entries zero.
+\end{theorem}
+
+We call this last choice the \emph{single-unit array}. If all data
+are zero the empty presentation suffices. The least exponent for
+positive scalar data is computed from the first index of the
+constant tail of $(s_j)$. Even very irregular changes can be made
+with the same number of linear relations as a constant sequence
+with the same maximum.
+
+\subsection{How many generators are needed?}
+
+A size is minimal if no other feasible four-tuple is coordinatewise
+at most that size and strictly smaller somewhere. For positive
+constant vectors on separated intervals of coefficient levels,
+Theorem~\ref{thm:intervals} gives all minimal sizes. The construction
+reuses the same linear relation for different intervals. The lower
+bound measures how many independent cyclic factors must remain
+available beyond each finite right endpoint.
+
+This answer changes in the absence of a zero column between runs.
+Here is a case with two adjacent changes. It will also distinguish
+the two inverse problems.
+
+\begin{theorem}\label{thm:drop}
+Fix $a\ge1$, $1\le r<S$. Require
+\[
+  s_j=0\ (j<a),\qquad s_a=S,\qquad s_{a+1}=r,\qquad
+  s_j=S\ (j\ge a+2).
+\]
+Set $k_0=\lfloor S/(r+1)\rfloor$ and
+$g_k=\max\{0,\lceil(S-k)/r\rceil-k-1\}$.
+The minimal sizes for these indices are exactly
+\[
+ (S+k,g_k,S+k,S+1+g_k),\qquad 0\le k\le k_0 .
+\]
+The minimum total number of generators is $S+k_0$. For the
+single-unit array the unique minimal size is $(2S-r,0,2S-r,S+1)$.
+All these minima admit exponent $p^{a+2}$, which is optimal.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+$(S,r)$ & Minimal sizes for the indices & Min.\ rows & Single-unit rows\\
+\midrule
+$(2,1)$ & $(2,1,2,4),\ (3,0,3,3)$ &3&3\\
+$(3,1)$ & $(3,2,3,6),\ (4,0,4,4)$ &4&5\\
+$(6,2)$ & $(6,2,6,9),\ (7,1,7,8),\ (8,0,8,7)$ &8&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the middle level in the second row may contain two
+strings of length one. Forbidding one of them increases the total
+number of generators needed across all levels.
+
+\subsection{Motivation and earlier work}
+
+The question arose from a length cutoff for presentations encoding
+attachments to a grid~\cite[\S9]{Grid}. Only the algebraic hypotheses
+in \eqref{eq:presentation} are used here. The examples need not admit
+a graph interpretation.
+
+The Grothendieck--Serre formula relates a Hilbert function to its
+polynomial via local cohomology~\cite[Theorem 1.1]{GS}. For our shifts
+the higher groups vanish in nonnegative degrees. We compute the
+remaining groups directly. Chardin, Fall and Nagel~\cite{CFN} give
+regularity bounds over Artinian bases. Cid-Ruiz~\cite[Theorem A]{CR}
+studies base change for local cohomology under freeness hypotheses.
+Here freeness over a fixed coefficient ring would impose a strong
+restriction. If each graded component is free over $\Z/p^E$, then
+$f_j(m)=\min(j,E)f_1(m)$ in every degree.
+
+For relations over fields, singular chains, their multiplicities
+and minimal indices are classical~\cite{BDTW,GPMT}. The second
+differences of Sylvester nullities already give right minimal-index
+multiplicities under the hypotheses of Van Dooren and
+Dopico~\cite[Theorem 3.3]{VD}. Verdier's control defects~\cite{Verdier}
+exist in abelian categories, including abelian groups. We identify
+the relevant ones explicitly below. The two sets of states reached
+from zero in opposite directions also occur in the study of regular
+parts of module relations~\cite{BH,BT}.
+
+Realization questions for powers of homogeneous ideals include both
+regularity~\cite{HNT} and depth~\cite{HNNT}. Our operation varies
+the coefficient quotient of one module with fixed presentation
+degrees. The focus here is the simultaneous realization across all
+powers of $p$ and the exact presentation bounds.

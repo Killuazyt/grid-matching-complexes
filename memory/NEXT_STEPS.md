@@ -1,5 +1,10 @@
 # Next steps
 
+For the [coefficient problem](../paper/profiles), try to characterize
+the least total rows for several consecutive drops. Compare all
+thresholds in Proposition 7.1, including $m=0$, before designing a
+new construction. Keep affine data free.
+
 For [attached paths and triangles](../paper/tails), distinguish
 retractions in graded homology, natural maps in the based homotopy
 category and strictly commuting maps. Test additional four-vertex

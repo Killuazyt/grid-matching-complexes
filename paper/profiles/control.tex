@@ -1,0 +1,80 @@
+\section{What the discrepancies measure}\label{sec:control}
+
+Let $\I=(u,v)$ and $M=\pow j$. Fix a level and drop its index. Write
+\[
+ H=H^0_{\I}(M)=\{w:\I^Nw=0\text{ for some }N\}.
+\]
+
+\begin{proposition}\label{prop:torsion}
+We have $C=H_0$, $E_m=\ker(v^m|_C)$ and
+\[
+ H_m=u^m C=v^m C\simeq C/E_m,\qquad
+ (F\cap E_h)/(F\cap E_{h-1})\ \simeq\ (0:_{M_{h-1}}\I).
+\]
+The last isomorphism is induced by $x\mapsto v^{h-1}x$.
+\end{proposition}
+\begin{proof}
+A relation supported only in the last slot of $\psi_j$ shows that
+$v^m x=0$ exactly when $x$ is reachable from zero in $m$ steps in
+$R$, using a simultaneous change of signs if necessary. At the first
+slot one gets the reverse criterion for $u^m x=0$. An element killed
+by powers of both variables is killed by a power of $\I$. Joining
+the two paths proves $C=H_0$ and gives the asserted kernel, since
+paths reaching an element of $C$ can be completed back to zero.
+
+For the generation statement use the Koszul complex on $u,v$ over
+$(\Z/p^j)[u,v]$. It resolves the coefficient ring, as $u,v$ form a
+regular sequence. Thus the first Koszul homology of $M$ vanishes
+in degrees at least two. Indeed the Tor exact sequence of a free
+cover embeds it in the quotient of the relation submodule by $\I$
+times that submodule, generated in degrees at most one and killed
+by $\I$. Take $w\in H_m$ with $m\ge1$ and $u^a w=v^b w=0$ for
+$a,b\ge1$. Starting at $z_0=0$, successively solve
+\[
+ u(u^{a-i}w)=v z_{i-1}
+ \quad\Longrightarrow\quad
+ u^{a-i}w=v z_i,\qquad uz_i=z_{i-1}
+ \quad(1\le i\le a).
+\]
+The Koszul degree at step $i$ is $m+a-i+1\ge2$. Thus $w=vz_a$
+with $u^a z_a=v^{b+1}z_a=0$. Interchanging the variables and
+inducting proves both equalities.
+
+Finally, $x\in F\cap E_h$ gives a common annihilator in degree
+$h-1$, with kernel $F\cap E_{h-1}$. Conversely write such an
+annihilator as $v^{h-1}x$ with $x\in C$, and take $(x,y)\in T$.
+Then $v^h x=v^h y=0$. Since $y\in E_h$, take $(x',y)\in T$
+with $x'\in E_{h-1}$. The element $x-x'$ represents the desired
+class.
+\end{proof}
+
+\paragraph{Control defects.}
+For clarity, write $A_i=R^i(0)$ and $F_R=\{x:(x,0)\in R\}$.
+Then $A_i\cap F_R=E_i\cap F$ by appending a last step. Consider
+the two projections of $R$ to $X_j$. One control reduction in the
+sense of Verdier~\cite[\S2.2]{Verdier} divides the source by the
+kernel of the first projection and the target by its image under
+the second. Induction gives after $i\ge1$ reductions the maps
+\[
+ R/\{(x,y)\in R:x\in A_{i-1}\}\rightrightarrows X_j/A_i.
+\]
+The common kernel is the group in \eqref{eq:defect}. Indeed, for a pair
+with $x,y\in A_i$ subtract an edge ending at $y$ from $A_{i-1}$.
+The representative now has second coordinate zero and exactly the
+indicated ambiguity in its first coordinate. This identifies the
+defect as a graded group before taking lengths. The annihilator in
+Proposition~\ref{prop:torsion} need not be killed by $p$.
+
+\paragraph{An elementary string.}
+Over $\F_p$ take independent states $x_1,\ldots,x_h$ with edges
+\begin{equation}\label{eq:string}
+ (x_1,0),\quad(x_{i+1},x_i)\ (1\le i<h),\quad(0,x_h).
+\end{equation}
+In their linear span, the states reached at step $i$ are the last
+$\min(i,h)$ basis vectors and their combinations. Hence a string
+supplies exactly one unit to $\mu_h$. Reversing the order of the
+displayed basis gives the convention of a path
+$0\to y_1\to\cdots\to y_h\to0$. Disjoint strings add their data.
+We need only the displayed strings and the general reachability
+bound. No decomposition theorem for modules over $\Z/p^j$ is
+required.

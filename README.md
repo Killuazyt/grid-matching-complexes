@@ -122,6 +122,12 @@ A [further cutoff argument](research/reviews/three-row-interaction) gives the
 sufficient length $15+\lceil8M/19\rceil$ for simple joins in
 Theorem 9.6. At 100 exterior matchings this is 58 columns.
 
+A [separate algebra paper](paper/profiles) treats an inverse problem
+from the cutoff argument. The least affine starting index under
+reduction modulo $p^j$ may follow any eventually constant sequence.
+With positive maximum $S$, the optimal number of linear relations is
+$S+1$.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
@@ -159,6 +165,7 @@ was written after that manuscript.
 | [Symmetries and orbit spaces of three-row grids](output/pdf/three-row-symmetries.pdf) | 15 | [Source and guide](paper/symmetry/README.md) |
 | [Maximal matchings and cohomology on a three-row grid](output/pdf/marked-spheres.pdf) | 15 | [Source and guide](paper/markers/README.md) |
 | [Three exterior vertices and a homological image](output/pdf/three-row-tails.pdf) | 18 | [Source and guide](paper/tails/README.md) |
+| [Hilbert functions modulo powers of a prime](output/pdf/hilbert-lengths.pdf) | 13 | [Source and guide](paper/profiles/README.md) |
 
 All documents are AI-assisted research drafts. [Status](STATUS.md) identifies
 computer-assisted steps, limitations and open cases. No external human

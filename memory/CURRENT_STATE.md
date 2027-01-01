@@ -1,5 +1,12 @@
 # State · 2027-01-01 UTC
 
+The [algebra draft](../paper/profiles) uses checks at `f23ea8c` and
+`80be8e8`, plus `make check-profile-manuscript`. SHA-256
+`435512cae7862985acbdd3d4cc9b645750130a5b99abec9cd6d6e30ec8898065`. The finite-primary hypothesis applies to
+every homogeneous group. For the periodic argument at `b0aafca` the
+refined generator count is essential in 24 of the 768 oriented cases
+at the exceptional endpoint.
+
 The [periodic refinement](../research/reviews/three-row-interaction/periods/report.md)
 uses the paper at `1286621`. Run `make check-three-periodic`.
 Keep the direct term $x^6SL$ for the C family even when the other

@@ -1,0 +1,142 @@
+\section{Separated constant intervals}\label{sec:intervals}
+
+Assume there are $t\ge1$ intervals $[a_i,z_i]$ with
+$a_{i+1}\ge z_i+2$, allowing $z_t=\infty$. Prescribe the nonzero
+column $\nu_i$ throughout interval $i$ and zero elsewhere. In this
+section we index the weights by intervals, so
+\[
+ B_i=\sum_h h\nu_i(h),\quad r_i=\sum_h\nu_i(h),\quad
+ r_i^*=r_i\st_{\{z_i<\infty\}},\quad B=\sum_i B_i.
+\]
+Set
+\begin{equation}\label{eq:Nq}
+ N=\max_i\left(\sum_{k\le i}B_k+\sum_{k\ge i}r_k^*\right),
+ \qquad q=\max_i(B_i+r_i).
+\end{equation}
+
+\begin{theorem}\label{thm:intervals}
+The componentwise minimal sizes are precisely
+\[
+ (N-g,g,N-g,q),\qquad 0\le g\le N-B .
+\]
+All are realized with least exponent $p^{z_t+1}$ if $z_t$ is finite
+and $p^{a_t}$ otherwise. If only a constant positive onset $s_i$
+is prescribed in each interval, the same answer holds with
+$B_i=s_i$ and $r_i=1$.
+\end{theorem}
+
+\begin{proof}
+The first level of each interval requires at least $B_i$ cyclic
+factors of $X$ with exponents in that interval. They are disjoint
+across intervals. We have $b_0\ge B$, $c_0\ge b_0$ by finiteness
+of $X$, and $c_1\ge q$. At finite $z_i$,
+\eqref{eq:alphagap} and \eqref{eq:later} give
+\[
+ b_1+\sum_{n>z_i}m_n(X)\ge\sum_{k\ge i}r_k^*.
+\]
+Adding the first-level bounds through interval $i$ proves
+$b_0+b_1\ge N$. The term for an infinite final interval is just $B$.
+
+\paragraph{Placing the pairs.}
+Take $B_i$ independent generators of order $p^{a_i}$ for interval
+$i$, arranged in $\nu_i(h)$ strings of length $h$ for each $h$.
+In \eqref{eq:string} call the first pair $F$ and the other $h$
+pairs $I$. Each $I$ has a distinct second coordinate, called its
+target. Each $F$ has zero target. We will superpose pairs from
+different intervals in $q$ columns.
+
+Treat the intervals in order, assigning their pairs to distinct
+columns within each interval. A column is pending if its last
+assignment is an $F$ from a finite interval. Assign the new $F$'s
+to nonpending columns. Then use pending columns first for the
+$I$'s. With $w_i$ the number pending after interval $i$, this gives
+\begin{equation}\label{eq:pending}
+ w_0=0,\qquad w_i=r_i^*+(w_{i-1}-B_i)_+,\qquad w_t=N-B .
+\end{equation}
+Indeed, $B_i\ge r_i$ implies $w_i\le\max_k r_k$, and
+$q\ge2\max_k r_k$ ensures that the first choice is always possible.
+The total number of columns suffices since $q\ge B_i+r_i$.
+Expanding the recurrence gives
+$w_t=\max_i(\sum_{k\ge i}r_k^*-\sum_{k>i}B_k)$, as asserted.
+
+\paragraph{Scaling.}
+For a pair in interval $i$ use a coefficient $p^d$ and write
+$n=a_i-d$. Let $d',n',l'$ be the preceding assignment's valuation,
+order exponent and interval length in that column, initially
+$(-1,0,1)$. We use the following rules.
+\[
+\begin{array}{c|cc}
+ &d&n\\ \hline
+ I& d'+l'&a_i-d\\
+ F& a_i-n&n'+1
+\end{array}
+\]
+In each row the entry independent of the other is computed first.
+The gap gives $d\ge d'+l'$ and $n\ge n'+1$, since
+$a_i\ge d'+n'+l'+1$. Thus $d\ge0$ and $n\ge1$.
+Sum all scaled pairs within each column.
+
+For each of the remaining $w_t$ pending columns write $i$ for its
+last assignment, with finite width $l_i=z_i-a_i+1$. Append a
+distinct target of coefficient $p^{d+l_i}$. In $w_t-g$ columns
+use an extra degree-zero generator $y$ of order $p^{z_i+1}$ in
+the second coordinate. In the other $g$ use a new shifted row $y$.
+Multiplying that column by $p^n$ kills its unshifted terms and
+imposes $p^{z_i+1}y=0$, since $d+l_i+n=z_i+1$. All unshifted
+orders are imposed by diagonal relations. This gives the required
+sizes and exponent bound.
+
+\paragraph{Exact verification.}
+At coefficient level $j$ an assigned pair has order exponent
+$\min(n,(j-d)_+)$. For an $I$ the target has this order. For an
+$F$ outside its own interval one of the following applies.
+\begin{itemize}
+\item Before $a_i$ the order exponent is at most $n-1$. If $n>1$
+the preceding pair was an $I$ with order parameter $n-1$ and
+smaller valuation, whose target has at least the required order.
+If $n=1$ the pair vanishes.
+\item After a finite $z_i$ the following pair, when present, must
+be an $I$ with valuation $d+l_i$ and larger order parameter. Its
+target has order at least $p^n$ since $j\ge d+l_i+n$. In its
+absence the appended target suffices.
+\end{itemize}
+Outside all intervals, projection to the second and shifted
+coordinates is injective on $Q_j$. Indeed every column has the
+order of its target projection, and the projections have disjoint
+supports. Hence no nonzero returning path exists.
+
+Within interval $i$ let $U$ be the elementary span of its
+$p^{a_i-1}x$ for the original generators $x$ of that interval.
+In a column containing a current pair, multiplication by $p^{n-1}$
+kills every earlier term since order parameters strictly increase.
+It kills every later term and appended target by
+$n-1+d+l_i=z_i\ge j$ for finite $z_i$. There are no such terms
+after a current pair from an infinite interval. It therefore
+recovers the desired pair on $U$.
+
+Conversely consider a combination with shifted part zero and
+second coordinate in $U$. Disjoint targets impose this condition
+separately on each column. A column with no current pair contributes
+zero, by the order comparison. A current $I$ forces divisibility of
+its coefficient by $p^{n-1}$ from its target. For a current $F$
+the preceding $I$ target of order $p^{n-1}$ forces the same
+divisibility if $n>1$. Thus the combination belongs to the required
+relation on $U$. Backward induction from zero proves $C_j=U$ with
+exactly the desired strings.
+
+\paragraph{Minimality.}
+For any feasible tuple choose $g=\max(0,N-b_0)$. The lower bounds
+give $g\le N-B$, $g\le b_1$, $N-g\le b_0\le c_0$ and $q\le c_1$.
+The displayed tuples are incomparable, so the list is complete.
+The exponent is least by the last change of the prescribed columns.
+
+For scalar onsets the competing columns might vary inside an
+interval. At its start they still have weight at least $s_i$ and
+sum at least one. At its finite end the sum is again at least one.
+Those are all the bounds used. Choosing one string gives equality.
+\end{proof}
+
+For scalar data the minimum total number of generators simplifies
+to $\sum_i s_i+1$ with a finite last interval and $\sum_i s_i$
+with an infinite last interval. In either case $c_1=1+\max_i s_i$
+is attained at the same time.

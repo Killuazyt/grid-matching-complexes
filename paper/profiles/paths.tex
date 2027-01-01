@@ -1,0 +1,123 @@
+\section{Paths and lengths}\label{sec:paths}
+
+Write $X=W_0$ and let $L=\Z^{b_1}$ have the shifted rows as its
+basis. After the constant degree-zero relations the degree-one
+columns generate a subgroup
+\[
+ Q\le X^2\oplus L,\qquad (x,y,z)\ \longleftrightarrow\ ux-vy+z .
+\]
+Use $G_j=G/p^jG$ for $G=X,L$. In the special case of the subgroup
+$Q$, use $Q_j$ for its \emph{image} in $X_j^2\oplus L_j$. Set
+\[
+ R_j=\{(x,y):(x,y,0)\in Q_j\}\subseteq X_j^2.
+\]
+The order of these operations matters. For instance, a column with
+shifted entry $p e$ can supply a pair at level one even if its
+integral coefficient must vanish to kill that entry over $\Z$.
+Throughout, level zero has zero groups and zero functions.
+
+\subsection{The relation map}
+
+For a fixed graded degree $m$ put
+\[
+ A=(X^2\oplus L)^m,\qquad P_m'=X^{m+1}\oplus L^m,\qquad D=W_m.
+\]
+There is an additive map $\psi:A\to P_m'$ with values
+\[
+ ((x_i,y_i,z_i))_{i=1}^{m}\longmapsto
+ ((x_1,x_2-y_1,\ldots,x_m-y_{m-1},-y_m),(z_1,\ldots,z_m)).
+\]
+For $m=0$ use the zero map. Listing the monomials in decreasing
+$u$-degree gives $D=P_m'/\psi(Q^m)$. Let $\psi_j$ be the reduced
+map restricted to $Q_j^m$. Its kernel $K_j(m)$ consists of paths
+of length $m$ from zero back to zero in $R_j$, since each shifted
+coordinate vanishes separately. Put $k_j(m)=\ell K_j(m)$. Counting
+the image gives
+\begin{equation}\label{eq:pathlen}
+ f_j(m)=(m+1)\ell X_j +m(jb_1-\ell Q_j)+k_j(m).
+\end{equation}
+
+Fix a coefficient level and temporarily suppress $j$. Let $C$
+consist of the states on paths from zero to zero and let
+$T=R\cap C^2$. Padding with zero steps at either end permits
+addition of paths with marked states. Hence $C$ is a subgroup.
+Both projections of $T$ are onto $C$. Define
+\[
+ E_i=T^i(0),\qquad E_0=0,\qquad F=\{x:(x,0)\in T\}.
+\]
+Here $T^i(0)$ is the set of endpoints of $i$-step paths from zero.
+The increasing sequence $E_i$ reaches $C$. The two projections of
+$T$ have kernels of the same order, so $\ell F=\ell E_1$.
+
+\begin{lemma}\label{lem:reach}
+For $i,m\ge0$,
+\[
+ \ell E_{i+1}-\ell E_i=\ell F-\ell(F\cap E_i),\qquad
+ k(m)=m\ell E_1-\ell E_m .
+\]
+Consequently, with $x_+=\max(0,x)$,
+\begin{align}
+ \mu_h&=\ell\big((F\cap E_h)/(F\cap E_{h-1})\big), \label{eq:defect}\\
+ k(m)&=\sum_{h\ge1}\mu_h(m-h)_+,\qquad
+ \ell(C/E_m)=\sum_{h\ge1}\mu_h(h-m)_+. \label{eq:twosums}
+\end{align}
+\end{lemma}
+\begin{proof}
+Count $T\cap(E_i\times C)$ first by its source, then by its target.
+Every source has $|E_1|$ choices, and the kernel of the target
+projection is isomorphic to $F\cap E_i$. For the second assertion,
+paths from zero in $T$ have $|E_1|$ choices at each step. Their
+endpoint fibers have equal size because the endpoint map is a
+homomorphism onto $E_m$. All paths returning to zero belong to $T$.
+Taking second differences in \eqref{eq:pathlen} proves
+\eqref{eq:defect}. The two sums now follow by summing from the
+initial values $k(0)=k(1)=0$ and from the eventual value
+$\ell(C/E_m)=0$, respectively.
+\end{proof}
+
+Restore the coefficient index and set
+\begin{equation}\label{eq:weights}
+ B_j=\sum_h h\mu_{h,j}=\ell C_j,\qquad
+ r_j=\sum_h\mu_{h,j}=\ell F_j,\qquad \ell T_j=B_j+r_j .
+\end{equation}
+The least affine index $s_j$ is the last positive position in the
+column, or zero for the zero column. It is also the first $m$ with
+$E_m=C_j$. Indeed the difference between $f_j$ and its eventual
+affine function is $\ell(C_j/E_m)$, by subtracting the two sums in
+\eqref{eq:twosums}. Every equality $E_i=E_{i+1}$ persists. These
+arguments apply to $W$ itself with the integral relation, omitting
+all coefficient reductions. In this calculation the free group $L$
+may be infinite as a set, so for the integral version of
+\eqref{eq:pathlen} one uses the finite correction
+$m\ell(L/\im(Q\to L))$ and subtracts $m\ell R$ in place of the
+middle term. This follows by projecting first to the shifted rows.
+The quotient $L/\im(Q\to L)$ is a quotient of the finite group $W_1$.
+
+\begin{lemma}\label{lem:rank}
+Let $\dd(G)=\dim_{\F_p}G/pG$ for a finite abelian $p$-group.
+At every positive onset $s_j$,
+\[
+ b_0\ge \dd(C_j)\ge s_j,\qquad c_1\ge s_j+1 .
+\]
+If the eventual onset is $S'>0$, then $c_1\ge S'+1+b_1$.
+\end{lemma}
+\begin{proof}
+The number $\dd$ cannot increase on subquotients, since it is also
+$\dim_{\F_p}G[p]$. Reduce $T=T_j$ inside $(C/pC)^2$, where $C=C_j$.
+For every $U\le C$ one has $T(U+pC)=T(U)+pC$. To see this,
+subtract $p$ times a pair lifting the extra source, or add $p$ times
+a pair lifting the desired extra target. Both projections are onto.
+Thus the new reachable spaces are $(E_i+pC)/pC$. They first fill
+$C/pC$ at $s_j$, because a finite $p$-group equal to its own
+$p$-multiple is zero. Each preceding step is strict. The image
+relation therefore has dimension at least $s_j+1$, counting its
+surjective first projection and its nonzero initial target space.
+It is a subquotient of $Q_j$.
+
+For the final assertion use $W$ before reduction. Its exponent is
+bounded by the largest order of the finitely many homogeneous
+generators. Hence its onset is $S'$. The integral matrix from the
+$c_1$ columns to $L$ has full row rank by finiteness of its cokernel.
+The free kernel has rank $c_1-b_1$ and maps onto the integral
+relation. Apply the same argument to this relation.
+\end{proof}

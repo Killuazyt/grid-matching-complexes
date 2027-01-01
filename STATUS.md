@@ -1,5 +1,9 @@
 # Status · 2027-01-01 UTC
 
+[The 13-page algebra paper](paper/profiles) includes optimal presentations
+for two adjacent changes. [A further independent check](research/reviews/three-row-interaction/manuscript/review.md)
+tests 41,167 lengths in 1,046 presentations.
+
 [PROVED, internal review] The [periodic relation argument](research/reviews/three-row-interaction)
 gives $15+\lceil8M/19\rceil$ for simple joins. Theorem 9.6 retains
 its shorter proof. The [final count](research/reviews/three-row-interaction/last-cut/review.md)
