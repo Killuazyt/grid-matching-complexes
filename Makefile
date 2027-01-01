@@ -386,3 +386,8 @@ check-three-cones-review:
 .PHONY: check-three-terminal-review
 check-three-terminal-review:
 	$(PYTHON) -B research/reviews/three-terminal/check_terminal_bases.py
+
+.PHONY: check-three-finite-review
+check-three-finite-review:
+	$(PYTHON) -B research/reviews/three-finite/verify.py 180
+	$(PYTHON) -B research/reviews/three-finite/alternate.py 180

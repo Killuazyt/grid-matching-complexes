@@ -29,6 +29,14 @@ for **every** length and the attachment theorem. See
 and [the detailed priority audit](docs/three-row-audit), including
 [two archived public events](docs/three-row-audit/public-events.md).
 
+**What the classification answers.** [Goyal, Shukla and Singh, Question 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=25)
+ask for a closed formula for the homotopy type in three rows.
+The paper was [retracted](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p16).
+Our proof is independent of it. The sphere decomposition together
+with [two explicit finite sums](research/proofs/finite-multiplicities.md)
+answers that question in the sense of a finite binomial formula.
+The adjacent conjecture for all rectangles is a different problem.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).

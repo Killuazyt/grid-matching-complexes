@@ -113,6 +113,13 @@ The [fresh review](../research/reviews/three-ranks) covers
 $12\ne10$ at eleven and the unique parity case of least slack
 in the strict inequality. Run `make check-three-ranks-review`.
 
+The [two finite sums](../research/proofs/finite-multiplicities.md)
+remove coefficient extraction from the answer to Goyal, Shukla and
+Singh, Question 20 of the retracted paper. They give polynomials in
+the return index at fixed excess length after division by $2^j$.
+Run `make check-three-finite-review` to test both through length 180.
+The question for all rectangles (Conjecture 21) is separate.
+
 ## Earlier handoff
 
 The original three-row question is [REFUTED]. Its [short certificate](../research/proofs/euler.md),
