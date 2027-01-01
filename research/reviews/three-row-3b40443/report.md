@@ -4,7 +4,7 @@
 
 **Assessment.** I found no counterexample to Theorem 1.1, the geometric realization in §6, the attachment splitting in §7, or the new bound of Theorem 9.6 in §9.7. The argument for the homotopy type succeeds in the original dimensions. Its decisive feature is that the small model is the **source** of a cellular map at each individual transition. Each row of the transition table supplies the required vanishing at the top-cell labels. The proof of the linear cutoff covers both the relative and connecting maps. I recommend two local clarifications.
 
-This is an independent AI-assisted mathematical reading. I used the manuscript itself, including the source of the displayed figures and tables. I checked the PDF's scope and section numbering. I wrote separate in-memory computations from the definitions without consulting the project's previous reviews or running its verification programs. The finite tests below serve as checks on the derivations. I did not audit priority dates, independently certify the cited software or reproduce the Lean builds.
+This is an independent AI-assisted mathematical reading. I used the manuscript itself, including the source of the displayed figures and tables. I checked the PDF's scope and section numbering. I wrote separate computations from the definitions without consulting the project's previous reviews or running its verification programs. The [reproduction instructions](reproduce.md) and [reference output](checks.log) accompany the scripts. The finite tests below serve as checks on the derivations. I did not audit priority dates, independently certify the cited software or reproduce the Lean builds.
 
 ## Two statements worth tightening
 

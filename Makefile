@@ -593,3 +593,11 @@ check-length-profiles:
 check-length-profile-review:
 	$(PYTHON) -B $(THREE_INTERACTION)/sharp/check.py
 	$(PYTHON) -B $(THREE_INTERACTION)/sharp/valley.py
+
+.PHONY: check-three-54
+check-three-54:
+	$(PYTHON) -B research/reviews/three-row-3b40443/run_checks.py
+
+.PHONY: check-length-adjacent
+check-length-adjacent:
+	$(PYTHON) -B $(THREE_INTERACTION)/adjacent/audit.py

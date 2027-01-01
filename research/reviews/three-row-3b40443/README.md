@@ -52,3 +52,13 @@ labels. Sections 12.1–12.5 retain the tested commands and pinned
 inputs listed in the [paper guide](../../../paper/README.md).
 The [Lean proof](../../../research/proofs/grid-homology.md) ends with
 the integral homology theorem. The geometric step is in the manuscript.
+
+## New computations
+
+Run `make check-three-54` in the repository root, or follow the
+[per-module instructions](reproduce.md). The [recorded output](checks.log)
+was reproduced byte for byte with CPython 3.9.6 and 3.12.14.
+The eight groups include independent unit eliminations in two edge
+orders, the all-mask comparisons through fifteen, the $K_7$ torsion
+test and the mixed-length calculation. These are checks of the
+mathematics at the pinned input.

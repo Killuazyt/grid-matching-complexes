@@ -1,5 +1,9 @@
 # State · 2027-01-01 UTC
 
+The revised main paper is pinned at `1286621`. Use `make check-three-54`
+and `make check-length-adjacent` for the subsequent independent tests.
+Both logs match on Python 3.9.6 and 3.12.14.
+
 ## Coefficient reductions
 
 [First](../research/reviews/three-row-interaction/profiles) and

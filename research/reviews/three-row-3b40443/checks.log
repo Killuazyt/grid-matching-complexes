@@ -1,0 +1,151 @@
+=== series.py ===
+n, signed, total 0 1 1
+n, signed, total 1 1 3
+n, signed, total 2 2 22
+n, signed, total 3 5 131
+n, signed, total 4 9 823
+n, signed, total 5 16 5096
+n, signed, total 6 31 31687
+n, signed, total 7 55 196785
+n, signed, total 8 94 1222550
+n, signed, total 9 163 7594361
+n, signed, total 10 271 47177097
+n, signed, total 11 432 293066688
+n, signed, total 12 673 1820552297
+n, signed, total 13 993 11309395995
+n, signed, total 14 1346 70254767718
+n, signed, total 15 1605 436427542283
+n, signed, total 16 1369 2711118571311
+n, signed, total 17 -320 16841658983944
+n, signed, total 20 -47298 4037327172325542
+j 0 sample multiplicities [5, 55, 163, 273, 444, 717, 4191, 6352, 21394]
+j 1 sample multiplicities [0, 0, 0, 2, 12, 44, 2822, 6672, 68696]
+j 2 sample multiplicities [0, 0, 0, 0, 0, 0, 0, 0, 4]
+Signed counts through 50 and both binomial formulas through 80 agree.
+PASS series
+=== witness.py ===
+Oriented antiprism [((0, 2, 4), 1), ((0, 2, 5), -1), ((0, 3, 5), 1), ((0, 3, 6), -1), ((0, 4, 6), 1), ((1, 3, 5), -1), ((1, 3, 6), 1), ((1, 4, 6), -1), ((1, 4, 7), 1), ((1, 5, 7), -1), ((2, 4, 7), -1), ((2, 5, 7), 1)]
+H+ uncovered [(0, 2), (0, 5), (0, 9), (1, 4), (1, 7), (1, 11), (2, 3), (2, 6), (2, 9), (2, 12)]
+H- uncovered [(0, 3), (0, 6), (0, 9), (0, 12), (1, 4), (1, 7), (1, 11), (2, 2), (2, 5), (2, 9)]
++ uncovered [(0, 3), (0, 6), (0, 9), (1, 1), (1, 7), (2, 3), (2, 5), (2, 8)]
+- uncovered [(0, 3), (0, 5), (0, 8), (1, 1), (1, 7), (2, 3), (2, 6), (2, 9)]
+All ten ordered private-edge comparisons and every seam passed.
+Marker + 6912 terms, zero boundary, unit pairing, last column covered
+Marker - 6912 terms, zero boundary, unit pairing, last column covered
+All eight three-column links agree and are connected.
+PASS witness
+=== grid.py ===
+Raw cells 1 3
+Grid 1 cells in two orders [3, 3] ranks [(1, 1)]
+Raw cells 2 22
+Grid 2 cells in two orders [8, 8] ranks [(2, 2)]
+Raw cells 3 131
+Grid 3 cells in two orders [11, 11] ranks [(3, 5)]
+Raw cells 4 823
+Grid 4 cells in two orders [27, 27] ranks [(4, 9)]
+Raw cells 5 5096
+Grid 5 cells in two orders [58, 58] ranks [(5, 16)]
+Grid 6 cells in two orders [105, 105] ranks [(6, 31)]
+Grid 7 cells in two orders [205, 205] ranks [(7, 55)]
+Grid 8 cells in two orders [388, 388] ranks [(8, 94)]
+Grid 9 cells in two orders [697, 697] ranks [(9, 163)]
+Grid 10 cells in two orders [1257, 1257] ranks [(10, 273), (11, 2)]
+Grid 11 cells in two orders [2238, 2238] ranks [(11, 444), (12, 12)]
+Grid 12 cells in two orders [3919, 3919] ranks [(12, 717), (13, 44)]
+Grid 13 cells in two orders [6855, 6855] ranks [(13, 1137), (14, 144)]
+Grid 14 cells in two orders [11976, 11976] ranks [(14, 1772), (15, 426)]
+Grid 15 cells in two orders [20959, 20959] ranks [(15, 2739), (16, 1134)]
+375 transitions with 27 absolute or relative groups each
+PASS grid
+=== lists.py ===
+A 0 allowed-mask arrows [(5, 5, 'u'), (5, 7, 'v')]
+A 1 allowed-mask arrows [(0, 2, 'u'), (4, 6, 'u'), (5, 7, 'v')]
+A 2 allowed-mask arrows [(5, 7, 'v'), (6, 7, 'u')]
+B 0 allowed-mask arrows [(2, 2, 'u'), (2, 3, 'v'), (2, 6, 'v')]
+B 1 allowed-mask arrows [(2, 3, 'v'), (2, 6, 'v'), (4, 5, 'u'), (4, 6, 'u')]
+B 2 allowed-mask arrows [(2, 3, 'v'), (2, 6, 'v'), (4, 6, 'u'), (5, 7, 'u')]
+C 1 allowed-mask arrows [(1, 5, 'v'), (2, 6, 'u')]
+C 2 allowed-mask arrows [(4, 5, 'u'), (4, 6, 'v')]
+C 3 allowed-mask arrows [(1, 3, 'u'), (2, 3, 'v')]
+PASS lists
+=== relations.py ===
+F2 rank 4 417199 [((0, 0), 14793), ((1, 0), 61785), ((1, 1), 5656), ((2, 0), 114450), ((2, 1), 13245), ((2, 2), 15330), ((3, 0), 78120), ((3, 1), 9660), ((3, 2), 21000), ((3, 3), 25200), ((4, 0), 20160), ((4, 1), 2520), ((4, 2), 5040), ((4, 3), 10080), ((4, 4), 20160)]
+group [4, 2] 180 max cutoff/start (2, 2)
+group [8, 2] 180 max cutoff/start (2, 2)
+group [16, 4] 180 max cutoff/start (2, 2)
+group [4, 4] 180 max cutoff/start (2, 2)
+group [8, 8] 180 max cutoff/start (2, 2)
+group [4, 4, 4] 180 max cutoff/start (3, 3)
+group [8, 2, 2, 2] 180 max cutoff/start (4, 4)
+group [64] 180 max cutoff/start (1, 1)
+group [9, 3] 180 max cutoff/start (2, 2)
+group [9, 9] 180 max cutoff/start (2, 2)
+group [27, 3] 180 max cutoff/start (2, 2)
+group [25, 5] 180 max cutoff/start (2, 2)
+group [49] 180 max cutoff/start (1, 1)
+PASS relations
+=== mixed.py ===
+pair 1 M 3 p,a,e (2, 1, 2) edge masks () (34, 18)
+pair 2 M 6 p,a,e (3, 2, 3) edge masks () (65, 36, 48)
+pair 3 M 8 p,a,e (5, 1, 1) edge masks () (12, 33, 24, 17)
+pair 4 M 12 p,a,e (2, 1, 2) edge masks (33,) (68, 12, 33, 34, 72)
+pair 5 M 14 p,a,e (3, 2, 3) edge masks (10,) (10, 24, 18, 48, 33, 20)
+pair 6 M 29 p,a,e (5, 1, 1) edge masks () (20, 36, 9, 66, 18, 33, 72)
+pair 7 M 22 p,a,e (2, 1, 2) edge masks (48, 40, 33, 20, 10) (48, 36, 10, 33, 40, 9, 34, 20)
+pair 8 M 4 p,a,e (3, 2, 3) edge masks () (24, 33)
+pair 9 M 5 p,a,e (5, 1, 1) edge masks (24,) (18, 24, 9)
+pair 10 M 10 p,a,e (2, 1, 2) edge masks (36, 9) (20, 36, 18, 9)
+pair 11 M 10 p,a,e (3, 2, 3) edge masks (34, 48, 33) (48, 33, 20, 24, 34)
+pair 12 M 14 p,a,e (5, 1, 1) edge masks (80,) (18, 20, 80, 12, 48, 96)
+pair 13 M 18 p,a,e (2, 1, 2) edge masks (24, 36, 17, 48, 9, 20) (48, 36, 24, 20, 10, 9, 17)
+pair 14 M 27 p,a,e (3, 2, 3) edge masks () (20, 17, 12, 65, 66, 80, 40, 24)
+pair 15 M 3 p,a,e (5, 1, 1) edge masks () (17, 20)
+pair 16 M 6 p,a,e (2, 1, 2) edge masks () (80, 65, 34)
+pair 17 M 5 p,a,e (3, 2, 3) edge masks (10, 24) (24, 10, 9, 12)
+pair 18 M 10 p,a,e (5, 1, 1) edge masks () (9, 18, 33, 24, 48)
+pair 19 M 11 p,a,e (2, 1, 2) edge masks (40, 24, 20, 9, 48) (24, 40, 17, 9, 48, 20)
+pair 20 M 25 p,a,e (3, 2, 3) edge masks (72, 65, 36, 40) (40, 10, 65, 72, 18, 68, 36)
+pair 21 M 24 p,a,e (5, 1, 1) edge masks (9, 20, 33, 34, 48) (48, 24, 9, 33, 36, 10, 34, 20)
+pair 22 M 3 p,a,e (2, 1, 2) edge masks () (66, 65)
+pair 23 M 4 p,a,e (3, 2, 3) edge masks (33, 34) (34, 33, 48)
+pair 24 M 7 p,a,e (5, 1, 1) edge masks () (9, 17, 72, 10)
+pair 25 M 9 p,a,e (2, 1, 2) edge masks (48, 17, 18, 36) (48, 18, 17, 24, 36)
+pair 26 M 19 p,a,e (3, 2, 3) edge masks (48, 12) (65, 96, 18, 20, 48, 12)
+pair 27 M 18 p,a,e (5, 1, 1) edge masks (12, 36, 33, 34, 18) (33, 48, 36, 18, 24, 12, 34)
+pair 28 M 22 p,a,e (2, 1, 2) edge masks (33, 34, 48, 68, 72, 80, 40) (48, 68, 80, 33, 40, 65, 72, 34)
+pair 29 M 4 p,a,e (3, 2, 3) edge masks (17,) (17, 34)
+pair 30 M 5 p,a,e (5, 1, 1) edge masks (9, 40) (40, 9, 96)
+mixed length vectors 2970 M range 3 29
+PASS mixed
+=== boards.py ===
+boards 1 330 all ranks including images agree
+boards 2 330 all ranks including images agree
+boards 3 330 all ranks including images agree
+boards 4 330 all ranks including images agree
+boards 5 330 all ranks including images agree
+boards 6 330 all ranks including images agree
+boards 7 330 all ranks including images agree
+boards 8 330 all ranks including images agree
+boards 9 16 all ranks including images agree
+boards 10 16 all ranks including images agree
+boards 11 16 all ranks including images agree
+boards 12 16 all ranks including images agree
+PASS boards
+=== k7.py ===
+K7 residual: one row with nonzero entries of absolute value 3
+(0, 0, 0, 0, 0, 0, 0) component 36 exterior 232 columns 1470 active rows 3465 rank mod 3 1449 increase 1
+(0, 0, 0, 0, 0, 0, 0) component 7 exterior 232 columns 420 active rows 735 rank mod 3 399 increase 1
+(1, 0, 0, 0, 0, 0, 0) component 36 exterior 308 columns 1680 active rows 4020 rank mod 3 1644 increase 1
+(1, 0, 0, 0, 0, 0, 0) component 7 exterior 308 columns 450 active rows 825 rank mod 3 429 increase 1
+(1, 2, 4, 0, 0, 0, 0) component 36 exterior 548 columns 2244 active rows 5341 rank mod 3 2193 increase 1
+(1, 2, 4, 0, 0, 0, 0) component 7 exterior 548 columns 645 active rows 1065 rank mod 3 594 increase 1
+(7, 0, 0, 0, 0, 0, 0) component 36 exterior 460 columns 2040 active rows 5070 rank mod 3 1989 increase 1
+(7, 0, 0, 0, 0, 0, 0) component 7 exterior 460 columns 600 active rows 1035 rank mod 3 549 increase 1
+(7, 7, 0, 0, 0, 0, 0) component 36 exterior 844 columns 3000 active rows 7175 rank mod 3 2919 increase 1
+(7, 7, 0, 0, 0, 0, 0) component 7 exterior 844 columns 870 active rows 1395 rank mod 3 789 increase 1
+(3, 5, 6, 3, 5, 7, 0) component 36 exterior 2948 columns 7482 active rows 15413 rank mod 3 7253 increase 1
+(3, 5, 6, 3, 5, 7, 0) component 7 exterior 2948 columns 1890 active rows 2505 rank mod 3 1695 increase 1
+(7, 7, 7, 7, 7, 7, 7) component 36 exterior 7204 columns 15540 active rows 29610 rank mod 3 14781 increase 1
+(7, 7, 7, 7, 7, 7, 7) component 7 exterior 7204 columns 3570 active rows 4095 rank mod 3 2967 increase 1
+PASS k7
+All selected checks passed.

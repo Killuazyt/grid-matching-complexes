@@ -1,0 +1,17 @@
+Cyclic factor checks 72800
+Minimal shared-row lengths [[2, 2, 2, 3, 4], [4, 3, 4, 5, 6], [4, 4, 4, 5, 6], [4, 4, 4, 5, 6]]
+Minimal unshifted lengths [[3, 3, 3, 4, 5, 6], [5, 5, 6, 7, 8, 9], [6, 6, 6, 7, 8, 9], [6, 6, 6, 7, 8, 9]]
+Nested schedules and nonzero words 842000 3124
+Cyclic matrix tests 255
+Valley matrices through S 2 cumulative 4
+Valley matrices through S 3 cumulative 14
+Valley matrices through S 4 cumulative 32
+Valley matrices through S 5 cumulative 60
+Valley matrices through S 6 cumulative 100
+Valley matrices through S 7 cumulative 154
+Valley matrices through S 8 cumulative 224
+Valley matrices through S 9 cumulative 312
+Valley matrices through S 10 cumulative 420
+Valley matrices through S 11 cumulative 550
+Valley matrices through S 12 cumulative 704
+Separated and variable interval tests 39 6

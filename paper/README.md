@@ -8,7 +8,8 @@
 [Another review and two sets of tests](../research/reviews/three-row-interaction) concern the new Theorem 9.6.
 
 A [fresh review of the 54-page draft](../research/reviews/three-row-3b40443) covers
-the two witnesses, the main proof and the extended arguments. See
+the two witnesses, the main proof and the extended arguments.
+Run `make check-three-54` for its [eight tests](../research/reviews/three-row-3b40443/reproduce.md). See
 [the wording of the three questions](../docs/three-row-audit/questions.md)
 for the mixed-dimension version on MathDB.
 

@@ -103,3 +103,9 @@ constructions and 244 interval examples. For the adjacent levels the
 
 Counts are reproducible checks on the proofs. No human review or Lean
 verification of this extension is claimed.
+
+The [third algebra review](adjacent/report.md) supplies a shorter proof
+of the lower bounds after a drop. The integral shifted block gives
+a stronger inequality at the eventual level. Its [integer lattice
+calculation](adjacent/audit.py) uses Bézout operations and runs as
+`make check-length-adjacent`. See [the recorded counts](adjacent/checks.log).
