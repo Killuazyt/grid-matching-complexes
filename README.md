@@ -71,6 +71,17 @@ algorithm for the least torsion annihilator. It also determines
 exactly when the whole image, varying with the joining pattern,
 admits natural retractions for independent exterior vertices.
 
+**How far must one compute?** For a fixed attachment inclusion,
+let $M$ count the matchings of the larger exterior, including
+joining edges and the empty matching. [Theorem 9.6](paper/uniform.tex)
+shows that lengths through **$3M+16$** determine every integral
+elementary divisor series for the two spaces, their relative pair
+and all three map groups. The same cutoff applies to lengths
+over every $\mathbb Z/p^a$. The number $M$ can itself be
+exponential in the number of exterior edges.
+[Section 11](paper/obstructions.tex) gives an obstruction at all
+lengths for a fixed exterior four-cycle over the integers.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).

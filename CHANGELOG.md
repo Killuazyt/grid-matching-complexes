@@ -61,6 +61,12 @@
   formal presentation of homology and independent Lean programs
   for direct simplicial and critical-cell computations.
 
+* Revised the first paper to 51 pages. Proved an order bound and
+  a $3M+16$ cutoff for every integral elementary divisor
+  series. Added the exact varying-image theorem and the four-cycle
+  obstruction. Gave a reproducible second deletion rule at ten.
+  All 21 commands in §12 passed at the code revision `a4c1f95`.
+
 ## 2026-12-31
 
 * Established the project and source audit. Wrote a hand-checkable

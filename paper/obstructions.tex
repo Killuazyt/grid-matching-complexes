@@ -1,0 +1,171 @@
+\subsection{Allowing exterior edges}\label{sec:obstruction}
+
+For a nonzero abelian group $D$ write $I_i(H,F;D)$ for the actual
+image of $(i_{H,F})_*$ in degree $i$ with coefficients in $D$.
+The notation of Section~\ref{sec:tail} for this inclusion applies
+at every length. All maps on images are induced by the target
+inclusions.
+
+\begin{theorem}\label{thm:tails}
+Fix $\ell\ge1$. The following statements concern natural retractions
+from $\HH_\ell(X_{H,F};D)$ to $I_\ell(H,F;D)$.
+\begin{enumerate}
+\item Even with the joining edges fixed, one can choose two
+enlargements of $H$ for which there is no such retraction.
+\item Fix $H=C_4$ and allow all joining boards on its four vertices.
+A natural retraction exists exactly if $\ell=1$ and $3D=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We use two diagrams of inclusions. The first has a direct grid proof.
+
+\paragraph{Changing two tail edges.}
+Take the tail with edges $a=zx,b=zy$ and two isolated vertices
+$w,u$. Join the last column at the top to $w$ by $f$ and at the
+bottom to $z$ by $g$. Take the oriented join $v_0$ of the
+differences of the upper and lower verticals at each grid column.
+It is a cycle in dimension $\ell-1$. Use any nonzero coefficient
+in $D$. In the complex $U$ of the grid with just $f$ added, this
+class is nonzero. Indeed select alternating verticals ending with
+the upper one. This face is maximal since no two unused vertices
+are adjacent, and its coefficient is nonzero.
+
+In $v_0$ replace the last lower vertical by $f$ to get a homologous
+cycle $v$ in $U$. Those two edges are disjoint, giving the required
+boundary after joining with the earlier factors. The empty prefix
+is allowed. Now $g$ is compatible with $v$. The old image contains
+the class
+\[
+ [(a-b)*v]=[(a-g)*v]+[(g-b)*v].
+\]
+Add $yu$ in one branch and $xu$ in the other. The new vertex of
+the matching complex cones off the first term on the right in the
+first branch and the second in the other.
+
+The central image injects into both new images. Indeed it comes
+from $U*\{a,b\}$, with $\{a,b\}$ two discrete points. This subcomplex
+is a retract in the first branch by sending $g,yu$ to $a$, and
+in the second by sending $g,xu$ to $b$, fixing all other vertices.
+Among the fixed vertices only $b$ conflicts with $a$, and both
+$g,yu$ already conflict with $b$. The second case is symmetric.
+The same retraction exists before enlargement by sending $g$ to $a$. The left side is nonzero by suspension.
+Naturality would send both terms on the right to zero at the
+central object, a contradiction.
+
+\paragraph{A fixed four-cycle.}
+Write the two parts of the four-cycle as $\{p,q\}$ and $\{r,s\}$.
+Its matching complex consists of two disjoint intervals. Use
+$a=qs$ and $b=qr$ to represent their components. Take joining
+edges $e_2$ to $p$, $e_4$ to $q$, and in the two branches add
+$e_1$ to $r$ or to $s$, where the subscripts denote row bits.
+Write $g=e_2$.
+
+Use the terminal $A_k$ with $k=\ell-1$ and size shift $\ell-1$.
+Throughout the argument we may include this summand in the target
+homology and project the retraction to its old image. This gives
+a retraction on the summand, since the direct sum decomposition
+of the arrow on chains up to equivalence is natural for all the
+exterior inclusions by Section~\ref{sec:exterior}. Suppress the
+shift. The required degree now has size two. At the empty board
+the group is $H_1(A_k;D)$ suspended by $a-b$.
+
+This old group of the selected summand injects into every object
+just specified, including the one with $g$ alone. Filter the
+complex relative to the empty
+board by the number of joining edges. At a fixed set of $j$ such
+edges its graded piece is the tensor product of the remaining
+level of $A_k$ with the augmented chains in size grading for the
+remaining tail, raised by $j$. The signs come from ordering the
+joining edges first. For a single edge the level has homology only
+possibly in size zero and the remaining tail contributes a
+zero-sphere. Thus this layer has no homology in size three.
+For either pair involving $e_1$ there is a single remaining tail
+edge, giving a contractible factor. For the pair $e_2,e_4$ there
+is no tail edge and the layer is $A_k(1)[2]$. With all three joining
+edges the layer is $A_k(0)[3]$. Its boundary component deleting
+$e_1$ gives the isomorphism $A_k(0)=A_k(1)$ on these vertex groups.
+Indeed the first two layers have no size-three homology. The
+connecting map from size three of the last layer to size two of
+the preceding filtration stage is injective, since its composite
+with projection onto the $e_2,e_4$ layer is this isomorphism
+up to sign. The successive exact sequences give zero relative
+homology in size three. This proves the claimed injection. One
+tensors the filtration with $D$ before using exactness. Each
+filtration inclusion splits degreewise by the exterior matching
+basis, the layer calculations use free groups and split acyclic
+pairs, and the projected connecting map is still $\pm\id$.
+
+\paragraph{Incompatible values.}
+For $k\ge1$ take $v=v_1$ and the fillings
+$t_1=g_1,\ t_2=\beta_1,\ t_4=a_1$ in the notation of
+Section~\ref{sec:states}. For $k=0$ take $v=v_0$ and
+$t_1=\nu,\ t_2=gv,\ t_4=\mu$. Put
+\[
+ L_{ij}=t_i-t_j,\qquad
+ x_{ij}=e_i t_i-e_j t_j-e_i e_j v \qquad(i<j),
+\]
+where exterior products are oriented in the indicated order and
+$g t_2=0$ when $k=0$. In this case $t_2$ itself uses $g$, so that
+$t_2-gv=0$. Direct deletion gives
+\[
+ \partial x_{ij}=L_{ij},\qquad x_{24}\equiv x_{14}-x_{12}
+ \pmod{\text{boundaries}}.
+\]
+The second relation uses $e_1 e_2 e_4 v$. If a tail edge $d$ avoids
+both exterior endpoints then $x_{ij}\equiv d L_{ij}$, by taking
+the boundary of $d x_{ij}$.
+
+Use any coefficient $z\in D$ on the following cycles. At the board
+with $g$ alone put
+\[
+ U=(a-b)L_{14},\qquad E=(a-b)L_{24}.
+\]
+At the board with $g,e_4$ consider $Y=x_{24}-aL_{24}$.
+For $e_1$ ending at $r$, the residual tail edges for pairs $14,12$
+are $ps,qs$ respectively. For $e_1$ ending at $s$ they are $pr,qr$.
+On the old cycle $L_{14}$ we may replace $ps$ by $b$ and $pr$ by
+$a$ via the two intervals. Thus the images of $Y$ in the branches
+are
+\[
+ bL_{14}-aL_{12}-aL_{24}=-U,\qquad
+ aL_{14}-bL_{12}-aL_{24}=U-E.
+\]
+Write $\rho$ for the retraction at the board with $g$ alone.
+With old images identified by injectivity, the value assigned to
+$Y$ before adding $e_1$ must therefore be both $-U$ and
+$U-\rho(E)$. Hence $\rho(E)=2U$. For $k\ge1$ these are
+old classes, with $E$ given by $w_0$ and $U$ by $w_1$, by
+\eqref{eq:beta}. They are independent coordinates, an impossibility
+for $z\ne0$.
+
+For $k=0$ repeat the same argument with the outer rows exchanged.
+The pair layer now uses $A_0(4)=A_0(0)$. The initial edge
+$g$ is unchanged, and $E,U$ become $E-U,-U$. Both diagrams
+share the same initial retraction, without any assumption of
+equivariance.
+This forces $E-U$ to map to $-2U$, whence $3U=0$. Since $z$ was
+arbitrary, $3D=0$ is necessary.
+
+\paragraph{The exceptional coefficient group.}
+Let $\ell=1$ and $3D=0$. On the full joining board define a
+one-cochain modulo three. Give $pr,qs$ sign $+1$ and $ps,qr$
+sign $-1$, denoted by $\sigma$. Assign the two grid vertices of
+the complex values $\phi(\nu)=1,\phi(\mu)=0$ and joining edges
+in rows $1,2,4$ values $1,-1,0$, respectively. From a tail edge
+$d$ to a nontail vertex $t$ use the value $\sigma(d)\phi(t)$.
+From a joining edge at $x$ to one at $y$ in opposite parts use
+$\sigma(xy)$ times the final minus initial $\phi$ value. Use
+antisymmetry and set all other values to zero.
+
+This is a cocycle. Two compatible tail edges have equal signs.
+In a triangle with one tail edge the other two vertices either
+have equal values when one is a grid vertex, or use the complementary
+tail edge of the same sign. Three joining edges have two endpoints
+in one part and the third in the other. The triangle sum is up to
+sign $2\phi_k-\phi_i-\phi_j=3\phi_k$, with $k$ the third row.
+These exhaust the triangles. The cochain evaluates to $2$ on
+$(a-b)(\nu-\mu)$. Divide by this unit and restrict to each board.
+Evaluation on $D$-chains identifies a natural left inverse to
+the old group $D$ in degree one, proving sufficiency.
+\end{proof}

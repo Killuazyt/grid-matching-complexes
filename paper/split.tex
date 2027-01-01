@@ -1,0 +1,187 @@
+\section{Retractions of the varying image}\label{sec:vary}
+
+Fix $\ell\ge1$. First let the exterior vertices be independent
+and allow \emph{all} finite joining boards, ordered by inclusion
+with the grid fixed. Write $X(F)=X_\ell(F)$. The surviving part
+can be larger than the common summand of Theorem~\ref{thm:tail}
+and can change with $F$.
+
+\subsection{Independent exterior vertices}
+
+Choose a based sphere decomposition of $M_\ell$ with indexed
+representatives. Let $V_F$ be the wedge of the spheres whose
+images in integral reduced homology are nonzero at $F$. We require
+these images to form a basis of the image of the whole grid.
+For $F\subseteq F'$ use the projection $q_{FF'}:V_F\to V_{F'}$
+collapsing newly lost spheres. Write $s_F:V_F\to X(F)$ for the
+old representatives followed by inclusion.
+
+\begin{theorem}\label{thm:vary}
+For every fixed nonzero abelian coefficient group $D$, the images
+of the grid in reduced homology with coefficients in $D$ are
+natural retracts of the target homologies if and only if
+$2\le\ell\le10$. In this range one can
+choose the decomposition so that $s$ is natural in the based
+homotopy category and has a natural retraction. With
+$i_{FF'}$ the inclusion there are based maps $r_F:X(F)\to V_F$
+with
+\[
+ i_{FF'}s_F\simeq s_{F'}q_{FF'},\qquad
+ r_Fs_F\simeq\id,\qquad
+ r_{F'}i_{FF'}\simeq q_{FF'}r_F .
+\]
+\end{theorem}
+
+\begin{proof}
+First suppose $4\le\ell\le10$. Use the fixed decomposition of
+Theorem~\ref{thm:patterns}. On each terminal copy a lost sphere
+is nullhomotopic in the enlarged copy, so $s$ is natural.
+No terminal $A_0$ occurs, since the only step into that state
+is from $J_7$ and a positive return takes at least ten steps.
+
+We construct retractions one terminal copy at a time. Use
+Lemma~\ref{lem:extension}, writing $d$ for the old sphere dimension
+in the given copy when there are old spheres. Each nonbasepoint
+cell in the enlarged copy has a smallest board, consisting of
+the joining edges in its matching. Its attaching map already lies
+in this board. An old cell has smallest board $\varnothing$.
+
+\paragraph{The degree assignments.}
+In $J_a,E$ the target copy is unchanged as long as the old class
+survives. The acyclic states need no maps. In $B_k,G$ choose dual
+cocycles for the old basis, taking $\beta_0^*$ or $-e_2^*$ for
+the sole possible survivor on a nonempty board. Use these degrees
+on old $d$-cells and zero on new ones, retaining only the surviving
+coordinates. The two indicated detectors extend by zero when
+the middle row alone is used.
+
+Consider $A_k$ with $k\ge1$. For each degree-$d$ cell prescribe
+the values of fixed old dual cocycles on the following old chain
+$Pz$, projected to the surviving coordinates. Put $Pz=z$ for
+old cells. For new ones use
+\[
+ P(fv_i)=
+ \begin{cases}
+ g_i & f\text{ in row }1,\\
+ \beta_i & f\text{ in row }2,\ i\in I,\\
+ g_0 & f\text{ in row }2,\ i=0,\ \lambda=0,\\
+ a_i & f\text{ in row }4.
+ \end{cases}
+\]
+In residue one $fv_0$ does not exist in the middle row.
+All replacements fill $v_i$. Reflection transports the rule.
+
+For each board these assignments are cocycles. Old boundaries
+give zero. On the boundary of $fx$ for an old $d$-cell $x$ the
+assigned old chain is zero, by the filling bases and
+$a_i-a_{i-1}=\alpha_i$. For $fgv_i$ it is the difference of
+the two chosen fillings. When both fillings avoid their respective
+rows this difference dies on enlargement by the pair argument of
+Section~\ref{sec:patterns}. For the exception $g_0$ in the middle
+row the other row is either $1$, giving zero, or $4$, giving
+$\pm w_0$ on homology. Here $p\ge1$ since $k$ is positive and
+divisible by three. By \eqref{eq:beta} the class $w_0$ is also
+$[\beta_1-a_1]$, killed by that same pair of rows. Thus in all
+cases the surviving coordinates vanish.
+
+\paragraph{Compatible maps of spaces.}
+For each copy with bottom cells in dimension $d-1$ collapse that
+skeleton. On the $d$-cells give maps to the surviving wedge with
+the assigned degrees. Choose a map on each cell at its smallest
+board and compose with wedge projections on all larger boards.
+Proceed in the same way on $(d+1)$-cells. At the smallest board
+the boundary map is null by the cocycle equations and Hurewicz
+for the wedge of $d$-spheres. Choose one extension there.
+The maps on its boundary agree with the projected choices on
+all larger boards by construction.
+
+Any cell of dimension at least $d+2$ in $A_k$ requires a disjoint
+triple, since a degree-$d$ cell uses two rows and an old top cell
+uses all three. In $B_k,G$ it requires at least two disjoint
+joining edges. In either case the surviving wedge is trivial at
+its smallest board. This completes the compatible maps. For
+$J_a,E$ take a fixed based homotopy inverse of the chosen old
+sphere representative until that class dies, then collapse.
+The composite with
+$s_F$ is the identity up to homotopy by the dual degrees on each
+copy. All constructions transport across the natural equivalence
+of Section~\ref{sec:tail}.
+
+\paragraph{Two columns.}
+In the notation of Section~\ref{sec:targets} use the based free
+generators $P_\alpha P_0^{-1}$ and $P_\beta P_0^{-1}$ in the theta
+graph. The computation there shows that $\pi_1 X(F)$ is free on
+the surviving generators. The map from $\pi_1 M_2$ is onto,
+so each inclusion acts by generator deletion. This proves
+naturality of $s$. The inverse of the isomorphism on fundamental
+groups induced by $s_F$ determines a unique based homotopy class
+$r_F$ because $V_F$ is a $K(\pi,1)$. The same classification gives
+both identities involving $r$.
+
+\paragraph{Three columns.}
+Choose spheres representing the fixed basis of
+$A_2[2]\oplus (J_3\oplus J_6)[3]$ in the size grading, using
+Hurewicz for $M_3$. The image calculation on chains in
+Section~\ref{sec:targets-ranks} gives the coordinate kernels.
+All $X(F)$ are simply connected by Section~\ref{sec:targets}, so
+$s$ is again natural. We construct $r$ on the actual spaces,
+starting with a based homotopy inverse at the empty board.
+
+For a single joining edge $f$ in row $i$ attach a cone on the
+two-bit restriction $U_i$ of $M_3$ avoiding that row. This
+restriction is a wedge of two-spheres, possibly a point, up to
+homotopy. Indeed it starts with $M_2$ and the two permitted
+horizontals to distinct vertices. The outer pair kills both
+fundamental group generators. For an adjacent pair the vertical
+edge then cones off $M_2$, whose group still surjects before
+coning. Thus $U_i$ is simply connected. Its homology is free in
+degree two only, by the restrictions of $A_2,J_3,J_6$. Hurewicz
+and homological Whitehead give the assertion. The chosen map from
+$M_3$, projected to $V_{\{f\}}$, kills the homology of $U_i$
+because the latter bounds in $X(\{f\})$. It therefore extends
+over this cone. Choose the extension once and project to every
+larger board.
+
+For a disjoint pair $f,g$ put $F=\{f,g\}$. The new contractible
+piece attaches along the suspension of the one-bit level avoiding
+both rows, a wedge of two-spheres up to homotopy. Indeed that
+level adds just a cone on a tree to $M_2$. Before the pair piece,
+all second homology comes from $M_3$ since the single-edge bases
+have zero first homology. Consequently the attaching spheres
+project to zero on homology in $V_F$. Their old classes die when
+the pair piece is added. Hurewicz in $V_F$ again gives an extension.
+Project this choice to every larger board. A triple has trivial
+surviving wedge already at its smallest board. This constructs
+compatible maps, since distinct pieces at each stage meet in the
+previous stage. Their restrictions to the old grid give the
+required retraction identities.
+
+Throughout the positive range the lost sphere maps are nullhomotopic.
+The surviving wedge maps in by a split inclusion up to homotopy.
+It therefore gives exactly the image also with coefficients in $D$.
+
+\paragraph{The obstruction.}
+Use the natural direct sum on chains of Section~\ref{sec:exterior},
+which also applies to a single column.
+For $\ell\ge11$ a return at $\ell-1$ supplies a terminal $A_0$.
+At $\ell=1$ the initial step itself gives $A_0$. In this copy write
+$\partial\mu=\partial\nu=v$. Start with one joining edge $f_2$ in
+the middle row. Use any nonzero coefficient in $D$ in the relation
+\[
+ [\nu-\mu]=[\nu-f_2v]+[f_2v-\mu].
+\]
+Add either a top or a bottom joining edge to a second vertex.
+The first class on the right dies in the top enlargement, the second
+in the bottom enlargement. The old coordinate on the left maps
+injectively to both branches by the pair calculation over $\Z$,
+which splits on free groups and hence works over $D$. Any
+natural retraction onto the full image must therefore send
+both terms on the right to elements with zero old $A_0$ coordinate.
+Indeed this coordinate maps injectively into both enlarged images,
+and no other state maps into it. This contradicts the equality.
+
+At length one the three terms are simply differences of the
+two grid points and the new point $f_2$. At every such length
+there can therefore be no natural retraction on reduced homology with
+these coefficients, and hence none of the indicated kind on spaces.
+\end{proof}

@@ -1,0 +1,74 @@
+\subsection{Exact denominators and eventual support}\label{sec:sharp}
+
+\begin{corollary}\label{cor:sharp}
+For any of the six groups take a field dimension, a coefficient
+length, a free rank or a single elementary divisor count as above.
+For the first two choices take homology and the indicated map
+groups over the specified coefficients. For the last two use
+integral homology. Write $u_{n,j}$ for the statistic. Suppose its series for $n\ge1$
+is nonzero. Then the reduced denominator in $\mathbb Q[x,t]$,
+normalized at the origin, is exactly $Q-tR$. There are computable
+integers $c,h$ such that for every $j>h$ and $n\ge1$,
+\[
+ u_{n,j}>0\quad\Longleftrightarrow\quad n\ge 10j+c.
+\]
+For any fixed $r\ge0$, $2^{-j}u_{10j+c+r,j}$ is then a polynomial
+in $j$ of degree $r$.
+
+For each integral group the least positive integer annihilating
+its torsion in all dimensions at length $n$ eventually equals the
+least one valid at all lengths.
+\end{corollary}
+\begin{proof}
+With the artificial term at length zero restored, the series is
+$N/(1-tC)$ for $C=R/Q$, where $N$ counts paths without a return
+weighted by the chosen statistic on their last states. This holds
+also for integral map groups by additivity on direct sums. Thus
+$N$ has nonnegative coefficients and bounded $t$-degree $h$.
+
+In fact, for $q\ge1$ and $r\ge0$,
+\begin{equation}\label{eq:propagate}
+ u_{n+10q+r,j+q}\ge 2^q\binom{5q+r-1}{r}u_{n,j}\qquad(n\ge1).
+\end{equation}
+Indeed $K=C/(2x^{10})$ dominates $(1-x)^{-5}$ coefficientwise.
+By \eqref{eq:pqr},
+\[
+ K-(1-x)^{-5}=
+ \frac{x^3}{Q}(7+9x+8x^2+x^3-2x^4-4x^5-2x^6-x^7).
+\]
+All partial sums of the bracket's coefficients are positive and
+$(1-x)/Q$ has nonnegative coefficients. Now prefix $q$ returns
+of total length $10q+r$, using the unique decomposition at returns.
+The bound on the number of prefixes is exact for $r=0,1,2$
+since the displayed difference starts at $x^3$.
+
+In particular a nonzero series cannot be a polynomial. The
+remainders of $R/(2x^{10})$ modulo $1-x$, $1+x+x^2$ and
+$1-x-x^3$ are $16$, $2(x+1)$ and $3(x+1)$ respectively.
+Hence $\gcd(Q,R)=1$ and $Q-tR$ is irreducible, being primitive and
+linear in $t$. This proves the denominator assertion.
+
+Let $N_{m,k}=[x^mt^k]N$ and let $c$ be the least $m-10k$ with
+$N_{m,k}>0$, allowing $m=0$. Both $c$ and $h$ can be read from
+the polynomial $QN=P'+(Q-tR)w_{J_7}$, where $P'$ is the numerator
+for positive lengths. Indeed $Q(0)=1$, so each nonzero coefficient
+of $t^k$ retains its lowest power of $x$. For $j>h$ each such
+term of $N$ contributes by a positive power $C^{j-k}$, starting
+at $m+10(j-k)$ and positive thereafter. This gives the exact
+support. More precisely, writing $a=m-10k-c$, we have
+\[
+ 2^{-j}u_{10j+c+r,j}=
+ \sum_{\substack{N_{m,k}>0\\0\le a\le r}}
+ 2^{-k}N_{m,k}[x^{r-a}]K^{j-k}.
+\]
+The sum is finite. Since $K=1+5x+O(x^2)$, the terms with $a=0$
+give a strictly positive leading coefficient
+$(5^r/r!)\sum_{m-10k=c}2^{-k}N_{m,k}$, proving the polynomial claim.
+
+Finally every elementary divisor that occurs appears by length
+$6eM+16$ by Theorem~\ref{thm:effective}. One return in
+\eqref{eq:propagate} puts it at every length from $6eM+26$ on,
+allowing the degree to vary. Take the largest of these thresholds
+over the finitely many primes. If there are none the annihilators
+are one from the start.
+\end{proof}

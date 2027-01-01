@@ -11,7 +11,7 @@ Record any new report against the precise version reviewed. The full
 homotopy proof is still open to independent human scrutiny.
 
 Check future revisions of the direct proof against the fixed
-tables and exact replay at `30972e4`. Keep the reports referring to
+tables and exact §12 replay at `a4c1f95`. Keep the reports referring to
 their own snapshots. See [earlier and related work](../docs/three-row-audit/exterior.md)
 for the scope of the fixed-attachment claims.
 
@@ -19,8 +19,11 @@ For the effective proof and the retraction diagram keep the
 [reviewed proposals](../research/reviews/three-effective) apart from revisions.
 Use the free theta basis in length two, treat length three without
 assuming all levels simply connected and use fixed homotopy inverses
-on one-sphere summands. The protection of the varying image when
-the exterior graph acquires edges needs its own argument.
+on one-sphere summands. The four-cycle in §11 rules out a general
+extension to arbitrary fixed tails. Classify smaller tails separately.
+For §9, compare actual grid examples with the upper bounds in
+[the uniform calculation](../paper/uniform.tex). The lower example
+for arbitrary coefficient matrices does not realize a grid.
 
 For the [formalized integral classification](../research/proofs/grid-homology.md)
 preserve the distinction between checking the hypotheses of

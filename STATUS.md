@@ -1,6 +1,6 @@
 # Status · 2027-01-01 UTC
 
-The [39-page first manuscript](paper) now gives the full formula,
+The [51-page first manuscript](paper) now gives the full formula,
 the direct proof from four columns, the common summand and the
 fixed-attachment calculations. [What this adds](docs/three-row-audit/exterior.md)
 lists independent precedents and overlap with the other project papers.
@@ -55,6 +55,8 @@ first ten cases. See their clarification about attaching maps in §8.3.
 | [PROVED, internal review] | Direct realization from four columns without any suspension. Simultaneous kernel calculations. | [Two additional reports and programs](research/reviews/three-direct) |
 | [PROVED, internal review] | Fixed attachments and inclusions have the bare grid denominator for ranks and elementary divisors, and a common integral torsion annihilator in all degrees | [Two proofs and three section reviews](research/reviews/three-exterior) |
 | [PROVED, internal review] | Least torsion annihilators are computable. Each nonzero statistic has reduced denominator $Q-tR$ and eventual support $n\ge10j+c$. | [Mixed coefficients, support and tests](research/reviews/three-effective) |
+| [PROVED, internal review] | A uniform $3M+16$ bound on the length needed to determine all six integral groups in every degree, with $M$ the exterior matching count | [Two graded presentation lemmas and a lower example for the order bound](paper/uniform.tex) |
+| [PROVED, internal review] | Fixed exterior four-cycle, varying joining boards. With any fixed nonzero coefficient group $D$, retractions onto the image from the disjoint union exist precisely at length one with $3D=0$. | [Two obstructions](paper/obstructions.tex) |
 | [PROVED, internal review] | Over the whole diagram of independent exterior vertices, natural retractions onto the varying image exist precisely for lengths two through ten, also on based spaces with suitable sphere choices. | [Proof and short-grid checks](research/reviews/three-effective/short/report.md), [longer lengths](research/reviews/three-effective/splitting/report.md) |
 | [PROVED, internal review] | All homotopy types for joining the last column to an independent vertex set, with one torus exception at length one | [Board argument, formulas and independent checks](research/reviews/three-exterior/targets/report.md) |
 | [PROVED, internal review] | Sharp natural summand for the image from the unjoined complex. Exact image table for edgeless tails. | [Two reports and checks](research/reviews/three-attachments), [prior work](docs/three-row-audit/attachments.md) |

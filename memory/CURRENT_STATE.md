@@ -2,15 +2,30 @@
 
 ## Revised first paper
 
-Read the [39-page version](../paper) through §6 for the complete
+Read the [51-page version](../paper) through §6 for the complete
 classification. The remaining sections are independent extensions.
 The [suspended proof at d8f3c69](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper)
 remains available. The new proof starts at four columns. The source
 review following `30972e4` is `18967e1`. The fixed verification
-revision in §11 is `30972e4`. The PDF rebuild is reproducible.
+revision in §12 is `a4c1f95`. The previous 39-page draft used `30972e4`.
 The [three new reports](../research/reviews/three-row-a2346a1) and `make check-three-long-review`
 cover the draft at `a2346a1` and its precise reviewed predecessor.
 Use the included patch in a scratch export to recover that predecessor.
+
+The revised §9 gives the effective calculation and a bound of
+$3M+16$ on the maximum required length, simultaneous in
+the prime and power. It uses primitive integral kernels in
+each degree and one generic evaluation. The order bound of
+Corollary 9.9 uses a separate determinantal argument. The optimal order example is for general presentations.
+Sections 10 and 11 distinguish the pointwise homotopy classification
+from retractions across the whole diagram. The four-cycle obstruction
+is for the old image from a disjoint union with a fixed tail.
+
+At `a4c1f95` all seven Python commands and fourteen make targets
+in §12 passed, plus the continuation check. A fresh Lean proof
+and a separate `leanchecker --fresh GridTheorem` pass both succeeded.
+The distinction between the integral formula and the geometric
+realization still matters.
 
 ## Further results with independent reviews
 

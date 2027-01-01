@@ -1,11 +1,10 @@
-\newpage
 \section{Verification and scope}\label{sec:verify}
 
 \subsection{Independent calculations}
 The proof of Theorem~\ref{thm:main} uses no computed initial segment of
 a recurrence. The following finite computations test the formula and
 its derivation at different levels. We use the programs and tables
-at \href{\auditrepo}{project revision \texttt{30972e4}}.
+at \href{\auditrepo}{project revision \texttt{a4c1f95}}.
 The following commands run from the repository root using Python 3.9
 or higher with the standard library.
 \begin{quote}\small\ttfamily
@@ -111,11 +110,42 @@ from the transition rules. A
 verifies the ranks of all unshifted states over $\Z$. It filters the
 next column to the empty mask, identifying its input there with the
 entire preceding complex, and checks an additive bijection from cycles
-modulo boundaries to the claimed free groups. The commands
-are \texttt{make check-three-tables-lean} and
-\texttt{make check-three-ranks-lean}. The interpretation of the
-models, iteration on the grid and passage to spaces still use the
-mathematical arguments above.
+modulo boundaries to the claimed free groups.
+The \href{\auditfile/research/proofs/column-iteration.md}{change of tables}
+identifies the reduced output arrays with the next input copies.
+The checks include signs for translation and reflection, the quotient
+on the iterated list and the
+\href{\auditfile/research/proofs/column-windows.md}{local degree and filling conditions}
+in Section~\ref{sec:geometry}.
+
+The \href{\auditfile/formalization/lean/GridTheorem.lean}{final theorem}
+\texttt{GridPresentation.classification} takes no hypotheses.
+The group definition uses finite integral sums of matchings
+in the Manhattan grid, ordered for orientation, with the augmented
+alternating deletion boundary. The proof identifies all these
+chains with column coordinates, iterates the retractions and
+checks the quotient of cycles by boundaries. It obtains the
+unique coefficients of $(Q-tR)F=P$, with their support, in all
+lengths and degrees. The \href{\auditfile/research/proofs/grid-homology.md}{proof guide}
+distinguishes these chain statements from the geometric realization
+in Section~\ref{sec:geometry}. The first command below checks the
+integral theorem. The second also compares the alternating sum with
+the signed face count.
+\begin{quote}\small\ttfamily
+make check-three-tables-lean\\
+make check-three-ranks-lean
+\end{quote}
+
+Two further programs read the numerical tables. One composes
+the maps through five columns and tests both signs. The other
+compares an export of the compiled definitions against a separate
+description of the generators on 53 inputs. It also checks the
+ranks of all 27 comparable mask inclusions against direct grid
+complexes over $\mathbb F_2,\mathbb F_3$ through five columns.
+\begin{quote}\small\ttfamily
+make check-three-windows-review\\
+make check-three-bridge-review
+\end{quote}
 
 \subsection{Checks specific to ten columns}
 We reproduced both binary matrices of~\cite{ScopeTen} from the
@@ -130,7 +160,7 @@ gives the minor and the corresponding check in the other order.
 Run \texttt{make check-three-prior} with a C++17 compiler.
 
 There is also a small independent check of the full wedge at ten.
-For a live edge set $S$ record a CW model of its matching complex
+For a live edge set $S$ record one CW model of its matching complex
 with one basepoint and $[z^k]U(S)$ more cells in dimension $k-1$.
 Use $U(\varnothing)=1$ formally. An edge disjoint from all the
 others gives a cone, with $U=0$. Otherwise delete any edge $i$
@@ -147,7 +177,18 @@ lie in the component of the chosen basepoint of the deletion.
 The deletion retains its basepoint, and each remaining link cell
 adds a cell one dimension higher. An empty link adds a vertex.
 
-The \href{\auditfile/research/proofs/ten-column-witness.md}{deletion choices}
+Different choices may give different counts. Here is one rule
+to recover the polynomial at ten. Number vertices down columns
+from zero, and order the edges lexicographically by their increasing
+endpoint pairs. At a nonterminal step try each $i\in S$ within five
+indices of $\min S$ or $\max S$ in the original edge order.
+Recursively choose the sum above with smallest value at $z=1$,
+breaking ties by the least $i$. Memoize the live sets. One can
+prune using $|U(-1)|$ as a lower bound for each subtree, since
+this signed sum is independent of the choices.
+
+Both this rule and the
+\href{\auditfile/research/proofs/ten-column-witness.md}{shorter certificate}
 give $273z^{10}+2z^{11}$ at ten. Proposition~\ref{prop:marker}
 forces the boundary from the two ten-cells to vanish. Hurewicz
 then makes both attaching maps into the wedge of nine-spheres null.
@@ -193,6 +234,15 @@ make check-three-exterior\\
 make check-three-exterior-review
 \end{quote}
 
+The \href{\auditrepo/research/reviews/three-effective}{additional tests}
+compare $2\,780$ coefficient pullbacks in
+Theorem~\ref{thm:effective} with direct calculations. They also
+test the support formula and the retraction calculations for
+independent vertices.
+\begin{quote}\small\ttfamily
+make check-three-effective-review
+\end{quote}
+
 \subsection{Limits and further questions}
 
 The proof concerns the open rectangular strip with three rows.
@@ -200,10 +250,15 @@ The passage to spaces depends on the label-specific vanishing in
 \eqref{eq:vanish}. The argument leaves open the general rectangular
 wedge question and rationality of the full rank series at arbitrary
 fixed width. The natural splittings here keep the grid length fixed.
-Theorem~\ref{thm:annihilator} fixes the exterior inclusion and varies
-the length. It does not determine the least annihilator from the
-exterior graph. Even the best possible numerator bound in terms of
-the number of exterior matchings remains to be determined.
+Theorem~\ref{thm:effective} fixes the exterior inclusion and varies
+the length. Its stopping test computes the least annihilator.
+The cutoff in Theorem~\ref{thm:cutoff} depends only on the
+number $M$ of exterior matchings, which is at most $2^r$ for $r$
+exterior edges. Sharpness of the general order bound in
+Remark~\ref{rem:sharporder} leaves open the best growth of the
+exponent and length cutoff for actual grid attachments.
+Theorem~\ref{thm:tails} leaves open a characterization of fixed
+exterior graphs that allow a natural retraction over every board.
 
 \paragraph{Research record.}
 The arguments and implementations were developed and internally
