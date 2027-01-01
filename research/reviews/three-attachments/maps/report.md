@@ -97,7 +97,7 @@ Use a fixed cellular $s:A\to U$ and the **strictly natural** join map
 $$
  j_D=i_D(s*1):A*T\longrightarrow X_D .
 $$
-Take its pointwise reduced mapping cone $C_D$ and cone map $\pi_D:X_D\to C_D$. These are functorial because the join squares commute on the nose. Taking a cone on an arbitrary representative of a morphism of the homotopy category would not by itself give this functoriality. Use the section $s_D=j_D\rho_A^{-1}$ and retraction $p_D$ of the proposal in the homotopy category.
+Take its pointwise reduced mapping cone $C_D$ and cone map $\pi_D:X_D\to C_D$. These are functorial because the join squares commute strictly. Taking a cone on an arbitrary representative of a morphism of the homotopy category would not by itself give this functoriality. Use the section $s_D=j_D\rho_A^{-1}$ and retraction $p_D$ of the proposal in the homotopy category.
 
 The map from $A_H\vee C_D$ to $A_H\times C_D$ is $k_D$-connected for $k_D=a_D+c_D+1$. Since $\dim X_D=\mu_D-1$, the exact slack is
 $$
@@ -160,3 +160,19 @@ For the realization lemma the target may have other zero- and one-cells provided
 For later columns every added edge is disjoint from the chosen base edge. Collapsing its arc to the basepoint gives the reduced cone operation on every relevant level. For all attachments at once one can collapse $\{*\}*\mathcal M(H\cup F)$ in the actual complex, where the second graph uses just the joining and tail edges. This contractible subcomplex includes all matchings with no grid edge. The quotient is natural under inclusions. It is the simultaneous version of the successive reduced cone operations. Filtering by the added simplices gives the same comparison on level equivalences. In this model the wedge of terminal states extends summand by summand, and the $J_7$ terms give the required natural wedge directly. The companion note spells out the corresponding exact calculation for an edgeless tail.
 
 The direct start is valid from length four onward. Statements about all smaller lengths require a separate argument or the original suspended comparison.
+
+## Companion proofs and reproducible finite checks
+
+The [image calculation](minimal.md) gives the exact kernel and the sharp two-vertex construction. The [target calculation](targets.md) and [short strips](short.md) determine the full homotopy types for an edgeless tail. For arbitrary fixed tails, the [rank argument](universal.md) uses stabilization of boundary kernels, and the [integral module argument](modules.md) also controls torsion. Each argument specifies its own hypotheses and range.
+
+The following commands use only Python 3.9 or later and its standard library. Keep the three scripts together.
+
+~~~sh
+python3 check_images.py --through 12
+python3 check_targets.py --through 12 --series 55 --direct-lengths 5
+python3 check_padding.py --through 100
+~~~
+
+The first run checked 50,688 extended matrices and 222,720 old cycle coordinates. The second checked 69,120 matrices of the entire extended complexes. Both used every one of the 512 possible joining graphs to three outside vertices and the fields of orders 2, 3 and 101. The second run also compared direct matching enumeration for lengths one through five to the transition calculation for three nested attachment pairs over the same fields. These include an internal triangle and an enlargement of the tail edge set. It checked the denominator-cleared series through length 55. The third run checked 247,652 old generators in the nine residue families, including intermediate indices. It verified both chain maps, the label restrictions, commutation, the right-map pivots, equal-mask coverage and affine degree counts.
+
+These are finite checks. They do not certify integral torsion or infinite families on their own. The integral arguments and the all-index formulas are given in the companion proofs.

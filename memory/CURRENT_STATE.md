@@ -14,8 +14,15 @@ four-column start](../research/reviews/three-attachments/arrow/report.md)
 with the suspended proof in `d8f3c69`. See the [two fresh reports](../research/reviews/three-direct)
 on the frozen direct proof and the independent calculation of the
 27 cells at length four. Run `make check-three-four-start` and
-`make check-three-raw-inclusions`. Check the typeset text on revision. Investigate the entire target for
-edgeless tails, distinguishing it from the old homology image.
+`make check-three-raw-inclusions`. The
+[full target and integral extensions](../research/reviews/three-exterior)
+are now proved in companion notes. For a fixed pair all degrees
+have a common integer torsion bound, with the same denominator for
+ranks and elementary divisors. New tests are `make check-three-exterior`
+and `make check-three-exterior-review`. Keep the unsigned translation
+comparison, separate integral and field bounds, and use $h_1h_3=0$
+for a single enlarged terminal over an edgeless tail. Check the
+typeset text and literature comparisons on revision.
 
 ## First manuscript re-examination
 

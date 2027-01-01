@@ -23,6 +23,11 @@ without independent human peer review.
   for general precedents. In particular, the contractible star
   cluster and the underlying gluing lemmas are established tools.
 
+The [next set of reports](../three-exterior) checks the full target
+and the uniform integral results for arbitrary fixed attachments.
+The [second report above](maps/report.md) links four companion
+proofs and their two extra verification scripts.
+
 ## The distinction between the two counts
 
 A common summand is natural for inclusions of $H$ and of the joining

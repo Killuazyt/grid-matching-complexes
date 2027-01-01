@@ -1,0 +1,146 @@
+\subsection{One annihilator in all degrees}\label{sec:annihilator}
+
+The finite set of primes in Corollary~\ref{cor:torsion-primes}
+does not itself bound the powers of those primes. We give a
+separate argument. For comparison, Ai, Ramos and Shi
+\cite[Theorem~1.6(ii)]{ARS} give an annihilator depending on the
+homological degree, valid for all graphs and capacities. Here we
+keep the attachments fixed and allow the degree to grow with $n$.
+
+\begin{theorem}\label{thm:annihilator}
+Fix $\mathcal D\subseteq\mathcal D'$. One positive integer annihilates
+all torsion, simultaneously over every length and dimension, in
+the integral homology of the two spaces, their relative homology,
+and the kernel, image and cokernel of the homology map.
+For each of the indicated groups the free rank and each elementary
+divisor multiplicity have generating functions with denominator
+$Q-tR$ as in Theorem~\ref{thm:exterior}. Only finitely many such
+series are nonzero.
+\end{theorem}
+
+\begin{proof}
+We give two commuting labelled chain maps that lengthen the states.
+They commute also with the exterior inclusions. The resulting
+grading counts added segments and is independent of chain degree.
+
+For $A,B$ fix the residue $\lambda$ and set $p=l+m$, now permitting
+every $m\ge0$ in the definitions of Section~\ref{sec:states}. In
+residues $0,1,2$ the actual $k=3q+\lambda$ use $m=2q,2q,2q+1$,
+respectively. We use no column transitions at intervening indices.
+Write $u,v$ for the maps increasing $m$ by one from the left and
+right ends respectively. Names on the right of a formula belong
+to the longer complex.
+
+\paragraph{Family $A$.}
+The map $u$ increments all subscripts and sends $\mu,\nu$ to the
+new $\mu,\nu$. At residue one the label of $v_0$ decreases from $2$
+to zero. The map $v$ preserves all indexed generators and sends
+\[
+ \mu\mapsto\mu-\alpha_{p+1},\qquad \nu\mapsto\gamma_{p+1}.
+\]
+Both images fill the old $v_p$ with the allowed masks. On these
+generators the two composites have values $\mu-\alpha_{p+2}$ and
+$\gamma_{p+2}$, and elsewhere both increment the index once.
+
+\paragraph{Family $B$.}
+Here $v$ fixes everything except the three cells at the right end,
+on which it uses the map in Section~\ref{sec:grow} with $i=p+1$.
+The map $u$ increments vertex indices and shifts each ordinary
+segment $i>l$ to $i+1$. It takes the right end to the new right
+end. At the left end use
+\[
+ \alpha_l\mapsto\alpha_l+\alpha_{l+1},\qquad
+ L_6\mapsto L_6+\beta_{l+1}-\gamma_{l+1},\qquad
+ r_L\mapsto r_L+r_{l+1}.
+\]
+In residue two send $\beta_0$ to $\beta_1$. In residue one use
+\[
+ \beta_1\mapsto\beta_2,\qquad
+ \gamma_1\mapsto\gamma_2-\alpha_1,\qquad r_1\mapsto r_2 .
+\]
+The two left fillings now have boundary $v_{l+1}$ and their
+difference is the boundary of the displayed image of $r_L$.
+In residue one $\gamma_2-\alpha_1$ is a cycle supported in mask
+$5$, and the image of $\partial r_1$ is
+$\alpha_2-\beta_2+\gamma_2$. These checks verify the exceptional
+columns. On the left images $v$ fixes every term, since the
+new segment $l+1$ is ordinary. On the right images $u$ shifts the
+whole replacement segment by one. Thus $uv=vu$ even at $m=0$.
+
+\paragraph{Family $C$.}
+Take paths of lengths $k=k_0+3m$ in vertices for
+$k_0\in\{1,2,3\}$, treating $C_0$ separately. Use the extra filling
+of the first vertex. The right map appends three vertices and fixes
+every old cell. The left map shifts indices by three and takes the
+filling to the filling plus the oriented path from the first to the
+fourth vertex. Its label $7$ permits the entire path. Periodicity
+gives a labelled chain map, and the right extension fixes all
+terms of the replacement. Reflection gives the maps on the
+reflected families.
+
+\paragraph{Finite generation.}
+Apply any of the three extension functors. In each chain degree take
+the direct sum over $m$. This is a graded $\Z[u,v]$-module. It is
+generated in degrees zero and one. Indeed for $m\ge2$ every old
+basis cell at $m$ has a preimage at $m-1$ under one of the two maps
+which is a single cell of the same label. Use the right extension
+for the left end and all old interior segments, and the left
+extension for the last ordinary segment and right end. For $C$
+use the right extension up to the previous last vertex and the left
+extension for the last three edges and vertices. The special filling
+is fixed by the right extension. This proves the assertion on
+exterior copies as well, since the identical matching is still
+allowed. All maps preserve the differential and use the same
+formula on common exterior matchings.
+
+By the Hilbert basis theorem $\Z[u,v]$ is Noetherian
+\cite[Section~10.31]{Stacks}. Homology, relative homology and all
+three subquotients of the induced maps are therefore finitely
+generated graded modules. In each, the subgroup of elements killed
+by some nonzero integer is itself a submodule. A product of the
+orders of finitely many generators annihilates this subgroup.
+There are only finitely many families, residues, orientations and
+normalized chain degrees, and finitely many other states. Taking
+the product of their bounds and using the direct sums along
+transition paths gives the asserted common annihilator.
+
+\paragraph{Elementary divisors.}
+For any such graded module $N$, the ranks of $N_m$ and the dimensions
+over $\mathbb F_p$ of $(p^{a-1}N/p^a N)_m$ are eventually affine
+in $m$. Indeed the relevant modules, after tensoring with $\mathbb Q$
+for ranks, are finitely generated over a polynomial ring in two
+degree-one variables over a field. Multiplication by $v$ expresses
+the first difference of the dimension function as the difference
+of dimensions of its cokernel and shifted kernel. Both are finitely
+generated over the one-variable ring, so both dimensions are
+eventually constant. For the latter fact apply the same argument
+to $u$, whose kernel and cokernel are finite dimensional. Taking
+the difference at successive $a$ gives the multiplicity of
+$\Z/p^a$ in $N_m$.
+
+The slopes after returning to the original indices agree across
+residues. Here are details for the integral maps. Compare each
+state with the common interior used in Section~\ref{sec:grow}.
+The kernel and cokernel on homology of the inclusion from that
+interior have bounded numbers of abelian generators, by the exact
+sequence of the pair with boundedly many extra cells. This applies
+also to relative extensions. In the square of maps between two
+attachments, the comparison on images has kernel contained in
+the target comparison kernel and cokernel a quotient of the
+source comparison cokernel. The two short exact sequences defining
+the kernel and cokernel of the attachment map now give the same
+boundedness for their comparisons by the snake lemma.
+
+Such a comparison changes each fixed elementary divisor count by a
+bounded amount. Indeed, for each fixed $a$, pass to the quotient
+modulo $p^a$ and compare lengths. For a surjection with kernel
+generated by at most $b$ elements the difference is at most $ab$.
+For an injection with cokernel generated by at most $b$ elements
+the correction terms are its cokernel modulo $p^a$ and the subgroup
+of that cokernel killed by $p^a$, each of length at most $ab$.
+Factor through the image and take successive differences of lengths.
+Thus eventual affine functions on the three progressions have the
+same slope in $q$. Multiplication by $L$ again clears each family
+series. The summation of Theorem~\ref{thm:exterior} proves the
+claimed denominator for every statistic.
+\end{proof}

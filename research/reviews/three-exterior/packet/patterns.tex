@@ -1,0 +1,273 @@
+\section{Images for prescribed joining edges}\label{sec:patterns}
+
+We refine Theorem~\ref{thm:tail} and determine how many vertices are
+needed for equality. Continue to assume $\ell\ge4$. Use a nonempty
+mask $S$ of permitted rows. Consider two families of attachments.
+In family I no two joining edges may be disjoint. In family II the
+joining edges are unrestricted. In both families $H$ is arbitrary.
+For a nonempty pattern $F$ its \emph{own family} uses the precise
+set of rows touched by $F$ and choice I if $\nu(F)\le1$, II otherwise.
+Here $\nu(F)$ is the matching number of the joining edges alone.
+
+Set $\epsilon_k=\indicator{k\equiv2\pmod3}$. For each terminal state
+retain the following number of its ordinary spheres. The reflected
+state uses the reflected row mask. In the table $S$ is the mask
+of the family, even if fewer rows are used in a particular member.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+State & Condition & Number retained\\
+\midrule
+$J_a$ & & $\indicator{S\subseteq a}$\\
+$E$ & & $\indicator{S=4}$\\
+$G$ & & $\indicator{S=2}$\\
+$D,C_k$ & & $0$\\
+$B_k$ & & $\epsilon_k\indicator{S=2}$\\
+$A_k$ & I, or $|S|=1$ & $b_k$\\
+$A_k$ & II and $S=3,6$ & $1$\\
+$A_k$ & II and $S=5$ & $\epsilon_k$\\
+$A_k$ & II and $S=7$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:patterns}
+One can choose a single sphere decomposition of $M_\ell$ and, for
+each family, a subwedge $V$ with the indicated numbers of spheres.
+Throughout that family there is a natural splitting of $i_{H,F}$
+as the identity on $V\wedge T_H^\diamond$ wedged with a map of
+complements. The inclusion of this summand in the source is induced
+by the fixed grid choice.
+
+If $H$ is edgeless and we use the own family of $F$, the map of
+complements is nullhomotopic. Thus the table gives the exact image
+and kernel on reduced homology, over any coefficient group. If
+$F=\varnothing$ the whole source survives. For any $H$, the bound
+for a family is attained by adding at most two isolated vertices
+to $H$ and using only these as the exterior endpoints.
+\end{theorem}
+
+\subsection{Reading the map on a terminal state}
+
+Fix a terminal copy $W$, realized as in Proposition~\ref{prop:diagram}.
+Write $d$ for the dimension of its ordinary spheres if nontrivial.
+A path with $j$ returns gives $d=\ell+j-1$. In $A_k,B_k,G$ the
+bottom cells have dimension $d-1$ and their ordinary homology there
+vanishes. In $E,J_a$ the bottom cells have dimension $d$.
+First suppose $H$ is edgeless, and put $W^F=\mathcal E_K(W)$.
+No exterior cell decreases dimension. In the first case no new
+$(d-1)$-cell appears. Consequently $W^F$ is $(d-1)$-connected in
+both cases, by simple connectivity and Hurewicz. A sphere map
+originating in $W$ dies in $W^F$ precisely when its class dies on
+integral homology.
+
+Here are two useful ways to show vanishing. For every joining edge
+$f$, a cell $z$ avoiding its row gives a new cell $fz$ with
+$\partial(fz)=z-f\partial z$, by orienting the exterior edge first.
+In particular a cycle supported on such a level dies. Suppose
+$\partial x=\partial y=v$ for an old bottom cell $v$, and $x,y$
+avoid the rows of $f,g$ respectively. Then
+\[
+ \partial(fx-gy)=x-y-(fv-gv).
+\]
+If $f,g$ are disjoint, the last difference bounds up to sign by
+the cell $fgv$. The conclusion holds also along a path of pairwise
+successive disjoint edges, all avoiding the label of $v$.
+
+For a converse test, a degree-$d$ cochain supported on cells whose
+labels contain $S$ cannot acquire a nonzero coboundary from new
+cells. Thus an old cocycle of this kind extends by zero. We shall
+use cocycles evaluating to one on the proposed surviving sphere
+and to zero on the discarded spheres.
+
+\paragraph{States other than $A_k$.}
+A $J_a$ is killed exactly when a row outside $a$ is used. The
+generators $x_5,x_6$ of $E$ are homologous, so either outer bit $1$
+or middle bit $2$ kills the class. If only bit $4$ is permitted
+the state is unchanged. In $G$ the same class has representatives
+$e_1-e_2$ and $e_6-e_2$ of masks contained in $3$ and $6$.
+Either outer row kills it. For $S=2$ use the detector $-e_2^*$.
+For $B_k$ use the restriction maps of Section~\ref{sec:states}.
+Masks $3,6$ each give the whole group. Mask $5$ gives all the
+$w_i$ except $w_{-1}$, which exists only when $\epsilon_k=1$.
+In this last case $\beta_0^*$ detects the remaining class for
+$S=2$. The acyclic states have no old classes.
+
+\paragraph{The family $A_k$.}
+In family I the new cones attach independently. Each proper
+two-bit level has no degree-$d$ homology and is contractible or
+a wedge of $(d-1)$-spheres by its filling bases. Its inclusion into
+$W$ is nullhomotopic. Hence all old classes survive. This also covers
+a single permitted row.
+
+For the remaining cases assume a disjoint pair exists and $S$ is
+exactly the mask touched. Use the $a_i,g_i,\beta_i$ of
+Section~\ref{sec:states}, supported on masks $3,6,5$ respectively.
+The cell $v_i$ has mask zero except at $i=0$ in residue one.
+\begin{itemize}
+\item For $S=5$ the disjoint pair kills $w_i=[g_i-a_i]$ for
+$0\le i\le p$, also when $v_0$ has mask $2$. The possible extra
+class $w_{-1}$ is detected by $\beta_0^*$.
+\item For $S=6$ use $\beta_i-a_i$ for every $i\in I$. By
+\eqref{eq:beta} these kill all but $w_p$. The detector is $\nu^*$.
+For $S=3$ use $g_i-\beta_i$. These kill the consecutive differences
+$w_i-w_{i-1}$, leaving one class detected by $-\mu^*$. Every $v_i$
+used here has mask zero.
+\item For $S=7$ choose one edge in each row, retaining a disjoint
+pair. Their graph of disjointness is connected, since their exterior
+endpoints are not all equal. The path argument kills every $w_i$
+based at a zero-mask vertex, including $w_{-1}$ when present.
+For the exception $v_0$ of mask $2$ use $w_0=[\beta_1-a_1]$
+based at $v_1$, which exists in residue one.
+\end{itemize}
+All detectors used here vanish on the old top boundaries. Choose the
+single integral basis
+\[
+ u_0'=w_0,\qquad u_i'=w_i-w_0\quad(i\ne0),
+\]
+including $i=-1$ when present. In this basis $-\mu^*,\nu^*,\beta_0^*$
+select $u_0',u_p',u_{-1}'$ respectively, whenever defined. For
+$p=0$ the first two select the same class. Hence every kernel above
+is a coordinate subgroup in one basis. Choose sphere representatives
+of these bases by Hurewicz, once for each $W$.
+
+\subsection{Simultaneous splittings}
+
+\begin{proof}[Proof of Theorem~\ref{thm:patterns}]
+It remains to prove the wedge assertions, including naturality
+for arbitrary $H$. We work in the model of Lemma~\ref{lem:extension}.
+The cases in which nothing is retained need no construction.
+A surviving $J_a$ or $E$ is unaffected by joining edges.
+
+For a rank-one detector put $P_S=\bigcup_{r\in S}W(7\setminus r)$,
+where $r$ ranges over the individual bits. There is an equivalence
+\[
+ f:W\longrightarrow S^d\vee B,\qquad f(P_S)\subseteq B,
+\]
+where $B$ consists of the remaining spheres in the chosen basis.
+Collapse the $(d-1)$-skeleton and prescribe on each $d$-cell the
+degrees of the detector and of cocycles for the other dual basis
+elements. These latter representatives exist by the universal
+coefficient theorem. On a cell of $P_S$ use only $B$. The old
+$(d+1)$-cells extend by Hurewicz since all the chosen cochains are
+cocycles. They have full label, so no extension needs to lie in
+$P_S$. This map is an equivalence by homology and simple connectivity,
+and identifies the chosen sphere maps up to homotopy by Hurewicz.
+
+In $\mathcal E_K(W)$ the part over faces with no joining edge is
+$W\wedge T_H^\diamond$. Let $Z$ be the union of the other pieces
+with their attaching faces and $P_S\wedge T_H^\diamond$. Then
+\[
+ \mathcal E_K(W)=
+ (W\wedge T_H^\diamond)\ \cup_{P_S\wedge T_H^\diamond}\ Z .
+\]
+Indeed every face using a joining edge has permitted level inside
+$P_S$. The inclusion of the common part in $Z$ is a cofibration.
+Apply $f\wedge1$ to the first piece and the identity to $Z$, changing
+the attaching map accordingly. Gluing gives a natural equivalence
+to the new pushout. It is the wedge of $S^d\wedge T_H^\diamond$
+with the pushout using $B$ alone. This also identifies the inclusion
+from the source as required.
+
+For $A_k$ with no permitted disjoint pair, every matching outside
+the grid uses at most one joining edge. The construction is then
+the simultaneous attachment of reduced cones. For each joining edge
+$f$ in row $r$ with exterior endpoint $z$ its attaching map is
+\[
+ W(7\setminus r)\wedge T_{H-z}^\diamond
+       \longrightarrow W\wedge T_H^\diamond
+\]
+induced by the two inclusions. This follows either by inserting $f$
+last or by using its barycentric coordinate as the cone parameter.
+Choose the based nullhomotopy of each of the three grid inclusions
+once. Smashing with the exterior maps gives compatible nullhomotopies
+for all these cones. Their mapping cones split naturally as the
+original space wedged with the suspensions of the domains. Explicitly,
+insert the chosen homotopy on the first half of each cone and map
+the second half to the cone of the constant map. The reverse homotopy
+gives an inverse up to homotopy, relative to the original space.
+
+This proves the natural assertion by taking wedges over the fixed
+grid diagram. For edgeless $H$ the preceding calculation and Hurewicz
+make all discarded sphere maps null for the own family. For arbitrary
+$H$ add isolated vertices. In family I route all permitted rows to
+one such vertex. In family II with at least two rows, route two of
+them to distinct new vertices, and a possible third to either one.
+With a single row use one vertex. The graph $H$ is now a disjoint
+factor, so the calculated arrow is smashed with $T_H^\diamond$.
+This proves sharpness.
+\end{proof}
+
+\subsection{Sharp tests and a limit on naturality}
+
+For family II let $D_S(x)$ count the retained spheres at the end
+of paths with no return, including the initial state. Write
+$u=x^2s/(1-x-x^3)$, with $s,b$ as in Section~\ref{sec:series}.
+Then
+\[
+\begin{array}{c|l}
+ S&D_S\\ \hline
+ 7&1\\
+ 5&1/(1-x^3)\\
+ 3,6&1/(1-x)+u\\
+ 1,4&1+xb+(1+x^2)u\\
+ 2&1+xb+2u/(1-x^3)
+\end{array}
+\qquad
+ \rank\HH_{\ell+j-1}(V)=[x^\ell]D_S(x)(R/Q)^j.
+\]
+Indeed the stops at $J_7$ and $A_k$ contribute one and $x$ times
+the series of the $A_k$ entries. The two orientations of $J_3$ are
+reached with weight $x^2s$ each. Their combined continuations
+allow loops of lengths one and three, the first interchanging
+orientations. Thus the remaining term is $u$ times
+\[
+ j_3+j_6+x^2(e+\bar e)+2x^3(g+x\beta),
+\]
+where $j_3,j_6,e,\bar e,g$ are the table entries at
+$J_3,J_6,E,\bar E,G$ and $\beta$ is the series of the $B_k$ entries.
+A stop in $C_k$ or $D$ gives zero. For family I change only the
+$A_k$ contribution to $xb$. The final formula follows by prefixing
+$j$ returns.
+
+\begin{corollary}\label{cor:two}
+Let $\ell\ge10$ and $H$ be edgeless. The image of $(i_{H,F})_*$
+on reduced integral homology has precisely the ranks of $A$ in
+\eqref{eq:tail} if and only if the joining edges meet both outer
+rows, include two disjoint edges, and for $\ell\ge12$ also meet
+the middle row. For the sharp bound in Theorem~\ref{thm:tail},
+two added isolated vertices suffice uniformly and one does not.
+\end{corollary}
+\begin{proof}
+If an outer row is missed, a $J_3$ or $J_6$ reached from $A_{\ell-2}$
+survives in degree $\ell-1$. If no disjoint pair occurs, $A_{\ell-1}$
+survives there. When both outer rows are met and a disjoint pair
+exists, only $S=5,7$ remain. The extra term for $5$ is
+$x^3/(1-x^3)$ before prefixing returns. It contributes nothing at
+ten or eleven, contributes already at $j=0$ for twelve, and at
+$j=1$ for every larger length since $R/Q$ has positive coefficients
+in all degrees from ten on. Use the two-vertex construction of
+Theorem~\ref{thm:patterns} for sufficiency. With an initially empty
+$H$ a single vertex cannot give a disjoint pair.
+\end{proof}
+
+\paragraph{Why the varying image need not split naturally.}
+For every $\ell\ge11$ a return at $\ell-1$ supplies a terminal $A_0$.
+Even on integral homology for edgeless tails there is no family of
+retractions onto the \emph{entire} images commuting with all
+inclusions of joining sets. In this copy write
+$\partial\mu=\partial\nu=v$. Start with one joining edge $f_2$ in
+the middle row. In the enlarged state
+\[
+ [\nu-\mu]=[\nu-f_2v]+[f_2v-\mu].
+\]
+Add either a top or a bottom joining edge to a second vertex.
+The first class on the right dies in the top enlargement, the second
+in the bottom enlargement. The old class on the left survives in
+both. Any natural retraction onto the full image must therefore send
+both terms on the right to elements with zero old $A_0$ coordinate.
+Indeed this coordinate maps injectively into both enlarged images,
+and no other state maps into it by Lemma~\ref{lem:extension}.
+This contradicts the equality. The common summand of
+Theorem~\ref{thm:tail} is unaffected.

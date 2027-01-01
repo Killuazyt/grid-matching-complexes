@@ -1,0 +1,75 @@
+--- a/continuations.tex
++++ b/continuations.tex
+@@ -96 +96,3 @@
+-$W(7)$, corresponding to the nonbase pole of $S^0$.
++$W(7)$, corresponding to the nonbase pole of $S^0$. When a first
++exterior edge is added to $H$, this pole maps to the cone vertex
++and the other pole to the collapsed base.
+@@ -127,2 +129,5 @@
+-faces. The gluing lemma now proves the assertion inductively
+-\cite[p.~80]{May}. All maps are induced by the single labelled map.
++faces. The inclusion into the product piece is a cofibration. Thus the
++ordinary pushout computes the homotopy pushout by the double mapping
++cylinder comparison~\cite[p.~80]{May}, even though the face opposite
++$v$ maps to a point. Gluing proves the assertion inductively. All
++maps are induced by the single labelled map.
+@@ -161 +166,2 @@
+-levels. This proves nullity on the complement, including reflections.
++levels. This proves nullity on the old complement, including reflections.
++Projection onto the target complement preserves this nullhomotopy.
+--- a/geometry.tex
++++ b/geometry.tex
+@@ -16 +16,2 @@
+-Use cellular chains relative to the basepoint, denoted by $\CC_*^{\rm cell}$.
++Use cellular chains relative to the basepoint, denoted by
++$\CC_*^{\rm cell}(X)=C_*^{\rm cell}(X,\{*\})$.
+@@ -90 +91,2 @@
+-without changing the relative class. This extends the labelled map.
++without changing the relative class. Thus the cellular column is
++precisely $f(e)$. This extends the labelled map.
+@@ -142,2 +144,3 @@
+-Kampen. The base vertex remains available
+-after each step.
++Kampen. At each insertion apply the reduced operation to the preceding
++zigzag and append the comparison from the genuine partial grid.
++The same base vertex remains available throughout.
+@@ -266 +269,2 @@
+-All four-cells have label $7$ and the full $H_2$ vanishes. Realize
++The cell counts in order are $5,18,4$. All four-cells have label $7$
++and the full $H_2$ vanishes. The full $H_3$ has rank nine. Realize
+--- a/exterior.tex
++++ b/exterior.tex
+@@ -37 +37 @@
+-Use the size grading. For a labelled complex $C$, let $E_\mathcal D C$
++Use the size grading. For a labelled complex $C$, let $E_{\mathcal D} C$
+@@ -51,4 +51,7 @@
+-equivalences. Indeed a map of degree $p$ acts on $\sigma z$ with
+-sign $(-1)^{p|\sigma|}$, cancelling the two horizontal terms in the
+-graded commutator. The same sign with $p$ the shift intertwines
+-translations. Thus the transitions apply to both complexes, the
++equivalences. Indeed a labelled homogeneous map of degree $p$ acts on $\sigma z$ with
++sign $(-1)^{p|\sigma|}$, cancelling the two exterior deletion terms in the
++graded commutator. $E_{\mathcal D}(C[r])=(E_{\mathcal D} C)[r]$ by
++the identity on the displayed generators. Our translations keep
++the old differential matrices unchanged, and the sign in the
++extension differential depends only on $|\sigma|$. Thus the transitions
++apply to both complexes, the
+--- a/patterns.tex
++++ b/patterns.tex
+@@ -166 +166,4 @@
+-$P_S$. The inclusion of the common part in $Z$ is a cofibration.
++$P_S$. The common part is a CW subcomplex of $Z$. Indeed the cells are
++indexed by an old nonbasepoint cell and a permitted exterior face,
++and the indicated sets of cells are closed under attaching faces.
++Thus its inclusion is a cofibration.
+@@ -201,0 +205,10 @@
++These vertex bounds are best possible uniformly over $H$.
++Test on the empty tail. In family II with $|S|\ge2$, no single
++vertex attains the bound since all $b_{\ell-1}\ge3$ classes of
++$A_{\ell-1}$ would survive, compared with at most one in the table.
++In the remaining families one vertex suffices. Zero vertices cannot
++suffice when an outer row is permitted, by the occurrences of
++$J_3,J_6$ in every length from three. With only the middle row
++permitted the same argument uses $E$ from length five onwards.
++At $\ell=4$ the middle row alone preserves everything.
++

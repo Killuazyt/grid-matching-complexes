@@ -406,3 +406,16 @@ check-three-raw-inclusions:
 	$(PYTHON) -B research/reviews/three-direct/relative/check_raw.py \
 	    4,3,0 4,3,2 4,3,3 5,3,0 5,3,2 5,3,3 \
 	    6,3,0 6,3,2 6,3,3 7,2,0 7,2,2 7,2,3
+
+.PHONY: check-three-exterior check-three-exterior-review
+check-three-exterior:
+	$(PYTHON) -B research/reviews/three-attachments/maps/check_targets.py --through 12 --series 55 --direct-lengths 5
+	$(PYTHON) -B research/reviews/three-attachments/maps/check_padding.py --through 100
+
+EXTERIOR_REVIEW = research/reviews/three-exterior
+check-three-exterior-review:
+	$(PYTHON) -B -I $(EXTERIOR_REVIEW)/field/check_field.py
+	$(PYTHON) -B $(EXTERIOR_REVIEW)/integral/check_integral.py 24
+	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/check.py
+	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/board.py 9
+	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/pi.py

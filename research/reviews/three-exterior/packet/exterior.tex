@@ -1,0 +1,223 @@
+\section{A common denominator for fixed attachments}\label{sec:exterior}
+
+We now count the homology of the whole target. The exterior graph
+may have edges and its matching complex may have torsion.
+An attachment $\mathcal D=(H,F)$ specifies this graph and its joining
+edges to the three row bits. Identify these bits with the last
+column at each length $n$. Write $X_{n,\mathcal D}$ for the resulting
+matching complex. In this section keep $\mathcal D$ fixed as $n$ varies.
+
+\begin{theorem}\label{thm:exterior}
+Fix a field and an inclusion $\mathcal D\subseteq\mathcal D'$ of
+attachments. In degree $n+j-1$ let $b_{n,j}'$ denote any one of
+the following dimensions in reduced homology.
+\begin{itemize}
+\item The Betti number of either space or of the relative pair.
+\item The rank, nullity or cokernel dimension of the inclusion
+$X_{n,\mathcal D}\to X_{n,\mathcal D'}$ on homology.
+\end{itemize}
+Then $b_{n,j}'=0$ for $j<0$, and for some computable polynomial
+$P'\in\Z[x,t]$,
+\[
+ \sum_{n\ge1,\ j\ge0} b_{n,j}'x^nt^j
+ =\frac{P'(x,t)}{Q(x)-tR(x)}.
+\]
+If $M$ counts the matchings of $H'\cup F'$ including the empty one,
+we may take $\deg_x P'\le 3M+18$. Factors may cancel.
+\end{theorem}
+
+Thus a fixed attachment can change the numerator without requiring
+a new recurrence. The proof will also apply to lengths of modules
+over $\Z/p^a$ for a prime $p$ and $a\ge1$, with bound $3aM+18$.
+By length here we mean the base-$p$ logarithm of the order, which
+is additive on short exact sequences. For a field use dimension.
+
+\subsection{Extension on chains}
+
+Use the size grading. For a labelled complex $C$, let $E_\mathcal D C$
+have a copy of $C(\lambda(\sigma))$ translated by $|\sigma|$ for
+every exterior matching $\sigma$, including the empty one. Order
+the exterior edges first, giving
+\[
+ \partial(\sigma z)=(\partial\sigma)z+(-1)^{|\sigma|}\sigma\partial z.
+\]
+Deletion in the first term uses the level inclusions. This gives
+the augmented chains of $X_{n,\mathcal D}$ from those of $M_n$,
+including in lengths below four. For $\mathcal D\subseteq\mathcal D'$
+use a common edge order and also consider the quotient functor
+$E_{\mathcal D'}/E_{\mathcal D}$. All three constructions commute
+with direct sums, preserve unions of subcomplexes spanned by
+subsets of the basis and preserve labelled chain homotopy
+equivalences. Indeed a map of degree $p$ acts on $\sigma z$ with
+sign $(-1)^{p|\sigma|}$, cancelling the two horizontal terms in the
+graded commutator. The same sign with $p$ the shift intertwines
+translations. Thus the transitions apply to both complexes, the
+inclusion and its quotient simultaneously. In particular a new
+choice of representatives for each restriction is unnecessary.
+
+\subsection{Growing a state one segment at a time}\label{sec:grow}
+
+Fix any of these three functors. Write $h_i$ for the homology
+length in normalized state degree $i$ after extension. Each of
+$A_k,B_k,C_k$ is a string of segments, with special cells at the
+ends. We show that $h_i(k+3)-h_i(k)$ is eventually constant, with
+the same constant for all three residues in a given family.
+
+Suppose a segment $B$ is added to a prefix $P_0$ along a single
+old vertex. Let $V,V'$ denote the extended complexes of the input
+and output vertices. In degree $i$ let $a_i,b_i$ be the homology
+maps from these two complexes into the extended segment, and let
+$K_i$ be the kernel from $H_i(V)$ into the extended prefix.
+The updated kernel and the length increment satisfy
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ K'_i &= b_i^{-1}(a_i K_i),\\
+ h_i(P_0\cup B)-h_i(P_0)
+ &=h_i(B)-\operatorname{length}H_i(V)\\
+ &\quad+\operatorname{length}(K_i\cap\ker a_i)
+       +\operatorname{length}(K_{i-1}\cap\ker a_{i-1}).
+\end{aligned}
+\end{equation}
+Indeed the extended intersection embeds in the two pieces with
+opposite signs, with cokernel the extended union. The long exact
+sequence gives both formulas, the first by testing when
+$(0,b_i y)$ is in the image of this signed map. The increment
+formula also works for a final piece with no output.
+
+The update preserves inclusion of kernels. For a repeating segment
+or a full period, it suffices to show the initial kernels are
+contained in their first updates. They then increase and stabilize.
+Let $B_*$ bound the total homology length at each extended single
+vertex. One may take $B_*=M$ over a field and $aM$ over $\Z/p^a$.
+At most $B_*$ strict updates occur. After stabilization the increment
+per period is constant and the final piece contributes a constant.
+We check the initial inclusions explicitly.
+
+\paragraph{The $A$ family.}
+Grow from left to right. An ordinary segment joins $v_{i-1}$ to
+$v_i$ with both masks zero and cells $\alpha_i,\beta_i,\gamma_i,r_i$.
+For residue zero begin with a lone vertex, so the kernel is zero.
+For residue two begin with $v_0$ and its filling $\beta_0$. The next
+output has the identical filling $\beta_1$, giving the inclusion.
+For residue one start with the entire exceptional first segment.
+Lowering the mask of $v_0$ from $2$ to $0$ maps this segment to the
+ordinary one identically at the output. Thus its kernel is contained
+in the ordinary update from zero, hence in its own next update.
+At the right end add $\mu,\nu$.
+
+\paragraph{The $B$ family.}
+Grow from right to left. Start with $v_p,\gamma_{p+1},R_3,r_R$,
+where $\partial r_R=\gamma_{p+1}-R_3$. Each ordinary segment goes
+from $v_i$ to $v_{i-1}$ for $i>l$. A labelled chain map from the
+initial piece to that segment sends its vertex to the output and
+\[
+ \gamma_{p+1}\mapsto\gamma_i,\qquad
+ R_3\mapsto\beta_i-\alpha_i,\qquad r_R\mapsto r_i .
+\]
+This gives the required inclusion. After $p-l$ segments attach
+$\alpha_l,L_6,r_L$, also $\beta_0$ in residue two, or
+$\beta_1,\gamma_1,r_1$ in residue one. In particular the exceptional
+$\gamma_1$ of mask $5$ never lies in a repeated segment.
+
+\paragraph{The $C$ family.}
+For $k\ge1$ start with the first vertex and its full-mask filling.
+Add path edges with successive vertices. After three steps the
+colour is the same. Map the initial vertex to the output and the
+filling to the old filling plus the three oriented path edges.
+The full label allows this map and proves the inclusion for a full
+period. The term $C_0$ is separate.
+
+\paragraph{Common increments.}
+In $A,B$ increasing $k$ by three adds two ordinary segments. For
+$C$ it adds one period. Within each family the eventual increments
+agree across the three residues. Indeed compare the states with
+indices $3m,3m+1,3m+2$. They have isomorphic interior subcomplexes
+after omitting boundedly many end cells, independently of $m$.
+For $C$ drop the full-label filling and align the two cyclic words
+by shifting at most two positions. The extensions still differ
+from their common part by boundedly many generators. The exact
+sequences of these pairs bound the difference in lengths in each
+degree, forcing the eventual slopes to agree. Reflection merely
+interchanges row bits throughout. For $k\ge3B_*+3$ the required
+number of segments or periods has been reached in every case.
+
+For an inclusion write $a_i',b_i',c_i'$ for the initial, final and
+relative homology lengths and $u_i$ for the image length, all on
+one terminal state. Exactness gives
+\[
+ u_i=b_i'+a_{i-1}'-c_i'-u_{i-1},\qquad u_{-1}=0.
+\]
+Thus the same increment assertion holds for image, kernel and cokernel.
+
+\subsection{Summation and torsion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exterior}]
+For any of the statistics just considered use
+$w_W(t)=\sum_i h_i(W)t^{i-a(W)}$ at a terminal state $W$, with the
+potential from Section~\ref{sec:tail}. This is a polynomial. When
+$a(W)=1$ the old degree-zero homology vanishes and no new zero-cell
+is introduced. A relative extension has no degree-zero generators.
+The degree is bounded independently of the state, since an exterior
+matching has bounded size.
+
+Use $W_A,W_{B,\pm},W_{C,\pm}$ for the $x$-series of weights indexed
+by $k$, with $+$ for a displayed state and $-$ for its reflection.
+Multiplying each series by $L=(1-x)(1-x^3)$ gives a polynomial of
+$x$-degree at most $3B_*+6$, by taking the difference of two
+successive three-step increments. Write $J_+=J_3$, $J_-=J_6$. The
+paths without a return, including all possible stopping states,
+have generating function $N$ given by
+\[
+\begin{aligned}
+ Z_{B,\pm}&=W_{B,\pm}+xs(W_{C,+}+W_{C,-}),\\
+ Z_{G,\pm}&=w_{G^\pm}+x Z_{B,\pm}+xW_{C,\pm},\\
+ U_\pm&=w_{J_\pm}+xw_{D^\pm}+x^2w_{E^\pm}+x^3 Z_{G,\pm},\\
+ N&=w_{J_7}+xW_A+x^2s\frac{U_++U_-}{1-x-x^3}.
+\end{aligned}
+\]
+These formulas follow by stopping in each family or taking its
+exit in \eqref{eq:transitions}. The last denominator sums the one-
+and three-step loops, adding the two orientations. Prefixing returns
+gives the full series $N/(1-tR/Q)$. Its formal constant term is
+$w_{J_7}$, which for an absolute statistic counts just the tail
+in the size grading. Hence
+\[
+ P'=QN-(Q-tR)w_{J_7}.
+\]
+Indeed $QN$ is polynomial since $s=(x+x^2)/L$ and at most three
+factors of $L$ are needed. In $QN$ the largest possible increase
+over the bound $3B_*+6$ on a family numerator is twelve, from
+$xQW_A$. The correction has $x$-degree at most sixteen. This proves
+the stated bound in both coefficient settings.
+\end{proof}
+
+\begin{corollary}\label{cor:torsion-primes}
+For a fixed attachment, only finitely many primes occur in the
+integral homology over all lengths and degrees. They occur already
+at lengths at most $3M+18$. The same holds for relative homology
+of a fixed pair of attachments. For a fixed prime $p$ and $a\ge1$
+the number of cyclic $p$-primary factors of exponent exactly $p^a$
+in each degree has a series with the same denominator $Q-tR$.
+\end{corollary}
+\begin{proof}
+A difference between mod-$p$ and rational Betti numbers detects
+$p$-torsion in that degree or the preceding one by the universal
+coefficient theorem. If this difference is ever nonzero, its first
+nonzero $x$-coefficient occurs within the numerator bound, since
+$Q(0)=1$ and $R(0)=0$. Each of the finitely many complexes in that
+range has only finitely many torsion primes.
+
+Let $F_a$ be the corresponding series of homology lengths over
+$\Z/p^a$, with $F_0=0$, and let $F_{\mathbb Q}$ count rational ranks.
+If $T_a$ counts cyclic factors of order at least $p^a$ in the
+$p$-primary part, then
+\[
+ (1+t)T_a=F_a-F_{a-1}-F_{\mathbb Q}.
+\]
+Indeed a cyclic factor contributes the same length in its own
+degree and, by the torsion product, one degree higher. The
+difference of lengths at successive $a$ is one precisely for
+the factors counted. The numerator after multiplication by $Q-tR$
+is divisible by $1+t$ in $\Z[x,t]$, by evaluating each finite
+$t$-polynomial at $-1$. Thus $T_a-T_{a+1}$ has the claimed form.
+\end{proof}
