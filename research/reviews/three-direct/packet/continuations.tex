@@ -1,0 +1,194 @@
+\newpage
+\section{Attaching an arbitrary graph}\label{sec:tail}
+
+Fix $\ell\ge4$ and a finite simple graph $H$ disjoint from $G_\ell$.
+Allow any set $F$ of joining edges from the last column to $H$.
+Write $T_H=\M(H)$ and
+\[
+ i_{H,F}:M_\ell*T_H=X_{H,\varnothing}\longrightarrow X_{H,F}
+   =\M(G_\ell\sqcup H+F)
+\]
+for the inclusion. The join here is simplicial, so an edgeless $H$
+leaves the source unchanged. Use the fixed base vertex of
+Proposition~\ref{prop:diagram}. Naturality will mean compatibility
+with inclusions $H\subseteq H'$, $F\subseteq F'$ fixing the grid,
+in the based homotopy category. We use
+$T_H^\diamond=|S^0*T_H|$ based at one pole. It is $S^0$ for edgeless
+$H$, with no choice of a vertex of $T_H$ required.
+
+\begin{theorem}\label{thm:tail}
+With $d_{\ell,j}=[x^\ell](R/Q)^j$ put
+\begin{equation}\label{eq:tail}
+ A=\bigvee_{j=1}^{\lfloor\ell/10\rfloor}\bigvee^{d_{\ell,j}}
+   S^{\ell+j-1},\qquad A_H=A\wedge T_H^\diamond.
+\end{equation}
+There are natural equivalences $X_{H,F}\simeq A_H\vee D_{H,F}$
+under which $i_{H,F}$ is the identity on $A_H$ wedged with a map
+of complements. Thus for every coefficient group the image of
+$(i_{H,F})_*$ on reduced homology contains $\HH_*(A_H)$ as a direct
+summand.
+
+For every $H$ this lower bound is attained after allowing new
+isolated vertices of $H$, which leave the source unchanged. With
+one private leaf at each last-column vertex, the map of complements
+is nullhomotopic. In particular the bound concerns the image from
+the original complex, with no upper bound asserted on the homology
+created by the attachment.
+\end{theorem}
+
+When $H$ has edges the sphere of dimension $\ell+j-1$ gives a copy
+of $\Sigma^{\ell+j}T_H$ up to homotopy, by collapsing a suspension
+interval over any vertex. At $\ell=10$ this yields two copies of
+$\Sigma^{11}T_H$. The statement includes graphs with torsion in
+their matching complexes.
+
+\subsection{Counting returns}
+
+Regard the direct sums in \eqref{eq:transitions} as choices of
+successive labelled states, keeping multiplicities. A return is a positive-time visit
+to $J_7$. Put $a(X)=1$ for $A_k,B_k,D,G$ and zero otherwise,
+using the same value for a reflection. Each step $X\to Y[h]$ satisfies
+\[
+ h-1+a(Y)-a(X)=\indicator{Y=J_7}.
+\]
+Weight that step by $x$ times $t$ to this exponent. From $J_7$
+to its first return the four factors, ending successively at
+$J_3,G,C_0,J_7$ up to reflection, give
+\[
+ (2x^2s)\,\frac{x^3}{1-x-x^3}\,x(1+2xs)\,(xtc)=t\frac RQ .
+\]
+Indeed the first and third factors sum the possible stays in the
+$A$ and $B$ families. At $J_3$ one may loop in one or three steps
+before taking three steps to $G$. The last factor sums the $C$ family.
+Concatenating $j$ first returns gives $d_{\ell,j}$ copies of
+$J_7[\ell+j]$ in $T^\ell J_7$ by telescoping. At eleven, $d_{11,1}=10$
+whereas $b_{11,1}=12$. The other two classes come from a return at
+ten followed by $J_7\to A_0$. The two shortest returns
+are given by the following path and the one obtained by reflecting
+its suffix starting at $J_3$. We omit the shifts.
+\[
+ J_7\longrightarrow A_0\longrightarrow A_1\longrightarrow J_3
+ \longrightarrow D\longrightarrow E\longrightarrow G
+ \longrightarrow C_0\longrightarrow C_1\longrightarrow C_2
+ \longrightarrow J_7 .
+\]
+
+\subsection{All exterior edges at once}\label{sec:extension}
+
+Let $K$ be the matching complex on just the edges in $H$ and $F$.
+For a face $\sigma$ of $K$ let $\lambda(\sigma)$ be the mask left
+free in the last column. In particular $\lambda(\varnothing)=7$.
+For any finite labelled space $W$ as in Section~\ref{sec:geometry}
+and an auxiliary vertex $v$ form the based space
+\[
+ \mathcal E_K(W)=
+ \frac{\displaystyle\bigcup_{\sigma\in K}
+       W(\lambda(\sigma))\times |v*\sigma|}
+ {\displaystyle\{*\}\times|v*K|\ \cup\
+    \bigcup_{\varnothing\ne\sigma\in K}
+       W(\lambda(\sigma))\times|\sigma|}.
+\]
+The numerator is a subspace of $W(7)\times |v*K|$.
+For $\sigma=\varnothing$ the simplex $v*\sigma$ is a point.
+With $F=\varnothing$ this gives
+$\mathcal E_{T_H}(W)= W(7)\wedge T_H^\diamond$, using the cone on
+$T_H$ modulo its base. For $T_H=\{\varnothing\}$ the result is
+$W(7)$, corresponding to the nonbase pole of $S^0$.
+
+\begin{lemma}\label{lem:extension}
+There is a natural homotopy equivalence
+$X_{H,F}\to\mathcal E_K(M_\ell)$. The construction $\mathcal E_K$
+preserves based wedges and carries level equivalences to homotopy
+equivalences, naturally in the exterior graph.
+\end{lemma}
+\begin{proof}
+Collapse the cone $u_0*K$ in $X_{H,F}$. The result is homeomorphic
+to $\mathcal E_K(M_\ell)$. Indeed the coordinate of $v$ is the total
+barycentric weight of grid edges. At positive weight multiply the
+normalized grid point by this weight and keep the exterior
+coordinates. At zero weight the resulting face is entirely exterior
+and hence collapsed. These formulas on the product pieces give
+a continuous bijection from the displayed quotient to the collapsed
+complex, a homeomorphism by compactness. Collapsing the contractible
+subcomplex is a homotopy equivalence. The quotient works for all
+inclusions at once.
+
+The wedge assertion follows directly from the formula. Start with
+$W(7)$ and add the exterior faces in order of increasing size.
+For $|\sigma|=m\ge1$ put $Z=W(\lambda(\sigma))$. Attach
+$Z\times\Delta^m$ along
+\[
+ (Z\times\partial\Delta^m)\cup(\{*\}\times\Delta^m).
+\]
+The face opposite $v$ goes to the basepoint. The other faces use
+the inclusions into the levels for smaller faces. These are CW
+attaching pairs. A level equivalence induces equivalences on the
+pieces and the attaching subspaces, using gluing along the basepoint
+faces. The gluing lemma now proves the assertion inductively
+\cite[p.~80]{May}. All maps are induced by the single labelled map.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Apply the lemma to the fixed zigzag of Proposition~\ref{prop:diagram}.
+Every terminal $J_7$ gives a sphere whose sole nonbasepoint cell
+has label $7$. Every exterior face using a joining edge requires
+a proper level, on which this summand is a point. Its contribution
+is therefore unchanged from $F=\varnothing$. The return calculation
+gives exactly $A_H$. The other terminal states supply $D_{H,F}$.
+This is a zigzag of natural maps which are objectwise equivalences,
+so its inverses in the based homotopy category are natural there.
+
+For sharpness add three isolated vertices to $H$ and join them to
+distinct last-column vertices, one apiece, with no other joins.
+Let $U=M_\ell$ and $P\subset U$ consist of matchings missing at
+least one last-column vertex. In the matching complex $U^+$ of the
+grid with these leaves the matchings with grid part in $P$ form
+the union of the three closed stars of the leaf edges. This is a
+contractible star cluster~\cite[Lemma~3.2]{Barmak}. Indeed every
+nonempty intersection is the star of the corresponding face,
+since the leaf edges are disjoint and compatibility is pairwise.
+The union is contractible by gluing. Its collapse identifies
+$U\to U^+$ with $U\to U/P$ up to a target equivalence.
+
+Here $P$ is the union of the three levels $3,5,6$. Intersections
+are levels, so gluing transports this union and the quotient map
+through the zigzag of Proposition~\ref{prop:diagram}. On a terminal
+$J_7$ the quotient is the identity. On $J_3,J_6$ it is constant.
+The states $C_k,D$ are contractible after forgetting labels. In
+$A_k,B_k,G,E$ the full-label cells, if present, lie one dimension
+above the only homology degree. The sphere maps giving a basis can
+be made cellular and therefore land in the union of the proper
+levels. This proves nullity on the complement, including reflections.
+Finally the given graph $H$ is disjoint from the grid with leaves.
+Joining the arrow with $T_H$ amounts up to equivalence to smashing
+it with $T_H^\diamond$, by the cone collapse of
+Lemma~\ref{lem:extension} with no joining edges. This proves equality
+on the image, also with arbitrary coefficients.
+\end{proof}
+
+\paragraph{A geometric check at ten.}
+For $\ell=10$ one can see the two summands before suspension.
+Both $F_\pm$ of Section~\ref{sec:witness} cover the last column,
+so in $\M(G)$ their links are precisely $T=\M(H)$. Delete all
+cofaces of the two markers, including the markers themselves.
+To restore one marker $F$ one attaches the contractible complex
+$\Delta(F)*T$ along $\partial\Delta(F)*T$. The latter inclusion
+factors through $(V\setminus\mathring F)*T$ for the corresponding
+sphere $V$. This subcomplex is contractible and survives both
+deletions by the private-edge test. Since the inclusions are
+cofibrations, each restoration splits off the suspension of
+$\partial\Delta(F)*T$, hence $\Sigma^{11}T$. If $H$ is edgeless,
+joining simplicially with $\{\varnothing\}$ leaves the other factor
+unchanged and we obtain $S^{10}$. This verifies the same summand
+types without identifying the two choices of sphere maps.
+
+\begin{corollary}
+Join the last column of $G_{10}$ to the complete graph $K_7$ by
+any set of edges. For the resulting graph $G$, the group
+$\HH_{12}(\M(G);\Z)$ contains $(\Z/3)^2$ as a direct summand.
+\end{corollary}
+\begin{proof}
+Bouc's theorem, in the form of~\cite[Theorem~4.2]{JonssonExact} with
+$r=2$, gives $\HH_1(\M(K_7);\Z)\cong\Z/3$. Apply
+Theorem~\ref{thm:tail} and the suspension isomorphism.
+\end{proof}

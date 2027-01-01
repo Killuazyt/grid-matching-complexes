@@ -41,7 +41,8 @@ The [attachment reviews](research/reviews/three-attachments) distinguish
 the part of the homology that comes from the original strip from the
 classes created by new edges. The guaranteed part has a simultaneous
 splitting and its lower bound is attained. The [comparison with earlier work](docs/three-row-audit/attachments.md)
-explains which ingredients of the proof are classical.
+explains which ingredients of the proof are classical. A [direct topological proof](research/reviews/three-direct)
+starts at four columns and preserves all eight levels throughout.
 
 ### Reading guide
 

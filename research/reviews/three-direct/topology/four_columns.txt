@@ -1,0 +1,44 @@
+All eight link lists pass. Exceptional pairs in the alternative proof: [(14, 58), (14, 69), (25, 78)]
+M1, M2, M3 have the predicted free reduced homology.
+K7 reduced H1 is Z/3. Its remaining 1 by 21 differential has entries of gcd 3.
+Relative cells before cancellation: 821 [(0, 16), (1, 102), (2, 267), (3, 302), (4, 123), (5, 11)]
+Equal-label integral unit cancellations: 397
+Cells after cancellation: 27 [(2, 5), (3, 18), (4, 4)]
+Projection, inclusion and the full labelled homotopy identity passed.
+Both directions of the labelled isomorphism and the lift to relative chains passed.
+Named state generators -> minimized grid chains
+v0 {484: 1, 379: -1, 349: 1}
+v1 {379: -1, 175: -1, 349: 1}
+v2 {175: -1}
+x {349: -1}
+xb {513: -1, 379: -1, 175: -1, 349: 1}
+a1 {369: -1}
+a2 {139: 1, 518: -1}
+b1 {668: 1}
+b2 {689: 1}
+g1 {733: 1, 793: -1}
+g2 {733: 1, 739: -1, 592: -1, 438: -1, 289: 1, 430: 1}
+mu {182: 1}
+nu {289: 1}
+e4 {793: 1}
+e3 {357: 1}
+e1 {518: 1}
+e6 {592: -1, 438: -1, 289: 1, 430: 1}
+r1 {813: -1}
+r2 {744: 1, 597: 1}
+t {801: -1}
+tb {597: -1}
+J3.1 {391: 1, 139: 1, 518: -1, 357: -1}
+J3.2 {491: 1, 369: 1, 182: 1}
+J3.3 {521: 1, 139: -1, 182: 1}
+J6.1 {430: 1, 793: 1}
+J6.2 {733: 1, 739: -1, 592: -1, 430: 1, 793: 1}
+J6.3 {575: 1, 793: 1, 739: -1, 592: -1, 438: -1, 430: 1}
+mask 0 free reduced homology by dimension {2: 5}
+mask 1 free reduced homology by dimension {2: 4}
+mask 2 free reduced homology by dimension {2: 5}
+mask 3 free reduced homology by dimension {3: 3}
+mask 4 free reduced homology by dimension {2: 4}
+mask 5 free reduced homology by dimension {2: 1}
+mask 6 free reduced homology by dimension {3: 3}
+mask 7 free reduced homology by dimension {3: 9}

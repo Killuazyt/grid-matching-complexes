@@ -11,8 +11,10 @@ records the earlier tools and nearby statements. Two independent
 calculations of the restricted row counts and the kernel agree.
 Run `make check-three-attachments-review`. Compare [the proposed
 four-column start](../research/reviews/three-attachments/arrow/report.md)
-with the suspended proof in `d8f3c69`. It also needs independent
-review in the revised typeset text. Investigate the entire target for
+with the suspended proof in `d8f3c69`. See the [two fresh reports](../research/reviews/three-direct)
+on the frozen direct proof and the independent calculation of the
+27 cells at length four. Run `make check-three-four-start` and
+`make check-three-raw-inclusions`. Check the typeset text on revision. Investigate the entire target for
 edgeless tails, distinguishing it from the old homology image.
 
 ## First manuscript re-examination

@@ -26,6 +26,9 @@
 * Obtained a sharp simultaneous summand for attachment maps. Added
   two reviews, a prior-art comparison, a table of the old images and
   integral comparisons for 4,290 grid and edge-pattern cases.
+* Gave an unsuspended eight-level proof starting at four columns.
+  Added two fresh readings, an independent retraction of 821 cells
+  to 27 and raw calculations of the actual inclusion kernels.
 
 ## 2026-12-31
 

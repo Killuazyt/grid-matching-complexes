@@ -397,3 +397,12 @@ check-three-attachments-review:
 	$(PYTHON) -B research/reviews/three-attachments/arrow/check_rows.py --through 24 --direct 7
 	$(PYTHON) -B research/reviews/three-attachments/maps/check_images.py --through 12
 	$(PYTHON) -B research/reviews/three-attachments/graph_images.py --through 13 --vertices 4
+
+.PHONY: check-three-four-start check-three-raw-inclusions
+check-three-four-start:
+	$(PYTHON) -B research/reviews/three-direct/topology/four_columns.py
+
+check-three-raw-inclusions:
+	$(PYTHON) -B research/reviews/three-direct/relative/check_raw.py \
+	    4,3,0 4,3,2 4,3,3 5,3,0 5,3,2 5,3,3 \
+	    6,3,0 6,3,2 6,3,3 7,2,0 7,2,2 7,2,3

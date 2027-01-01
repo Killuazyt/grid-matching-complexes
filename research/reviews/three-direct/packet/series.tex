@@ -1,0 +1,140 @@
+\section{The rank series}\label{sec:series}
+
+Introduce the bivariate series
+\begin{equation}\label{eq:betti}
+ F(x,t)=1+\sum_{n\ge1}\sum_{j\in\Z}\beta_{n+j-1}(n)x^nt^j .
+\end{equation}
+At first this is a formal series in $x$ with Laurent polynomial
+coefficients in $t$. We keep the artificial constant term supplied
+by the empty matching.
+
+\begin{theorem}\label{thm:series}
+For $n\ge1$ the reduced homology of $M_n$ is free abelian and nonzero
+exactly in degrees $n-1,\ldots,n-1+\lfloor n/10\rfloor$.
+With the polynomials of \eqref{eq:pqr},
+\[
+ F(x,t)=\frac{P(x)}{Q(x)-tR(x)}.
+\]
+\end{theorem}
+\begin{proof}
+Freeness follows from Proposition~\ref{prop:transitions}. For each
+state $X$ set
+\[
+ h(X;t)=\sum_q\rank H_q(X)t^q,\qquad
+ \Phi_X=\sum_{m\ge0}(x/t)^m h(T^mX;t).
+\]
+Then $\Phi_X=h(X;t)+(x/t)\Phi_{TX}$, translations multiply by
+the appropriate power of $t$, and reflection leaves $\Phi_X$
+unchanged. We have $F=\Phi_{J_7}$. Write $s,b,c$ for the series in
+$x$ with coefficients $s_k,b_k,c_k$. Their first differences give
+\[
+ s=\frac{x+x^2}{L},\qquad b=s+\frac1{1-x},\qquad c=xs .
+\]
+Let $U=\Phi_{J_3}$ and $C=\Phi_{C_0}$. The three infinite families
+in \eqref{eq:transitions} give
+\begin{equation}\label{eq:families}
+ \Phi_{A_0}=tb+2xtsU,\qquad
+ \Phi_{B_0}=tb+2xtsC,\qquad
+ C=xtcF .
+\end{equation}
+For instance
+$\Phi_{A_k}=tb_k+x\Phi_{A_{k+1}}+2xts_kU$. Iteration proves the
+first identity coefficientwise, since each additional step introduces
+a factor of $x$. The other two identities follow in the same way.
+
+The remaining equations are
+\[
+\begin{aligned}
+ F&=1+(x/t)\Phi_{A_0},&
+ U&=1+xU+(x/t)\Phi_D,\\
+ \Phi_D&=xt\Phi_E,&
+ \Phi_E&=1+xU+(x/t)\Phi_G,\\
+ \Phi_G&=t+x\Phi_{B_0}+xtC .
+\end{aligned}
+\]
+Substitution yields
+\begin{equation}\label{eq:elim}
+\begin{aligned}
+ F&=1+xb+2x^2sU,\\
+ (1-x-x^3)U&=1+x^2+x^3+x^4\bigl(b+(1+2xs)C\bigr).
+\end{aligned}
+\end{equation}
+Using $C=xtcF$ and clearing $L^3$ gives $(Q-tR)F=P$. In detail,
+\[
+\begin{aligned}
+ P&=L^3\bigl((1+xb)(1-x-x^3)+2x^2s(1+x^2+x^3+x^4b)\bigr),\\
+ R&=2x^7 L^3 sc(1+2xs).
+\end{aligned}
+\]
+Expanding these two polynomials gives \eqref{eq:pqr}.
+
+Since $Q(0)=1$ and $R$ begins in degree ten, there is no negative
+power of $t$ in $F$. Moreover $F(x,0)=P/Q$ has positive coefficients
+in all degrees by \eqref{eq:elim}. Indeed $b_k\ge1$. Since $C=xtcF$ has zero constant term in
+$t$, \eqref{eq:elim} gives
+$U(x,0)=(1+x^2+x^3+x^4b)/(1-x-x^3)$ with nonnegative coefficients. Also $R/Q$ has nonnegative coefficients and leading term
+$2x^{10}$. Hence $[t^j]F=(P/Q)(R/Q)^j$ for $j\ge0$ has a positive
+coefficient in every degree at least $10j$ and no others.
+\end{proof}
+
+There are two ways to cross-check the elimination. Setting $t=-1$ gives
+\eqref{eq:euler}, since $P(1-2x-2x^3+4x^4+2x^5+x^6)=L(Q+R)$.
+The coefficient of $x^{10}t$ is $2$ even though the ordinary sign
+at length ten is positive. Theorem~\ref{thm:series} proves all the
+rank assertions without any homotopy classification.
+
+\subsection{A finite multiplicity formula}\label{sec:finite}
+
+For Question~20 of~\cite{GSS} we give a version of \eqref{eq:main}
+using only finite sums of binomial terms. It also computes
+$d_{n,j}=[x^n](R/Q)^j$, used in Section~\ref{sec:tail}.
+Let $r=n-10j$. For nonnegative $a,k$ write
+$H(a,k)=\binom{a+k-1}{k}$ if $a>0$ and $H(0,k)=\indicator{k=0}$.
+For nonnegative $h,q,c$ put
+\[
+\begin{aligned}
+ T_{j;h,q,c}(r)
+ &=\sum_{\substack{0\le i\le j,\ k,u,v\ge0\\
+            u\le 2j+i+h,\ w\ge0}}
+  2^i\binom ji H(j+c,k)\binom{2j+i+h}u H(m,v)H(m,w),\\
+ m&=3j+q+c+i+k,\qquad w=r-2i-4k-u-3v .
+\end{aligned}
+\]
+The indices are integers. The sum is empty for $r<0$.
+
+\begin{corollary}\label{cor:finite}
+For $n,j\ge0$, including $b_{0,0}=1$ by convention,
+\[
+\begin{aligned}
+ 2^{-j}d_{n,j}&=T_{j;0,0,0}(r),\\
+ 2^{-j}b_{n,j}&=\sum_{e\in\{0,2\}}\bigl(T_{j;0,1,0}(r-e)
+ +2T_{j;1,1,1}(r-e-3)+2T_{j;1,2,1}(r-e-6)\bigr).
+\end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Write $U=1+x$, $D=1-x-x^3=L-x^4$. Multiplication gives
+\[
+ K=\frac R{2x^{10}Q}=\frac{U^2}{L^2D}\left(1+\frac{2x^2U}L\right),
+ \qquad
+ E=\frac PQ=\frac{1+x^2}L
+ \left(1+\frac{2x^3U}D+\frac{2x^6U}{LD}\right).
+\]
+In $K^j U^h/(L^qD^c)$ choose $i$ second terms in the parenthesis
+of $K$. Expand $(1-x^4/L)^{-j-c}$ with index $k$. What remains
+after extracting $x^{2i+4k}$ and the scalar factors is
+$U^{2j+i+h}L^{-m}$. Take degrees $u,3v,w$ in the three factors
+$(1+x)^{2j+i+h},(1-x^3)^{-m},(1-x)^{-m}$. This gives precisely
+$T_{j;h,q,c}(r)$ as the degree-$r$ coefficient. Use $K^j$ and
+$EK^j$ for the two formulas.
+\end{proof}
+
+For fixed $r\ge0$, the two normalized counts at $n=10j+r$ are
+polynomials in $j$ of degree $r$, with leading coefficient $5^r/r!$.
+In fact $K=1+5x+O(x^2)$ and $E=1+x+O(x^2)$. Expand
+$(1+(K-1))^j$ in the basis $\binom ji$. Only $i\le r$ can
+contribute, and the coefficient at $i=r$ is $5^r$ in both cases.
+For $r\ge1$ their difference, in the order $b-d$, has degree
+$r-1$ and leading coefficient $5^{r-1}/(r-1)!$ by the same argument
+with $E-1$. For instance $b_{10j+1,j}=2^j(1+5j)$ and
+$d_{10j+1,j}=2^j5j$.
