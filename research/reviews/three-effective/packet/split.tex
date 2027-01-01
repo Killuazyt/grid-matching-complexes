@@ -1,0 +1,118 @@
+\subsection{When the entire varying image splits}\label{sec:vary}
+
+Keep the tail edgeless and let the joining board $F$ vary under
+inclusion, allowing more exterior vertices. Write $X(F)$ for the
+target. In the fixed source basis of Theorem~\ref{thm:patterns}
+let $V_F$ be the wedge of the coordinates surviving at $F$. The
+map $V_F\to V_{F'}$ for $F\subseteq F'$ collapses the newly lost
+spheres. The maps $s_F:V_F\to X(F)$ from the old representatives
+are natural in the based homotopy category, since a lost sphere
+maps nullhomotopically. The choice of $V_F$ here depends on $F$.
+
+\begin{proposition}\label{prop:vary}
+For $4\le\ell\le10$ the maps $s_F$ admit natural retractions in
+the based homotopy category. For every $\ell\ge11$ there is no
+natural retraction even on integral reduced homology.
+In fact, for $\ell\ge1$ the integral homology images are natural
+retracts of the targets on homology exactly when $2\le\ell\le10$.
+\end{proposition}
+
+\begin{proof}
+Work one terminal copy at a time. First let $\ell\ge4$.
+Write $Y_F$ for its enlargement and $d$ for the old sphere dimension
+when there are old spheres. We use the model of
+Lemma~\ref{lem:extension}. A nonbasepoint cell has a smallest
+joining board, consisting of the joining edges in its matching.
+All cells of its attaching boundary already occur there.
+An old cell has smallest board $\varnothing$.
+
+\paragraph{The degree assignments.}
+In $J_a,E$ the target copy is unchanged as long as the old class
+survives. The acyclic states need no maps. In $B_k,G$ choose dual
+cocycles for the old basis, taking $\beta_0^*$ or $-e_2^*$ for
+the sole possible survivor on a nonempty board. Use these degrees
+on old $d$-cells and zero on new ones, retaining only the surviving
+coordinates. The two indicated detectors extend by zero when
+the middle row alone is used.
+
+Consider $A_k$ with $k\ge1$. For each degree-$d$ cell prescribe
+the values of fixed old dual cocycles on the following old chain
+$Pz$, projected to the surviving coordinates. Put $Pz=z$ for
+old cells. For new ones use
+\[
+ P(fv_i)=
+ \begin{cases}
+ g_i & f\text{ in row }1,\\
+ \beta_i & f\text{ in row }2,\ i\in I,\\
+ g_0 & f\text{ in row }2,\ i=0,\ \lambda=0,\\
+ a_i & f\text{ in row }4.
+ \end{cases}
+\]
+In residue one $fv_0$ does not exist in the middle row.
+All replacements fill $v_i$. Reflection transports the rule.
+
+For each board these assignments are cocycles. Old boundaries
+give zero. On the boundary of $fx$ for an old $d$-cell $x$ the
+assigned old chain is zero, by the filling bases and
+$a_i-a_{i-1}=\alpha_i$. For $fgv_i$ it is the difference of
+the two chosen fillings. When both fillings avoid their respective
+rows this difference dies on enlargement by the pair argument of
+Section~\ref{sec:patterns}. For the exception $g_0$ in the middle
+row the other row is either $1$, giving zero, or $4$, giving
+$\pm w_0$ on homology. Here $p\ge1$ since $k$ is positive and
+divisible by three. By \eqref{eq:beta} the class $w_0$ is also
+$[\beta_1-a_1]$, killed by that same pair of rows. Thus in all
+cases the surviving coordinates vanish.
+
+\paragraph{Compatible maps of spaces.}
+For each copy with bottom cells in dimension $d-1$ collapse that
+skeleton. On the $d$-cells give maps to the surviving wedge with
+the assigned degrees. Choose a map on each cell at its smallest
+board and compose with wedge projections on all larger boards.
+Proceed in the same way on $(d+1)$-cells. At the smallest board
+the boundary map is null by the cocycle equations and Hurewicz
+for the wedge of $d$-spheres. Choose one extension there.
+The maps on its boundary agree with the projected choices on
+all larger boards by construction.
+
+Any cell of dimension at least $d+2$ in $A_k$ requires a disjoint
+triple, since a degree-$d$ cell uses two rows and an old top cell
+uses all three. In $B_k,G$ it requires at least two disjoint
+joining edges. In either case the surviving wedge is trivial at
+its smallest board. This completes the compatible maps. For
+$J_a,E$ use any fixed equivalence on the unchanged copy and
+collapse once the corresponding class dies. The composite with
+$s_F$ is the identity up to homotopy by the dual degrees on each
+copy. All constructions transport across the natural equivalence
+of Section~\ref{sec:tail}. There is no terminal $A_0$ for
+$4\le\ell\le10$.
+
+\paragraph{The obstruction and the short lengths.}
+For $\ell\ge11$ a return at $\ell-1$ supplies a terminal $A_0$.
+At $\ell=1$ the initial step itself gives $A_0$. In this copy write
+$\partial\mu=\partial\nu=v$. Start with one joining edge $f_2$ in
+the middle row. In the enlarged state
+\[
+ [\nu-\mu]=[\nu-f_2v]+[f_2v-\mu].
+\]
+Add either a top or a bottom joining edge to a second vertex.
+The first class on the right dies in the top enlargement, the second
+in the bottom enlargement. The old class on the left survives in
+both. Any natural retraction onto the full image must therefore send
+both terms on the right to elements with zero old $A_0$ coordinate.
+Indeed this coordinate maps injectively into both enlarged images,
+and no other state maps into it. This contradicts the equality.
+
+For this last argument and the two remaining lengths it suffices to
+use the natural direct sum on chains of Section~\ref{sec:exterior},
+valid also below four columns. At length two the state is a shift
+of $A_1$ and at three the states are shifts of $A_2,J_3,J_6$.
+The same cocycles give retractions on integral homology. To see
+directly that the surviving coordinates used here have the stated
+meaning on chains, a board without disjoint pairs adds modulo the
+old copy a direct sum of shifted two-bit restrictions. For $A_k$
+their degree-one homology vanishes, so no old class dies.
+For a board with a pair the boundary and detector arguments already
+take place on chains. The obstruction for $A_0$ uses only these
+same chain calculations.
+\end{proof}

@@ -15,6 +15,13 @@ tables and exact replay at `30972e4`. Keep the reports referring to
 their own snapshots. See [earlier and related work](../docs/three-row-audit/exterior.md)
 for the scope of the fixed-attachment claims.
 
+For the effective proof and the retraction diagram keep the
+[reviewed proposals](../research/reviews/three-effective) apart from revisions.
+Use the free theta basis in length two, treat length three without
+assuming all levels simply connected and use fixed homotopy inverses
+on one-sphere summands. The protection of the varying image when
+the exterior graph acquires edges needs its own argument.
+
 The next useful step in the Lean verification is to compare
 translated and reflected column operations on signed chains and
 pass from each reduced output vector to the tuple of next inputs.

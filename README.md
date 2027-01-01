@@ -58,6 +58,11 @@ a Lean verification of its local degree and integral filling
 conditions. A [separate reading](research/reviews/three-windows/report.md)
 explains why those conditions must be used one summand at a time.
 
+[Further review](research/reviews/three-effective) gives a terminating
+algorithm for the least torsion annihilator. It also determines
+exactly when the whole image, varying with the joining pattern,
+admits natural retractions for independent exterior vertices.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).

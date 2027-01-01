@@ -44,6 +44,10 @@
 * Checked the local degree windows, integral bottom fillings and
   four-column start in Lean. Added an independent comparison of
   signs and all shifted and reflected layers on representative cases.
+* Derived a terminating test for the least annihilator, the reduced
+  denominator and eventual support. Characterized natural retractions
+  for independent exterior vertices. Added four section readings
+  and three comparison programs, including 2,780 pullbacks.
 
 ## 2026-12-31
 

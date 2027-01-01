@@ -1,0 +1,118 @@
+\subsection{Computing the least annihilator and all map groups}
+\label{sec:effective}
+
+\begin{theorem}\label{thm:effective}
+The least simultaneous annihilator of integral torsion in
+Theorem~\ref{thm:annihilator} is computable from the pair of
+attachments. If $p$ occurs with exponent $e>0$ in this integer,
+the series for the multiplicity of each elementary divisor $p^a$
+in each of the six groups has numerator of $x$-degree at most
+$6eM+16$ over $Q-tR$. In particular the least annihilator for
+each group separately is also computable.
+\end{theorem}
+
+\begin{proof}
+Throughout this proof, the index $i$ in $H_i$ means \emph{size},
+so the series uses $j=i-n$. Write $A,B,C$ for the integral chain
+complexes of the two spaces and their quotient, or for the three
+corresponding extensions of a labelled input. Write $S_a=S/p^aS$
+for coefficient reduction of a complex $S$, where $p$ is fixed.
+When $S$ denotes a functor, $F_{S_a}$ counts the lengths of the
+homology of $S_a$ over the strips of positive length.
+
+\paragraph{Finding the exponent.}
+The three absolute and relative homologies suffice for the common
+annihilator. The other groups embed in them by exactness.
+Corollary~\ref{cor:torsion-primes} gives the finite list of primes
+by integral computation up to $3M+16$. For each of them, test
+$a=1,2,\ldots$ in order. To decide if a cyclic $p$-primary summand
+of order at least $p^a$ occurs in any of the three groups, test
+lengths through $3aM+16$. Indeed the proof of that corollary
+bounds the numerator of $T_a$ by this quantity, and the denominator
+has constant coefficient one in $x$. The first negative test
+gives $e=a-1$. Termination follows from
+Theorem~\ref{thm:annihilator}. The product of the resulting $p^e$
+is the required least common annihilator.
+
+\paragraph{Three integral kernels.}
+Fix $p$ and $1\le a\le e$. With the exterior basis splitting
+$B=A\oplus C$ as graded groups, write
+\[
+ d_B=\begin{pmatrix}d_A&\delta\\0&d_C\end{pmatrix}.
+\]
+Use each of the three chain maps $f:S\to T$ given by
+\[
+ A\hookrightarrow B,\qquad B\twoheadrightarrow C,\qquad
+ \delta:C\longrightarrow \Sigma A .
+\]
+Here $(\Sigma A)_i=A_{i-1}$ with differential $-d_A$,
+so $\delta$ is a chain map. Its entries come from exterior
+deletions only. The kernels on homology are respectively the
+kernel, image and, by an isomorphism, cokernel of the original
+map in that same degree.
+
+Form the chain complex of pairs
+\[
+ Y=\{(s,z)\in S_a\oplus T_{a+e}:\ f_a(s)=z\bmod p^a\}.
+\]
+There is a short exact sequence of complexes
+\[
+ 0\longrightarrow T_e\xrightarrow{\,y\mapsto(0,p^a y)\,}
+ Y\longrightarrow S_a\longrightarrow0 .
+\]
+The image of its connecting map in $H_i(T_e)$ consists exactly
+of the reductions of $H_i(f)(H_i(S)[p^a])$, where square brackets
+mean the subgroup killed by $p^a$. Indeed, lift a cycle in $S_a$
+to an integral chain $s$ with $d s=p^a u$. The pair given by
+$s$ and $f(s)$ has connecting image represented by $f(u)$ modulo
+$p^e$. All classes killed by $p^a$ arise as $[u]$ this way by the
+coefficient exact sequence. For an actual strip reduction into
+$H_i(T_e)$ is injective on $p$-primary torsion, since its kernel is
+$p^eH_i(T)$ and the exponent bound holds in all degrees.
+
+Let $J$ count lengths of those connecting images at degree $i$.
+Exactness gives
+\[
+ (1+t)J=F_{T_e}+F_{S_a}-F_Y .
+\]
+Thus the length series $K_a$ of the subgroup killed by $p^a$ in
+$\ker H_i(f)$ is the corresponding length series for $H_i(S)[p^a]$
+minus $J$. The former is $\sum_{b=1}^a T_b$ for $S$.
+This step avoids identifying a kernel after coefficient reduction
+with the reduction of an integral kernel.
+
+\paragraph{Applying the growth argument.}
+We check that $F_Y$ has denominator $Q-tR$ with numerator degree
+at most $3(a+e)M+16$. Compute it on the terminal states. Indeed
+the induced maps from the labelled equivalences identifying the
+strip with the direct sum commute with all three choices of $f$.
+They preserve the graded splitting by exterior matchings, and
+$\delta$ uses only the level inclusions. They induce isomorphisms
+on the homology of $S_a$ and $T_e$, hence of $Y$ by the exact
+sequence. The construction commutes with sums and translations
+with unchanged matrices.
+
+For each input basis cell, the condition defining $Y$ relates only
+copies of that cell, since $f$ acts on exterior coordinates. Thus
+the extension takes a union of basis subcomplexes to the sum with
+the indicated intersection. The degree-zero labelled maps proving
+the initial kernel inclusions in Section~\ref{sec:grow} induce maps
+of these sequences. An extended vertex has total chain length at
+most $(a+e)M$, by the short exact sequence. The same bound per
+old cell applies to the bounded differences at the ends. Here all
+lengths can be taken over $\Z/p^{a+e}$. The normalized degrees
+are bounded independently of the state, and no lower degree appears,
+by exactness and the corresponding assertion for $S_a,T_e$.
+Thus the growth and summation proof applies verbatim. The shifted
+target just multiplies its own length series by $t$.
+
+Division by $1+t$ preserves the $x$-degree bound by the same
+coefficientwise argument as before. With $K_0=0$ and
+$K_{e+1}=K_e$, the desired exact multiplicity series is
+$2K_a-K_{a-1}-K_{a+1}$. All numerator degrees are therefore bounded
+by $6eM+16$, including for the three integral map groups. For the
+two absolute and one relative groups use the identical second
+difference on $\sum_{b=1}^a T_b$. Finite chain calculations
+through this bound now determine each numerator and decide which
+powers occur in each group.
+\end{proof}

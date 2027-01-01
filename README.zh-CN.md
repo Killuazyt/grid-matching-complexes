@@ -19,6 +19,8 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 [第 6 节的 Lean 复核](research/proofs/column-windows.md)覆盖所有指标的局部维数范围、底维链的整数填充及四列起点。[独立核查](research/reviews/three-windows/report.md)还给出十列和十二列的两个反例，说明这些条件必须逐个直和分量使用。整个拓扑证明仍由数学论证给出。
 
+[整数计算与自然收缩的复核](research/reviews/three-effective)给出了求最小公共零化子的终止算法，还说明何时能对全部无边外接图同时收缩到随接法变化的像。精确范围是 $2\le\ell\le10$。两列时必须选基本群的自由基，报告中有选错环路的反例。
+
 ### 九篇研究稿
 
 两份[外接图审稿与推广](research/reviews/three-attachments)进一步计算了原网格传到外接图的同调类。举例说，11 列时原有 12 个十一维类，其中 10 个在任意接法下都能保留。给上下两行各接一个不同的新顶点时，像秩恰为 10，新复形的十一维总秩则是 496。[单独的检索报告](docs/three-row-audit/attachments.md)列出了这部分与以往工作的关系。[两份新审稿](research/reviews/three-direct)核查了从四列直接起步的证明，给出了将 821 个相对胞腔约化到 27 个的独立整数证书，并用原始匹配复形复算了 1,600 种带编号接法的核。

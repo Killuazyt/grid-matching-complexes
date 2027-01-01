@@ -12,6 +12,16 @@ The [three new reports](../research/reviews/three-row-a2346a1) and `make check-t
 cover the draft at `a2346a1` and its precise reviewed predecessor.
 Use the included patch in a scratch export to recover that predecessor.
 
+## Further results with independent reviews
+
+After `4b80ea6` the [mixed coefficient and retraction reviews](../research/reviews/three-effective)
+include the arguments for computing the least integer, for the
+sharp nonzero support and for the positive range $2\le\ell\le10$.
+Use `make check-three-effective-review`. Keep the edgeless hypothesis
+on the retraction range. The old homology image in a general
+attachment can strictly exceed the surviving part calculated by
+separating the joining endpoints from the tail graph.
+
 ## Local algebra of the direct proof
 
 After `a8881c9` the [four-column formal check](../research/proofs/column-windows.md)

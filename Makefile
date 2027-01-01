@@ -431,3 +431,9 @@ check-three-long-review:
 .PHONY: check-three-windows-review
 check-three-windows-review:
 	$(PYTHON) -B research/reviews/three-windows/review.py formalization/lean/ThreeColumnData.lean
+
+.PHONY: check-three-effective-review
+check-three-effective-review:
+	$(PYTHON) -B research/reviews/three-effective/coefficients/check.py
+	$(PYTHON) -B research/reviews/three-effective/coefficients/support.py
+	$(PYTHON) -B research/reviews/three-effective/short/check_small.py
