@@ -1,0 +1,66 @@
+\section{The row action}\label{sec:row}
+
+The fixed set of $\rho$ is the join of two copies of the matching
+complex of $P_n$ \cite{Axes}. No vertical orbit is allowed. The
+middle horizontal edges and the paired outside horizontal edges
+give the two independent factors. Each factor is the independence
+complex of a path on $n-1$ vertices. Deleting vertex two of a path
+on $r\ge3$ vertices gives a cone because vertex one is isolated.
+The link is the independence complex on the remaining $r-3$
+vertices. Thus the complex is homotopy equivalent to the suspension
+of that shorter complex. At $r=0,1,2$ the answers are the empty
+complex with its empty face, a point and $S^0$, respectively.
+Here the simplicial suspension of $\{\varnothing\}$ is $S^0$.
+This proves the fixed dimension in Theorem~\ref{thm:main}, with
+a contractible fixed space when $n\equiv2\bmod3$.
+
+For $n\ge3$ the ordinary space is a wedge of spheres in dimensions
+at least $n-1$ \cite[Theorem~1.1]{Grid}. By
+Lemma~\ref{lem:realize} we need only prove that all homology
+above that dimension is regular as an integral module. The
+argument uses labelled maps before passing to homology.
+
+Conjugate the row map by the labelled equivalences and their
+homotopy inverses. At each step this gives a map taking level $S$
+to level $\br S$ whose square is labelled homotopic to the
+identity. Subsequent applications of $T$ preserve this property,
+using the isomorphism with the reflected column. This
+isomorphism sorts the reflected horizontal edges with the
+permutation sign. The comparison for translation by $u$ uses
+$(-1)^{u|H|}$ for the number $|H|$ of new horizontal edges,
+and hence commutes with reflection.
+
+In the splitting
+\[
+ TA_k\simeq A_{k+1}[1]\oplus
+       \underbrace{(J_3\oplus J_6)^{\oplus s_k}[2]}_{P_k}
+\]
+the sum $P_k$ is invariant already on chains. A component of
+its map into $A_{k+1}[1]$ would be a degree-one cycle in level
+$3$ or $6$ of $A_{k+1}$. Those levels are acyclic with no
+degree-two cells. There is no such nonzero cycle. The two groups
+of point summands must be exchanged, since their masks are
+incomparable. In particular the transferred map is triangular.
+
+The square of each diagonal block is homotopic to the identity
+by projecting the homotopy of the square. Apply any remaining
+columns to the blocks. All zero blocks stay zero. In each
+homology degree the descendants of $P_k$ now form a regular
+module, since they are two free abelian groups exchanged
+isomorphically. They split equivariantly from the whole
+homology. Indeed for such a submodule $U$ the quotient is
+free abelian by the original direct sum of complexes and
+\eqref{eq:transitions}. Extend the projection from $U$ to
+its first half to an abelian group map $\pi$ on the whole
+group. Then $x\mapsto\pi(x)+\rho\pi(\rho x)$ retracts onto
+$U$ equivariantly.
+
+Iterating on the other diagonal block leaves only
+$A_{n-1}[n-1]$, with homology in size $n$. All higher homology
+is therefore regular, as required. Lemma~\ref{lem:realize}
+proves the row assertion. In particular the trace of $\rho$ in
+dimension $n+e-1$ is
+\[
+ (-1)^n\one{e=0}\one{n\not\equiv2\bmod3}.
+\]
+Here $d-f=n-2\lfloor n/3\rfloor$ has the parity of $n$.

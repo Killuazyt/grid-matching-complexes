@@ -1,0 +1,136 @@
+\section{Realizing a fixed sphere}\label{sec:realize}
+We use the equivariant Whitehead and cellular approximation
+theorems for $\act$-CW complexes \cite{May}. Equivalences can
+therefore be checked on the ordinary space and the fixed set.
+For background on the localization and lattice steps see
+\cite[\S\S1--2]{Swan} and \cite[Proposition~2.3]{Cass}.
+For degree corrections on homotopy representations see
+\cite[Proposition~3.1]{DP}. The single-sphere case satisfying
+the dimension conditions for a homotopy representation is
+covered for $\act$ by \cite[Corollary~0.4]{Nag}.
+See also \cite[Theorem~6.6]{DP} for reducing dimensions and
+\cite[Lemmas~2.3 and~2.4]{Arnold} for realization of maps
+factoring through projective modules.
+All wedges below have a fixed basepoint. We allow the empty
+wedge, a point.
+
+\begin{lemma}\label{lem:realize}
+Let $Y$ have the based equivariant homotopy type of a finite
+$\act$-CW complex. Suppose that
+\begin{enumerate}
+\item $Y$ is ordinarily a wedge of spheres of dimensions at least
+$d\ge2$, and $\HH_q(Y;\Z)$ is free over $\Z[\act]$ for all $q>d$,
+\item $Y^{\act}$ is a wedge of $r$ spheres of dimension $f$, where
+$0\le f<d$.
+\end{enumerate}
+Then $Y$ is equivariantly a wedge of $r$ copies of $\sphere d f$
+and exchanged pairs $\pair q$ accounting for the remaining ranks.
+\end{lemma}
+
+\begin{proof}
+Work on the based finite equivariant CW model. Write $g$ for the
+involution. We first give the elementary facts
+needed to lift a fixed-set equivalence to an integral homology
+basis.
+
+\paragraph{Integral lattices.}
+For a free abelian group $A$ of finite rank with involution $g$,
+let $A^+$ and $A^-$ be the two eigensublattices. The quotient by
+their sum is killed by two and embeds in each $A^\pm/2A^\pm$ by
+$1\pm g$. For example if $(1+g)x=2y$ with $y\in A^+$, then
+$x-y\in A^-$. Choose integral bases $u_i,v_i$ of $A^+,A^-$ whose
+first vectors modulo two are the respective images of the same
+basis of the quotient. Such choices follow by lifting row additions
+and swaps. By $2x=(1+g)x+(1-g)x$ the lattice $A$ is obtained from
+$A^+\oplus A^-$ by adjoining $(u_i+v_i)/2$ for these paired indices.
+Each such vector and its translate give a regular summand. All
+other generators are rank-one summands with sign $+1$ or $-1$.
+Modulo two, write $N=1+g$. The rank-one summands give a basis of
+\[
+ \ker N/\im N\quad\text{on }A/2A.
+\]
+A regular pair contributes zero. This also proves uniqueness of
+the three multiplicities, using rank and trace.
+
+\paragraph{Localization over the binary field.}
+For a bounded complex $K$ of $\F$-vector spaces with involution,
+define $\Tate(K)$ to be the homology of the square-zero operator
+$d_K+N$ on $\bigoplus K_i$. An ordinarily acyclic complex has
+$\Tate=0$. Indeed the lowest nonzero component of a cycle is an
+ordinary cycle. Subtract a total boundary to remove it and proceed
+upwards. If each $K_i$ is free over $\F[\act]$, start at the
+highest component instead and use $\ker N=\im N$ to proceed
+downwards. Both arguments terminate by boundedness. Short exact
+sequences have the cyclic exact homology sequence, as for
+one-periodic complexes. In particular equivariant
+quasi-isomorphisms induce isomorphisms by taking cones.
+
+Use reduced cellular chains $K$ of $Y$ relative to the basepoint.
+The fixed cells form a subcomplex and all other cells occur in
+free pairs. Thus the inclusion from $Y^{\act}$ identifies its
+total reduced homology over $\F$ with $\Tate(K)$. Here one takes
+chains of the fixed cells. The full invariant subspace would
+also contain sums over free orbits. There is also a natural identification
+\begin{equation}\label{eq:tate}
+ \Tate(K)\ \cong\ \ker N/\im N
+ \quad\text{on }\HH_d(Y;\F).
+\end{equation}
+Indeed quotient $K$ above degree $d$, using $K_d/d_KK_{d+1}$
+in degree $d$. The kernel has only free homology modules,
+by the hypothesis and universal coefficients. It has zero
+$\Tate$, by successively truncating at the highest homology degree.
+For this step the subcomplex above a cut, with cycles in the
+cut degree, maps to its lowest homology by projection. If that
+homology is the only one, this map is a quasi-isomorphism.
+Continuing with the quotient gives the assertion by induction.
+In the truncation through $d$, inclusion of the cycles in
+degree $d$ is now a quasi-isomorphism. This proves
+\eqref{eq:tate}. All identifications commute with maps, using
+equivariant cellular approximation. In particular the number of
+rank-one summands in degree $d$ is $r$.
+
+\paragraph{Extension and correction.}
+Choose a based homotopy equivalence $\bigvee^r S^f\to Y^{\act}$.
+Each component extends to an equivariant map $\sphere d f\to Y$.
+Indeed add one sign coordinate at a time. Each step attaches two
+hemispheres along the preceding sphere. Extend over one disk by
+$(d-1)$-connectivity of $Y$ and define the other extension by
+equivariance. This also works for $f=0$.
+
+Put $\xi=(-1)^{d-f}$. The degree-$d$ images of the fundamental
+classes are integral $\xi$-eigenvectors. They induce a basis in
+\eqref{eq:tate}, since the map is an equivalence on fixed sets.
+They have zero components in every rank-one summand of sign
+$-\xi$, so all $r$ rank-one summands have sign $\xi$.
+The matrix on those summands is invertible modulo two. In the
+target lattice, choose
+a unimodular lift of this binary matrix. The differences between
+the prescribed integral columns, with zero regular components,
+and the current ones belong to $(1+\xi g)\HH_d(Y;\Z)$.
+Indeed on a rank-one summand this requires an even difference,
+and every $\xi$-eigenvector in a regular pair is in that image.
+
+Pinching a sphere in the last open hemisphere and using the
+translate in the other changes a column by $(1+\xi g)x$, for
+any $x\in\HH_d(Y;\Z)$. Use Hurewicz at the image of the pinch
+point and the orientation sign $\xi$ on the domain. This is the
+correction through a free module in \cite[Lemma~2.4]{Arnold},
+with $1\mapsto1+\xi g$ followed by $1\mapsto x$. The fixed map stays
+unchanged. We can therefore achieve the prescribed columns
+exactly. For each regular summand, map one sphere to a module
+generator and the other by translation. The higher classes are
+spherical because $Y$ is ordinarily a wedge of spheres.
+The resulting map is a homology equivalence between simply
+connected spaces and remains an equivalence on fixed sets.
+Equivariant Whitehead finishes the proof.
+\end{proof}
+
+The higher freeness assumption matters. For example take
+$S^d\wedge(S^1_a)_+$, where $d\ge2$, the $d$-sphere is trivial
+as an action and the circle is antipodal. This is the quotient
+model of the second elementary space in the proof of
+\cite[Theorem~4.4]{Swan} with $m=0$. The fixed space is a point.
+Collapsing $S^1\times\{*\}$ in the product kills the attaching
+map of the top cell, giving ordinary type $S^d\vee S^{d+1}$.
+The top homology has rank one and cannot be a free module.
+Exchanged pairs alone cannot give these ranks.

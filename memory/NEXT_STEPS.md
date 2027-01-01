@@ -1,5 +1,11 @@
 # Next steps
 
+The [symmetry paper](../paper/symmetry) leaves the joint integral
+Klein four-group action and the orbit space by both mirrors open.
+Any proposed common signed basis must confront the obstruction at
+length four. Preserve the [source comparison](../docs/three-row-audit/symmetry.md)
+and the individual equivariant tests.
+
 For the first manuscript, keep the responses to the reviews of
 [the original](../research/reviews/three-row-ade4516/response.md)
 and the [22-page revision](../research/reviews/three-row-736c636/response.md)

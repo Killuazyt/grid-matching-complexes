@@ -6,6 +6,9 @@ already gives integral counterexamples at all multiples of twelve,
 using the same local two-cycle and detection by a maximal matching.
 The signed coefficients have been checked separately.
 
+For the extension from the ordinary space to three individual
+involutions see the [symmetry comparison](symmetry.md).
+
 For a result-by-result account see [what the three-row results add](exterior.md).
 Two additional source reviews cover [boards](boards/report.md)
 and [integral homology with attachments](integral/report.md).

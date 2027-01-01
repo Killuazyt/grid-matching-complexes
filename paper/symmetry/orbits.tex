@@ -1,0 +1,130 @@
+\section{Fixed sets and orbit spaces}\label{sec:orbit}
+
+\begin{corollary}\label{cor:fixed}
+For $m\ge1$ the fixed sets for $\kappa,\eta$ are wedges of
+spheres of dimensions $m+r-1$ with precisely the following ranges.
+\[
+\begin{array}{c|cc}
+ & n=2m& n=2m+1\\\hline
+ \kappa&1\le r\le 1+\lfloor(m-2)/10\rfloor&
+         1\le r\le 1+\lfloor m/10\rfloor\\
+ \eta&0\le r\le \lfloor(m+2)/10\rfloor&
+        0\le r\le \lfloor(m+4)/10\rfloor
+\end{array}
+\]
+An empty range denotes a contractible space. The multiplicity
+is $[x^m t^r]N(w_i t^{\mu_i})/(1-tB_*)$.
+\end{corollary}
+\begin{proof}
+Take fixed sets in Theorem~\ref{thm:main}. The weights are
+nonnegative, and $B_*$ has positive coefficients exactly from
+degree ten onwards. For odd $\kappa$ the result also follows
+from $X_{2m+1}^{\kappa}\cong\Sigma X_m$ with unreduced suspension.
+For even $\kappa$ the constant-in-$t$ part of $N$ is $1$ and
+the coefficient of $t$ is positive from degree two onwards,
+starting with $p_1 x^2$ from $A_1$ and using $p_k>0$ for $k>0$.
+For $\eta$ the constant-in-$t$ part is positive in every degree
+by $J_7$ and $A_k$. The $t$ part begins at $4x^8$ for even
+length and $2x^6$ for odd length. Indeed $J$ starts at $2x^3$
+and has no gaps thereafter. In the even case use $B_1,C_1$,
+and in the odd case use $G$. This proves the ranges and
+positivity throughout them.
+\end{proof}
+
+For example,
+\[
+ X_{13}^\eta\simeq \bigvee^5 S^5\vee\bigvee^2S^6,\qquad
+ X_{16}^\eta\simeq \bigvee^{57}S^7\vee\bigvee^4 S^8,\qquad
+ X_{24}^\kappa\simeq \bigvee^{1057}S^{12}\vee\bigvee^2 S^{13}.
+\]
+For each of the three involutions at $n\ge2$ the sum of the
+fixed reduced Betti numbers equals $\sum_d\delta_g(d)$.
+Equivalently these are Galois-maximal spaces for their
+respective actions \cite[Definition~2.4]{GM}. Indeed on binary
+homology the dimension of $\ker(1+g)/\im(1+g)$ is $\delta_g$,
+and passing to ordinary homology adds one on both sides.
+The sets have fixed basepoints. The splitting here takes
+place on the original spaces, before passing to cohomology or
+to spaces of binary zero-cycles as in \cite[Theorem~3.2]{Orts}.
+
+\begin{corollary}\label{cor:quot}
+For $n\ge2$ the orbit space $X_n/\ggroup$ is a wedge obtained
+from the list of Theorem~\ref{thm:main} by the replacements
+\[
+ \pair d\ \longmapsto\ S^d,\qquad
+ \sphere d f\ \longmapsto\ \Sigma^{f+1}\RP^{d-f-1}.
+\]
+Its reduced integral homology has torsion precisely in the
+following cases, and all torsion has exponent two.
+\[
+\begin{array}{c|l}
+ g&\text{lengths with torsion}\\\hline
+ \rho&n\ge7,\quad n\not\equiv2\bmod3\\
+ \kappa&n\ge7\\
+ \eta&n\ge5
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Passing to orbits preserves equivariant homotopy equivalences.
+The compactification of $d-f$ sign coordinates is the unreduced
+suspension of an antipodal sphere. Its quotient is the unreduced
+suspension of $\RP^{d-f-1}$. Collapsing the arc over a basepoint
+and then smashing with $S^f$ gives the claimed homotopy type. In
+particular for $d-f=1$ it is contractible. By the cellular
+boundaries $0,2$ of real projective space, a summand has torsion
+exactly for $d-f\ge3$.
+
+For $\rho$ this tests $n-2\lfloor n/3\rfloor\ge3$ at lengths
+having a fixed sphere. For $\eta$ the difference is
+$m+j+\epsilon$, and $A_{m-1}$ contributes at $j=0$ for every
+$m\ge1$. For $\kappa$ in odd length the $A_{m-1}$ term gives
+$m$, and in even length it gives $m-1$ when $m\ge2$.
+The remaining short lengths are given in Section~\ref{sec:short}.
+\end{proof}
+
+For $n\ge2$ there is a formula using just the separate graded groups.
+Let $F_i$ be the reduced rank of the fixed space in dimension
+$i$, and use \eqref{eq:lattice}, with all indices outside the
+support understood as zero. Then
+\[
+ \HH_i(X_n/\ggroup;\Z)\cong
+ \Z^{a_i+u_i}\oplus(\Z/2)^{t_i},\qquad
+ t_i=\sum_{h\ge0}\big(F_{i-2-2h}-a_{i-2h}-b^-_{i-1-2h}\big).
+\]
+Indeed $\sphere d f$ contributes torsion in dimensions
+$f+2,f+4,\ldots$ strictly below $d$. The first term starts that
+progression. A trivial summand stops it at $d$, a sign summand
+at $d+1$. For example $X_{10}/\langle\kappa\rangle$ has eleven
+order-two factors in dimension seven and two in dimension nine.
+
+\subsection{The remaining geometric fixed sets}
+For completeness the fixed set of both mirrors is the earlier
+description of \cite{Both}. For $n\ge2$ it is the realization
+of the join of two independence complexes of a path on
+$r=n/2$ vertices when $n$ is even, or $r=(n-3)/2$ vertices
+when $n$ is odd. In the two horizontal families for $\rho$,
+fold the path of $n-1$ horizontal edges under reversal.
+An orbit using two consecutive edges is forbidden. The
+remaining conflict graph is precisely the stated path.
+This includes the empty fixed set at $n=3$.
+
+The three involutions generate the entire grid automorphism
+group when $n\ge2$, $n\ne3$. Indeed the degree-two corners have
+distinct distances $2,n-1,n+1$ from a given corner. Their images
+are determined by that of one, and the distances to two adjacent
+corners determine each vertex. At $n=3$ the automorphism group
+is the eight symmetries of the square by the same argument
+allowing the two adjacent corners to be interchanged. A diagonal
+mirror prohibits every edge meeting its diagonal. One side
+leaves a three-vertex path whose two edges conflict, giving
+$S^0$ as the fixed set. The half-turn exchanges those two
+orbits. For a quarter-turn the central spokes are unusable,
+and the two alternating rim matchings give two points.
+Any reflection exchanges those points. Thus the two order-four
+reflection subgroups and the full square group have empty
+fixed sets. The diagonal involutions themselves have one
+$\sphere2 0$ and two $\pair2$ by Lemma~\ref{lem:realize}.
+For previous calculations of the rotation lattice and the dihedral
+quotient see \cite{Square}. The individual splittings do not supply
+an equivariant splitting for the whole square group.

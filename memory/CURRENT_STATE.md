@@ -1,5 +1,16 @@
 # State · 2027-01-01 UTC
 
+## Grid symmetry paper
+
+[The 15-page paper](../paper/symmetry) and
+[review record](../research/reviews/three-symmetry) give the three
+separate equivariant homotopy types. PDF SHA-256
+`53fb343567288e46c27616db1ce2507513ae107816447296f2823ee94771dbca`.
+Use `make check-three-symmetry check-three-actions`. Additional
+programs are in `check-three-symmetry-long` and `check-three-orbits`.
+The first paper at `f2c3644` supplies the ordinary input.
+There is no formalization of the equivariant theorem.
+
 ## Credit before discussing novelty
 
 Read the [WRS comparison](../docs/three-row-audit/wrs) alongside the

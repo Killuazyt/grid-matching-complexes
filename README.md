@@ -87,6 +87,14 @@ exponential in the number of exterior edges.
 [Section 11](paper/obstructions.tex) gives an obstruction at all
 lengths for a fixed exterior four-cycle over the integers.
 
+**Symmetries.** The [equivariant manuscript](paper/symmetry)
+classifies each mirror and the half-turn separately in every length.
+The actual orbit spaces are wedges of spheres and suspensions of
+real projective spaces. In the column quotient at ten, for instance,
+degree seven has eleven copies of $\mathbb Z/2$. See
+[the checks](research/reviews/three-symmetry) and
+[earlier work](docs/three-row-audit/symmetry.md).
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
@@ -121,8 +129,9 @@ was written after that manuscript.
 | [Common annihilators and the first degree with torsion](output/pdf/torsion-bounds.pdf) | 35 | [Source and guide](paper/torsion/README.md) |
 | [Universality and smallest planar examples](output/pdf/planar-and-regular-matching-complexes.pdf) | 39 | [Source and guide](paper/universality/README.md) |
 | [Odd-primary groups of complete graphs and chessboards](output/pdf/odd-primary-homology.pdf) | 52 | [Source and guide](paper/complete/README.md) |
+| [Symmetries and orbit spaces of three-row grids](output/pdf/three-row-symmetries.pdf) | 15 | [Source and guide](paper/symmetry/README.md) |
 
-All nine are AI-assisted research drafts. [Status](STATUS.md) identifies
+All ten are AI-assisted research drafts. [Status](STATUS.md) identifies
 computer-assisted steps, limitations and open cases. No external human
 peer review or priority claim is implied. Run `make check-papers` to
 rebuild the committed drafts from a clean archive and compare their bytes.

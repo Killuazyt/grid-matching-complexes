@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Added the [equivariant splitting](paper/symmetry) for each of the
+  three involutions with a calculator, independent integer checks,
+  comparisons with earlier results and the orbit homotopy types.
+
 * Corrected the attribution for the perimeter cycle and infinite
   integral counterexamples. Published a [replayable WRS search](docs/three-row-audit/wrs),
   including all selected version identifiers and an orientation check.

@@ -1,0 +1,142 @@
+\section{A degree bound for two halves}\label{sec:pure}
+
+For labelled chain complexes $X,Y$ with their terminal columns
+facing one another, let $\Even(X,Y)$ use a horizontal seam and
+$\Odd(X,Y)$ use one extra central column. A basis element is
+$(Z,x,y)$ where $Z$ is a central matching. For $\Even$ this is
+a set of crossing edges avoiding both labels. For $\Odd$ choose
+the two sets of horizontals and at most one central vertical.
+Require disjointness in the centre and avoid the corresponding
+label on each side. In physical row coordinates the right label
+has already been reflected if required. Give the basis element
+degree $|Z|+|x|+|y|$ and use the differential
+\[
+ (\partial Z,x,y)+(-1)^{|Z|}(Z,d_Xx,y)
+             +(-1)^{|Z|+|x|}(Z,x,d_Yy).
+\]
+Here $\partial$ is signed deletion and uses the inclusions between
+allowed levels.
+
+Both constructions preserve sums and labelled equivalences in
+each variable. A degree-$a$ map on the left or right lifts with
+sign $(-1)^{a|Z|}$ or $(-1)^{a(|Z|+|x|)}$, respectively. The
+graded commutator with the differential is the lift of the same
+commutator before assembly. Translations add, using the comparison
+sign $(-1)^{u|y|}$ for translation $u$ on the left and unshifted
+degree $|y|$ on the right. Finally
+\begin{equation}\label{eq:slide}
+ \Even(TX,Y)\cong\Odd(X,Y)\cong\Even(X,TY).
+\end{equation}
+Indeed the edge choices coincide. If the two horizontal sets are
+$H,K$ and the central vertical choice is $V$, the outside orders
+are $K,V,x,H,y$ and $H,x,V,y,K$. Reorder either to $V,H,K,x,y$,
+multiplying by the degree-product sign at each adjacent swap.
+This is a chain isomorphism, also for abstract half complexes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.71cm,y=.52cm,line cap=round,line join=round]
+\foreach \a/\b/\c/\t in {0/3.5/7/0,11/15/19/1}{
+ \foreach \r in {0,1,2}{
+   \draw[slate!53,thin] (\a,\r)--(\c,\r);
+ }
+ \foreach \x in {\a,...,\c}{
+   \draw[slate!53,thin] (\x,0)--(\x,2);
+ }
+ \foreach \x in {\a,...,\c}{
+   \foreach \r in {0,1,2}{\fill[ink] (\x,\r) circle(1.85pt);}
+ }
+}
+\draw[dashed,clay] (3.5,-.52)--(3.5,2.52);
+\draw[teal,line width=2.9pt] (3,2)--(4,2) (3,0)--(4,0);
+\draw[clay,dashed] (14.5,-.52)--(14.5,2.52) (15.5,-.52)--(15.5,2.52);
+\draw[teal,line width=2.9pt] (14,2)--(15,2) (15,0)--(16,0);
+\foreach \x/\r in {3/2,4/2,3/0,4/0,14/2,15/2,15/0,16/0}{
+  \fill[ink] (\x,\r) circle(1.85pt);}
+\node[below,font=\small] at (3.5,-.48){Even length};
+\node[below,font=\small] at (15,-.48){Odd length};
+\end{tikzpicture}
+\caption{Two central matchings invariant under a half-turn.
+On the left the orbit uses both outer rows of the left boundary.
+On the right it uses only the top row there.}\label{fig:seams}
+\end{figure}
+
+\newpage
+\enlargethispage{.75\baselineskip}
+\begin{lemma}\label{lem:phase}
+Let $X,Y$ be states of types $i,j$ in Table~\ref{tab:main}, in
+either orientation independently. Both assembled complexes have
+free integral homology supported in at most one degree. Their
+possible degrees are
+\[
+\begin{array}{ll}
+ \Even:&a(X)+a(Y)+P_0(i,j),\\
+ \Odd:&a(X)+a(Y)+1+U_0(i,j),
+\end{array}
+\qquad
+\begin{aligned}
+ P_0(i,j)&=\lfloor(i+j)/8\rfloor,\\
+ U_0(i,j)&=\one{i+j\ge7}-\one{(i,j)\in\mathcal A},\\
+ \mathcal A&=\{(1,6),(6,1),(4,4)\}.
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Put $L_S(X)=\Even(X,J_S)$. Then $L_7(X)=X$, and for a two-bit
+mask $S$, the only possible seam edge is in the complementary
+row. Hence $L_S(X)$ is the mapping cone of $X(S)\to X$.
+
+The following table records every failure of the equality
+\begin{equation}\label{eq:exceptions}
+ P_0(i,\mathrm{type}(W))+\one{W=J_7}=U_0(i,j)
+\end{equation}
+for a child $W$ of $TY$. It is obtained by inserting the eight
+values of $i$ for each of the child types in
+\eqref{eq:transitions}. We omit shifts, multiplicities and
+reflections. A prime means the next member of a family.
+\[
+\begin{array}{c|l|l}
+ Y&\text{possible children}&\text{exceptional pairs }(X,W)\\\hline
+ J_7&A_0&\\
+ A&A',J_3&(B,J_3)\\
+ J_3&D,J_6&(G,J_6)\\
+ D&E&\\
+ E&G,J_3&(E,G),(D,J_3),(G,J_3)\\
+ G&B_0,C_0&(A,C_0)\\
+ B&B',C_0&(A,C_0)\\
+ C&C',J_7&(J_7,C')
+\end{array}
+\]
+For every listed exception $\Even(X,W)$ is acyclic. For $J_7$
+paired with $C'$ this is ordinary acyclicity. For $D,G,B$ paired
+with $J_3$ or $J_6$ the cone is on a homology isomorphism.
+For $A$ paired with $C_0$ it is the cone up to signs of
+$L_7(A)\to L_3(A)$, a homology isomorphism because $A(3)$ is
+acyclic. The reflected case uses $A(6)$. Finally the pair $E,G$
+gives the cone on
+\[
+ G\longrightarrow L_5(G)\oplus L_6(G)
+\]
+with the two boundary signs of $E$. The first component is a
+homology isomorphism as $G(5)$ is acyclic, and $L_6(G)$ is
+acyclic. This also works with $3$ in place of $6$.
+
+Induct on paths to the first state, proving the even assertion
+for all second states at once. For $X=J_7$ it is the ordinary
+state calculation. Given the assertion for $X$, expand the right
+side of \eqref{eq:slide}. The translation rule, \eqref{eq:exceptions}
+and the acyclic exceptions give the stated odd degree. Expand
+the left side next. Each child pairing is a direct summand on
+homology, hence free. By symmetry of $U_0$ the same table with
+the arguments exchanged gives the asserted even degree for every
+child of $TX$, or acyclicity. Every type and index is reached
+by iteration up to reflection. Simultaneous reflection in the
+two variables preserves the assertion.
+\end{proof}
+
+For two identical paths, with the right one possibly reflected,
+adding their two translations to the degree in the lemma gives
+$d+1$ in \eqref{eq:rule}. In particular type $E$ has the lower
+of the two possible contributions at odd length. Omitting
+$(4,4)$ in the exceptional set $\mathcal A$ would give a wrong
+degree.

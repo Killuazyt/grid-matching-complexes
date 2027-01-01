@@ -1,0 +1,168 @@
+\noindent\textbf{Abstract.}
+We determine the equivariant homotopy type of the ordinary matching
+complex of $P_3\square P_n$ for each of the two coordinate reversals
+and the half-turn separately. The summands are pairs of exchanged
+spheres and one-point compactifications of real representations.
+We specify both the ambient and fixed dimensions of every sphere.
+The orbit spaces are wedges of spheres and suspensions of real
+projective spaces. The first torsion occurs at five columns for the
+half-turn and seven for either mirror. Column reversal first has
+trivial and sign summands together in a single integral homology
+degree at length 24. The proof cuts the grid into two copies of a
+labelled model and shows that the complex associated to each pair
+has homology in at most one degree.
+
+\section{The three actions}\label{sec:main}
+
+Let $X_n=|\Grid(P_3\square P_n)|$, $n\ge1$. The grid has open ends,
+and a simplex is any matching, including a nonmaximal one. We use
+the involutions
+\[
+ \rho(i,j)=(4-i,j),\qquad
+ \kappa(i,j)=(i,n+1-j),\qquad
+ \eta=\rho\kappa
+\]
+on vertices, hence on edges and on the complex. Unless explicitly
+indicated, each result concerns one of these actions of $\act$.
+We denote its sign representation by $\sigma$ and put
+\[
+ \pair d=(\act)_+\wedge S^d,\qquad
+ \sphere d f=\med d f\quad(0\le f<d).
+\]
+Thus $\pair d$ is two $d$-spheres exchanged at their common basepoint.
+The second space is the one-point compactification of $\mathbb R^d$
+with $f$ coordinates fixed and the others negated. Its fixed sphere
+has dimension $f$.
+
+\begin{theorem}\label{thm:main}
+For $n\ge2$ each action on $X_n$ is equivariantly homotopy equivalent
+to a wedge of the spaces $\pair d$ and $\sphere d f$. For $\rho$
+the only summand of the second kind is one copy with
+\[
+ d=n-1,\qquad f=2\lfloor n/3\rfloor-1
+\]
+if $n\not\equiv2\bmod 3$. There is no such copy otherwise. For
+$\kappa$ and $\eta$ use the rule in Table~\ref{tab:main} below.
+In every case the number of exchanged pairs in dimension $d$ is
+half the remaining ordinary rank there.
+\end{theorem}
+
+Here are all the data for using the rule, including the ordinary
+rank from \cite[Theorem~5.1]{Grid}. Define
+\begin{equation}\label{eq:polys}
+\begin{aligned}
+ L&=(1-x)(1-x^3),\quad D_0=1-x-x^3,\quad Q=L^3D_0,\\
+ R&=2x^{10}(1+x+x^2+4x^3+5x^4+3x^5+x^6),\\
+ P&=L(1+x^2)(1-2x+x^2+3x^4-3x^5+x^6+x^7+2x^8).
+\end{aligned}
+\end{equation}
+With $e=d-(n-1)$ the rank of $\HH_d(X_n;\Z)$ is
+$[x^nt^e]P/(Q-tR)$. It is positive precisely for
+$0\le e\le\lfloor n/10\rfloor$.
+
+\subsection{A formula for the representation spheres}
+Write $n=2m+\epsilon$, $\epsilon=0,1$. For the indices $k\ge0$ put
+\[
+ p_k=\left\lfloor\frac{2k+1}3\right\rfloor,\quad
+ s_k=\left\lfloor\frac{2k+2}3\right\rfloor,\quad
+ c_k=\left\lfloor\frac{2k}3\right\rfloor,\quad b_k=1+s_k .
+\]
+Use the abbreviations
+\[
+ s=\sum_{k\ge0}s_kx^k=\frac{x+x^2}{L},\qquad
+ J=\frac{2x^2s}{D_0},\qquad B_*=\frac RQ .
+\]
+For each row $i$ of the table take the displayed $h_i$ and $w_i$.
+Use the column of weights for the given $g$ and parity. Each indexed
+row is taken once for every $k\ge0$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}cllrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Even length}&\multicolumn{2}{c}{Odd length}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$i$&State&$h_i$&$\kappa$&$\eta$&$\kappa$&$\eta$\\
+\midrule
+0&$J_7$&$1$&1&1&1&1\\
+1&$A_k$&$x^{k+1}$&$p_k$&$p_k+2$&$b_k$&$b_k$\\
+2&$J_3$&$J$&0&1&1&0\\
+3&$D$&$xJ$&1&0&0&0\\
+4&$E$&$x^2J$&1&0&1&0\\
+5&$G$&$x^3J$&1&0&1&1\\
+6&$B_k$&$x^{k+4}J$&$p_k+2$&$p_k$&$b_k$&$b_k$\\
+7&$C_k$&$x^{k+4}(1+2xs)J$&1&$s_k$&0&$1+c_k$\\
+\bottomrule
+\end{tabular}
+\caption{Terminal series before a return and the four weights $w_i$.
+Reflected copies are included in $h_i$.}\label{tab:main}
+\end{table}
+
+For $j\ge0$ include $w_i[x^m]h_i B_*^j$ copies of $\sphere d f$, where
+\begin{equation}\label{eq:rule}
+\begin{aligned}
+ d&=n+2j+\lambda_i-1,&
+ \lambda_i&=\one{i\ge 4+\epsilon},\\
+ f&=m+j+\mu_i-1,&
+ \mu_i&=\begin{cases}
+   \lambda_i&g=\eta,\\
+   1&g=\kappa,\ \epsilon=1,\\
+   \one{i\ne0}&g=\kappa,\ \epsilon=0.
+ \end{cases}
+\end{aligned}
+\end{equation}
+Only finitely many terms contribute. For $n=1$ the space is two
+points. Column reversal fixes both and the other two actions exchange
+them.
+
+\paragraph{Example.}
+At $n=10$ the ordinary ranks are $273,2$ in dimensions $9,10$.
+For $\kappa$ the summands are $132$ exchanged pairs in dimension
+nine, nine copies of $\sphere9 5$ and two of $\sphere{10}5$.
+In the last two families the same fixed dimension occurs with
+opposite signs on ordinary integral homology.
+The fixed set is a wedge of eleven $5$-spheres. The orbit space is
+\[
+ X_{10}/\langle\kappa\rangle \simeq
+ \bigvee^{132}S^9\ \vee\
+ \bigvee^9\Sigma^6\RP^3\ \vee\ \bigvee^2\Sigma^6\RP^4 .
+\]
+
+The ordinary and fixed spaces and the alternating trace do not
+specify this answer. For comparison, the abstract action on
+$131\pair9\vee11\sphere95\vee\pair{10}$ gives the same two
+ordinary ranks, the same fixed wedge and the same alternating
+trace $-11$. Its traces by degree are $11,0$. Those for the grid
+are $9,-2$. The distinction requires information on the action
+in each degree.
+
+\subsection{Scope and earlier work}
+The alternating rational characters of the coordinate reflections
+and the half-turn were computed in \cite{Axes,Turn}. The geometric
+fold for column reversal and the first even cases appear in
+\cite{Fold,Even}. The row and common fixed sets follow from
+\cite{Axes,Both}. Complete orbit homotopy calculations at four
+columns are in \cite{Four}. We use these as comparisons. In
+particular we make no claim of priority for the folds, the signed
+counts, or the small cases implied by earlier work.
+
+The ordinary grid input is the labelled classification of \cite{Grid}.
+It is important here that the equivalences can be used simultaneously
+at all eight boundary restrictions. We recall the precise inputs in
+Section~\ref{sec:states}. One source of the original problem is
+\cite[Conjecture~4.1]{CSS}. The previous counterexample \cite{Ten}
+already disproves concentration in a single dimension. He \cite[Theorem~1]{He} also exhibits an
+integral direct summand in degree $13k-1$ at $12k$ columns
+for every $k\ge1$. The possible presence of several dimensions in the same grid complicates the
+passage from fixed sets to the action.
+
+Wang and Li \cite[Theorem~3.2]{WL} use Tate localization to measure
+integral gluing under a prime-order action when the reduced integral
+homology is free in just one degree. Our use of the order-two case
+is elementary. We isolate spaces with that concentration and construct
+equivariant maps realizing the generators. The resulting classification
+is unstable. It determines the homotopy type of the ordinary orbit
+space for every length. We give the simultaneous rational characters
+of $\langle\rho,\kappa\rangle$ but the integral actions and equivariant
+homotopy equivalences are for its individual generators and their
+product separately.

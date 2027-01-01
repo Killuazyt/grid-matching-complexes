@@ -11,6 +11,7 @@ case "$1" in
     four) output=four-row-closures ;;
     paths) output=planar-path-spheres ;;
     complete) output=odd-primary-homology ;;
+    symmetry) output=three-row-symmetries; export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1798761600} ;;
     *) echo "Unknown draft" >&2; exit 2 ;;
 esac
 mkdir -p ../tmp/pdfs ../output/pdf

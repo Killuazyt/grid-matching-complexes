@@ -1,0 +1,45 @@
+\section{Checks and limits}\label{sec:verify}
+
+The proof uses no finite extrapolation. The following commands
+are run from the repository root using Python 3.9 or later with
+the standard library. The first prints the three actions,
+fixed ranks and integral orbit groups, using dimensions as indices.
+\begin{verbatim}
+python3 -B paper/symmetry/calculate.py 10 24
+make check-three-symmetry
+make check-three-actions
+make check-three-symmetry-long
+\end{verbatim}
+The last three commands include independent programs in the
+\href{\repo/tree/main/research/reviews/three-symmetry}{review directory}.
+The first suite compares the rational formulas with path counts
+through $n=160$. It also checks the earlier alternating series of
+\cite{Axes,Turn} by integer polynomial multiplication. In even
+column reversal the formal length-zero term must be omitted.
+The program comparing orbit groups works directly on a subdivision
+of the grid complex. It splits the edges of the simplicial complex
+whose endpoints are exchanged, so simplices in the subdivided
+complex have pointwise stabilizers whenever they are stabilized.
+It uses signed integer elimination on the quotient. For $\kappa$ at $n=10$
+it gives the two torsion groups reported in
+Corollary~\ref{cor:quot} and the subsequent example.
+
+The second suite computes the two actions exchanging halves
+through $n=44$ and the row action through $n=24$ by elimination
+on the actual complexes. A separate integer calculation tests
+the quotient using two subdivisions at short lengths.
+The long suite includes ordinary grid Morse reductions through
+eleven columns and full central matrices built from raw half
+matchings through fifteen. The additional target
+\texttt{check-three-orbits} checks the orbit homology through
+eleven columns on subdivided complexes. For example, in dimension $25$ at
+$n=24$ the trace and number of rank-one summands are $-28,32$
+for $\kappa$ and $-56,56$ for $\eta$. The direct matrix
+calculations check homology. The equivariant homotopy conclusion
+uses the geometric argument.
+
+A remaining question is the joint integral action of the four-group
+in all degrees. Its three restrictions impose constraints, and
+the example at length four rules out the most direct common-basis
+approach. We also leave the integral homotopy type of the quotient
+by both mirrors in general length open.

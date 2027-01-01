@@ -25,13 +25,15 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **固定外接图要算到多少列**　[新版定理 9.6](paper/uniform.tex)给出线性上界。设 $M$ 是较大外接图连同接边的匹配总数，包含空匹配。只需计算至 **$3M+16$ 列**，就能确定两个空间、相对同调以及映射的核、像、余核在所有列数、所有维数的整数初等因子。$M$ 本身可能随边数指数增长。另见[第 11 节](paper/obstructions.tex)中关于固定四边形的障碍，它对整数系数和所有列数都成立。
 
-### 九篇研究稿
+**三种对称作用**　[对称性研究稿](paper/symmetry)给出行反射、列反转、半转各自的等变同伦型，以及固定点和商空间的全部同伦型。十列时，对列反转取商，在第七维产生 11 个二阶循环群。二十四列时，列反转在第二十五维同时出现 2 个平凡、30 个符号和 2,508 个正则模。这里按三个对合分别分类。两个镜面对整数同调的联合作用尚未完全确定。[证明复核](research/reviews/three-symmetry) · [先行工作](docs/three-row-audit/symmetry.md)
+
+### 十篇研究稿
 
 两份[外接图审稿与推广](research/reviews/three-attachments)进一步计算了原网格传到外接图的同调类。举例说，11 列时原有 12 个十一维类，其中 10 个在任意接法下都能保留。给上下两行各接一个不同的新顶点时，像秩恰为 10，新复形的十一维总秩则是 496。[单独的检索报告](docs/three-row-audit/attachments.md)列出了这部分与以往工作的关系。[两份新审稿](research/reviews/three-direct)核查了从四列直接起步的证明，给出了将 821 个相对胞腔约化到 27 个的独立整数证书，并用原始匹配复形复算了 1,600 种带编号接法的核。
 
 可以先看[十列的几何反例](research/proofs/ten-column-witness.md)。用三个八边形和两条短路径，可以手工构造出两个十维球面。[Lean 复核](formalization/lean)覆盖整数余循环和有限递归证书。另有[十七列的六状态手算](research/proofs/euler.md)。第一篇证明了所有列数的同伦型。各稿均由 AI 辅助完成，
 尚未经外部同行评议。[研究状态](STATUS.md)逐项标出证明范围和计算机辅助步骤。
-可用 `make check-papers` 从当前提交的干净副本重建九篇文稿并逐字节比对。
+可用 `make check-papers` 从当前提交的干净副本重建十篇文稿并逐字节比对。
 
 | 研究方向 | 页数 | 证明与复现 |
 |---|---:|---|
@@ -44,6 +46,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 | [扭结的公共零化子与首次出现的维数](output/pdf/torsion-bounds.pdf) | 35 | [源码与说明](paper/torsion/README.md) |
 | [平面图与正则图的普适构造及最小实例](output/pdf/planar-and-regular-matching-complexes.pdf) | 39 | [源码与说明](paper/universality/README.md) |
 | [完全图与棋盘复形的奇素主群](output/pdf/odd-primary-homology.pdf) | 52 | [源码与说明](paper/complete/README.md) |
+| [三行网格的对称性、固定点与商空间](output/pdf/three-row-symmetries.pdf) | 15 | [源码与说明](paper/symmetry/README.md) |
 
 ### 三行网格的证明
 

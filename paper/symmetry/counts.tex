@@ -1,0 +1,121 @@
+\section{Counting the summands}\label{sec:sums}
+
+\subsection{Terminal series}
+Ignore translations for the moment and count paths before the
+first return to $J_7$. A path may stop immediately or in $A_k$
+after $k+1$ steps. Entry into either orientation of type $2$
+has total series $2x^2s$. At this type there are loops of length
+one and three, counted up to the two orientations and with one
+choice of each from either orientation. This gives the series
+$J$ in Table~\ref{tab:main}. Each further step to $D,E,G$
+multiplies the series by $x$. At $G$ one may enter $B_0$, or
+enter $C_0$ either directly or via the $B$ family. The latter
+two routes to type $7$ have combined series $x(1+2xs)$.
+This proves the entries $h_i$.
+
+Since $\sum c_k x^k=xs$, the first return to $J_7$ has series
+\[
+ x^4(1+2xs)J\cdot x^2s
+   =\frac{2x^8s^2(1+2xs)}{D_0}=\frac RQ.
+\]
+Every path with $j$ returns decomposes uniquely into $j$
+first-return paths and one terminal segment. This proves
+the multiplicities in \eqref{eq:rule} and completes
+Theorem~\ref{thm:main}.
+
+\subsection{Integral and rational characters}
+Fix an ambient dimension $d$. Write $D_d$ for its ordinary rank,
+$\tau_g(d)$ for the trace on that homology, and $\delta_g(d)$
+for the number of rank-one summands of the integral involution.
+Each $\sphere d f$ contributes $(-1)^{d-f}$ to $\tau_g(d)$ and
+one to $\delta_g(d)$. Each $\pair d$ contributes zero to both.
+The respective multiplicities of trivial, sign and regular
+summands are therefore
+\begin{equation}\label{eq:lattice}
+ a_d=\frac{\delta_g(d)+\tau_g(d)}{2},\qquad
+ b_d^-=\frac{\delta_g(d)-\tau_g(d)}{2},\qquad
+ u_d=\frac{D_d-\delta_g(d)}2.
+\end{equation}
+For a simultaneous rational character with $\rho,\kappa$
+acting by $\alpha,\beta\in\{1,-1\}$ its multiplicity is
+\[
+ (D_d+\alpha\tau_\rho(d)+\beta\tau_\kappa(d)
+                             +\alpha\beta\tau_\eta(d))/4,
+\]
+by the product of the two averaging projectors. The dimension
+of rational homology of an orbit space by any subgroup of the
+two mirrors is the corresponding invariant dimension. Indeed
+barycentric subdivision makes every simplex stabilizer act
+pointwise on the simplex, so the quotient cellular chains are
+coinvariants, an exact functor over $\mathbb Q$ for finite groups.
+
+\begin{corollary}\label{cor:cancel}
+For a single involution one has $\delta_g(d)=|\tau_g(d)|$
+except precisely when
+\[
+ g=\kappa,\quad n\text{ even},\quad e=d+1-n
+       \text{ even and positive},\quad n\ge 10e+4.
+\]
+At the first such length, $24$, the homology in dimension $25$
+has two trivial, thirty sign and $2508$ regular summands.
+\end{corollary}
+\begin{proof}
+For $g=\eta$ the sign in \eqref{eq:rule} is $(-1)^{m+j+\epsilon}$.
+For odd $\kappa$ it is $(-1)^{m+j+\lambda_i}$. Both are determined
+by the ambient degree. For even $\kappa$ and odd excess all signs
+also agree. For even $\kappa$ and $e=2j$ the contributions
+with sign $(-1)^{m+j}$ come only from $J_7$. Hence
+\begin{equation}\label{eq:delta}
+ \delta_\kappa(d)=2[x^m]B_*^j-(-1)^{m+j}\tau_\kappa(d).
+\end{equation}
+The opposite contributions come from $A_k$ with $p_k>0$, or
+$D$, with combined series $(\sum x^{k+1}p_k+xJ)B_*^j$.
+For $j=0$ there is no $J_7$ term at $m\ge1$. For $j>0$ the
+first series $B_*^j$ is positive exactly from $10j$ onwards,
+by the first-return factorization, and the opposite series
+starts at $10j+2$ with no gaps.
+
+At $m=10j+2$, $j\ge1$, the opposite contribution has magnitude
+$2^j$. The $J_7$ contribution has magnitude
+$2^j\,5j(5j+1)/2$ because
+$B_*/(2x^{10})=1+5x+15x^2+O(x^3)$. Taking $j=1$ gives
+$\delta=32$, $\tau=-28$. Use $D_{25}=5048$ from the ordinary
+rank formula at $n=24$.
+\end{proof}
+
+There need not be a simultaneous signed permutation basis over
+$\Z$. Already at $n=4$ the rank is nine and the three traces
+in order $\rho,\kappa,\eta$ are $1,-1,3$ with absolute values
+equal to the respective $\delta$. In such a basis $\delta$
+counts fixed basis lines, since a signed exchange is regular.
+The four-group orbits of lines have sizes one, two or four.
+Every two-line orbit contributes zero or two lines fixed by
+each involution. Thus there must be exactly one common fixed
+line. Its signs for the two mirrors are $+,-$, so the half-turn
+has sign $-$ on that line. This contradicts the three positive
+fixed-line signs required by its trace.
+
+\subsection{Generating functions}
+For either of the two actions exchanging halves and fixed parity
+$\epsilon$, take $x$ to mark $m$ and $t$ to mark excess $e$.
+For any row weights $v_i$ put
+$N(v)=\sum_i h_i v_i$, including the sums over the three families.
+The series for $\delta$ and $\tau$, respectively, are
+\begin{equation}\label{eq:gf}
+ \frac{N(w_i t^{\lambda_i})}{1-t^2 B_*},\qquad
+ \left.\frac{N((-1)^{\epsilon+\lambda_i-\mu_i}w_i t^{\lambda_i})}
+                  {1+t^2 B_*}\right|_{x\mapsto -x}.
+\end{equation}
+This includes the formal $m=0$ terms. The formula follows by
+weighting each return by $t^2$ and using the parity of $d-f$.
+Both have exact denominator $Q(x)-t^2R(x)$ or
+$Q(-x)+t^2R(-x)$, respectively. Indeed multiplication of $N$
+by $Q$ clears all denominators, since the family weights have
+common three-step increments and denominators dividing $L$.
+The resulting numerator is nonzero and has $t$-degree at most one.
+The polynomials $Q,R$ are coprime. For the factor of $R$ left
+after removing $2x^{10}$ the remainders modulo $1-x,1+x+x^2,D_0$
+are $16,2(x+1),3(x+1)$, respectively, and $D_0$ is irreducible.
+Both signs of $Q/R$ have odd valuation at $D_0$, so neither is
+a square in $\mathbb Q(x)$. This gives irreducibility before
+the substitution, and the substitution is invertible.

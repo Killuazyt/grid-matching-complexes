@@ -1,0 +1,223 @@
+\section{Exchanging the halves}\label{sec:geometry}
+
+We prove Theorem~\ref{thm:main} for $\kappa,\eta$. Suppose first
+that $m\ge4$. Use $g$ to identify the right half with the left
+half. Thus a right label in its own coordinates is reflected
+when passed to physical rows for $\eta$.
+
+\subsection{Assembly of spaces}
+For each central matching $Z$ let $U,V$ be the allowed masks on
+the two halves, in their own coordinates. For half diagrams $A,B$
+the corresponding piece is
+\begin{equation}\label{eq:join}
+ \Delta(Z)* A(U)*B(V).
+\end{equation}
+Here $\Delta(Z)$ is the simplex on the edges of $Z$. For the
+empty choice omit the simplex. Glue in increasing order of $|Z|$
+along $\partial\Delta(Z)*A(U)*B(V)$ using the level inclusions,
+with the boundary of a vertex interpreted as the empty face.
+Indeed each point has a unique support of positive central weights.
+For the two actual half grids this is exactly $X_n$.
+For identical half diagrams let $g$ exchange the factors and act
+on the central edges as prescribed.
+
+A level equivalence of half diagrams, used identically on both
+sides, gives an equivalence on the assembly and on fixed sets.
+For the ordinary spaces use induction on the attachments in
+\eqref{eq:join}. For fixed sets only invariant $Z$ can give new
+points. For such a $Z$, $U=V$, and the piece on fixed points
+is the join of the simplex on the edge orbits in $Z$ with $A(U)$.
+Indeed the two half weights must agree and the two half points
+must coincide whenever these weights are positive. On the central
+simplex, weights are constant on each orbit. This description
+carries the attaching part to the boundary join, proving the
+same gluing assertion on fixed sets. All attaching pairs here
+are cofibrations.
+
+We explain the equivariant CW convention for this argument.
+These finite assemblies have $\act$-CW type. One can take the
+characteristic disks of the two factors to be simplices. Each
+join of such disks with the central simplex is attached along
+its boundary. For a stabilized cell use identical characteristic
+maps on the two copies. The action on the characteristic simplex
+permutes its vertices. Barycentric subdivision makes its
+disk-boundary pair a relative $\act$-CW pair. Exchanged cells
+are attached in free pairs. Attaching these pairs successively
+gives equivariant cofibrations, and equivariant cellular approximation
+of attaching maps gives $\act$-CW type. The same construction
+works relative to the invariant subcomplexes used below. This
+allows the use of equivariant Whitehead along the zigzag in
+Section~\ref{sec:states}.
+
+\paragraph{Removing the basepoints.}
+Use the based wedge model on both sides. Collapse the union $D$
+where at least one side has weight zero or is at its basepoint.
+The two parts are cones up to contraction, by increasing the
+corresponding basepoint weight to one. This is allowed at every
+central matching. Their intersection is contractible by the
+same argument, so $D$ is contractible. On fixed points the
+intersection is all of $D^{\act}$, which contracts to the
+midpoint of the two basepoints. The collapse is an equivariant
+homotopy equivalence, by the cofibration property. Its fixed
+space is the quotient by $D^{\act}$ since every uncollapsed
+point has a unique preimage.
+
+The quotient splits as a wedge indexed by ordered pairs of actual
+paths. In fact both half points off $D$ belong to unique summands
+away from their basepoints. The corresponding subassemblies
+intersect only in the collapsed part. They are finite closed
+pieces, so this gives a homeomorphism after passage to the
+quotient. Distinct paths in the two halves give exchanged
+summands, even if their terminal states are identical.
+
+In a single summand the uncollapsed cells are joins with one
+nonbase cell on each side and a possible central face. Their
+dimensions are the two half dimensions plus $1+|Z|$.
+Their reduced boundary matrices in size grading are exactly
+$\Even$ or $\Odd$ on the two translated states. To see the
+signs, orient the factors in the order centre, left, right.
+A join adds one to the sum of dimensions of two factors, so
+the tensor signs use the dimensions increased by one. Faces
+omitting either half have been collapsed. This also follows
+by orienting the joined characteristic simplices. In particular
+the summands have no positive cells below dimension five and
+are simply connected.
+
+By Lemma~\ref{lem:phase} each such space has free homology in
+at most one degree. It is a wedge of spheres by Hurewicz and
+homological Whitehead, using successive Hurewicz isomorphisms
+up to the first possible nonzero group. If acyclic it is
+contractible. An exchanged pair therefore gives summands
+$\pair d$ by choosing one ordinary equivalence and transporting
+it by $g$. It remains to analyze the fixed sets on the diagonal.
+
+\subsection{The four fixed constructions}\label{sec:fixed}
+
+For the actual grid these constructions can also be read off
+from the orbit triangulation of a fixed set \cite[Proposition~2.2]{Orbit}.
+A vertex is an orbit of edges that itself forms a matching,
+and compatibility means disjoint endpoint sets. On each face
+the homeomorphism assigns equal weight to the members of each
+orbit. This is the barycentric argument for \eqref{eq:join}.
+We give the operations on one diagonal copy $W$ of the based
+half model. Here $W(U)$ denotes the corresponding space.
+In each description the fixed part over the two basepoints
+is collapsed as above.
+
+\begin{itemize}
+\item For even $\kappa$ the three fixed crossing edges are
+compatible and use masks $1,2,4$, respectively. For even $\eta$
+the two compatible orbits use $2,5$. The latter orbit consists
+of both outside edges. In either case collapse the union of
+the closed stars of the added vertices, meaning all points
+compatible with each such vertex, including their faces.
+In the uncollapsed assembly every nonempty intersection of
+the stars is the star of the corresponding face and is
+contractible. Indeed all the added vertices are compatible
+and intersections of the restrictions are restrictions.
+Their union is contractible by gluing. It contains the already
+specified contractible basepoint part. Its intersection with
+$W$ is respectively
+\[
+ P_\kappa=W(3)\cup W(5)\cup W(6),\qquad
+ P_\eta=W(2)\cup W(5).
+\]
+The fixed spaces are therefore homotopy equivalent to
+$W/P_g$. The surviving labels are $7$ for $\kappa$ and
+$3,6,7$ for $\eta$.
+\item For odd $\kappa$ the only central orbits allowed are the
+two incompatible verticals. A horizontal pair would meet
+itself. This gives the suspension of $W$.
+\item For odd $\eta$ the two verticals meet, as does the pair
+in the middle row. Each remaining orbit joins an outer row
+on one side to its opposite on the other. The two orbits
+conflict in the centre. We get two cones on $W(3),W(6)$.
+Collapsing the intervals over the basepoint gives the based
+mapping cone of $W(3)\vee W(6)\to W$.
+\end{itemize}
+
+\paragraph{Ranks and dimensions.}
+Compute on the chain lists of Section~\ref{sec:lists} before
+translation. We claim that the resulting homology is free of
+rank $w_i$ in size $a(W)+\mu_i$, with zero elsewhere.
+For the suspension this follows at once. For even $\kappa$
+count the full labels, with differential zero in the quotient.
+
+For even $\eta$, in $A_k$ the $p$ projected relations have
+distinct pivots in the $\alpha_i$, among $2p+2$ degree-one
+cells. In $B_k$ the two end relations remove the only two
+degree-one survivors, leaving $p$ upper classes. In $D,E,G,C_0$
+a unit pair remains. For $C_k$ with $k>0$ count its full-label
+filling and the edges incident to colour $2$. For $k=3u,3u+1,3u+2$
+the edge counts are $2u-1,2u,2u+1$ respectively, giving $s_k$
+with the filling.
+
+For odd $\eta$, both source levels in $A_k$ are acyclic.
+For $J_3$ and $E$ exactly one level supplies the full homology
+isomorphically, and in $D$ all three groups vanish. In $G,B_k$
+the sum of two isomorphisms has kernel a copy of the target,
+contributing one degree higher. In $C_0$ one source has one
+vertex. For $C_k$ with $k>0$, the two source forests have
+$k+\lfloor(k+1)/3\rfloor$ vertices in total, counting the
+colour $2$ twice, and $s_k-1$ edges. The number of components
+is $1+c_k$ and the full state is acyclic. The point $J_7$
+is retained. This verifies all four columns of the table.
+
+Translation gives precisely $f$ in \eqref{eq:rule}. These
+operations on the based model produce simply connected spaces,
+since there are no positive cells below dimension two. Thus the
+fixed set of each diagonal summand is a wedge of $w_i$ spheres
+of dimension $f$, again by Hurewicz and Whitehead. Since $f<d$,
+Lemma~\ref{lem:realize} applies to each summand. This proves the
+geometric assertion for $m\ge4$, subject to the path count given
+in Section~\ref{sec:sums}.
+
+\subsection{The short grids}\label{sec:short}
+For $1\le m\le3$ the fixed-space calculations, in the same order
+of operations, give
+\[
+\begin{array}{c|cccc}
+ m&\kappa\text{ even}&\eta\text{ even}&
+       \kappa\text{ odd}&\eta\text{ odd}\\\hline
+ 1& * &\bigvee^2 S^0&S^1&S^0\\
+ 2&S^2&\bigvee^3 S^1&\bigvee^2 S^2&\bigvee^2 S^1\\
+ 3&S^3&\bigvee^5 S^2&\bigvee^5 S^3&\bigvee^3 S^2
+\end{array}
+\]
+Use the actual half grids, without a based wedge substitution.
+For $m=1$ even $\kappa$ the stars cover everything. Even $\eta$
+gives an interval and two isolated points. Odd $\eta$ gives
+two intervals. Odd $\kappa$ always gives the suspension.
+
+For $m=2$ denote the horizontal edges by $x,y,z$ from top to
+bottom, the left verticals by $a,b$ and the right verticals by
+$c,d$. There are three triangles $xyz,azc,bxd$. For even
+$\kappa$ collapse the latter two across the free edges $zc,xd$.
+These are the only edges of full mask. Collapsing the proper
+part now gives a two-sphere. For even $\eta$ collapse the three
+triangles across $xy,ac,bd$, respectively, relative to $P_\eta$.
+The remaining quotient is a connected graph with three cycles
+in a basis. For odd $\eta$ the two cone bases are the path
+$y,x,b,c,a$ and its row reflection. Both are contractible.
+
+For $m=3$ the chain computation above still applies. Labelled
+chain equivalences preserve unions of restrictions and descend
+to the quotients, and they also give equivalences of the mapping
+cones on augmented chains. Each required level is connected,
+since it contains $X_2$ and each edge using the third column
+is compatible with an edge of the first two. The relevant unions
+are connected as well. Thus the quotients and cone attachments
+are simply connected by van Kampen, since $X_3$ is simply
+connected. The ranks now imply the displayed homotopy types.
+
+These results agree with the table rule. Up through three steps
+the paths stop at $A_{m-1}$ and, only when $m=3$, at one copy
+each of $J_3,J_6$. For $3\le n\le7$ the entire $X_n$ is a wedge
+of $(n-1)$-spheres, so Lemma~\ref{lem:realize} applies directly.
+At $n=2$ collapse the three triangles across $xz,ac,bd$.
+This is equivariant for both mirrors, since the free faces
+and their triangles are permuted. The resulting three paths
+are $x,y,z$ and $x,b,c,z$ and $x,d,a,z$. Collapse the first,
+which contracts equivariantly to $y$. Each mirror exchanges
+the two remaining circles and the half-turn reverses each.
+This gives the claimed actions, also for $\rho$.

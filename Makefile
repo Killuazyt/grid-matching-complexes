@@ -1,6 +1,6 @@
 PYTHON ?= python3
 DRAFT_TARGETS := paper paper-depth paper-cylinders paper-four paper-paths \
-                 paper-connectivity paper-torsion paper-universality paper-complete
+                 paper-connectivity paper-torsion paper-universality paper-complete paper-symmetry
 
 .PHONY: check check-capacity check-four check-four-pairs check-four-compare check-four-second check-four-product check-four-uniform check-four-boundary check-four-scaling check-four-seams check-four-seams-review check-four-lower check-four-nine check-four-extended check-four-extended-compare check-four-square check-planar check-quartic check-census check-first check-second check-second-full check-cores check-pentagon check-hosts check-high-girth check-odd check-lines check-cubic check-grids check-depth check-tubes check-complete paper paper-depth paper-connectivity paper-torsion paper-universality paper-four paper-paths check-paths paper-complete check-boundary check-boundary-review paper-cylinders check-cylinders check-cylinders-long check-cylinders-review
 check:
@@ -464,3 +464,47 @@ check-three-interpolation-review:
 	PYTHON="$(PYTHON)" sh $(THREE_CUTOFF_REVIEW)/uniform/run.sh
 	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/second/stress_uniform.py
 	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/second/state_bounds.py
+
+THREE_SYM = research/reviews/three-symmetry
+.PHONY: paper-symmetry check-three-symmetry-review check-three-symmetry-long
+paper-symmetry:
+	./paper/build-draft.sh symmetry
+
+check-three-symmetry-review:
+	$(PYTHON) -B $(THREE_SYM)/graded/seam_check.py 100
+	$(PYTHON) -B $(THREE_SYM)/graded/morse_grid.py 1 2 3 4 5 6 7 8 9
+	$(PYTHON) -B $(THREE_SYM)/graded/raw_halves.py 1 2 3 4 5 6 7 8 9 10
+	$(PYTHON) -B $(THREE_SYM)/graded/generic_columns.py 10 13 21 24
+	$(PYTHON) -B $(THREE_SYM)/graded/row_columns.py 11
+	$(PYTHON) -B $(THREE_SYM)/prior/check.py
+	$(PYTHON) -B $(THREE_SYM)/fixed/check.py --max-m 5 --relative-m 8 --euler-m 40
+
+check-three-symmetry-long: check-three-symmetry-review
+	$(PYTHON) -B $(THREE_SYM)/graded/morse_grid.py 10 11
+	$(PYTHON) -B $(THREE_SYM)/graded/raw_halves.py 11 12 13 14 15
+	$(PYTHON) -B $(THREE_SYM)/graded/generic_columns.py 11 20 25 30 31 44
+	$(PYTHON) -B $(THREE_SYM)/graded/row_columns.py 16
+	$(PYTHON) -B $(THREE_SYM)/graded/row_columns.py --triangular 20
+	$(PYTHON) -B $(THREE_SYM)/fixed/check.py --max-m 7 --relative-m 11 --euler-m 80
+	cd $(THREE_SYM)/fixed && $(PYTHON) -B -c 'from check import homology, orbit_masks, predictions; a,c=homology(orbit_masks(24,"C"),relative=True); assert __debug__ and a==predictions(12)["C",0,12]=={12:1057,13:2}; print(c,a)'
+
+.PHONY: check-three-actions
+check-three-actions:
+	$(PYTHON) -B $(THREE_SYM)/actions/verify.py 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44
+	$(PYTHON) -B $(THREE_SYM)/actions/quotient.py 6
+
+.PHONY: check-three-symmetry
+check-three-symmetry:
+	$(PYTHON) -B paper/symmetry/test_formulas.py 160
+	$(PYTHON) -B $(THREE_SYM)/blind/character.py
+	$(PYTHON) -B $(THREE_SYM)/blind/seams.py --max 12 --diagonal
+	$(PYTHON) -B $(THREE_SYM)/blind/compare.py
+
+.PHONY: check-three-orbits
+check-three-orbits:
+	$(PYTHON) -B $(THREE_SYM)/blind/seams.py --max 12
+	$(PYTHON) -B $(THREE_SYM)/blind/seams.py --lift 24
+	$(PYTHON) -B $(THREE_SYM)/blind/seams.py --lift 25
+	$(PYTHON) -B $(THREE_SYM)/blind/crosscheck.py --rawOrbit 7
+	$(PYTHON) -B $(THREE_SYM)/blind/crosscheck.py --first 11 --last 20 --fixedOnly --rawFixed 14
+	$(PYTHON) -B $(THREE_SYM)/actions/quotient_morse.py 2 3 4 5 6 7 8 9 10 11

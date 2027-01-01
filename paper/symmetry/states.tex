@@ -1,0 +1,117 @@
+\section{The labelled input}\label{sec:states}
+
+We recall exactly what is used from \cite[Propositions 4.1
+and 6.2]{Grid}. Grade augmented chains by face size. Thus degree
+$q$ corresponds to reduced dimension $q-1$. A homogeneous basis
+element $x$ has a label $S(x)$ contained in the set of rows, encoded
+by bits $1,2,4$ from top to bottom. For a grid matching this label
+records the vertices occupied in its last column. The differential
+can only decrease a label under inclusion. Write $W(U)$ for the
+subcomplex of labels contained in $U$, and $W=W(7)$.
+A bar interchanges the outer bits. Maps and homotopies in a
+labelled equivalence preserve all these subcomplexes.
+
+Write $J_S$ for one generator of label $S$ and degree zero.
+Translation $[h]$ increases degrees by $h$ and keeps differential
+matrices unchanged. Appending one column gives a functor $T$ on
+labelled complexes. A new horizontal set avoids the old label and
+the new vertical if present. Its union with the vertical's endpoints
+is the new label. Use the order new vertical, old generator, new
+horizontals. Deletion has the usual tensor signs in this order.
+The operation preserves labelled chain homotopy equivalences,
+direct sums, reflection and translation up to the corresponding
+isomorphisms. Starting at $J_7$ suppresses the first horizontals.
+
+\subsection{Paths and returns}
+The transition rule is
+\begin{equation}\label{eq:transitions}
+\begin{aligned}
+ TJ_7&=A_0,&
+ TA_k&\simeq A_{k+1}[1]\oplus(J_3\oplus J_6)^{\oplus s_k}[2],\\
+ TJ_3&\simeq D\oplus J_6[1],&
+ TD&\simeq E[2],\\
+ TE&\simeq G\oplus J_3[1],&
+ TG&\simeq B_0[1]\oplus C_0[2],\\
+ TB_k&\simeq B_{k+1}[1]\oplus
+       (C_0\oplus\br C_0)^{\oplus s_k}[2],&
+ TC_k&\simeq C_{k+1}[1]\oplus J_7^{\oplus c_k}[2].
+\end{aligned}
+\end{equation}
+Reflect the rule when needed. A path distinguishes every actual
+copy, including repeated outputs. The type of a state is its row
+$i$ in Table~\ref{tab:main}, unchanged by reflection. Put
+$a(W)=1$ on $A,D,G,B$ and zero on the other types. The full
+homology of $W$ is free in degree $a(W)$, with rank
+$1,b_k,1,0,1,1,b_k,0$ in type order and zero elsewhere.
+For a child $W[h]$ of $TY$,
+\[
+ h+a(W)=1+a(Y)+\one{W=J_7}.
+\]
+Thus a path of length $m$ from $J_7$ with $j$ returns to $J_7$
+has total translation $m+j-a(W)$ at its endpoint $W$.
+
+For $m\ge4$ the eight subcomplexes of $X_m$ have a simultaneous
+topological model. There is a zigzag of maps inducing a homotopy
+equivalence at each level to a based wedge, one term for each path
+of length $m$. The cells of a term other than its basepoint have
+dimensions equal to the translated degrees minus one and have
+the prescribed labels and cellular boundaries. These dimensions
+are at least two. Each level consists of its allowed cells and
+the common basepoint. This statement supplies maps between
+diagrams. Separate homotopy equivalences chosen for different
+levels would not suffice for the construction below.
+
+\subsection{Restrictions needed in the proof}\label{sec:lists}
+
+Here are the basis data for checking the calculations, in
+untranslated degrees. Put $p=p_k$, $l=\one{k\equiv1\bmod3}$,
+and take $I=\{1,\ldots,p\}$ with $0$ added if $k\equiv2\bmod3$.
+Write a subscript for a mask in the following three small states.
+
+\begin{itemize}
+\item $D$ has $x_0$ in degree zero, $e_4,e_3$ mapping to it in
+degree one, and a generator of label $7$ mapping to $e_4-e_3$.
+\item $E$ has $x_5,x_6$ in degree zero and one generator of
+label $7$ mapping to $x_6-x_5$.
+\item $G$ has $x_0$ in degree zero, $e_1,e_2,e_6$ mapping to it,
+and a generator of label $7$ mapping to $e_1-e_6$.
+\end{itemize}
+
+$C_0$ is a unit pair with labels $7\to3$, in degrees $1\to0$.
+For $k>0$ take a path on $k$ vertices coloured cyclically
+$1,2,4$, beginning at $4,1,2$ for residues $1,2,0$ respectively.
+Vertices have degree zero, and edges of degree one have the
+two endpoint colours as label. Add a degree-one generator of
+label $7$ mapping to one vertex. Each proper level is a forest
+with its ordinary vertex and edge chains.
+
+In $A_k$ take vertices $v_0,\ldots,v_p$ of label zero, except
+that $v_0$ has label $2$ when $l=1$. The degree-one list is
+\[
+\begin{array}{c|ccccc}
+ &\alpha_i&\beta_i&\gamma_i&\mu&\nu\\\hline
+ \text{label}&3&5&6&3&6\\
+ d&v_i-v_{i-1}&v_i&v_{i-1}&v_p&v_p
+\end{array}
+\]
+where $1\le i\le p$ for $\alpha,\gamma$ and $i\in I$ for $\beta$.
+There are $p$ degree-two cells of label $7$ with boundaries
+$\alpha_i-\beta_i+\gamma_i$. In levels $3,6$ respectively the
+unique fillings for the vertices are
+\[
+ a_i=\mu-\sum_{j=i+1}^p\alpha_j,\qquad
+ g_i=\begin{cases}\gamma_{i+1}&i<p,\\ \nu&i=p.\end{cases}
+\]
+These levels are acyclic. At level $5$ the only fillings are
+linear combinations of the $\beta_i$. Write $w'_i=[g_i-a_i]$
+for $0\le i\le p$ and also $w'_{-1}=[\beta_0-a_0]$ if $0\in I$.
+They form a basis of $H_1(A_k)$, with
+$[\beta_i-a_i]=w'_{i-1}$ for $i\in I$.
+
+In $B_k$ we need only two facts. The maps from both levels
+$3,6$ to the whole complex induce homology isomorphisms.
+The cells with labels $3,6,7$ are two degree-one cells $R_3,L_6$
+and $p+2$ degree-two cells of label $7$. Upon projection to these
+labels the two end boundaries kill $R_3,L_6$ separately by
+units, and all other boundaries are zero. These are the
+restriction and boundary calculations of \cite[\S4.2]{Grid}.

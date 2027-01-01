@@ -70,7 +70,11 @@ class survives in the full complex. The
 applies to an arbitrary subgraph of a line graph. The base matching
 must still consist of geometrically disjoint hyperedges.
 
-For a guide to all nine research drafts, start at the [reading guide](../README.md#reading-guide).
+The [equivariant classification](../paper/symmetry) uses the first
+six sections of the three-row paper. The three individual involutions
+must be distinguished from their joint integral action.
+
+For a guide to all ten research drafts, start at the [reading guide](../README.md#reading-guide).
 The [Euler sign extension](../research/proofs/sign-runs.md) is a separate proof note.
 
 The [odd-primary manuscript](../paper/complete) uses $t$ for

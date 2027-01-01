@@ -81,6 +81,10 @@ An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
 ## Other manuscripts
 
+* [Symmetries of three-row grid matching complexes](symmetry)
+  gives the three separate equivariant types and their fixed and
+  quotient spaces. It uses the labelled results of §§3–6.
+
 * [The depth of grid matching complexes](depth) treats rectangles,
   cylinders, tori and bounds for higher-dimensional boxes.
 
