@@ -521,3 +521,24 @@ check-three-interaction:
 	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_cut.py
 	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_lengths.py
 	$(PYTHON) -B $(THREE_INTERACTION)/relations/verify.py
+
+THREE_MARKERS = research/reviews/three-markers
+.PHONY: check-markers check-markers-review check-markers-all
+check-markers:
+	$(PYTHON) -B $(THREE_MARKERS)/original/marker_certificate.py
+	$(PYTHON) -B $(THREE_MARKERS)/original/maximal_count.py
+	$(PYTHON) -B $(THREE_MARKERS)/original/rank42.py
+	$(PYTHON) -B $(THREE_MARKERS)/original/geometry140.py
+	$(PYTHON) -B $(THREE_MARKERS)/original/extension.py
+	$(PYTHON) -B $(THREE_MARKERS)/boundary.py
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_order.py
+
+check-markers-review:
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_words.py
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_transfer.py
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_covers.py
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_diagonal.py
+
+check-markers-all: check-markers check-markers-review
+	$(PYTHON) -B $(THREE_MARKERS)/original/rank140.py
+	$(PYTHON) -B $(THREE_MARKERS)/review/check_morse.py

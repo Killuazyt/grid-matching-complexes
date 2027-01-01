@@ -1,5 +1,9 @@
 # Status · 2027-01-01 UTC
 
+The [marker calculations](research/reviews/three-markers) give the exact rank
+at the bottom, on the first four diagonals and asymptotically at each
+fixed excess. These are independent of conjectural priority.
+
 The [54-page first manuscript](paper) now gives the full formula,
 the direct proof from four columns, the common summand and the
 fixed-attachment calculations. [What this adds](docs/three-row-audit/exterior.md)

@@ -1,5 +1,13 @@
 # State · 2027-01-01 UTC
 
+## Marker classes
+
+The [marker package](../research/reviews/three-markers) is a separate project result
+using the ordinary integral formula in `3b40443`. Run
+`make check-markers-all`. The fourth-diagonal theorem concerns
+classes invisible to every maximal simplex. The raw number of maximal
+matchings was already accessible via Huntemann, Theorem 8.
+
 ## Grid symmetry paper
 
 [The 15-page paper](../paper/symmetry) and
