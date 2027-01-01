@@ -31,8 +31,12 @@ of the [finite proof](../../proofs/finite-columns.md). It supplies
 explicit retractions for the six exceptional inputs too. Finally it
 changes every sign separately in memory and requires rejection.
 The replay gave identical results on Python 3.9.6 and 3.12.14.
-Only the script's default relative path has been adapted to the
-repository layout.
+The original export adapted the default relative path to the
+repository layout. A later refactoring for the [Lean table
+generator](../../../experiments/verification/three_cutoff/lean_data.py)
+exposed the six computed maps through `constant_maps(tag)`. The
+standalone command and its results are unchanged. The original script
+is preserved in [the audit commit](https://github.com/Killuazyt/grid-matching-complexes/blob/8a0032f8e831601a868c00d06a83b9015d923ece/research/reviews/three-cutoff/audit.py).
 
 The mathematical passage to arbitrary sizes uses the local structure
 and second-difference proof. The extra finite checks, including the

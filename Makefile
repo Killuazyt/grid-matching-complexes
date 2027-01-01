@@ -360,3 +360,17 @@ check-three-ranks-lean:
 .PHONY: check-three-ranks-review
 check-three-ranks-review:
 	$(PYTHON) -B research/reviews/three-ranks/check_series.py
+
+.PHONY: check-three-tables-data check-three-tables-lean check-three-tables-review
+check-three-tables-data:
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	$(PYTHON) -B $(CUTOFF_PATH)/lean_data.py > "$$d/ThreeColumnData.lean"; \
+	cmp formalization/lean/ThreeColumnData.lean "$$d/ThreeColumnData.lean"
+
+check-three-tables-lean:
+	$(PYTHON) -B $(CUTOFF_PATH)/replay_lean.py
+
+check-three-tables-review:
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	cp formalization/lean/ThreeColumnData.lean $(CUTOFF_PATH)/maps.txt "$$d"; \
+	$(PYTHON) -B research/reviews/three-tables/check_columns.py "$$d"

@@ -1,4 +1,4 @@
-# Status · 2026-12-31 UTC
+# Status · 2027-01-01 UTC
 
 The [new independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
 [SCOPE had already refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
@@ -22,6 +22,7 @@ arguments and an alternative finite derivation of the exact wedge at ten.
 | [PROVED, computer-assisted] | Over the integers or any field, all and only degrees $n-1$ through $n-1+\lfloor n/10\rfloor$ occur. At $n=10q$ the highest rank is $2^q$. | [Support](research/proofs/support.md) and [top rank](research/proofs/top-rank.md) |
 | [COMPUTATIONAL] | Signed counts through 40, uncompressed integral homology through 22 and compressed integral homology through 150 | [Reproduction](experiments/README.md) |
 | [FORMALIZED] | Rank and return coefficients from the transition data at every length, including agreement with the grid signed count and arithmetic of the desuspension bounds | [Scope and proof](research/proofs/normalized-ranks.md), [Lean files](formalization/lean) |
+| [FORMALIZED] | Fifteen explicit tables, comparison with named generators and signed differentials, output multiplicities and sixteen matrix identities at every sublevel and index | [Scope](research/proofs/column-certificate.md), [Lean](formalization/lean/ColumnConclusion.lean), [independent reading](research/reviews/three-tables) |
 | [FORMALIZED] | Uniform bound on the sizes needed for the quadratic matrix identities, given locality | [Lean proof](formalization/lean/MarkedGap.lean), [application and integer certificate](research/proofs/finite-columns.md) |
 | [PROVED, computer-assisted] | Explicit integral contractions in the three infinite transition rows of Proposition 4.1, verified at unbounded indices | [Finite-word proof](research/proofs/uniform-columns.md), [independent replay](research/reviews/three-uniform) |
 | [PROVED, internal review] | Free integral homology and a rational formula for every rank | [Integral calculation](research/proofs/graded-series.md), [transition audit](research/lemmas/transition-audit.md) |

@@ -1,5 +1,12 @@
 # Change log
 
+## 2027-01-01
+
+* Verified the literal column tables, agreement with separately
+  defined models, output multiplicities and all sixteen ordinary
+  matrix equations at every sublevel and index in Lean. Added an
+  independent integer comparison covering all 636 live layers.
+
 ## 2026-12-31
 
 * Established the project and source audit. Wrote a hand-checkable

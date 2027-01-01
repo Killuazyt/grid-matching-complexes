@@ -1,4 +1,4 @@
-# State · 2026-12-31 UTC
+# State · 2027-01-01 UTC
 
 ## First manuscript re-examination
 
@@ -58,12 +58,22 @@ The [finite reduction](../research/proofs/finite-columns.md) uses the
 same integral witnesses in two stages. `make check-three-cutoff` runs
 the standalone integer verifier on all 120 required cases.
 `make check-three-cutoff-lean` proves the bound on the sizes of the
-arrays, with the general product argument. The concrete checks are
-still in Python. `make check-three-cutoff-regenerate` reproduces
+arrays, with the general product argument.
+`make check-three-cutoff-regenerate` reproduces
 the signs from the word calculation. The [independent replay](../research/reviews/three-cutoff)
 uses only this table, verifies the cone lifts and the six exceptional
 inputs, and detects every individual sign change. Run
 `make check-three-cutoff-review`.
+
+The [Lean replay](../research/proofs/column-certificate.md) checks
+all fifteen concrete tables and every matrix equation at arbitrary
+index and sublevel. `make check-three-tables-lean` builds the closed
+theorems from scratch. Run `make check-three-tables-data` to compare
+with the table generator and `make check-three-tables-review` for
+the [independent reading](../research/reviews/three-tables) of the
+literal arrays and all 19,248 required pairs of positions. The
+model comparison includes the next principal state, surplus cells
+and their exact counts, with a separate proof for the empty path.
 
 The [recurrence proof](../research/proofs/normalized-ranks.md)
 formalizes the two different terminal rules of the first paper.

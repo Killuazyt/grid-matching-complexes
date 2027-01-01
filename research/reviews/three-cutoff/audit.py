@@ -328,7 +328,7 @@ def contract(c):
     return c, j, q, h
 
 
-def check_constant(tag):
+def constant_maps(tag):
     raw = vertical(horizontal(constant(tag)))
     red, j, q, h = contract(raw)
     goal = constant_target(tag)
@@ -356,6 +356,11 @@ def check_constant(tag):
     inv = transpose.plus(-(transpose @ extra @ transpose))
     strong_retract(goal, red, m, inv, Matrix())
     strong_retract(goal, raw, j @ m, inv @ q, h)
+    return raw, goal, j @ m, inv @ q, h
+
+
+def check_constant(tag):
+    raw, goal, *_ = constant_maps(tag)
     print(f'{tag}: {len(raw.cells)} raw cells -> {len(goal.cells)} target cells')
 
 

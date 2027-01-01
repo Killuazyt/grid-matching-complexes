@@ -1,0 +1,77 @@
+"""Build a fresh proof of all the integer equations and model comparisons.
+
+Use --case A0 to replay just one book. With no case option the final
+module combines all 30 theorems. No cached project imports are used.
+"""
+import argparse
+from contextlib import redirect_stdout
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import time
+
+import lean_models
+import lean_proof
+
+ROOT = Path(__file__).resolve().parents[3]
+LEAN = ROOT / "formalization" / "lean"
+BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
+        "ThreeRanks", "ColumnStatement", "ColumnModels", "ColumnCounts", "ColumnRestriction")
+
+
+def generate(work, tags):
+    for name in (*BASE, "ColumnConclusion"):
+        shutil.copyfile(LEAN / (name + ".lean"), work / (name + ".lean"))
+    for directory, generator in (("logs", lean_proof), ("sites", lean_models)):
+        (work / directory).mkdir()
+        for tag in tags:
+            with (work / directory / (tag + ".lean")).open("w", encoding="utf8") as out:
+                with redirect_stdout(out):
+                    generator.emit(tag)
+
+
+def compile_one(work, stem):
+    start = time.monotonic()
+    print("Checking " + stem, flush=True)
+    subprocess.run(["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true",
+                    "-o", stem + ".olean", stem + ".lean"], cwd=work, check=True,
+                   env=dict(os.environ, LEAN_PATH=str(work)))
+    print(f"  {time.monotonic()-start:.1f} s", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=lean_proof.CASES, action="append",
+                        help="test one or more specified books (repeatable)")
+    parser.add_argument("--models-only", action="store_true",
+                        help="run only the correspondence checks on the selected books")
+    parser.add_argument("--emit", type=Path, metavar="DIR",
+                        help="only generate .lean sources, in a new directory")
+    args = parser.parse_args()
+    tags = list(dict.fromkeys(args.case or lean_proof.CASES))
+    if args.emit is not None:
+        args.emit.mkdir()
+        generate(args.emit, tags)
+        return
+    subprocess.run(["lean", "--version"], check=True)
+    with tempfile.TemporaryDirectory(prefix="three-tables-") as tmp:
+        work = Path(tmp).resolve()
+        generate(work, tags)
+        for name in BASE:
+            compile_one(work, name)
+        for tag in tags:
+            compile_one(work, "sites/" + tag)
+        if not args.models_only:
+            for tag in tags:
+                compile_one(work, "logs/" + tag)
+        if not args.models_only and not args.case:
+            compile_one(work, "ColumnConclusion")
+            print("Complete proof of all_equations, all_models and all_sublevels.")
+        else:
+            print("Partial replay only. ColumnConclusion was skipped.")
+
+
+if __name__ == "__main__":
+    main()

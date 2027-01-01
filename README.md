@@ -37,7 +37,9 @@ The full classification in the first manuscript is independent of the
 finite homology experiments. A separate [verification for arbitrary indices](research/proofs/uniform-columns.md)
 checks the integral maps, inverses and homotopies behind the rank formula.
 A [shorter verification](research/proofs/finite-columns.md) uses a small
-sign table and a general size bound proved in Lean. The [coefficient proof](research/proofs/normalized-ranks.md)
+sign table and a general size bound proved in Lean. The [kernel verification](research/proofs/column-certificate.md)
+checks the actual tables, the named models and the equations on every
+sublevel, for all indices. The [coefficient proof](research/proofs/normalized-ranks.md)
 checks the rank and return series from these transitions and compares
 the alternating sum to the grid's signed matching count at all lengths.
 The [sign distribution proof](research/proofs/sign-runs.md)

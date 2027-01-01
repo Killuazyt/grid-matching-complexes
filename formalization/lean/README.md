@@ -168,3 +168,41 @@ The computation of each individual homology group still requires
 the integral column reductions. The files do not formalize the
 homotopy equivalences. All printed dependencies are among
 `propext`, `Classical.choice` and `Quot.sound`.
+
+## All column tables
+
+**[FORMALIZED]** [ColumnConclusion.lean](ColumnConclusion.lean)
+combines the fifteen matrix proofs with fifteen proofs that the cells
+and signed boundaries agree with [the separate model](ColumnModels.lean).
+The [mathematical guide](../../research/proofs/column-certificate.md)
+lists the exact conclusions and the remaining mathematical steps.
+Run from the repository root with Lean 4.37.1 and Python 3.9 or later.
+
+~~~sh
+make check-three-tables-data
+make check-three-tables-review
+make check-three-tables-lean
+~~~
+
+The data check recreates [the numerical input](ThreeColumnData.lean)
+and compares its bytes. The reader's check is a separate integer replay.
+The Lean check uses the committed input directly. It checks each
+case by `decide +kernel` in a fresh directory, with one worker and
+asynchronous elaboration disabled. Allow tens of minutes. The
+[runner](../../experiments/verification/three_cutoff/replay_lean.py)
+generates the `logs.*` and `sites.*` imports of `ColumnConclusion`.
+For quicker checks or to inspect the proof texts use
+
+~~~sh
+p=experiments/verification/three_cutoff/replay_lean.py
+python3 -B "$p" --models-only
+python3 -B "$p" --case SingleC0 --case C1
+python3 -B "$p" --emit new-directory
+~~~
+
+The first two commands are partial replays. The last writes all sources
+to a new directory without checking them. In that directory set
+`LEAN_PATH` to its absolute path and compile the modules in the
+runner's order to repeat the full proof manually, keeping the
+`.olean` files beside their sources. The replay needs no Mathlib
+installation and does not use the other Python checks.

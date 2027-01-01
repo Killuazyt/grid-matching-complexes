@@ -66,6 +66,8 @@ $1+\lfloor n/10\rfloor$ 个维数具有非零约化同调。
 
 同一批映射也有[有限证书](research/proofs/finite-columns.md)。Lean 证明了两类矩阵分别查到尺寸 17 和 29 就够，Python 用整数运算核验了界内的 120 例。这里的尺寸是矩阵位置数，网格的列数没有上界。[独立审稿人](research/reviews/three-cutoff)仅从符号表重建了验证程序，还逐一翻转每个非零项的符号，全部 3,837 次错误均被程序检出。
 
+**[FORMALIZED]** [Lean 的完整矩阵复核](research/proofs/column-certificate.md)覆盖所有参数。它从另一套带名称的生成元定义核对了十五组表格的基、标签和有符号微分，验证了每个边界限制下的十六个整数矩阵恒等式，并计数各类输出。另有[独立复算](research/reviews/three-tables)。这里形式化的范围是列转移的矩阵和模型。空间的同伦等价仍由论文的拓扑论证给出。
+
 **[FORMALIZED]** [重数递推的形式化证明](research/proofs/normalized-ranks.md)从命题 4.1 的移位与重数出发，验证了两个有理生成函数的系数恒等式、唯一性、支撑范围、最高项和去悬挂所需的整数不等式。另一个 Lean 文件对所有列数证明，公式给出的交错和与从网格边直接计算的带符号匹配计数一致。拓扑实现仍由书面论证给出。
 
 **[PROVED，内部复核]** [几何实现](research/proofs/homotopy-type.md)给出了全部同伦型的证明。

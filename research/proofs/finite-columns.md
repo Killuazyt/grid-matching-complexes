@@ -7,7 +7,9 @@ to the [word calculation](uniform-columns.md) using just a table of
 signs and a finite bound. The proof of that bound is
 [formalized in Lean](../../formalization/lean/MarkedGap.lean). The
 [finite matrix check](../../experiments/verification/three_cutoff/check.py)
-uses standalone Python. The identification with the maps of the paper
+uses standalone Python. The separate [Lean replay of the concrete
+tables](column-certificate.md) now checks the actual equations and
+compares the entries with a second model. The identification with the maps of the paper
 and their [topological use](../../paper/geometry.tex) have written proofs.
 
 ## Why a finite check suffices
