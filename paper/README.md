@@ -1,25 +1,25 @@
 # Matching complexes of three-row grids
 
-[Read the 22-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
+[Read the 23-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
 [Source](main.tex) · [Bibliography](references.bib) ·
 [Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636)
 
-Revised draft, 31 December 2026. The mathematical proof is
+Revised draft, 1 January 2027. The mathematical proof is
 self-contained apart from the cited general results. There has been
 no external peer review. The project has made no submission.
 
 | Pages | Result | Source |
 |---|---|---|
 | 1–2 | The classification and comparison with previous work | [Introduction](introduction.tex) |
-| 2–3 | The sign obstruction at seventeen | [Signed count](signed.tex) |
-| 3–5 | Two ten-spheres and a family of explicit summands | [Construction and figure](witness.tex) |
+| 3 | The sign obstruction at seventeen | [Signed count](signed.tex) |
+| 4–5 | Two ten-spheres and a family of explicit summands | [Construction and figure](witness.tex) |
 | 5–7 | A reduction preserving all eight boundary restrictions | [Chains](chains.tex) |
 | 7–12 | Closed families of labelled chain complexes | [States](states.tex) |
 | 12–13 | The integral rank series | [Series](series.tex) |
-| 13–17 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
+| 14–17 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
 | 18–19 | Arbitrary attachments, including a torsion example | [Continuations](continuations.tex) |
-| 19–21 | Computational checks and limitations | [Verification](verification.tex) |
-| 21–22 | References | [Bibliography](references.bib) |
+| 20–22 | Finite calculations, proofs in Lean and limitations | [Verification](verification.tex) |
+| 22–23 | References | [Bibliography](references.bib) |
 
 SCOPE [previously refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
 We compare this result and earlier signed counts with our full
@@ -29,6 +29,9 @@ direct geometric obstruction and describes the separate finite
 check at ten. Theorem 1.1 has an all-length proof independent of
 the finite checks. A [separate calculation](../research/proofs/uniform-columns.md)
 verifies the maps in Proposition 4.1 for all input indices.
+The [second response](../research/reviews/three-row-736c636/response.md)
+explains the new lifts, the four return factors and the scope of
+[the Lean retractions](../research/proofs/column-certificate.md).
 
 From the repository root, with Tectonic 0.17.0 on the path, run
 
@@ -39,8 +42,8 @@ From the repository root, with Tectonic 0.17.0 on the path, run
 The script invokes TeX and BibTeX in a new temporary directory, cleans
 that directory on exit and writes the PDF under `output/pdf`. Tectonic
 may download missing TeX packages on the first run. The default
-`SOURCE_DATE_EPOCH` fixes the PDF timestamp at noon UTC on the draft
-date. Two successive local builds with the same toolchain gave identical
+`SOURCE_DATE_EPOCH` fixes the PDF timestamp at midnight at the start of the
+draft date in UTC. Two successive local builds with the same toolchain gave identical
 bytes. The pages use Latin Modern fonts. Both figures are drawn in TikZ
 from the edge data in the source.
 

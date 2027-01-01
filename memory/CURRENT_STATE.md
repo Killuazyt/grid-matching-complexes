@@ -31,7 +31,7 @@ also checked the converse exclusion of markers. All combinations
 of marked products in each dimension have a diagonal pairing.
 `make check-threshold-review` gives the independent finite audit.
 
-The [revised paper](../paper) credits the earlier solution in the
+The [22-page revision](https://github.com/Killuazyt/grid-matching-complexes/tree/736c636acb95ba02da07dac4b663957585100502/paper) credits the earlier solution in the
 abstract and includes the direct construction as Proposition 2.2.
 The [response](../research/reviews/three-row-ade4516/response.md)
 tracks changes to the statements, proofs and references. All ten
@@ -44,6 +44,10 @@ locate their candidate by a reproducible patch against `736c636`.
 No mathematical blocker. The second edge calculation used Euclidean
 reduction in masks 0 and 2 at 22. A distinct CW search obtained the
 ten-column model with 402 internal nodes. Run `make check-three-revision`.
+The [second response](../research/reviews/three-row-736c636/response.md)
+describes the 23-page revision of 1 January. Its §8 points to the
+fixed code, review reports and tests at `6a23b28`. The results do not
+require those tests.
 
 A [finite-word calculation](../research/proofs/uniform-columns.md)
 now verifies the three infinite rows of Proposition 4.1 by integral
@@ -151,7 +155,7 @@ The enumerator check now compares all matching sizes at every length
 from 0 through 40 by two methods. The manuscript review prompted this
 additional test after 9ccca5a.
 
-The [22-page revised manuscript](../output/pdf/three-row-matching-complexes.pdf)
+The [23-page revised manuscript](../output/pdf/three-row-matching-complexes.pdf)
 and [source](../paper) consolidate the proof and add a theorem for
 [arbitrary attachments](../research/proofs/continuations.md). In the
 paper $Q$ denotes the polynomial called $Q_0$ in the proof notes.

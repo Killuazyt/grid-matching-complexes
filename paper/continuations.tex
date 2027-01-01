@@ -25,22 +25,25 @@ of $\Sigma^{11}\M(H)$.
 
 \begin{proof}
 Regard the direct sums in \eqref{eq:transitions} as choices of
-successive labelled states, keeping multiplicities. A path with $p$
-steps and total degree shift $u$ has weight $x^pt^{u-p}$. A return
-is a visit to $J_7$ after at least one step. To compute the weights
-up to the first return, let the continuation at such a return have
-weight $y$ instead of $F$. Only $TC_k$ can produce this return.
-Hence replace $C=xtcF$ by $C=xtcy$ in \eqref{eq:families} and
-\eqref{eq:elim}, keeping the left side $F$ of the first equation
-of \eqref{eq:elim} as the new output. This gives
+successive labelled states, keeping multiplicities. A return is a positive-time visit
+to $J_7$. Put $a(X)=1$ for $A_k,B_k,D,G$ and zero otherwise,
+using the same value for a reflection. Each step $X\to Y[h]$ satisfies
 \[
- \frac{P}{Q}+t\frac{R}{Q}\,y .
+ h-1+a(Y)-a(X)=\indicator{Y=J_7}.
 \]
-The coefficient of $y$ counts first returns, since the calculation
-stops at the first positive-time visit to $J_7$. Paths ending at
-$J_7$ after $j$ returns concatenate $j$ such paths. Therefore
-$T^\ell J_7$ has $d_{\ell,j}$ copies of $J_7[\ell+j]$ in this
-decomposition. The two shortest returns
+Weight that step by $x$ times $t$ to this exponent. From $J_7$
+to its first return the four factors, ending successively at
+$J_3,G,C_0,J_7$ up to reflection, give
+\[
+ (2x^2s)\,\frac{x^3}{1-x-x^3}\,x(1+2xs)\,(xtc)=t\frac RQ .
+\]
+Indeed the first and third factors sum the possible stays in the
+$A$ and $B$ families. At $J_3$ one may loop in one or three steps
+before taking three steps to $G$. The last factor sums the $C$ family.
+Concatenating $j$ first returns gives $d_{\ell,j}$ copies of
+$J_7[\ell+j]$ in $T^\ell J_7$ by telescoping. At eleven, $d_{11,1}=10$
+whereas $b_{11,1}=12$. The other two classes come from a return at
+ten followed by $J_7\to A_0$. The two shortest returns
 are given by the following path and the one obtained by reflecting
 its suffix starting at $J_3$. We omit the shifts.
 \[
@@ -89,6 +92,8 @@ Indeed $m\ge\ell+\lfloor\ell/10\rfloor+2$, $h\le2\ell$ and
 $a+c+2\ge\ell+r+\lfloor(m-1)/2\rfloor\ge h+r$ for $\ell\ge10$.
 For the last inequality use $h\le m+2$ and
 $\ell+\lfloor(m-1)/2\rfloor-m-2=\lceil\ell/4\rceil-3\ge0$.
+The difference $(a+c+2)-(h+r-1)$ is one exactly at $\ell=11$
+with $r$ even, as one sees by separating the parities.
 
 For a based finite CW complex $D$ and a $b$-connected based CW
 complex $Z$, $b\ge1$, suspension
@@ -135,7 +140,8 @@ deletions by the private-edge test. Since the inclusions are
 cofibrations, each restoration splits off the suspension of
 $\partial\Delta(F)*T$, hence $\Sigma^{11}T$. If $H$ is edgeless,
 joining simplicially with $\{\varnothing\}$ leaves the other factor
-unchanged and we obtain $S^{10}$.
+unchanged and we obtain $S^{10}$. This verifies the same summand
+types without identifying these maps with any chosen desuspensions.
 
 \begin{corollary}
 Join the last column of $G_{10}$ to the complete graph $K_7$ by

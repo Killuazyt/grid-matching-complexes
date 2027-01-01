@@ -10,6 +10,10 @@
   Verified all signs, degrees, vertical cone lifts and change of
   addresses in Lean. A separate semantic review and calculation of
   368 restrictions at the preceding revision is included.
+* Revised the first manuscript to 23 pages. Added the two lifts in
+  residue zero, path weights for the return series, historical links
+  to the earlier disproof and a statement of the scope of the proofs
+  in Lean. Pinned all the checks in §8 to `6a23b28`.
 
 ## 2026-12-31
 

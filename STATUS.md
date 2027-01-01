@@ -9,6 +9,8 @@ The project makes no priority claim for the disproof or the threshold.
 The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
 A [second round](research/reviews/three-row-736c636) checked the revised
 arguments and an alternative finite derivation of the exact wedge at ten.
+The [second response](research/reviews/three-row-736c636/response.md) lists the
+changes in the 23-page draft and the exact revision used in §8.
 
 | Tag | Statement | Evidence |
 |---|---|---|

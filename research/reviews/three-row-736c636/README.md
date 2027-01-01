@@ -15,6 +15,9 @@ The [first round](../three-row-ade4516) concerned an earlier paper.
 [Priority](../../../docs/three-row-audit) is separate. SCOPE had
 already given a counterexample at ten columns before our project.
 
+The [second response](response.md) addresses these reports in the
+23-page revision dated 1 January 2027.
+
 ## What the new tests add
 
 - In [deletion.py](geometry/deletion.py) the search tries the first

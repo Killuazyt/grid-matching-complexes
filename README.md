@@ -13,8 +13,9 @@ There are spheres in exactly $1+\lfloor n/10\rfloor$ consecutive
 dimensions. [Three AI referee reports](research/reviews/three-row-ade4516) check the original
 draft line by line. The [revision](research/reviews/three-row-ade4516/response.md)
 addresses their requests. [Two additional readers](research/reviews/three-row-736c636)
-checked the revision. All five are AI reviews. There has been no independent
-human peer review.
+checked the revision. The [second response](research/reviews/three-row-736c636/response.md)
+explains the changes in the 23-page draft. All five are AI reviews.
+There has been no independent human peer review.
 
 **An earlier solution exists.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
 explicitly refutes Conjecture 4.1 at ten columns over $\mathbb F_2$.
@@ -47,7 +48,7 @@ was written after that manuscript.
 
 | Manuscript | Pages | Proof and reproduction guide |
 |---|---:|---|
-| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 22 | [Source and guide](paper/README.md) |
+| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 23 | [Source and guide](paper/README.md) |
 | [Depth of rectangles, cylinders and tori](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [Source and guide](paper/depth/README.md) |
 | [Three-row strips with two boundaries and cylinders](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [Source and guide](paper/cylinders/README.md) |
 | [Four-row strips with closing edges](output/pdf/four-row-closures.pdf) | 57 | [Source and guide](paper/four/README.md) |

@@ -1,6 +1,8 @@
 # Next steps
 
-For the first manuscript, keep the [response](../research/reviews/three-row-ade4516/response.md)
+For the first manuscript, keep the responses to the reviews of
+[the original](../research/reviews/three-row-ade4516/response.md)
+and the [22-page revision](../research/reviews/three-row-736c636/response.md)
 and [evidence on priority](../docs/three-row-literature.md) with the
 paper. SCOPE settled the negative answer and the first failure before
 this project. Future searches should target prior proofs for all lengths,

@@ -13,7 +13,7 @@ search. [SCOPE's October computation](https://github.com/SCOPE-Science/SCOPE2026
 gave the nonzero group over $\mathbb F_2$ in degree ten at the first
 length beyond the table of Chauhan, Sharma and Shukla. That is sufficient
 for the disproof and, with the earlier cases, the least failure.
-The [new abstract and introduction](../../../paper/introduction.tex)
+The [new abstract and introduction](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/introduction.tex)
 credit it directly. The sign obstruction at seventeen also follows from
 earlier work. Section 2.1 compares the signed series with Read, Kong
 and SCOPE. See the [primary sources and replay](../../../docs/three-row-literature.md)
@@ -30,14 +30,14 @@ proof of that full result. A negative search is inconclusive on priority.
 
 | Reports | Revised paper | Disposition |
 |---|---|---|
-| A, B, C | [§1.1, p. 2](../../../paper/introduction.tex) | Restricted the quoted top homology vanishing to $n\ge2$ and simple connectivity to $n\ge3$. At $n=1$ the space is $S^0$. The table uses reduced integral homology. |
-| C | [§2.2, pp. 3–5](../../../paper/witness.tex) | Included the two ten-spheres, their detecting facets, an explicit diagram and an ordered deletion proof of simultaneous lower bounds for all lengths from three. The [expanded proof](../../proofs/ten-column-witness.md) also checks the reverse exclusion. |
-| B, C | [§3.2, p. 6](../../../paper/chains.tex) | Repeated the old degree restriction and the freeness and support at every mask in Lemma 3.2. |
-| A, B | [§4.2, pp. 9–11](../../../paper/states.tex) | Specified the projection at horizontal mask 2 and displayed both triangular changes of basis for the extra pairs. The lower cells have smaller labels. |
-| B | [§6.1, pp. 14–15](../../../paper/geometry.tex) | Explained how injection of homology of the top skeleton into its group of chains gives the required boundary equality, and how a based collar realizes it. |
-| A, B, C | [§§6.2–6.4, pp. 15–17](../../../paper/geometry.tex) | Drew the map for one edge, allowed the empty face and arbitrary edge orders, and specified the direction of the realization map. The reduced source for each transition has the bounded width. Added the basepoint convention for disconnected inputs. |
-| A, B, C | [§7, pp. 18–19](../../../paper/continuations.tex) | Specified a finite simple disjoint tail, the choices of inverses, mapping-cylinder pair, both projections and the scope of the desuspensions. At ten, a direct proof identifies the link of each marker with the tail. |
-| A, B, C | [§8, pp. 19–21](../../../paper/verification.tex) | Specified the zero residual after 21 unit pivots and the dependence of the $K_7$ generator's coordinates on elimination order. Added the signed replay and the separate CW count at ten. |
+| A, B, C | [§1.1, p. 2](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/introduction.tex) | Restricted the quoted top homology vanishing to $n\ge2$ and simple connectivity to $n\ge3$. At $n=1$ the space is $S^0$. The table uses reduced integral homology. |
+| C | [§2.2, pp. 3–5](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/witness.tex) | Included the two ten-spheres, their detecting facets, an explicit diagram and an ordered deletion proof of simultaneous lower bounds for all lengths from three. The [expanded proof](../../proofs/ten-column-witness.md) also checks the reverse exclusion. |
+| B, C | [§3.2, p. 6](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/chains.tex) | Repeated the old degree restriction and the freeness and support at every mask in Lemma 3.2. |
+| A, B | [§4.2, pp. 9–11](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/states.tex) | Specified the projection at horizontal mask 2 and displayed both triangular changes of basis for the extra pairs. The lower cells have smaller labels. |
+| B | [§6.1, pp. 14–15](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/geometry.tex) | Explained how injection of homology of the top skeleton into its group of chains gives the required boundary equality, and how a based collar realizes it. |
+| A, B, C | [§§6.2–6.4, pp. 15–17](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/geometry.tex) | Drew the map for one edge, allowed the empty face and arbitrary edge orders, and specified the direction of the realization map. The reduced source for each transition has the bounded width. Added the basepoint convention for disconnected inputs. |
+| A, B, C | [§7, pp. 18–19](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/continuations.tex) | Specified a finite simple disjoint tail, the choices of inverses, mapping-cylinder pair, both projections and the scope of the desuspensions. At ten, a direct proof identifies the link of each marker with the tail. |
+| A, B, C | [§8, pp. 19–21](https://github.com/Killuazyt/grid-matching-complexes/blob/736c636acb95ba02da07dac4b663957585100502/paper/verification.tex) | Specified the zero residual after 21 unit pivots and the dependence of the $K_7$ generator's coordinates on elimination order. Added the signed replay and the separate CW count at ten. |
 
 ## Reproduction of the revised text
 

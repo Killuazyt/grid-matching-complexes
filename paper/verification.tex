@@ -1,10 +1,11 @@
+\newpage
 \section{Verification and scope}\label{sec:verify}
 
 \subsection{Independent calculations}
 The proof of Theorem~\ref{thm:main} uses no computed initial segment of
 a recurrence. The following finite computations test the formula and
 its derivation at different levels. We use the programs and tables
-at \href{\auditrepo}{project revision \texttt{bcd78cd}}.
+at \href{\auditrepo}{project revision \texttt{6a23b28}}.
 The following commands run from the repository root using Python 3.9
 or higher with the standard library.
 \begin{quote}\small\ttfamily
@@ -37,8 +38,11 @@ giving free groups of ranks 273 and two. An edge-by-edge construction
 in two opposite orders gives the
 same groups through 22 columns. Reuse of identical labelled summands
 extends the edge calculation through 150. Each reported terminal
-differential reduces to zero over $\Z$. For the two longer runs, the
-commands that regenerate the tables from the graphs are
+differential reduces to zero over $\Z$. An independent
+\href{\auditfile/research/reviews/three-row-736c636/algebra/check_counts.py}{sublevel calculation}
+at 22 gives nonzero residual matrices with no visible units at
+masks $0,2$. Euclidean reduction finds four more unit invariant
+factors in each. The commands for the two longer whole-grid runs are
 \begin{quote}\small\ttfamily
 python3 experiments/verification/check\_edges.py -{}-through 22\\
 python3 experiments/verification/check\_components.py -{}-through 150
@@ -67,6 +71,46 @@ edge and $*$ is the oriented join. This checks the generator in
 Jonsson's proof of~\cite[Theorem~4.2]{JonssonExact}. The coordinates depend
 on the elimination order. Generation of the cyclic group is intrinsic.
 
+\subsection{Checks for arbitrary indices}
+A separate \href{\auditfile/research/proofs/column-certificate.md}{Lean~4.37.1 proof}
+checks labelled integral retractions in \eqref{eq:transitions}. It
+compares the signed arrays with named cells, extends the horizontal
+homotopy over both cones and verifies the maps and their degrees on
+integer chains at every mask. The proof has two stages. It checks a
+labelled contraction onto a smaller horizontal model, then a labelled
+isomorphism after adding the verticals to that model. The composite
+gives the required retraction. This separation keeps each identity
+at most quadratic in the tabulated matrices.
+
+For each pair of cell types, index a matrix block by positions in an
+array of length $N$, padding absent cells by zero. Mark the row and
+column positions. Entries depend only on the order of these marks and
+the intervening and exterior gaps. A gap $g\ge2$ is read as $2+((g-2)\bmod d)$,
+where $d=1$ for $A,B$ and $d=3$ for $C$. Within a fixed residue of
+$k$ modulo three, use $N=p+2$ for $A_k,B_k$ and $N=k+1$ for
+$C_k$ with $k>0$.
+
+For a product of two such matrices, insert $d$ positions in the middle
+of four consecutive blanks. Each old intermediate position leaves
+two blanks on one side, so its term is unchanged. The new $d$ terms
+give the same increment on repeating the insertion, by the two
+remaining blanks on their right. Thus the second difference is zero.
+Above $11+6d$ positions some gap has at least $4+2d$ blanks, allowing
+two successive shortenings. For $A,B$ allow both parities of $N$,
+starting at $2$ in residue zero and $3$ otherwise. For $C$ keep
+$N\equiv k+1\bmod 3$. Both shorter lengths are then admissible.
+Induction reduces the check to $N\le17$ or $N\le29$ respectively.
+Including the six single inputs, there are $19\,248$ position pairs
+to check.
+
+A \href{\auditfile/research/proofs/normalized-ranks.md}{second proof}
+verifies the coefficient identities for both $b_{n,j}$ and $d_{n,j}$
+from the transition rules and the stated terminal ranks. The commands
+are \texttt{make check-three-tables-lean} and
+\texttt{make check-three-ranks-lean}. The interpretation of the
+models, ordinary homology of each state and passage to spaces still
+use the mathematical arguments above.
+
 \subsection{Checks specific to ten columns}
 We reproduced both binary matrices of~\cite{ScopeTen} from the
 $47\,177\,097$ matchings, including the empty one. We then used
@@ -91,7 +135,7 @@ and let $N[i]$ include $i$ and the edges meeting it. One may use
 Indeed we attach a cone on the link to the deletion. Use a cellular
 map between the two models in the homotopy pushout. For a nonempty
 link collapse the arc from the image of its chosen vertex in the
-deletion to the cone apex.
+deletion to the cone apex. The image can be in any component.
 The deletion retains its basepoint, and each remaining link cell
 adds a cell one dimension higher. An empty link adds a vertex.
 
@@ -124,5 +168,5 @@ The arguments and implementations were developed and internally
 cross-checked with AI assistance. This manuscript has no independent
 human peer review. The topological proof has not been formalized in
 Lean. Source versions and bibliographic checks are recorded in the
-\href{\auditrepo/docs/three-row-audit}{source audit} as of
-\thedate. We claim no priority for the disproof or the threshold.
+\href{\auditrepo/docs/three-row-audit}{source audit} of
+31 December 2026. We claim no priority for the disproof or the threshold.
