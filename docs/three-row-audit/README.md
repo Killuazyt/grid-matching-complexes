@@ -69,6 +69,10 @@ ordering of public records has support from archive metadata, Git history
 and independent copies. Dates on commits alone cannot establish who first
 thought of a result. Copies of a single file are one source of evidence.
 
+The [1 January follow-up](follow-up.md) adds a date-and-category
+search without a keyword restriction and a comparison of identifiers
+in commit subjects with archived result paths.
+
 ## Searchable records
 
 The [metadata query ledger](queries.tsv) gives the exact public URLs, UTC

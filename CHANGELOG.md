@@ -14,6 +14,8 @@
   residue zero, path weights for the return series, historical links
   to the earlier disproof and a statement of the scope of the proofs
   in Lean. Pinned all the checks in §8 to `6a23b28`.
+* Screened four arXiv categories by date and cross-checked the SCOPE
+  archive against commit subjects. Published both search scripts.
 
 ## 2026-12-31
 

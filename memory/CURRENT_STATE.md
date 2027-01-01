@@ -19,6 +19,11 @@ content-based screen of two archive snapshots. The [public event evidence](../do
 places the exact SCOPE results on the public main branch by 12 October
 (sign) and 25 October (explicit solution with both matrices). Distinguish
 these upper bounds from the dates on the records themselves.
+The [1 January follow-up](../docs/three-row-audit/follow-up.md) screened
+7,871 arXiv records in four categories, with 178 items flagged.
+All 42,683 distinct record tokens extracted from the pinned SCOPE
+history still have a result or failed-attempt path. This check does
+not address earlier versions of the contents.
 
 The [short geometric proof](../research/proofs/ten-column-witness.md)
 exhibits two ten-spheres by joining cycles and paths. Removing marked

@@ -5,6 +5,8 @@ The [new independent AI reviews](research/reviews/three-row-ade4516) cover the f
 See the [replay and prior work](docs/three-row-literature.md) and
 [three source reviews](docs/three-row-audit). The [public event archive](docs/three-row-audit/public-events.md)
 anchors both earlier results to October independently of commit dates.
+The [additional searches](docs/three-row-audit/follow-up.md) screen
+7,871 arXiv entries and check the coverage of archive identifiers.
 The project makes no priority claim for the disproof or the threshold.
 The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
 A [second round](research/reviews/three-row-736c636) checked the revised
