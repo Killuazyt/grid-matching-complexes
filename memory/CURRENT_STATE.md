@@ -1,5 +1,14 @@
 # State · 2027-01-01 UTC
 
+## Source comparisons for the extensions
+
+Following `30972e4` the new [result-by-result account](../docs/three-row-audit/exterior.md)
+separates earlier calculations, consequences of standard theory,
+overlap with the other papers in this repository and the proposed
+new contributions. The two source reports concern independent-set
+attachments and the integral proof. Keep the distinction between
+fixed ordinary degree and fixed exterior while the degree grows.
+
 ## Attachment maps in the first manuscript
 
 At `09f7480` the 23-page paper proved an objectwise attachment

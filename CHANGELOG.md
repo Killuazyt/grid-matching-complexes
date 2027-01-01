@@ -33,6 +33,9 @@
   all degrees for fixed attachments and inclusions. Calculated every
   target for edgeless tails, including short strips. Preserved three
   independent section reviews, two corrections and their programs.
+* Compared the strengthened claims with earlier work on chessboard
+  complexes, folded grids, fixed-degree torsion and graded modules.
+  Identified the overlap with the project's low-dimensional theorem.
 
 ## 2026-12-31
 
