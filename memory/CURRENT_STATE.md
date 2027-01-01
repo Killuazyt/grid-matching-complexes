@@ -2,6 +2,13 @@
 
 ## Revised first paper
 
+The 51-page PDF at `f2c3644` has SHA-256
+`9a1c78c378cd6c2892dea72001cef10fd6fffa4e9d47d153e39b36abb2fe86f4`.
+[Six reports and the source recovery script](../research/reviews/three-row-cutoff)
+cover the drafts leading to that version. Use the 51-page proof of
+Theorem 9.6 for the $3M+16$ bound. The working papers in this review
+folder give independent arguments and earlier, weaker estimates.
+
 Read the [51-page version](../paper) through §6 for the complete
 classification. The remaining sections are independent extensions.
 The [suspended proof at d8f3c69](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper)

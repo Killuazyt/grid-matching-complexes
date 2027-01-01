@@ -34,7 +34,8 @@ They are evidence about the literature. They cannot certify priority.
   [catalogue checks](follow-up.md) and
   [comparisons of the earlier attempts](../three-row-literature.md).
   A new source may change that assessment. The proof has internal
-  review and partial formal verification. There is no independent
+  review and [formal verification of the integral homology](../../research/proofs/grid-homology.md).
+  The passage to a wedge uses the separate argument in §6. There is no independent
   human review of the manuscript.
 
 ## Attachments at the last column
@@ -60,10 +61,13 @@ of the integral map groups.
 
 The comparison in the integral review used a preliminary numerator
 bound with additive constant $18$. Expanding the multipliers keeps
-the increase over $3aM+4$ at most twelve. The manuscript uses
-$3aM+16$ over $\mathbb Z/p^a$ and $3M+16$ over fields. Neither bound
-is asserted for elementary divisor multiplicities of the integral map
-groups. We count exterior matchings including the empty one.
+the increase over $3aM+4$ at most twelve. The earlier proof gave
+$3aM+16$ over $\mathbb Z/p^a$ and $3M+16$ over fields. The
+[51-page revision](../../paper/uniform.tex) gives a new proof for
+$3M+16$ simultaneously over all these coefficients and for the
+integral elementary divisor multiplicities, including those of the
+map groups. The [reports](../../research/reviews/three-row-cutoff)
+specify which estimates were reviewed at each step. We count exterior matchings including the empty one.
 
 The same project's earlier [endpoint calculation](../../paper/cylinders/series.tex)
 concerns a finite list of restrictions at the two ends. It uses the
@@ -71,3 +75,26 @@ same return factor. Its permissible boundary data, denominator
 estimate and maps differ from those for an arbitrary fixed graph
 attached at one end. We treat all related project manuscripts as
 internal work.
+
+## The uniform bound and earlier regularity estimates
+
+[Chardin, Fall and Nagel, Theorem, p. 2](https://arxiv.org/pdf/math/0609018#page=2)
+bound regularity in terms of a graded presentation. For example the
+case of support dimension two and codimension zero in their part
+(ii)' includes the degree of the ambient ring. Over
+$(\mathbb Z/p^a)[u,v]$ this degree is $a$, using lengths of the
+graded pieces. The estimate alone would retain a dependence on the
+coefficient length. Lemma 9.7 directly bounds the beginning of affine
+growth of log orders by the number of degree-zero generators, or by
+an expression in the relation and generator degrees. The answer
+does not involve $a$. The attachment application uses this for
+mixed coefficient modules, with a different count on each family of
+paths. Lemma 9.8 also selects a single integral minor that controls
+torsion in every degree.
+
+Additional searches covered regularity of linearly presented modules
+over Artinian local rings, matrix pencils over the integers, integral
+polynomial syzygies, torsion and maximal minors, and signed matrices
+with large invariant factors. We found no earlier derivation of the
+combined fixed-attachment conclusion. We have not established priority
+for any of the algebraic lemmas in isolation.

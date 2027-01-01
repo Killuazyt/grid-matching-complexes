@@ -4,6 +4,8 @@
 [Source](main.tex) · [Bibliography](references.bib) ·
 [Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636) · [23-page reviews](../research/reviews/three-row-d8f3c69) · [Three reports on the 39-page draft](../research/reviews/three-row-a2346a1)
 
+[Six reports and responses leading to this revision](../research/reviews/three-row-cutoff) include the exact sources for the 47-page draft.
+
 Revised draft, 1 January 2027. The mathematical proof is
 self-contained apart from the cited general results. There has been
 no external peer review. The project has made no submission.

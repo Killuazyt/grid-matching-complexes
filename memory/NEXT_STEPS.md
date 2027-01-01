@@ -10,6 +10,10 @@ including proofs in terms of independence complexes of line graphs.
 Record any new report against the precise version reviewed. The full
 homotopy proof is still open to independent human scrutiny.
 
+To check any further reduction of $3M+16$, compare all three maps
+including the shifted connecting map. Use the [reconstructed submissions](../research/reviews/three-row-cutoff)
+for line references and retain the proof at `f2c3644` for comparison.
+
 Check future revisions of the direct proof against the fixed
 tables and exact §12 replay at `a4c1f95`. Keep the reports referring to
 their own snapshots. See [earlier and related work](../docs/three-row-audit/exterior.md)

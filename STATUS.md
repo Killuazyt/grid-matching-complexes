@@ -5,6 +5,10 @@ the direct proof from four columns, the common summand and the
 fixed-attachment calculations. [What this adds](docs/three-row-audit/exterior.md)
 lists independent precedents and overlap with the other project papers.
 
+[Six reviews by five AI readers](research/reviews/three-row-cutoff) cover the 47-page
+intermediate draft and the evolution of §§9.7–9.8. Run
+`make check-three-interpolation-review` for their 17 independent programs.
+
 The [three reviews of the 39-page draft](research/reviews/three-row-a2346a1) include
 two complete readings of §§2–6, a new proof at ten and an independent
 calculation of all eight sublevels through length seventeen. The

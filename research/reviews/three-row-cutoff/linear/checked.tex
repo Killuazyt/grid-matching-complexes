@@ -1,0 +1,300 @@
+\subsection{A linear bound for all elementary divisor series}
+\label{sec:uniform}
+
+The stopping rule of Theorem~\ref{thm:effective} uses successive
+exponent tests. In fact a single length cutoff works for all primes
+and exponents, even for the mixed coefficients in that proof.
+
+\begin{theorem}\label{thm:cutoff}
+For all six groups the numerator degrees in $x$ of all elementary
+divisor series over $Q-tR$ are at most $6M+16$. Hence the integral
+groups through that length determine every series and the least
+annihilators. Here $M$ counts matchings of the larger exterior
+including the joins and the empty matching. This bounds the largest
+length inspected. The number $M$ can itself be exponential in the
+number of exterior edges.
+\end{theorem}
+
+We use a fact about homogeneous presentations in two variables.
+For applications to the image of a map it is important that there
+be no bound required on the integer coefficients.
+
+\begin{lemma}\label{lem:linear}
+Let $W$ have a finite homogeneous presentation over $\Z[u,v]$
+with generators and relations all in degrees zero or one. Suppose
+every $W_m$ is a finite $p$-group for a fixed prime $p$. Write
+$b$ for the number of degree-zero generators, $\alpha_i$ for the
+generator degrees and $\beta_j$ for the relation degrees. Then
+$\log_p|W_m|$ is affine from $m=b$ on. Another valid starting
+index is $\max(0,\sum_j\beta_j-\sum_i\alpha_i-1)$.
+\end{lemma}
+\begin{proof}
+Write $A:F\to G$ for the presentation with $r$ rows and $s$
+columns. Pass to the discrete valuation ring
+$\mathcal O=\Z[Z]_{(p)}$ with $Z$ an indeterminate. Every nonzero
+polynomial is a power of $p$ times a unit there. This flat base
+change takes base-$p$ log orders to lengths. For $k\ge1$ there is
+an exact sequence
+\[
+ W_{k-1}\xrightarrow{u-Zv} W_k
+ \longrightarrow\operatorname{coker} A(Z,1)\longrightarrow0.
+\]
+Indeed on each free module evaluation at $(Z,1)$ gives the
+quotient in degree $k$ by the multiples of $u-Zv$, since each
+basis degree is at most one. By the snake lemma the kernel of
+the first map is $\ker A(Z,1)$ modulo the evaluations of the
+degree-$k$ relations among the columns. We show that this quotient
+vanishes for $k>b$ or $k\ge\sum_j\beta_j-\sum_i\alpha_i$.
+
+Before base change, $K_k=\ker(F_k\to G_k)$ is a primitive
+sublattice since $G_k$ is free. Its image $U$ in $F_k/pF_k$
+has dimension
+\[
+ \sum_j(k+1-\beta_j)-\sum_i(k+1-\alpha_i)
+ =\sum_j(k+1-\beta_j)-(rk+b)
+\]
+over $\mathbb F_p$, by finiteness of $W_k$. This uses only the
+reduction of the integral kernel. View $U$ as polynomial vectors
+by setting $(u,v)=(Z,1)$, retaining the degree bounds $k-\beta_j$.
+Suppose its span over $\mathbb F_p(Z)$ has dimension $q<s-r$.
+Some projection onto $q$ coordinates indexed by $J$ is injective
+on the span, so $\dim_{\mathbb F_p}U\le\sum_{j\in J}(k+1-\beta_j)$.
+Consequently
+\[
+ (r+1)k\le\sum_{j\notin J}(k+1-\beta_j)
+ \le rk+b .
+\]
+Thus $k\le b$. Using also the upper bound $q(k+1)$ on the
+dimension gives $k+1\le\sum_j\beta_j-\sum_i\alpha_i$.
+
+The evaluated presentation has rank $r$ over $\mathbb Q(Z)$,
+since its cokernel is torsion. Outside the two inequalities just
+obtained, the evaluations of integral relations therefore contain
+$s-r$ vectors with a unit minor over $\mathcal O$. They span a
+direct summand of the ambient free module of full rank in the
+kernel, hence the entire kernel. This includes $s=r$ with zero
+kernel. Injectivity gives the claimed constant first differences.
+\end{proof}
+
+The first bound is attained. With $b\ge1$ generators $x_1,\ldots,x_b$
+in degree zero impose $p x_i=0$, $u x_1=v x_b=0$ and
+$u x_i=v x_{i-1}$ for $2\le i\le b$. In degree $m$ the classes
+$v^m x_i$ for $1\le i\le b-m$ form a basis over $\mathbb F_p$.
+Indeed moving every $u$ to the right in the sense of replacing
+$u x_i$ by $v x_{i-1}$ gives these classes, with the rest killed by
+the two end relations. Independence follows by assigning the same
+index $i-a$ to $u^av^{m-a}x_i$, using zero outside the indicated
+range. Thus the length is $\max(0,b-m)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+In each chain degree $i$ let $S,T$ now denote the modules of chains
+modulo incoming boundaries for the source and target of any of the
+three maps in Theorem~\ref{thm:effective}, using segment degree $m$
+from Section~\ref{sec:annihilator}. Start with the chain presentations
+there and append the incoming boundaries of generators in segment
+degrees zero and one. The induced $f:S\to T$ is homogeneous of
+degree zero.
+
+The module of $Y_i$ modulo incoming boundaries is
+\[
+ W=(S\oplus T)/\langle(p^as,-f(s)),(0,p^et):
+                    s\in S,\ t\in T\rangle .
+\]
+Indeed before dividing by boundaries send $(s,t)$ to
+$(s\bmod p^a,f(s)+p^at\bmod p^{a+e})$. This is onto $Y_i$
+with the displayed kernel and commutes with the differentials,
+so we can first quotient both inputs by their incoming boundaries.
+Imposing the displayed relations on generators and lifting $f$
+homogeneously gives a presentation as in Lemma~\ref{lem:linear}.
+Taking $T=0$ also covers a single coefficient ring. If $\lambda_i$
+denotes the length of $W$ in a fixed segment degree, then
+\[
+ \operatorname{length} H_i(Y)
+ =\lambda_i+\lambda_{i-1}-\operatorname{length}Y_{i-1}.
+\]
+The last term is affine by the short exact sequence defining $Y$
+and the affine chain counts.
+
+\paragraph{Counting degree-zero generators.}
+For an inclusion or projection a common exterior matching gives
+identical copies of the old cells. Eliminate each such target
+generator using $(p^as,-f(s))$ with the identity lift there.
+For the connecting map the two sets of exterior matchings are
+disjoint. Thus each matching contributes just one list, in a
+single old chain degree. Unit eliminations in degree zero keep
+all presentation degrees at most one.
+
+For $A,B$ the lists at $p=l$ in Section~\ref{sec:states}
+have at most four entries per chain degree after using the old
+incoming boundaries. Here are details for degree one, the only
+possible excess. At the full mask the largest raw counts are five
+and six. In $A$ remove $\beta_i$ for $i\ge1$ by $d r_i$, and in
+$B$ also remove $L_6,R_3$ by the two end relations.
+These leave at most four and three, respectively. At proper masks
+the displayed lists already have at most four. These eliminations
+apply to the surviving source or target list using the boundaries
+from that same side. Exterior deletion terms involve only smaller
+matchings, so the pivots are triangular. This gives $b\le4M$.
+
+In $C$ first divide out the subcomplex indexed by matchings with
+no joining edge. It is acyclic on both sides, also over the
+coefficient rings, by the acyclicity of the full old state.
+This subcomplex is preserved by the maps and by $u,v$. The
+corresponding subcomplex of $Y$ is acyclic by its short exact
+sequence. Its quotient is the same construction on the two
+quotients, by the exterior basis splitting. Their chain presentations
+are obtained by omitting the removed copies and their boundary
+terms. All remaining allowable masks are proper. At $k=k_0\le3$
+a proper restriction of the path has at most two vertices and one
+edge. Thus $b\le2M$ here.
+
+The segment degrees are $\lfloor 2k/3\rfloor$ in $A,B$ and
+$\lfloor(k-1)/3\rfloor$ in $C$ for $k\ge1$. Hence the three-step
+increments are constant on each residue for $k\ge6M+1$.
+They agree across residues by the common interior argument in
+Section~\ref{sec:grow}. The summation of Theorem~\ref{thm:exterior}
+and the differences and division by $1+t$ of
+Theorem~\ref{thm:effective} now give the asserted bound. Since the
+denominator has constant term one in $x$, every elementary divisor
+that ever occurs is detected through that length.
+\end{proof}
+
+\subsection{Orders of torsion elements}\label{sec:order}
+
+The same argument bounds the size of the integer sought in
+Theorem~\ref{thm:effective}.
+
+\begin{lemma}\label{lem:chart}
+Let $C$ be a graded $\Z[u,v]$-module with at most $N$ generators
+and at most $N$ relations, all of degrees zero or one, with $N\ge1$.
+Assume the sum of absolute monomial coefficients in each column of
+the presentation is at most $B\ge1$. Then for some finitely generated
+abelian group $E$,
+\[
+ C_m\cong C_{N-1}\oplus E^{\oplus(m-N+1)}\qquad(m\ge N-1)
+\]
+as abelian groups. One integer between $1$ and $B^{N(N+1)}$
+annihilates the torsion in all degrees.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:linear} to $C/p^aC$ for every $p,a$. The
+extra relations have exactly the generator degrees. Thus the
+second starting index in that lemma is at most $N-1$. Write
+$\lambda_a$ for the resulting length function and $\lambda_0=0$.
+Then $\lambda_a-\lambda_{a-1}$ counts the free rank plus the number
+of primary factors for $p$ of order at least $p^a$. The pointwise
+limit as $a$ tends to infinity is the free rank. It too is affine
+from $N-1$ on, by taking limits of second differences. Subtraction
+also gives the assertion for each exact elementary divisor count.
+Each slope is a nonnegative integer. Every nonzero count on this
+range is positive at $N$, so only finitely many types occur. Taking
+these slopes as the invariants of $E$ proves the decomposition.
+It remains to bound a common annihilator through degree $N$.
+
+Let $A:F\to G$ be the presentation, $B_m:F_m\to G_m$ the matrix
+in degree $m$ in monomial bases and $K_m=\ker B_m$. Write $L_m$
+for the image of $K_m$ in $F_m/uF_{m-1}$. Use zero modules in
+negative degrees. By the snake lemma for multiplication by $u$,
+\[
+ \ker(u:C_{m-1}\to C_m)\cong\ker A(0,1)/L_m\qquad(m\ge1).
+\]
+Indeed the quotient free modules use just the terms of $u$-degree
+zero and all coordinates are available for $m\ge1$.
+
+Put $d=N$. For $0\le m\le d$ choose an integral basis of $L_m$ and a nonzero
+minor of full column rank of this basis matrix, of absolute value
+$e_m$. Coordinate projection onto its rows is injective on the
+rational span of $L_m$. Thus the torsion of $\ker A(0,1)/L_m$
+for $m\ge1$ embeds in the cokernel of the selected square matrix,
+of order $e_m$. Descending from $d$, we see that
+\[
+ |\operatorname{Tor} C_d|\prod_{m=0}^{d}e_m
+\]
+kills the torsion of every $C_m$ for $0\le m\le d$.
+
+Lift each chosen basis to $K_m$ and multiply the lifts by
+$u^{d-m}$. Together they form an integral basis of $K_d$, since
+the kernel of $K_m\to L_m$ is $uK_{m-1}$. Take the selected
+coordinates at each $m$, now shifted to $u$-exponent $d-m$.
+In increasing order of these exponents the selected matrix is
+block triangular with the chosen diagonal blocks. Thus the
+corresponding coordinate projection $P$ on $F_d$ has determinant
+of absolute value $\prod_m e_m$ on $K_d$.
+
+Take empty determinants to be one. Choose a maximal independent set of rows of $B_d$, writing
+$\pi$ for their coordinate projection. Stack $\pi B_d$ above $P$.
+The absolute determinant $D$ of this square matrix is a nonzero
+full-rank minor of $B_d$, by expansion along $P$. To see the
+divisibility, complete the basis of $K_d$ to a basis of $F_d$,
+possible since $F_d/K_d$ is free. In these coordinates,
+\[
+ D=\left(\prod_m e_m\right)
+   [\Z^{\operatorname{rank} B_d}:\pi B_d F_d].
+\]
+The index is a multiple of $|\operatorname{Tor}C_d|$ by the same
+projection argument as above, since $\pi$ is injective on the
+rational image of $B_d$. Hence $D$ works in every degree through
+$d$.
+
+The image of a basis vector under $B_N$ has absolute coefficient
+sum at most $B$. There are at most $N(N+1)$ columns, so expansion
+bounds $D$ by $B^{N(N+1)}$.
+\end{proof}
+
+\begin{corollary}\label{thm:uniform}
+Put $B_M=5+\lfloor\log_2 M\rfloor$. Each primary cyclic factor
+in the six groups of Theorem~\ref{thm:annihilator} has order at
+most $B_M^{45M(45M+1)}$. The least simultaneous annihilator has
+logarithm $O(M^2\log\log(4M))$.
+\end{corollary}
+\begin{proof}
+Use the presentations of chains modulo boundaries in the two
+absolute extensions and their relative quotient. A relation for
+$u$ or $v$ has at most five terms, including the old generator.
+An incoming boundary has at most three old terms and at most
+$|\sigma|$ exterior deletions. Every submatching of $\sigma$
+occurs in the larger exterior, so $2^{|\sigma|}\le M$.
+Thus $B_M$ works as a column bound.
+
+At segment degrees zero and one the old cell counts over all chain
+degrees are at most $8,13$ for $A$, $10,15$ for $B$ and $6,12$
+for $C$, respectively. This follows by counting the lists at
+$p=l,l+1$ or $k=k_0,k_0+3$. Each cell has at most $M$ exterior
+copies. Hence there are at most $25M$ generators, $20M$ relations
+for $u,v$ and $25M$ incoming boundary columns. For the isolated
+states with at most five cells take ordinary matrices as constant
+presentations. Lemma~\ref{lem:chart} gives the primary order bound
+since the three homologies embed in chains modulo boundaries,
+and the three map groups embed in these homologies by exactness.
+Direct sums over paths preserve the bound.
+
+In each nonempty presentation take $N$ the larger of the row and
+column counts. In a fixed family, residue, orientation and extension
+these $N$ sum to at most $70M$ over all chain degrees. There are
+boundedly many such choices. Multiplying the integers of the lemma
+thus gives the logarithmic estimate.
+\end{proof}
+
+\begin{remark}\label{rem:sharporder}
+With monomial coefficients $0,\pm1$, Lemma~\ref{lem:chart} allows
+$B=2N$. The resulting bound $O(N^2\log(2N))$ on the logarithm is
+optimal up to a constant factor for such presentations. Take $r\ge2$ a power
+of two. Use a signed matrix $H$ of order $r$ with $H^tH=rI$,
+obtained by tensoring copies of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Take degree-zero generators $x_0,\ldots,x_{r-1}$, $t_1,\ldots,t_r$
+and the $r$ entries of a vector $b$. Set $t_0=x_0$ and impose
+\[
+\begin{gathered}
+ b=H(t_0,\ldots,t_{r-1})^t,\qquad (t_1,\ldots,t_r)^t=H^tb,\\
+ ux_i=v x_{i+1}\ (0\le i<r-1),\qquad
+ ux_{r-1}=0,\qquad ux_0=v t_r .
+\end{gathered}
+\]
+There are $3r+1$ relations, all with the allowed coefficients.
+Now $t_i=r^i x_0$, so $r^{r^2}v^r x_0=u^rx_0=0$.
+The assignment $v=1$, $u=r^r$, $x_i=r^{ri}$, $t_i=r^i$ with
+$b$ as above gives a homomorphism to $\Z/r^{r^2}$ sending
+$v^r x_0$ to one. Thus a single primary order has logarithm
+$r^2\log r$. We make no such lower-bound claim for grid attachments.
+\end{remark}

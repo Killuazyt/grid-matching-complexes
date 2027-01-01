@@ -1,0 +1,73 @@
+--- a/paper/chains.tex
++++ b/paper/chains.tex
+@@ -104,2 +104,2 @@
+-All are supported in degrees $0$ through $2$. Each $X(U)$ has free
+-homology supported in degrees $0,1$. The verifications are given in Section~\ref{sec:states}.
++All have old degrees $0,1,2$ and each $X(U)$ has free homology supported
++in degrees $0,1$. The verifications are given in Section~\ref{sec:states}.
+--- a/paper/exterior.tex
++++ b/paper/exterior.tex
+@@ -8,3 +8 @@
+-matching complex. Keep $\mathcal D$ fixed as $n$ varies. Throughout
+-this section absolute groups are reduced and relative chains are
+-quotients of augmented chains. Size zero means dimension $-1$.
++matching complex. In this section keep $\mathcal D$ fixed as $n$ varies.
+--- a/paper/geometry.tex
++++ b/paper/geometry.tex
+@@ -142,4 +142,3 @@
+-by a zigzag of level equivalences. At each permitted level both old spaces are simply connected. Van
+-Kampen gives simple connectivity after the ordinary cone attachment,
+-which persists on collapsing the basepoint interval.
+-At each insertion apply the reduced operation to the preceding
++by a zigzag of level equivalences. Here the ordinary and reduced cones have the same base. Each
++permitted sublevel of the reduced cone is simply connected by van
++Kampen. At each insertion apply the reduced operation to the preceding
+--- a/paper/introduction.tex
++++ b/paper/introduction.tex
+@@ -12 +12 @@
+-For fixed attachments we compute the least positive integer killing torsion
++For fixed attachments we compute the least integer killing torsion
+@@ -14,2 +14,2 @@
+-support of nonzero multiplicity series. With $M$ exterior matchings
+-it suffices to inspect lengths through $3M+16$. When the new vertices are
++support of nonzero multiplicity series. We bound the length needed
++for these calculations in terms of the exterior matching count. When the new vertices are
+--- a/paper/sharp.tex
++++ b/paper/sharp.tex
+@@ -6,3 +6 @@
+-For the first two choices take homology and the indicated map
+-groups over the specified coefficients. For the last two use
+-integral homology. Write $u_{n,j}$ for the statistic. Suppose its series for $n\ge1$
++Write $u_{n,j}$ for that statistic. Suppose its series for $n\ge1$
+--- a/paper/verification.tex
++++ b/paper/verification.tex
+@@ -0,0 +1 @@
++\newpage
+@@ -149,0 +151 @@
++\newpage
+@@ -163 +165 @@
+-For a live edge set $S$ record one CW model of its matching complex
++For a live edge set $S$ record a CW model of its matching complex
+@@ -180,12 +182 @@
+-Different choices may give different counts. Here is one rule
+-to recover the polynomial at ten. Number vertices down columns
+-from zero, and order the edges lexicographically by their increasing
+-endpoint pairs. At a nonterminal step try each $i\in S$ within five
+-indices of $\min S$ or $\max S$ in the original edge order.
+-Recursively choose the sum above with smallest value at $z=1$,
+-breaking ties by the least $i$. Memoize the live sets. One can
+-prune using $|U(-1)|$ as a lower bound for each subtree, since
+-this signed sum is independent of the choices.
+-
+-Both this rule and the
+-\href{\auditfile/research/proofs/ten-column-witness.md}{shorter certificate}
++The \href{\auditfile/research/proofs/ten-column-witness.md}{deletion choices}
+@@ -255 +246 @@
+-The cutoff in Theorem~\ref{thm:cutoff} depends only on the
++The bound in Theorem~\ref{thm:uniform} depends only on the
+@@ -257,3 +248,2 @@
+-exterior edges. Sharpness of the general order bound in
+-Remark~\ref{rem:sharporder} leaves open the best growth of the
+-exponent and length cutoff for actual grid attachments.
++exterior edges. It would be useful to have smaller effective bounds
++and to determine the best possible growth with $M$.

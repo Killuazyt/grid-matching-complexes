@@ -1,0 +1,10 @@
+--- a/paper/introduction.tex
++++ b/paper/introduction.tex
+@@ -15 +15 @@
+-it suffices to inspect lengths through $3M+16$. When the new vertices are
++it suffices to inspect lengths $O(M^2\log\log(4M))$. When the new vertices are
+--- a/paper/verification.tex
++++ b/paper/verification.tex
+@@ -255 +255 @@
+-The cutoff in Theorem~\ref{thm:cutoff} depends only on the
++The cutoff in Corollary~\ref{cor:sparse} depends only on the

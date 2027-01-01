@@ -1,0 +1,144 @@
+\subsection{A length bound in terms of the exterior alone}
+\label{sec:uniform}
+
+The successive tests of Theorem~\ref{thm:effective} can be replaced
+by a single bound that does not use the unknown exponents. We give
+a coarse estimate to make the dependence on $M$ explicit. The
+number of exterior matchings can itself be exponential in the size
+of the exterior graph.
+
+For $N\ge1$ put
+\[
+ H_N=(2N)^N,\qquad T_N=(2N+1)!\,H_N^{2N+1},\qquad
+ b(N)=\lceil 3\log_2 T_N\rceil .
+\]
+\begin{theorem}\label{thm:uniform}
+In all six groups of Theorem~\ref{thm:annihilator}, each cyclic
+$p$-primary factor has order at most $T_{45M}^3$. Hence the
+integral groups through length
+\[
+ 6M b(45M)+16=O(M^3\log(2M))
+\]
+determine the least annihilators and every elementary divisor
+series at all lengths. The number of successive exponent tests
+in the alternative algorithm, summed over the primes, is also
+$O(M^3\log(2M))$.
+\end{theorem}
+
+\begin{lemma}\label{lem:chart}
+Let a graded $\Z[u,v]$-module have a homogeneous presentation with
+at most $N$ generators and at most $N$ relations, all of degrees
+zero or one. Suppose every monomial coefficient in its matrix is
+$0,1$ or $-1$. In each degree there is an integer between $1$ and
+$T_N^3$ killing all torsion. One such integer works in all degrees
+$m\ge2N$.
+\end{lemma}
+\begin{proof}
+Write $\alpha_i,\beta_j$ for the degrees of the generators and
+relations. Put $u=z,v=1$, obtaining a polynomial matrix $A(z)$
+of degree at most one. At degree $m$ the $i$th target entry is
+an integral polynomial of degree at most $m-\alpha_i$ and the
+$j$th source entry has bound $m-\beta_j$, with a negative bound
+requiring zero. A torsion class has a representative $y=Ax^*$
+with $y$ integral and $x^*$ rational polynomial, both respecting
+these bounds. We first lift a multiple of $y$ over $\Z[z]$ without
+the degree restrictions.
+
+Let $\rho$ be the rank over $\mathbb Q(z)$, assumed positive.
+Write $\Delta_l$ for the nonzero minors of order $\rho$ and $g$
+for their primitive polynomial gcd over $\mathbb Q[z]$. There
+are integral polynomials $c_l$ of degree at most $N$ with
+\[
+ \sum_l c_l\Delta_l=Dg,\qquad 1\le D\le T_N.
+\]
+Indeed each minor has degree at most $N$ and coefficients bounded
+by $H_N$ by expansion. Over $\mathbb Q[z]$ take a B\'ezout expression
+for $g$. Reduce all coefficients except one modulo a minor of
+largest degree $d$ and absorb the multiples into the remaining
+coefficient. For $d>0$ the latter has degree at most $d-1$, by
+subtracting the other terms from $g$ and dividing. For $d=0$ use
+constants.
+
+Form the coefficient columns of $z^k\Delta_l$, $0\le k\le N$,
+in degrees zero through $2N$. The row of degree $\deg g$ is
+independent of the higher rows, since the span of the columns
+contains $g$. Adjoin this row to a basis of the higher rows
+and take a nonsingular square submatrix on those rows. The
+cofactors of its last row give an integral combination vanishing
+in all higher degrees, with coefficient at degree $\deg g$
+equal to the nonzero determinant. The polynomial is a rational multiple of $g$
+by divisibility and degree. Primitivity makes this multiple an
+integer, of absolute value at most the determinant bound $T_N$.
+Choose its sign positive.
+
+Let $P_l$ select the rows of the minor, apply its adjugate and
+insert into the source coordinates of the minor, zero elsewhere.
+Then $AP_lA=\Delta_l A$ by the rank condition. Each entry of
+$P_lA$ is zero or a signed minor of order $\rho$ by column replacement.
+Thus with $P=\sum_l c_lP_l$,
+\[
+ APA=DgA,\qquad K=D I-PA/g\in\Z[z]^{s\times s},\qquad AK=0 ,
+\]
+where $s$ is the number of columns of $A$. Here we used Gauss's
+lemma, and $\deg K\le 2N$. The vector
+$x_0=Py/g=(PA/g)x^*$ is polynomial, hence integral by the same
+lemma applied to its integral numerator. It satisfies $Ax_0=Dy$.
+
+Now repeat the argument on $u=1,v=z^{-1}$, expressing each
+target coordinate in this chart as $z^{-(m-\alpha_i)}y_i(z)$.
+Multiplying the resulting polynomial lift in $z^{-1}$ in coordinate
+$j$ by $z^{m-\beta_j}$ gives an integral Laurent vector $x_\infty$
+with $Ax_\infty=D'y$, $1\le D'\le T_N$, and the required upper
+bounds on all exponents. This uses homogeneity of each entry
+of degree $\beta_j-\alpha_i$.
+
+Split $w=D'x_0-Dx_\infty$ into its nonnegative and negative
+parts $w_++w_-$. Since $Aw=0$, we have $Kw=Dw$. Therefore
+\[
+ DD'x_0-Kw_+=D^2x_\infty+Kw_- .
+\]
+The left side is integral polynomial. On the right $Kw_-$ has
+degree at most $2N-1$, so for $m\ge2N$ all upper bounds hold.
+This vector maps to $D^2D'y$. The constants depend only on the
+presentation. For $0\le m<2N$ the integer presentation matrix has
+at most $2N^2$ rows and columns, with entries $0,\pm1$. A nonzero
+minor of full rank kills the torsion by the adjugate argument,
+and its absolute value is at most $(2N^2)!\le(2N)^{4N^2}\le T_N^3$. Use one in
+rank zero. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Use the presentation of Section~\ref{sec:annihilator} in each
+chain degree for the two absolute extensions and their relative
+quotient. Append the incoming boundaries of generators in segment
+degrees zero and one. This presents the chains modulo boundaries,
+in which homology embeds. Every monomial coefficient is a signed
+unit or zero by the displayed formulas for $u,v$ and the
+differentials. Old differentials preserve the exterior matching
+and exterior deletions change it.
+
+At segment degrees zero and one the respective numbers of old
+cells, over all chain degrees, are at most $8,13$ for $A$,
+$10,15$ for $B$ and $6,12$ for $C$. These follow by counting
+the lists at $p=l,l+1$ or $k=k_0,k_0+3$. Each cell has at most
+$M$ exterior copies. This gives at most $25M$ generators,
+$20M$ relations for the two maps $u,v$ and $25M$ incoming
+boundaries. For the isolated states with at most five cells
+use the ordinary matrices in degree zero. Lemma~\ref{lem:chart}
+and the direct sums over paths give the order bound on primary
+factors. The kernel, image and cokernel embed in the three
+homologies by exactness, so the same bound applies. Now use
+Theorem~\ref{thm:effective}.
+
+Finally, in each nonempty presentation take $N$ to be the larger
+of the row and column counts. Take the product of the
+$2N$ small-degree integers and the single large-degree integer
+in the lemma. Its logarithm is $O(N^3\log(2N))$. In each fixed
+family, residue, orientation and extension the sum of the sizes
+over chain degrees is at most $70M$ by the same cell count.
+There are boundedly many such choices. The product of all the
+integers therefore gives an annihilator with logarithm
+$O(M^3\log(2M))$. The number of exponent tests is at most twice
+the base-two logarithm of this product, counting a final negative
+test for each prime that occurs.
+\end{proof}

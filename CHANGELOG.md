@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Recorded six further reports on the first paper, precise source
+  reconstruction and 17 regression programs. Rebuilt the reviewed
+  47-page draft byte for byte.
+
 * Verified the literal column tables, agreement with separately
   defined models, output multiplicities and all sixteen ordinary
   matrix equations at every sublevel and index in Lean. Added an

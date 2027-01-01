@@ -1,0 +1,163 @@
+--- a/paper/chains.tex
++++ b/paper/chains.tex
+@@ -104,2 +104,2 @@
+-All are supported in degrees $0$ through $2$. Each $X(U)$ has free
+-homology supported in degrees $0,1$. The verifications are given in Section~\ref{sec:states}.
++All have old degrees $0,1,2$ and each $X(U)$ has free homology supported
++in degrees $0,1$. The verifications are given in Section~\ref{sec:states}.
+--- a/paper/exterior.tex
++++ b/paper/exterior.tex
+@@ -8,3 +8 @@
+-matching complex. Keep $\mathcal D$ fixed as $n$ varies. Throughout
+-this section absolute groups are reduced and relative chains are
+-quotients of augmented chains. Size zero means dimension $-1$.
++matching complex. In this section keep $\mathcal D$ fixed as $n$ varies.
+--- a/paper/geometry.tex
++++ b/paper/geometry.tex
+@@ -142,4 +142,3 @@
+-by a zigzag of level equivalences. At each permitted level both old spaces are simply connected. Van
+-Kampen gives simple connectivity after the ordinary cone attachment,
+-which persists on collapsing the basepoint interval.
+-At each insertion apply the reduced operation to the preceding
++by a zigzag of level equivalences. Here the ordinary and reduced cones have the same base. Each
++permitted sublevel of the reduced cone is simply connected by van
++Kampen. At each insertion apply the reduced operation to the preceding
+--- a/paper/introduction.tex
++++ b/paper/introduction.tex
+@@ -12,8 +12,7 @@
+-For fixed attachments we compute the least positive integer killing torsion
+-in all lengths and degrees, the exact denominators and the eventual
+-support of nonzero multiplicity series. With $M$ exterior matchings
+-it suffices to inspect lengths through $3M+16$. When the new vertices are
+-independent we classify the resulting spaces and show that the grid
+-image in homology retracts naturally exactly at lengths two through
+-ten. For a fixed exterior four-cycle the image from the disjoint
+-union admits no such retraction at any length over the integers.
++For fixed attachments we compute the least integer killing torsion
++in all lengths and degrees, and the exact denominators and eventual
++support of nonzero multiplicity series. When the new vertices are
++independent we classify the resulting spaces. The varying homology
++image of the grid admits a natural retraction exactly at lengths
++two through ten. A fixed exterior four-cycle already obstructs
++such retractions at every length over the integers.
+@@ -149,2 +148 @@
+-including the elementary divisors, the support of their series and
+-an explicit length bound.
++including the elementary divisors and exact support of their series.
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -64 +64 @@
+-\newcommand{\auditrev}{a4c1f959755d0620c84222775880f20cf976a251}
++\newcommand{\auditrev}{c3dc3c01072722c61a9f7fc87c96395b972cda5a}
+@@ -95 +94,0 @@
+-\input{uniform}
+--- a/paper/obstructions.tex
++++ b/paper/obstructions.tex
+@@ -73,3 +73,2 @@
+-This old group of the selected summand injects into every object
+-just specified, including the one with $g$ alone. Filter the
+-complex relative to the empty
++This old group injects into every object just specified, also into
++the one with $g$ alone. Filter the complex relative to the empty
+@@ -93,5 +92,3 @@
+-homology in size three. This proves the claimed injection. One
+-tensors the filtration with $D$ before using exactness. Each
+-filtration inclusion splits degreewise by the exterior matching
+-basis, the layer calculations use free groups and split acyclic
+-pairs, and the projected connecting map is still $\pm\id$.
++homology in size three. This proves the claimed injection, also
++with coefficients in $D$ since all the layer calculations use
++split acyclic pairs and free groups.
+--- a/paper/patterns.tex
++++ b/paper/patterns.tex
+@@ -266,0 +267 @@
++
+--- a/paper/sharp.tex
++++ b/paper/sharp.tex
+@@ -6,3 +6 @@
+-For the first two choices take homology and the indicated map
+-groups over the specified coefficients. For the last two use
+-integral homology. Write $u_{n,j}$ for the statistic. Suppose its series for $n\ge1$
++Write $u_{n,j}$ for that statistic. Suppose its series for $n\ge1$
+--- a/paper/split.tex
++++ b/paper/split.tex
+@@ -20,4 +20,2 @@
+-For every fixed nonzero abelian coefficient group $D$, the images
+-of the grid in reduced homology with coefficients in $D$ are
+-natural retracts of the target homologies if and only if
+-$2\le\ell\le10$. In this range one can
++The images of the grid in reduced integral homology are natural
++retracts of the target homologies if and only if $2\le\ell\le10$. In this range one can
+@@ -159,4 +156,0 @@
+-Throughout the positive range the lost sphere maps are nullhomotopic.
+-The surviving wedge maps in by a split inclusion up to homotopy.
+-It therefore gives exactly the image also with coefficients in $D$.
+-
+@@ -169 +163 @@
+-the middle row. Use any nonzero coefficient in $D$ in the relation
++the middle row. In the enlarged state
+@@ -175,4 +169,2 @@
+-in the bottom enlargement. The old coordinate on the left maps
+-injectively to both branches by the pair calculation over $\Z$,
+-which splits on free groups and hence works over $D$. Any
+-natural retraction onto the full image must therefore send
++in the bottom enlargement. The old class on the left survives in
++both. Any natural retraction onto the full image must therefore send
+@@ -185,2 +177,2 @@
+-there can therefore be no natural retraction on reduced homology with
+-these coefficients, and hence none of the indicated kind on spaces.
++there can therefore be no natural retraction on integral reduced
++homology and hence none of the indicated kind on spaces.
+--- a/paper/verification.tex
++++ b/paper/verification.tex
+@@ -0,0 +1 @@
++\newpage
+@@ -7 +8 @@
+-at \href{\auditrepo}{project revision \texttt{a4c1f95}}.
++at \href{\auditrepo}{project revision \texttt{c3dc3c0}}.
+@@ -119,15 +120,3 @@
+-in Section~\ref{sec:geometry}.
+-
+-The \href{\auditfile/formalization/lean/GridTheorem.lean}{final theorem}
+-\texttt{GridPresentation.classification} takes no hypotheses.
+-The group definition uses finite integral sums of matchings
+-in the Manhattan grid, ordered for orientation, with the augmented
+-alternating deletion boundary. The proof identifies all these
+-chains with column coordinates, iterates the retractions and
+-checks the quotient of cycles by boundaries. It obtains the
+-unique coefficients of $(Q-tR)F=P$, with their support, in all
+-lengths and degrees. The \href{\auditfile/research/proofs/grid-homology.md}{proof guide}
+-distinguishes these chain statements from the geometric realization
+-in Section~\ref{sec:geometry}. The first command below checks the
+-integral theorem. The second also compares the alternating sum with
+-the signed face count.
++in Section~\ref{sec:geometry}. The interpretation of the
++models, iteration on the grid and passage to spaces still use the
++mathematical arguments above.
+@@ -149,0 +139 @@
++\newpage
+@@ -163 +153 @@
+-For a live edge set $S$ record one CW model of its matching complex
++For a live edge set $S$ record a CW model of its matching complex
+@@ -180,12 +170 @@
+-Different choices may give different counts. Here is one rule
+-to recover the polynomial at ten. Number vertices down columns
+-from zero, and order the edges lexicographically by their increasing
+-endpoint pairs. At a nonterminal step try each $i\in S$ within five
+-indices of $\min S$ or $\max S$ in the original edge order.
+-Recursively choose the sum above with smallest value at $z=1$,
+-breaking ties by the least $i$. Memoize the live sets. One can
+-prune using $|U(-1)|$ as a lower bound for each subtree, since
+-this signed sum is independent of the choices.
+-
+-Both this rule and the
+-\href{\auditfile/research/proofs/ten-column-witness.md}{shorter certificate}
++The \href{\auditfile/research/proofs/ten-column-witness.md}{deletion choices}
+@@ -255,5 +234,2 @@
+-The cutoff in Theorem~\ref{thm:cutoff} depends only on the
+-number $M$ of exterior matchings, which is at most $2^r$ for $r$
+-exterior edges. Sharpness of the general order bound in
+-Remark~\ref{rem:sharporder} leaves open the best growth of the
+-exponent and length cutoff for actual grid attachments.
++A bound on the number of tests in terms of elementary graph
++parameters and the best numerator bounds remain to be determined.

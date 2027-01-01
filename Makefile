@@ -449,3 +449,18 @@ check-three-grid-review:
 
 check-three-grid-lean:
 	$(PYTHON) -B $(CUTOFF_PATH)/replay_lean.py --review --recheck
+
+THREE_CUTOFF_REVIEW = research/reviews/three-row-cutoff
+.PHONY: check-three-interpolation-review
+check-three-interpolation-review:
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/core/graph_checks.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/core/cw_search.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/core/integral_diagrams.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/core/quotient_check.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/core/k7_check.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/kernels/check_extensions.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/kernels/check_pullback.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/images/verify_diagrams.py
+	PYTHON="$(PYTHON)" sh $(THREE_CUTOFF_REVIEW)/uniform/run.sh
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/second/stress_uniform.py
+	$(PYTHON) -B $(THREE_CUTOFF_REVIEW)/second/state_bounds.py

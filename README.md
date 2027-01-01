@@ -18,7 +18,10 @@ explains the changes in the 23-page draft. [Two further reports](research/review
 check that draft, including two new derivations of the first ten cases.
 [Three readers of the expanded manuscript](research/reviews/three-row-a2346a1)
 checked the classification, attachment maps and integral proof.
-These are AI reviews. There has been no independent human peer review.
+[Five further readers](research/reviews/three-row-cutoff) checked the next
+versions, including the independent deletion proof and the uniform bound
+for all six integral groups. These are AI reviews. There has been no
+independent human peer review.
 
 **[FORMALIZED]** [Lean now proves the integral homology formula](research/proofs/grid-homology.md)
 for all lengths and all degrees from the graph definition, including

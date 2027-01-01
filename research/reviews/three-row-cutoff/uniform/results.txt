@@ -1,0 +1,112 @@
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 1 D 1 h 1 pivots [1] early [1] late [1, 1, 1]
+N 4 D 2 h 2 pivots [1, 2, 1, 1] early [2, 1, 1, 1] late [1, 1, 1, 1, 1, 1]
+N 2 D 2 h 4 pivots [1, 1] early [1, 2] late [4, 4, 4, 4]
+N 3 D 2 h 4 pivots [1, 1, 1] early [1, 2, 2] late [2, 2, 2, 2, 2]
+N 3 D 1 h 1 pivots [1, 1, 1] early [1, 1, 1] late [1, 1, 1, 1, 1]
+N 3 D 32 h 4 pivots [1, 1, 1] early [1, 2, 2] late [2, 2, 2, 2, 2]
+N 4 D 8 h 4 pivots [1, 1, 1, 1] early [1, 2, 2, 2] late [2, 2, 2, 2, 2, 2]
+Hadamard 2 exp 16 predicted 16
+Hadamard 4 exp 4294967296 predicted 4294967296
+Hadamard 8 exp 6277101735386680763835789423207666416102355444464034512896 predicted 6277101735386680763835789423207666416102355444464034512896
+nonzero pencils: 262 rectangular: 169 mixed shifts: 129 different chart integers: 32
+nontrivial torsion blocks: 261 torsion generators: 3157 negative infinity-chart tails: 118 overdegree polynomial lifts: 135
+pencils: 7133 blocks: 58032 with torsion: 801 nontrivial projection factors (N-1 / c): 14 14 generic kernel checks: 1440
+mixed cases: 227 degrees compared: 2160 with nonzero D: 47 with nonzero E: 37 with D at/after N: 0 largest D: 9
+A 0 (1, 2, 0) (2, 5, 1) total 3 8
+A 1 (2, 5, 1) (3, 8, 2) total 8 13
+A 2 (1, 3, 0) (2, 6, 1) total 4 9
+B 0 (1, 4, 2) (2, 7, 3) total 7 12
+B 1 (1, 6, 3) (2, 9, 4) total 10 15
+B 2 (1, 5, 2) (2, 8, 3) total 8 13
+C 1 (1, 1, 0) (4, 4, 0) total 2 8
+C 2 (2, 2, 0) (5, 5, 0) total 4 10
+C 3 (3, 3, 0) (6, 6, 0) total 6 12
+chain/commutation checks: 9 families x 6 steps; restricted split-injection checks: 1296
+restricted coverage/rank checks: 1080
+A 0
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 000 000 000 000
+  4 000 000 000 000
+  5 000 010 000 100
+  6 000 000 000 000
+  7 000 011 000 110
+A 1
+  0 000 000 000 000
+  1 000 000 000 000
+  2 100 000 000 100
+  3 110 000 100 010
+  4 000 000 000 000
+  5 000 000 000 000
+  6 110 000 100 010
+  7 120 000 100 020
+A 2
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 000 000 000 000
+  4 000 000 000 000
+  5 000 000 000 000
+  6 000 000 000 000
+  7 000 001 000 010
+B 0
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 010 000 100
+  3 000 000 000 000
+  4 000 000 000 000
+  5 000 000 000 000
+  6 000 000 000 000
+  7 011 000 010 001
+B 1
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 010 000 000 010
+  4 000 000 000 000
+  5 010 000 000 010
+  6 010 000 000 010
+  7 032 000 020 012
+B 2
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 010 000 000 010
+  4 000 000 000 000
+  5 000 000 000 000
+  6 010 000 000 010
+  7 021 000 010 011
+C 1
+  0 000 000 000 000
+  1 000 100 000 000
+  2 000 100 000 000
+  3 000 210 000 100
+  4 000 000 000 000
+  5 000 110 000 100
+  6 000 110 000 100
+  7 000 220 000 200
+C 2
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 000 000 000 000
+  4 000 100 000 000
+  5 000 110 000 100
+  6 000 110 000 100
+  7 000 110 000 100
+C 3
+  0 000 000 000 000
+  1 000 000 000 000
+  2 000 000 000 000
+  3 000 010 000 100
+  4 000 000 000 000
+  5 000 000 000 000
+  6 000 000 000 000
+  7 000 000 000 000
+actual mixed chain blocks: {'inc': 1060, 'proj': 1060, 'delta': 956} with nonzero map: {'inc': 938, 'proj': 628, 'delta': 610}

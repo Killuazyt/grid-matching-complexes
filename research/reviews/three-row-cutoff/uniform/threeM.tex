@@ -1,0 +1,167 @@
+\subsection{A simultaneous bound for every coefficient length}
+\label{sec:interpolate}
+
+\begin{theorem}\label{thm:cutoff}
+For all six groups the numerator degrees in $x$ of all elementary
+divisor series over $Q-tR$ are at most $3M+16$. Thus the integral
+groups through that length determine all the series and the least
+annihilators. This bounds the largest length inspected, with no
+running-time assertion.
+\end{theorem}
+
+% Omit the following lemma if the same statement is already in the preceding section.
+\begin{lemma}\label{lem:interpolate}
+Let $W$ have a finite homogeneous presentation over $\Z[u,v]$
+with generators and relations in degrees zero and one, with
+arbitrary integer coefficients. Suppose every $W_m$ is a finite
+$p$-group for a fixed prime $p$. Write $b$ for the number of
+degree-zero generators and $c$ for the number of degree-one
+relations minus the number of degree-one generators.
+Then $\log_p|W_m|$ is affine for $m\ge\min(b,c)$.
+\end{lemma}
+\begin{proof}
+Write $A:F\to G$ for the presentation matrix with $r$ rows and
+$s$ columns, with column degrees $\beta_j$. Work over the discrete
+valuation ring $\mathcal O=\Z[Z]_{(p)}$ for an indeterminate $Z$.
+This flat base change takes base-$p$ log orders to lengths.
+For $k\ge1$, multiplication by $u-Zv$ gives an exact sequence
+\[
+ W_{k-1}\longrightarrow W_k\longrightarrow
+ \operatorname{coker} A(Z,1)\longrightarrow0.
+\]
+As in Lemma~\ref{lem:chart}, injectivity on the left follows if
+the integral degree-$k$ relations among the columns specialize to
+generators of $\ker A(Z,1)$ over $\mathcal O$.
+
+Before base change, the kernel of $F_k\to G_k$ is a primitive
+sublattice of $F_k$ since $G_k$ is free. Its reduction modulo $p$
+is therefore a space $U$ over $\mathbb F_p$ of dimension
+\[
+ \sum_{j=1}^s(k+1-\beta_j)-(rk+b)=(s-r)(k+1)-c,
+\]
+since $W_k$ is finite. View $U$ as a space of polynomial vectors
+by setting $(u,v)=(Z,1)$, retaining the degree bounds $k-\beta_j$.
+Suppose its span over $\mathbb F_p(Z)$ has dimension $q<s-r$.
+Projection to some $q$ coordinates, indexed by $J$, is injective
+on that span. Hence
+\[
+ \dim_{\mathbb F_p}U\le\sum_{j\in J}(k+1-\beta_j)
+ \le(s-r-1)(k+1).
+\]
+The last bound gives $k+1\le c$, and the first gives
+$(r+1)k\le\sum_{j\notin J}(k+1-\beta_j)\le rk+b$.
+Thus for $k>b$ or $k\ge c$ the evaluated relations contain $s-r$
+vectors with a unit minor over $\mathcal O$. They span a direct
+summand of full rank in $\ker A(Z,1)$, hence the whole kernel,
+since $A(Z,1)$ has full row rank in characteristic zero. The exact
+sequence now gives the claim, in fact from $m\ge\max(0,\min(b,c-1))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+We count the degree-one relations needed in each segment family.
+
+\paragraph{Reducing the chain presentations.}
+For one extension let $D_{i,m}$ denote its chains in chain degree
+$i$ and segment degree $m$. Put $R_i,P_i$ equal to the kernel and
+cokernel of
+\[
+ (u,v):D_{i,0}\oplus D_{i,0}\longrightarrow D_{i,1}.
+\]
+This map is a direct sum over exterior matchings. For one matching,
+restrict to its allowed mask and use old chain degree $q=i-|\sigma|$.
+The cokernels are free. The following are the maximum kernel and
+cokernel ranks per matching over all masks and all $q$.
+\[
+\begin{array}{c|ccc|ccc|ccc}
+ &\multicolumn{3}{c|}{A}&\multicolumn{3}{c|}{B}&\multicolumn{3}{c}{C}\\
+ \lambda\text{ or }k_0&0&1&2&0&1&2&1&2&3\\ \hline
+ R&0&2&0&1&3&2&0&0&0\\
+ P&1&0&1&1&0&0&2&1&1
+\end{array}
+\]
+Here one uses only the maps at $p=l$ or $k=k_0$ in
+Section~\ref{sec:annihilator}. In $A$ delete the single-coordinate
+columns of $u$ with their rows. The remaining columns of $v$ have
+disjoint supports. In $B$ first delete the unchanged columns of
+$v$ with their rows. In degree one the only possible column with
+two remaining entries is $\beta_{l+1}-\alpha_{l+1}$, and in
+degree two all remaining columns are zero or single units.
+In $C$ the old and shifted vertices and edges have disjoint
+supports. When present, the shifted filling has a unit on the
+third edge after clearing the old cells. These pivots give the
+table by counting zero columns and unused rows.
+
+In the presentation of Section~\ref{sec:annihilator} eliminate
+the unit pivots just described. The chain generators now have
+bases $D_{i,0}$ in degree zero and lifts of $P_i$ in degree one.
+The relations are indexed by a basis of $R_i$, sending $(x,y)$
+to $ux+vy$. To present chains modulo boundaries append the
+boundaries of the generators one chain degree higher. Thus the
+degree-one relations are indexed by $R_i$ and $P_{i+1}$.
+For $(x,y)\in R_{i+1}$ the relation indexed by $(dx,dy)\in R_i$
+is redundant, being a combination of the degree-zero boundaries.
+
+The sole kernel rank three in the table occurs in $B$ for residue
+one, mask $7$, $q=1$. For this same matching the kernel in old
+degree two has rank two. Its old differential embeds it primitively
+in the rank-three kernel. Indeed the old differential in degree two
+at $p=l=1$ is split injective by the pivots $L_6,R_3,\beta_1$,
+and the kernel of $(u,v)$ is primitive. The exterior deletions of
+these kernel vectors land in old degree two at other matchings.
+They do not affect the chosen pivots in old degree one. We may
+therefore omit two relations for each such matching, by the preceding
+redundancy. These choices can be made identically on common matchings.
+
+\paragraph{The mixed coefficients.}
+Take $S,T$ to be the chains modulo incoming boundaries for the
+source and target of one of the three maps in
+Theorem~\ref{thm:effective}, in chain degree $i$. Write $f:S\to T$
+for the induced map. The module of $Y_i$ modulo incoming boundaries is
+\[
+ W=(S\oplus T)/\langle (p^as,-f(s)),(0,p^et):
+                  s\in S,\ t\in T\rangle .
+\]
+Indeed the chain map $(s,t)\mapsto
+(s\bmod p^a,f(s)+p^at\bmod p^{a+e})$ onto $Y$ has the indicated
+kernel before quotienting by boundaries. Impose these extra
+relations on generators, lifting $f$ homogeneously. They contribute
+one relation of the same degree for every generator. Thus $c$ in
+the lemma counts precisely the degree-one relations of the two
+original presentations. Taking $T=0$ covers single coefficients.
+
+For the inclusion and projection use identical bases and lifts at
+each common matching. Eliminate each common target generator by
+equating it to $p^a$ times its source copy. The corresponding
+original target relations are redundant. For the inclusion they
+are $p^a$ times the source relations, since every exterior deletion
+of a common matching stays in the smaller attachment. For the
+projection the same holds modulo terms $p^a s$ on matchings killed
+by the projection, which are already relations. The extra power
+relations still contribute one per surviving generator. For the
+connecting map the two matching sets are disjoint, and we retain
+all the displayed mixed relations without an elimination.
+
+Thus each matching is counted at most once. The table and the
+omitted relations give $c\le2M$ for $A,B$ and $c\le M$ for
+$C$ with $k_0=2,3$. For $C$ with $k_0=1$ there is at most one
+degree-zero generator per matching in any fixed chain degree,
+so $b\le M$.
+
+If $\lambda_i$ denotes the length of $W$ in a fixed segment degree,
+then
+\[
+ \operatorname{length} H_i(Y)
+ =\lambda_i+\lambda_{i-1}-\operatorname{length}Y_{i-1}.
+\]
+The last term is affine by the short exact sequence defining $Y$
+and the affine chain counts. The segment degrees are
+$\lfloor2k/3\rfloor$ in $A,B$ and $\lfloor(k-1)/3\rfloor$
+in $C$ for $k\ge1$. Thus the lemma gives constant three-step
+increments on each residue for $k\ge3M+1$. They agree across
+residues by the common interior argument in Section~\ref{sec:grow}.
+The summation of Theorem~\ref{thm:exterior} and the differences and
+division by $1+t$ of Theorem~\ref{thm:effective} now give the
+asserted bound. Since the denominator has constant term one in $x$,
+every elementary divisor that ever occurs is detected through
+that length.
+\end{proof}

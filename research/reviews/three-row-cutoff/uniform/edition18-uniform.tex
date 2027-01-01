@@ -1,0 +1,337 @@
+\subsection{A length bound in terms of the exterior alone}
+\label{sec:uniform}
+
+The successive tests of Theorem~\ref{thm:effective} can be replaced
+by a single bound independent of the unknown exponents. The number
+$M$ of exterior matchings can itself be exponential in the size of
+the exterior graph.
+
+For $N\ge1$ put
+\[
+ T_N=(2N)^{N(N+1)},\qquad b(N)=\lceil\log_2 T_N\rceil .
+\]
+\begin{theorem}\label{thm:uniform}
+In all six groups of Theorem~\ref{thm:annihilator}, each cyclic
+$p$-primary factor has order at most $T_{45M}$. Hence the
+integral groups through length
+\[
+ 6M b(45M)+16=O(M^3\log(2M))
+\]
+determine the least annihilators and every elementary divisor
+series at all lengths. The number of successive exponent tests
+in the alternative algorithm, summed over the primes, is
+$O(M^2\log(2M))$.
+\end{theorem}
+
+\begin{lemma}\label{lem:chart}
+Let a graded $\Z[u,v]$-module have a homogeneous presentation with
+at most $N$ generators and at most $N$ relations, all of degrees
+zero or one. Suppose every monomial coefficient in its matrix is
+$0,1$ or $-1$. One positive integer at most $T_N$ kills the
+torsion in every degree.
+\end{lemma}
+\begin{proof}
+Let $A:F\to G$ be the presentation map of graded free modules,
+with source and target basis degrees $\beta_j$ and $\alpha_i$.
+Write $B_m:F_m\to G_m$ for the integer matrix in degree $m$ in
+monomial bases, $K_m=\ker B_m$ and $C_m=\operatorname{coker}B_m$.
+Negative degrees are zero. We use the convention that an empty
+determinant is one.
+
+\paragraph{A single minor for the first $N$ degrees.}
+Set $d=N-1$. Write $L_m$ for the image of $K_m$ in
+$F_m/uF_{m-1}$, using the coordinates with $u$-exponent zero.
+For $m\ge1$ the quotients of $F_m,G_m$ by the images of $u$
+contain all source and target coordinates, respectively.
+The snake lemma applied to multiplication by $u$ gives
+\[
+ \ker(u:C_{m-1}\to C_m)\cong\ker A(0,1)/L_m .
+\]
+Indeed the map on the two quotients is $A(0,1)$, and the kernel
+of this map is taken modulo the image of $K_m$.
+
+For $0\le m\le d$ choose an integral basis of $L_m$ and a nonzero
+minor of full column rank of this basis matrix, of absolute value
+$e_m$. Coordinate projection onto its rows is injective on the
+rational span of $L_m$. Thus the torsion of $\ker A(0,1)/L_m$
+for $m\ge1$ embeds in the cokernel of the selected square matrix,
+of order $e_m$. Descending from $d$, we see that
+\[
+ |\operatorname{Tor} C_d|\prod_{m=0}^{d}e_m
+\]
+kills the torsion of every $C_m$ for $0\le m\le d$.
+
+Lift each chosen basis to $K_m$ and multiply the lifts by
+$u^{d-m}$. Together they form an integral basis of $K_d$, since
+the kernel of $K_m\to L_m$ is $uK_{m-1}$. Take the selected
+coordinates at each $m$, now shifted to $u$-exponent $d-m$.
+In increasing order of these exponents the selected matrix is
+block triangular with the chosen diagonal blocks. Thus the
+corresponding coordinate projection $P$ on $F_d$ has determinant
+of absolute value $\prod_m e_m$ on $K_d$.
+
+Choose a maximal independent set of rows of $B_d$, writing
+$\pi$ for their coordinate projection. Stack $\pi B_d$ above $P$.
+The absolute determinant $D$ of this square matrix is a nonzero
+full-rank minor of $B_d$, by expansion along $P$. To see the
+divisibility, complete the basis of $K_d$ to a basis of $F_d$,
+possible since $F_d/K_d$ is free. In these coordinates,
+\[
+ D=\left(\prod_m e_m\right)
+   [\Z^{\operatorname{rank} B_d}:\pi B_d F_d].
+\]
+The index is a multiple of $|\operatorname{Tor}C_d|$ by the same
+projection argument as above, since $\pi$ is injective on the
+rational image of $B_d$. Hence $D$ works in every degree through
+$d$. Each column of $B_d$ has at most $2N$ nonzero entries, all
+signed units, and there are at most $N^2$ columns. Determinant
+expansion gives $D\le(2N)^{N^2}$.
+
+\paragraph{Descent from higher degrees.}
+Assume $A$ has positive rank $\rho$ over $\mathbb Q(u,v)$, the
+zero case being immediate. Choose a nonzero minor $\Delta$ of
+order $\rho$. It is homogeneous, since the degree of any product
+in its expansion is the sum of the selected source degrees minus
+the sum of the selected target degrees. Write
+\[
+ \Delta(Z,1)=h g(Z),\qquad h>0,\quad g\in\Z[Z]\text{ primitive}.
+\]
+Here $h\le(2N)^N$ by expansion.
+
+For an indeterminate $Z$, in every degree $k\ge1$ the quotient
+of $C_k[Z]$ by $(u-Zv)C_{k-1}[Z]$ is the cokernel of $A(Z,1)$,
+by evaluation. Over $\mathbb Q(Z)$, multiplication by $u-Zv$
+from degree $k-1$ to $k$ is injective for $k\ge N$. Indeed, as
+above, it suffices that the degree-$k$ relations among the columns
+specialize onto $\ker A(Z,1)$. If there are no columns outside
+the chosen minor this kernel is zero. Otherwise, for each such
+column $j$, Cramer's rule gives a homogeneous relation with
+coefficient $\Delta$ on column $j$, zero on all other outside
+columns and signed replacement minors on the selected columns.
+The relation holds on all rows by the rank condition. Its degree
+is $\deg\Delta+\beta_j\le\rho+1\le N$. Multiply by a power of
+$v$ to reach degree $k$. The resulting relations specialize to
+a basis of the required kernel.
+
+Take $m>d$ and a torsion element $x\in C_m$. Adjoin $m-d$
+independent indeterminates $Z_i$ and set $U=\prod_i g(Z_i)$.
+For every $i$ the image of $x$ in the cokernel of $A(Z_i,1)$
+is killed by $\Delta(Z_i,1)$. Indeed a representative is in the
+rational column span, so the adjugate on the chosen rows gives
+an integral polynomial lift after this multiplication. Thus
+$hUx$ vanishes in each of the indicated quotients. It follows that
+\[
+ hUx=\prod_i(u-Z_i v)\, y,\qquad y\in C_d[Z_1,\ldots,Z_{m-d}].
+\]
+To divide successively, evaluate at the next $Z_j$. The previous
+factors become $Z_j-Z_i$, each injective on the specialized
+cokernel with the remaining variables adjoined, being monic up
+to sign in the independent variable $Z_i$. Every division starts
+in degree at least $d+1=N$.
+
+By the rational injectivity just proved, $y$ vanishes over the
+rational function field. Thus each coefficient of $y$ is torsion
+in $C_d$ and $Dy=0$. Since $U$ is primitive, $DhUx=0$ implies
+$Dhx=0$ by taking an integral combination of its coefficients.
+Consequently $Dh\le T_N$ works in all degrees.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Use the presentation of Section~\ref{sec:annihilator} in each
+chain degree for the two absolute extensions and their relative
+quotient. Append the incoming boundaries of generators in segment
+degrees zero and one. This presents the chains modulo boundaries,
+in which homology embeds. Every monomial coefficient is a signed
+unit or zero by the displayed formulas for $u,v$ and the
+differentials. Old differentials preserve the exterior matching
+and exterior deletions change it.
+
+At segment degrees zero and one the respective numbers of old
+cells, over all chain degrees, are at most $8,13$ for $A$,
+$10,15$ for $B$ and $6,12$ for $C$. These follow by counting
+the lists at $p=l,l+1$ or $k=k_0,k_0+3$. Each cell has at most
+$M$ exterior copies. This gives at most $25M$ generators,
+$20M$ relations for the two maps $u,v$ and $25M$ incoming
+boundaries. For the isolated states with at most five cells
+use the ordinary matrices in degree zero. Lemma~\ref{lem:chart}
+and the direct sums over paths give the order bound on primary
+factors. The kernel, image and cokernel embed in the three
+homologies by exactness, so the same bound applies. Now use
+Theorem~\ref{thm:effective}.
+
+Finally, for each nonempty presentation take $N$ to be the larger
+of its row and column counts. In each fixed family, residue,
+orientation and extension the sum of these sizes over chain degrees
+is at most $70M$ by the same cell count. There are boundedly many
+such choices. Taking the product of the integers of the lemma gives
+a common annihilator with logarithm $O(M^2\log(2M))$. The number
+of exponent tests is at most twice its base-two logarithm, counting
+a final negative test for each prime that occurs.
+\end{proof}
+
+\begin{remark}\label{rem:sharporder}
+The growth of $\log T_N$ is optimal up to a constant factor for
+the presentations in Lemma~\ref{lem:chart}. Take $r\ge2$ a power
+of two. Use a signed matrix $H$ of order $r$ with $H^tH=rI$,
+obtained by tensoring copies of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Take degree-zero generators $x_0,\ldots,x_{r-1}$, $t_1,\ldots,t_r$
+and the $r$ entries of a vector $b$. Set $t_0=x_0$ and impose
+\[
+ b=H(t_0,\ldots,t_{r-1})^t,\qquad
+ (t_1,\ldots,t_r)^t=H^tb,\qquad
+ ux_i=v x_{i+1}\ (0\le i<r-1),\qquad
+ ux_{r-1}=0,\qquad ux_0=v t_r .
+\]
+There are $3r+1$ relations, all with the allowed coefficients.
+Now $t_i=r^i x_0$, so $r^{r^2}v^r x_0=u^rx_0=0$.
+The assignment $v=1$, $u=r^r$, $x_i=r^{ri}$, $t_i=r^i$ with
+$b$ as above gives a homomorphism to $\Z/r^{r^2}$ sending
+$v^r x_0$ to one. Thus a single primary order has logarithm
+$r^2\log r$. We make no such lower-bound claim for grid attachments.
+\end{remark}
+
+\subsection{A simultaneous bound for every coefficient length}
+\label{sec:interpolate}
+
+Substituting the exponent bound into Theorem~\ref{thm:effective}
+gives a cubic factor in the length cutoff. Interpolating at several
+independent points removes a factor of $M$. This also applies to the
+mixed coefficients needed for integral maps.
+
+\begin{theorem}\label{thm:cutoff}
+Define
+\[
+ \eta(N)=N+\left\lceil 4N^2\log_2(2N)\right\rceil .
+\]
+For all six groups the numerator degrees in $x$ of all elementary
+divisor series over $Q-tR$ are at most
+\[
+ 3\eta(45M)+16=O(M^2\log(2M)).
+\]
+Thus the integral groups through that length determine all the
+series and the least annihilators. This is a bound on the largest
+length inspected, with no running-time assertion.
+\end{theorem}
+
+\begin{lemma}\label{lem:interpolate}
+Let $S,T$ each have a presentation as in Lemma~\ref{lem:chart}
+with size at most $N$, and let $f:S\to T$ be a graded module map
+of degree zero. For any prime $p$ and positive integers $a,e$, put
+\[
+ W=(S\oplus T)/\langle (p^a s,-f(s)),(0,p^e t):s\in S,\ t\in T\rangle .
+\]
+Then $\lambda_m=\log_p|W_m|$ is affine for $m\ge\eta(N)$.
+This includes $S/p^aS$ by taking $T=0$.
+\end{lemma}
+\begin{proof}
+Take independent indeterminates $Z_1,Z_2,\ldots$, using only
+finitely many at a time. Work over the discrete valuation ring
+$\mathcal O=\Z[Z_1,Z_2,\ldots]_{(p)}$. Indeed every nonzero
+polynomial is a power of $p$ times a unit in this localization.
+This flat base change preserves ranks and takes base-$p$ log
+orders of finite $p$-groups to lengths. Denote by $S_*$ the
+cokernel of its presentation evaluated at $(u,v)=(Z_i,1)$,
+and similarly for $T,W$. The ranks and lengths are independent
+of $i$. The presentation of $W$ also uses degrees zero and one,
+by imposing the displayed relations on generators and lifting
+$f$ homogeneously. Thus $W_*$ is given by the same construction
+on $S_*,T_*$ with the evaluated map.
+
+\paragraph{First differences.}
+For $k\ge1$, multiplication by $u-Z_i v$ gives an exact sequence
+\[
+ W_{k-1}\longrightarrow W_k\longrightarrow W_*\longrightarrow0.
+\]
+Write $D_k$ for the length of the kernel of the first map.
+It is nonincreasing in $k$. Indeed, by the same kernel argument as
+in Lemma~\ref{lem:chart}, this kernel is the kernel of the evaluated
+presentation matrix modulo the evaluations of the degree-$k$
+relations among its columns. The latter images increase by
+multiplying relations by $v$. Hence
+\[
+ \lambda_k-\lambda_{k-1}=\lambda_*-D_k,\qquad
+ \lambda_*=\operatorname{length} W_*.
+\]
+For $S,T$ the corresponding rank differences are bounded above
+by the respective evaluated ranks and equal them for $k\ge N$,
+by rational injectivity in Lemma~\ref{lem:chart}.
+
+At each index $m$ or $*$ let $E$ be the image in $W$ of the
+$\mathcal O$-torsion of $S\oplus T$ at that index and let $\ell$
+be its length. Then
+\[
+ \lambda=a\rank S+e\rank T+\ell .
+\]
+In fact, after quotienting by $E$ one has the same construction on
+the two free quotients. The result is an extension of the first
+free module modulo $p^a$ by the second modulo $p^e$, since
+multiplication by $p^a$ is injective on the first free module.
+With $d=N-1$ we therefore have, for $m>d$,
+\[
+ \sum_{k=d+1}^m D_k
+   =\ell_d-d\ell_*-(\ell_m-m\ell_*).
+\]
+
+\paragraph{Interpolation.}
+Evaluation at $Z_1,\ldots,Z_m$ gives a surjection
+$S_m\to\bigoplus_{i=1}^m S_{*,i}$. Indeed the generator
+coordinates have polynomial degrees at least $m-1$ available,
+and all differences $Z_i-Z_j$ for $i\ne j$ are units. Thus
+one can interpolate any list of representatives. The excess of
+the source rank over the target rank is at most $\rank S_0\le N$
+by the rank differences above.
+
+Consequently the target torsion modulo the image of the source
+torsion is generated by at most $N$ elements. It is a quotient
+of the kernel of the surjection on free quotients, which has
+rank at most $N$. The length of the torsion of a single $S_{*,i}$
+is at most $N\log_p(2N)$ by the content bound for the evaluated
+minor in Lemma~\ref{lem:chart}. In particular $p$ to the floor
+of this bound kills the torsion of the entire direct sum.
+The missing length is thus at most $N^2\log_p(2N)$.
+The same holds for $T$. Mapping these two estimates to the
+images $E$ and using compatibility of $f$ with evaluation yields
+\[
+ m\ell_*-\ell_m\le 2N^2\log_p(2N).
+\]
+Also $\ell_d\le 2N^2\log_p(2N)$ by the degree-$d$ minor bound
+for each of $S,T$. Thus the sum of the nonincreasing nonnegative
+integers $D_k$ from $k=N$ on is at most $4N^2\log_p(2N)$.
+They vanish for $k\ge\eta(N)$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+Apply the lemma in each chain degree $i$ with $S,T$ the modules
+of chains modulo incoming boundaries for the source and target
+of any of the three maps in Theorem~\ref{thm:effective}. These
+have size at most $45M$, by the proof of Theorem~\ref{thm:uniform}.
+The induced map on these modules is homogeneous in segment degree.
+
+The resulting $W$ is precisely $Y_i$ modulo incoming boundaries.
+Indeed before dividing by boundaries send $(s,t)$ to
+$(s\bmod p^a,f(s)+p^at\bmod p^{a+e})$. This is onto $Y_i$
+with kernel generated by $(p^as,-f(s))$ and $(0,p^et)$.
+It commutes with the differentials, so we can first quotient both
+inputs by their incoming boundaries. If $\lambda_i$ denotes the
+length of this $W$ in a fixed segment degree, then
+\[
+ \operatorname{length} H_i(Y)
+ =\lambda_i+\lambda_{i-1}-\operatorname{length}Y_{i-1}.
+\]
+The last term is affine by the short exact sequence defining $Y$
+and the affine chain counts. The same argument covers the single
+coefficient rings.
+
+Thus in every residue the homology lengths have constant
+increments from segment degree $\eta(45M)$ on. Their slopes agree
+after returning to the original progressions by the common
+interior argument in Section~\ref{sec:grow}. For $k\ge 3\eta(45M)+1$
+all the segment degrees are already in range.
+The summation of Theorem~\ref{thm:exterior} and the differences
+and division by $1+t$ of Theorem~\ref{thm:effective} now give the
+asserted bound. A nonzero numerator has a nonzero series
+coefficient by this bound, since the denominator has constant
+term one in $x$. Thus the finite calculation detects every
+elementary divisor that ever occurs.
+\end{proof}
