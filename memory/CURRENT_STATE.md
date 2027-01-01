@@ -1,5 +1,16 @@
 # State · 2027-01-01 UTC
 
+## Coefficient reductions
+
+[First](../research/reviews/three-row-interaction/profiles) and
+[second](../research/reviews/three-row-interaction/sharp/report.md) algebra reviews
+are public with the realizations, sharp bounds and independent tests.
+Use `make check-length-profiles check-length-profile-review`.
+The finite-group proof simplifies the suffix bound. Distinguish
+prescribing a Hilbert function, prescribing just its second differences,
+and prescribing only the last positive index. The general minimum
+number of generators for adjacent changes remains open here.
+
 ## Three-vertex draft
 
 The [paper](../paper/tails) uses the earlier input at `3b40443` with

@@ -1,0 +1,4 @@
+All subgroups in 17 ambient groups {'total': 13106, 'shifted': 5947, 'finite_runs': 1029, 'varying': 3453, 'adjacent': 865}
+Scalar arrays per method (fixed and moving) 1132
+Interval constructions including all shifted choices 244
+All tests passed.

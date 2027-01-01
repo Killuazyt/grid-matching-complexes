@@ -49,19 +49,40 @@ and the $3M+16$ bound. Earlier reviews are [here](../three-row-cutoff).
 5. [Independent algebraic analysis](relations/report.md) gives two
    proofs of the shifted estimate and a more precise description of
    the lengths using finite abelian groups and paths in linear
-   relations. The exact profiles, minimal presentations and examples
-   in that report are **[PROOF-CANDIDATE]** supplements. The grid proof
-   is independent of those extensions. In particular the cut estimates
-   are proved directly in the reviewed fragment.
+   relations. The [first algebra referee](profiles/review.md) and
+   [second algebra referee](sharp/report.md) checked §§1–10 of that
+   report. The grid proof is independent of the following extensions.
+
+## A separate inverse problem
+
+**[PROVED, internal AI review]** The [coefficient analysis](profiles)
+prescribes the second differences in graded degree of all the Hilbert
+lengths modulo $p^j$ at once, with the least possible exponent. For
+scalar starting indices with positive maximum $S$ the least number
+of degree-one columns is $S+1$. A [cyclic construction](sharp/moving.md)
+reduces the number of generators in some examples. See the
+[comparison with classical results](profiles/literature.md).
+
+For [separated intervals](profiles/intervals.md) there is a complete
+list of minimal four-tuples. The [second proof](sharp/report.md)
+uses only finite groups for the extra lower bound. A
+[drop from $S$ to $r$ followed by permanent recovery](sharp/valley.md)
+requires $S+\lfloor S/(r+1)\rfloor$ generators, or $2S-r$ if one
+additionally requires a single nonzero second difference of size one
+at each active level. Here $1\le r<S$. These are results about
+abstract modules. Realization by grid attachments remains a separate
+question.
 
 ## Reproduction
 
 ~~~sh
 make check-three-interaction
+make check-length-profiles
+make check-length-profile-review
 ~~~
 
 Use Python 3.9 or later with the standard library and assertions enabled
-from the repository root. The nine programs test the intermediate
+from the repository root. The first nine programs test the intermediate
 arguments and the replacement. The two direct graph checks are
 [cuts/check_cut.py](cuts/check_cut.py) and
 [cuts/check_lengths.py](cuts/check_lengths.py). The former constructs
@@ -74,6 +95,11 @@ of 25,164 affine second differences. The
 [relation program](relations/verify.py) tests all 5,422 subgroups
 of $X^2$ across ten small abelian groups $X$, then tests non-diagonal
 blocks, prescribed profiles and changes of coefficients.
+
+The additional targets check [4,110 explicit presentations](profiles)
+and independently check [13,106 subgroups](sharp/run.log), two scalar
+constructions and 244 interval examples. For the adjacent levels the
+[extra run](sharp/valley.log) covers 74 walk and 215 matrix tests.
 
 Counts are reproducible checks on the proofs. No human review or Lean
 verification of this extension is claimed.

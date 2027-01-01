@@ -583,3 +583,13 @@ check-three-tails-extended:
 .PHONY: paper-tails
 paper-tails:
 	./paper/build-draft.sh tails
+
+.PHONY: check-length-profiles check-length-profile-review
+check-length-profiles:
+	$(PYTHON) -B $(THREE_INTERACTION)/profiles/verify_isolated.py
+	$(PYTHON) -B $(THREE_INTERACTION)/profiles/verify_intervals.py
+	$(PYTHON) -B $(THREE_INTERACTION)/profiles/verify_arbitrary.py
+
+check-length-profile-review:
+	$(PYTHON) -B $(THREE_INTERACTION)/sharp/check.py
+	$(PYTHON) -B $(THREE_INTERACTION)/sharp/valley.py

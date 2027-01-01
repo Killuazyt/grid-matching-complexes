@@ -9,6 +9,10 @@ The signed coefficients have been checked separately.
 For the extension from the ordinary space to three individual
 involutions see the [symmetry comparison](symmetry.md).
 
+The [algebra supplement](profiles.md) separates earlier results on
+linear relations and Hilbert functions from the inverse problems
+suggested by the cutoff argument.
+
 For a result-by-result account see [what the three-row results add](exterior.md).
 Two additional source reviews cover [boards](boards/report.md)
 and [integral homology with attachments](integral/report.md).

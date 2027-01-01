@@ -1,5 +1,10 @@
 # Status · 2027-01-01 UTC
 
+[PROVED, internal review] The [algebra supplement](research/reviews/three-row-interaction)
+classifies all possible second differences under coefficient reduction,
+with sharp presentation bounds for separated intervals and a specified
+family of adjacent changes. See [the scope comparison](docs/three-row-audit/profiles.md).
+
 [The 18-page draft](paper/tails) includes the conditions for arbitrary
 selected boards and the minimum for a single change of tail. The
 [direct arrow tests](research/reviews/three-tails/selected/arrows.py)
