@@ -1,6 +1,6 @@
 # Matching complexes of three-row grids
 
-[Read the 23-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
+[Read the 39-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
 [Source](main.tex) · [Bibliography](references.bib) ·
 [Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636) · [23-page reviews](../research/reviews/three-row-d8f3c69)
 
@@ -15,11 +15,14 @@ no external peer review. The project has made no submission.
 | 4–5 | Two ten-spheres and a family of explicit summands | [Construction and figure](witness.tex) |
 | 5–7 | A reduction preserving all eight boundary restrictions | [Chains](chains.tex) |
 | 7–12 | Closed families of labelled chain complexes | [States](states.tex) |
-| 12–13 | The integral rank series | [Series](series.tex) |
-| 14–17 | Realization and removal of the three suspensions | [Geometry](geometry.tex) |
-| 18–19 | Arbitrary attachments, including a torsion example | [Continuations](continuations.tex) |
-| 20–22 | Finite calculations, proofs in Lean and limitations | [Verification](verification.tex) |
-| 22–23 | References | [Bibliography](references.bib) |
+| 12–14 | The integral rank series and a finite binomial formula | [Series](series.tex) |
+| 14–18 | Realization in the original dimensions starting at four columns | [Geometry](geometry.tex) |
+| 19–21 | A common summand for arbitrary attachments | [Continuations](continuations.tex) |
+| 21–24 | The exact image and limits on naturality | [Patterns](patterns.tex) |
+| 25–30 | Homology of both spaces, the relative pair, kernel, image and cokernel | [Growth](exterior.tex) and [integral modules](integral.tex) |
+| 30–34 | The entire homotopy type for independent new vertices | [Targets](targets.tex) |
+| 35–37 | Finite calculations, proofs in Lean and limitations | [Verification](verification.tex) |
+| 38–39 | References | [Bibliography](references.bib) |
 
 SCOPE [previously refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
 We compare this result and earlier signed counts with our full
@@ -32,6 +35,15 @@ verifies the maps in Proposition 4.1 for all input indices.
 The [second response](../research/reviews/three-row-736c636/response.md)
 explains the new lifts, the four return factors and the scope of
 [the Lean retractions](../research/proofs/column-certificate.md).
+
+For the classification alone, stop at the end of §6. The
+[prior-art comparison](../docs/three-row-audit/exterior.md) separates
+the earlier counterexample, the formulas answering Question 20,
+the known one-leaf case and the general attachment claims.
+See the independent checks of the [four-column start](../research/reviews/three-direct),
+[images](../research/reviews/three-attachments) and [integral and board arguments](../research/reviews/three-exterior).
+The code and tables cited in §11 are pinned to
+[30972e4](https://github.com/Killuazyt/grid-matching-complexes/tree/30972e4d87461e6158c37d6b095aa816406d2ffa).
 
 From the repository root, with Tectonic 0.17.0 on the path, run
 

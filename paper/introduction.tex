@@ -1,17 +1,18 @@
 \begingroup
 \leftskip=0.65em\rightskip=0.65em\small
 \noindent\textbf{Abstract.}
-We determine the homotopy type of the matching complex of the open
-$3\times n$ grid. The complex is a wedge of spheres in every dimension
-from $n-1$ to $n-1+\lfloor n/10\rfloor$, with multiplicities given by
-a bivariate rational function. The conjecture of Chauhan, Sharma
-and Shukla was previously refuted by a mod-two computation of
-SCOPE at $n=10$. We exhibit two embedded ten-spheres there and
-obtain the full wedge of $273$ nine-spheres and two ten-spheres.
-For general $n$ we keep the occupied rows as labels on augmented
-chains, realize the resulting transitions by relative Hurewicz and
-desuspend by Freudenthal's theorem. This also gives wedge summands
-when an arbitrary graph is attached at the last column.
+The matching complex of the open $3\times n$ grid is a wedge of
+spheres in every dimension from $n-1$ to $n-1+\lfloor n/10\rfloor$.
+We give a rational series and a finite binomial formula for the
+multiplicities. At ten columns, where SCOPE previously refuted the
+single-dimension conjecture by a mod-two calculation, we obtain $273$
+nine-spheres and two ten-spheres. We track occupied boundary rows
+on chains and realize the transitions in the original dimensions.
+This gives a sharp common summand under attachments at one end.
+For each fixed attachment all homology ranks have the same available
+denominator as the grid, and one integer annihilates torsion in all
+lengths and degrees. We also classify the homotopy types when the
+new vertices form an independent set.
 \par\endgroup
 
 \section{The threshold at ten columns}\label{sec:intro}
@@ -131,13 +132,16 @@ Section~\ref{sec:sign} gives a short verification of that obstruction
 and a separate geometric construction starting at ten.
 
 \subsection{Plan of proof}
-For the classification we keep the full chain complex at the moving boundary
-of the grid. The boundary has only eight masks, but the labelled
-complexes grow with the number of columns. Sections~\ref{sec:chains}
-and~\ref{sec:states} prove explicit transitions for three infinite
-families. Section~\ref{sec:series} sums them, giving all homology groups.
-Section~\ref{sec:geometry} realizes the transitions topologically, one
-summand at a time. This order of operations avoids assuming that a
-homology calculation detects all attaching maps. Section~\ref{sec:tail} extends the splitting to arbitrary graphs
-attached at one end. Section~\ref{sec:verify} describes independent
-checks and the limits of the result.
+Sections~\ref{sec:chains} and~\ref{sec:states} track all eight
+restrictions of the chains at the moving boundary.
+Section~\ref{sec:series} sums the transitions and answers the counting
+part of Question~20. Section~\ref{sec:geometry} realizes the transitions
+by relative Hurewicz, starting at four columns. Theorem~\ref{thm:main}
+is complete there.
+
+Sections~\ref{sec:tail} and~\ref{sec:patterns} give a common wedge
+summand for attachments and minimize the surviving image.
+Section~\ref{sec:exterior} treats the entire homology and its maps,
+including elementary divisors. Section~\ref{sec:targets} classifies
+the spaces for independent new vertices. Section~\ref{sec:verify}
+records checks and limitations.

@@ -18,7 +18,7 @@ explains the changes in the 23-page draft. [Two further reports](research/review
 check that draft, including two new derivations of the first ten cases.
 These are AI reviews. There has been no independent human peer review.
 
-**An earlier solution exists.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
+**The disproof was already public.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)
 explicitly refutes Conjecture 4.1 at ten columns over $\mathbb F_2$.
 Together with the original nine cases this settles the first failure.
 An [11 October record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
@@ -44,6 +44,13 @@ splitting and its lower bound is attained. The [comparison with earlier work](do
 explains which ingredients of the proof are classical. A [direct topological proof](research/reviews/three-direct)
 starts at four columns and preserves all eight levels throughout.
 
+The [new sections](research/reviews/three-exterior) give one
+annihilator for integral torsion in all degrees for each fixed
+attachment pair and a common rational denominator for ranks and
+elementary divisors. When the new vertices are independent, the
+only exception to the wedge classification is a torus with six
+circles at length one. See [what was already known](docs/three-row-audit/exterior.md).
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).
@@ -66,7 +73,7 @@ was written after that manuscript.
 
 | Manuscript | Pages | Proof and reproduction guide |
 |---|---:|---|
-| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 23 | [Source and guide](paper/README.md) |
+| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 39 | [Source and guide](paper/README.md) |
 | [Depth of rectangles, cylinders and tori](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [Source and guide](paper/depth/README.md) |
 | [Three-row strips with two boundaries and cylinders](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [Source and guide](paper/cylinders/README.md) |
 | [Four-row strips with closing edges](output/pdf/four-row-closures.pdf) | 57 | [Source and guide](paper/four/README.md) |

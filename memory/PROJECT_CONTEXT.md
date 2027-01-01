@@ -12,7 +12,12 @@ After checking git status and the remote, read the documents listed in
 matchings and only faces extendible to perfect matchings is essential.
 No proof marked here has independent human review unless explicitly noted.
 
-The three-row manuscript is in [paper](../paper). Extensions to wider
+The three-row manuscript is in [paper](../paper). Credit SCOPE for the
+disproof and CSS for the preceding positive cases. The [comparison](../docs/three-row-audit/exterior.md)
+distinguishes this from the homotopy classification and the formula
+for Goyal, Shukla and Singh's Question 20. The current proof uses
+a labelled model starting at four columns. The earlier argument
+with three suspensions remains at `d8f3c69`. Extensions to wider
 rectangles belong in this repository. Follow the historical questions
 in [the rectangular comparison](../docs/rectangular-literature.md).
 Keep the dimension of a face, the size of its matching, and the

@@ -5,7 +5,7 @@
 The proof of Theorem~\ref{thm:main} uses no computed initial segment of
 a recurrence. The following finite computations test the formula and
 its derivation at different levels. We use the programs and tables
-at \href{\auditrepo}{project revision \texttt{6a23b28}}.
+at \href{\auditrepo}{project revision \texttt{30972e4}}.
 The following commands run from the repository root using Python 3.9
 or higher with the standard library.
 \begin{quote}\small\ttfamily
@@ -76,10 +76,11 @@ A separate \href{\auditfile/research/proofs/column-certificate.md}{Lean~4.37.1 p
 checks labelled integral retractions in \eqref{eq:transitions}. It
 compares the signed arrays with named cells, extends the horizontal
 homotopy over both cones and verifies the maps and their degrees on
-integer chains at every mask. The proof has two stages. It checks a
+integer chains at every mask. The six singleton cases have direct
+retractions. For the three families of variable length it checks a
 labelled contraction onto a smaller horizontal model, then a labelled
 isomorphism after adding the verticals to that model. The composite
-gives the required retraction. This separation keeps each identity
+gives the required retraction. The two stages keep each identity
 at most quadratic in the tabulated matrices.
 
 For each pair of cell types, index a matrix block by positions in an
@@ -105,11 +106,16 @@ to check.
 
 A \href{\auditfile/research/proofs/normalized-ranks.md}{second proof}
 verifies the coefficient identities for both $b_{n,j}$ and $d_{n,j}$
-from the transition rules and the stated terminal ranks. The commands
+from the transition rules. A
+\href{\auditfile/research/proofs/terminal-homology.md}{quotient calculation}
+verifies the ranks of all unshifted states over $\Z$. It filters the
+next column to the empty mask, identifying its input there with the
+entire preceding complex, and checks an additive bijection from cycles
+modulo boundaries to the claimed free groups. The commands
 are \texttt{make check-three-tables-lean} and
 \texttt{make check-three-ranks-lean}. The interpretation of the
-models, ordinary homology of each state and passage to spaces still
-use the mathematical arguments above.
+models, iteration on the grid and passage to spaces still use the
+mathematical arguments above.
 
 \subsection{Checks specific to ten columns}
 We reproduced both binary matrices of~\cite{ScopeTen} from the
@@ -133,9 +139,11 @@ and let $N[i]$ include $i$ and the edges meeting it. One may use
  U(S)=U(S\setminus\{i\})+zU(S\setminus N[i]).
 \]
 Indeed we attach a cone on the link to the deletion. Use a cellular
-map between the two models in the homotopy pushout. For a nonempty
+representative of the actual inclusion transported to the two CW
+models in the homotopy pushout. For a nonempty
 link collapse the arc from the image of its chosen vertex in the
-deletion to the cone apex. The image can be in any component.
+deletion to the cone apex. There is no requirement that this image
+lie in the component of the chosen basepoint of the deletion.
 The deletion retains its basepoint, and each remaining link cell
 adds a cell one dimension higher. An empty link adds a vertex.
 
@@ -149,19 +157,53 @@ A separate test, \texttt{make check-threshold-review}, expands both
 signed chains with $6{,}912$ terms each and checks the deletion
 proof terms using sets of actual grid edges.
 
+\subsection{Finite sums and attachments}
+
+The following checks use Python and the standard library. The
+\href{\auditrepo/research/reviews/three-finite}{finite-sum tests}
+expand two binomial formulas independently through length 180.
+The \href{\auditrepo/research/reviews/three-direct}{four-column check}
+constructs an integral labelled retraction from 821 relative cells to
+27, including the homotopy. A separate calculation compares actual
+kernels on raw grid chains for all 512 labelled joining patterns
+to three new vertices at each length from four to six, and the
+64 patterns to two new vertices at length seven.
+The \href{\auditrepo/research/reviews/three-attachments}{image tests}
+include 4,290 integral comparisons through length thirteen, up to
+permutations of four new vertices.
+\begin{quote}\small\ttfamily
+make check-three-finite-review\\
+make check-three-four-start\\
+make check-three-raw-inclusions\\
+make check-three-attachments-review
+\end{quote}
+
+The \href{\auditrepo/research/reviews/three-exterior}{fixed-attachment tests}
+check the two commuting maps and the common interior comparisons.
+They compare direct grid matrices with state calculations, including
+relative homology over $\Z/9$ and $\Z/27$. In one example enlarge a
+$K_6$ with one joining edge to a $K_7$ with three disjoint joining
+edges, one per row, keeping the original edge. At $n=1$ in degree
+two the homology image has rank zero over $\mathbb Q$ and dimension
+one over $\mathbb F_3$. A separate integral calculation checks the
+board formula on $11\,440$ boards with at most nine nonempty columns,
+up to column permutations. These checks include the empty board.
+\begin{quote}\small\ttfamily
+make check-three-exterior\\
+make check-three-exterior-review
+\end{quote}
+
 \subsection{Limits and further questions}
-The argument concerns the open rectangular strip with three rows.
+
+The proof concerns the open rectangular strip with three rows.
 The passage to spaces depends on the label-specific vanishing in
-\eqref{eq:vanish}. A wider strip can have different labelled states
-and different attaching maps. It remains to determine when a comparable
-calculation gives a sphere decomposition in higher width, and whether
-the rationality of the full rank series persists for every fixed width.
-Theorem~\ref{thm:tail} gives an actual wedge summand after arbitrary
-attachments, though the desuspension argument makes choices. Explicit
-representatives compatible with a system of inclusions would give
-more information about the maps between different strips. The
-marked spheres of Section~\ref{sec:witness} already give explicit
-representatives for part of this splitting.
+\eqref{eq:vanish}. The argument leaves open the general rectangular
+wedge question and rationality of the full rank series at arbitrary
+fixed width. The natural splittings here keep the grid length fixed.
+Theorem~\ref{thm:annihilator} fixes the exterior inclusion and varies
+the length. It does not determine the least annihilator from the
+exterior graph. Even the best possible numerator bound in terms of
+the number of exterior matchings remains to be determined.
 
 \paragraph{Research record.}
 The arguments and implementations were developed and internally
@@ -169,4 +211,4 @@ cross-checked with AI assistance. This manuscript has no independent
 human peer review. The topological proof has not been formalized in
 Lean. Source versions and bibliographic checks are recorded in the
 \href{\auditrepo/docs/three-row-audit}{source audit} of
-31 December 2026. We claim no priority for the disproof or the threshold.
+31 December 2026 and 1 January 2027. We claim no priority for the disproof or the threshold.

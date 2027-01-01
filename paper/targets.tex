@@ -1,0 +1,338 @@
+\section{Adding an independent set of vertices}\label{sec:targets}
+
+We give a complete target calculation when $H$ is edgeless. The
+joining pattern $F$ is an arbitrary board of three rows. Its columns
+are the new vertices and a cell is present exactly when the corresponding
+edge is allowed. A rook placement means a set of present cells, no two
+in the same row or column. Discard empty columns when naming a board.
+Write $X_n(F)$ for the matching complex of the augmented grid.
+
+\begin{theorem}\label{thm:targets}
+For every $n\ge1$ and every board $F$, the integral homology of
+$X_n(F)$ is free. Its homotopy type is a wedge of spheres with the
+multiplicities below, with precisely one exception up to empty columns.
+At $n=1$ and the full $3$-by-$4$ board,
+\[
+ X_1(F)\simeq (S^1\times S^1)\vee\bigvee^6 S^1 .
+\]
+\end{theorem}
+
+\subsection{Boards with three rows}
+
+This lemma and the case $n=1$ also follow from the
+\href{\auditfile/research/proofs/first-homotopy.md}{project's classification
+at matching number at most three}. We give a direct proof here.
+For earlier results on shapes containing a diamond see
+Ziegler~\cite[Theorem~0.1]{Ziegler}. Limonchenko and Yu~\cite[Theorem~1.1]{LY}
+allow varying capacities on full rectangles. Here cells may be
+individually absent.
+
+\begin{lemma}\label{lem:board}
+For a board with at most three rows, each component of its rook
+complex is a wedge of circles and two-spheres, allowing a point,
+except for the full $3$-by-$4$ board, whose complex is a torus.
+In particular the integral homology is always free.
+\end{lemma}
+\begin{proof}
+First take at most four columns. The ordinary full $3$-by-$4$
+chessboard complex is the familiar torus of~\cite{BLVZChess},
+also appearing in~\cite[Theorem~1.1]{LY}. Indeed it is connected, its vertex links
+are six-cycles and its face counts are $12,36,24$. Orient a triangle
+in row order by the sign of the permutation of its three columns
+followed by the unused column. Adjacent triangles give opposite
+signs on their common edge. This is a closed orientable surface of
+Euler characteristic zero. Its triangle adjacency graph is connected,
+since exchanging the unused column with one chosen column generates
+all permutations. In a proper subboard at least one triangle is
+missing. As long as any triangle remains, one borders a missing
+triangle and can be collapsed across their common edge. This leaves
+a graph.
+
+If a column has just one cell $e$, collapse the closed star of $e$.
+Each matching outside it uses exactly one different cell of the
+same row. The cones with these cells as apices have bases in the
+star and meet each other only there. The result is a wedge of
+suspensions of complexes on at most two rows, hence suspensions of
+graphs, with isolated points for empty links. This is the
+simplicial-vertex argument of~\cite[Theorem~3.7]{Engstrom}.
+
+Otherwise at least five columns each have at least two cells.
+Some row occupies a set $C$ of at least four columns. On the
+remaining rows the rook complex is a graph $L_0$, complete bipartite
+apart from equal-column pairs. Restoring the chosen row attaches
+a cone on $L_0$ minus column $c$ for each $c\in C$. First use
+separate cone tips for the nonempty connected components of each
+base. We claim that the resulting components are simply connected.
+
+The base loops normally generate the fundamental group of every
+component of $L_0$. Indeed one can split a simple cycle along any
+chord, expressing its loop up to conjugacy by shorter loops.
+A chordless cycle has length four or six, since a vertex has at most
+one opposite non-neighbour. A six-cycle uses three columns, by
+pairing each vertex with its unique opposite non-neighbour.
+A square uses four columns. Any cycle of these types omitting
+a member of $C$ lies in a cone base. The remaining possibility is
+a square using all four members of $C$. Choose a vertex of $L_0$
+in a fifth column. The two-edge path through this vertex joining
+the square's two vertices in the opposite row cuts the loop into
+two squares, each omitting a member of $C$. This proves the claim
+by van Kampen.
+
+These simply connected two-complexes are wedges of two-spheres by
+Hurewicz and homological Whitehead. Identifying the cone tips
+belonging to a single base amounts up to homotopy to adjoining a tree
+joining them and then collapsing that tree. This only connects
+components and adds circles. An empty base adds an isolated point.
+\end{proof}
+
+At $n=1$ add to this complex the two grid vertices of the matching
+complex, one per vertical edge. They cone off the discrete sets of
+cells in the two opposite outer rows, respectively. This is again
+just attaching a graph at finitely many points. In the torus case
+the two sets of four points contribute three circles apiece.
+The cup product on the torus rules out a wedge of spheres.
+For the disconnected cases recall that in an ordinary matching
+complex at most one component can have nontrivial homotopy type,
+as follows from~\cite[Theorem~2.9]{BGM}.
+Indeed if two components each contain a one-simplex, the corresponding
+two pairs of disjoint graph edges must meet crosswise. They form
+a four-cycle. Any other edge must stay on its four vertices, since
+an outside edge is disjoint from a member of each pair and would
+join the components. Thus the complex consists of disjoint edges
+and points. In all cases additional contractible components count
+as zero-spheres in a wedge.
+
+\subsection{A formula for all multiplicities}\label{sec:targets-ranks}
+
+Use the chain extension of Section~\ref{sec:exterior}. For each
+terminal $W$ of \eqref{eq:transitions} use the old unshifted degrees,
+write $h_i$ for the resulting reduced chain homology ranks and set
+\[
+ c_i=\sum_{z}m_{i-\deg z}(F_{\operatorname{mask}(z)^c}),
+ \qquad \chi=\sum_{i=0}^3(-1)^i c_i .
+\]
+Here $z$ runs through old basis elements, $F_U$ is the board on rows
+$U$, and $m_j$ counts placements of $j$ rooks, with $m_0=1$ and
+$m_j=0$ for $j<0$. The number of cells in degree $i$ is $c_i$,
+and none have degree above three. For each path of length $n$ with
+$j$ returns ending at $W$, add $h_i$ to the rank in dimension
+\[
+ n+j-a(W)-1+i .
+\]
+Reflected states use reflected masks. The summation in
+Theorem~\ref{thm:exterior} is an alternative to path enumeration.
+
+\paragraph{$J_7,J_3,J_6$ and $E$.}
+For $J_a$ let $m$ count the joining edges outside mask $a$.
+For $E$ count the edges in rows $1,2$. In both cases
+\[
+ h_0=\indicator{m=0},\qquad h_1=\max(0,m-1),\qquad h_2=h_3=0.
+\]
+Indeed each edge counted fills a single old generator, and in $E$
+the old relation identifies its two generators. The boundary image
+is primitive.
+
+\paragraph{$C_k$.}
+For every vertex $v_i$ of the coloured path take the pairs $(i,f)$
+where the joining edge $f$ avoids its colour. Make them vertices of
+a graph $\Gamma$. Join $(i,f)$ to $(i,g)$ for disjoint $f,g$, and
+$(i,f)$ to $(i+1,f)$ whenever both exist. At $k=0$ use just the
+single vertex of mask $3$ and no path edges. Then with $c$ the number
+of components of $\Gamma$, zero for the empty graph, we have
+\[
+ h_0=h_3=0,\qquad h_1=c,\qquad
+ h_2=|E(\Gamma)|-|V(\Gamma)|+c.
+\]
+Indeed quotienting by the acyclic old state leaves precisely the
+integral graph incidence complex in degrees one and two. The two
+types of edges correspond to joining pairs over a vertex and
+joining singletons over a path edge. The full-mask filling has no
+exterior copy.
+
+\paragraph{$A_k,B_k,D,G$ in low degrees.}
+Write $r_W$ for the entry in the image table of
+Section~\ref{sec:patterns} for the own family, or the original rank
+if $F$ is empty. Let $\iota$ be the number of joining edges in row
+$2$ disjoint from no other joining edge. Then
+\[
+ h_0=0,\qquad h_1=r_W+\indicator{W=A_k,\ k\equiv0\pmod3}\iota .
+\]
+All old vertices are already filled. The chain calculations for
+the image table apply in every length, by the extension on augmented
+chains. In particular they hold before introducing any topological
+realization. For instance, if $F$ has no disjoint pair, the
+relative complex for $A_k$ is a direct sum of translated two-bit
+restrictions. Its degree-two homology vanishes, so the old
+degree-one map is injective.
+
+Modulo the old subcomplex, attaching the single-edge
+copies gives in degree one the sum of the degree-zero homologies
+of the two-bit restrictions. Further cells introduce no new
+degree-one generators but can impose relations. By Section~\ref{sec:states} only mask $5$
+of $A_k$ in residue zero can contribute, giving the generator $v_0$.
+
+The extra cycles are represented by $fv_0-a_0$ for middle-row $f$.
+If $g$ is disjoint from $f$, the cell $fgv_0$ identifies $fv_0$ with
+$gv_0$ modulo boundaries. A cone on $a_0$ or $g_0$, according to the
+row of $g$, replaces $gv_0$ by an old filling. Otherwise the coordinate
+$fv_0$ occurs in no boundary, since in mask $5$ all $\beta_i$ have
+$i\ge1$ in this residue. Its dual detects that cycle alone and
+vanishes on the old image. This proves the rank and freeness.
+
+\paragraph{$A_k,B_k,D,G$ in high degrees.}
+Let $F^U$ denote $F$ with one additional column containing
+exactly the rows $U$. Thus $F^0=F$ after discarding empty columns. For each old vertex $v$ of mask zero take
+$U_v$ from the table, in bit notation.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+State & $U_v$\\ \midrule
+$A_k$ & $0$\\
+$D$ & $4$\\
+$G$ & $3$\\
+$B_k$ at $v_i$ & $7$ if $i\in I$, $5$ otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing $\mathcal R$ for the rook complex, the answer is
+\[
+ h_3=\sum_{v:\,\operatorname{mask}(v)=0}
+       \rank H_2(\mathcal R(F^{U_v})),\qquad
+ h_2=\chi+h_1+h_3 .
+\]
+To prove this, note that a three-cell is a joining triple over a zero-mask vertex
+or a joining pair over an old one-cell of singleton mask. In $B_k$
+replace the $\alpha_i$ by the cumulative fillings $a_i$ at mask $1$,
+also in every exterior copy. This is an integral basis change.
+Now each singleton-mask filling maps to a single zero-mask vertex.
+At a given vertex there is at most one such filling of each row.
+The exceptional $\gamma_1$ of mask $5$ is excluded. The available
+rows are exactly $U_v$.
+
+At each vertex treat these fillings as rooks of the new column.
+A triangle of $\mathcal R(F^{U_v})$ uses at most one of them. Its
+boundary, ordering this rook last if present, is precisely the
+three-cell boundary by the exterior differential. Different
+vertices use disjoint blocks. Thus the top matrix consists of
+these triangle boundaries and possible zero rows. Each cokernel
+is free by Lemma~\ref{lem:board}, since it is an extension of the
+free image of the next differential by first homology. Its kernel
+is free, and so is second homology as a subgroup of the top
+cokernel. Euler characteristic gives the remaining rank.
+
+\paragraph{Evaluating the board ranks.}
+For a board $P$ with at most four nonempty columns the rank of
+$H_2(\mathcal R(P))$ is one for the full $3$-by-$4$ board and zero
+otherwise. For at least five nonempty columns choose a row through
+a one-cell column if available, and a row of maximum size otherwise.
+Write $C$ for its column set and $A,B$ for those of the other two.
+With $y_+=\max(0,y)$ put
+\[
+ \phi(A,B)=\big((|A|-1)_+(|B|-1)_+-|A\cap B|\big)_+ .
+\]
+Then
+\[
+ \rank H_2(\mathcal R(P))=
+ \sum_{c\in C}\phi(A\setminus\{c\},B\setminus\{c\})-\phi(A,B).
+\]
+Indeed $\phi(A,B)$ counts independent cycles in the two-row
+graph $L_0$. It is a forest if either row has at most one cell.
+With two cells in each row the only possible cycle is a square.
+In the other cases it is connected since any two vertices on the
+smaller side have a common neighbour and there are no isolated
+vertices. Count its edges and vertices. The homology sequence
+relative to $L_0$ gives
+\[
+ 0\longrightarrow H_2(\mathcal R(P))\longrightarrow
+ \bigoplus_{c\in C} H_1(L_0\setminus c)\longrightarrow H_1(L_0)
+ \longrightarrow 0
+\]
+where $L_0\setminus c$ omits column $c$. Surjectivity holds either
+because one base is the whole graph or by the cycle decomposition
+in Lemma~\ref{lem:board}. This proves the formula.
+
+\subsection{The attaching maps}
+
+We use the following consequence of relative Hurewicz. A simply
+connected CW complex $Y$ with free reduced homology in at most two
+consecutive degrees $m,m+1$, $m\ge2$, is a wedge of spheres
+(see also~\cite[Lemma~2.3]{LY}).
+Indeed map a wedge $D$ of $m$-spheres into $Y$ on a homology basis.
+In the mapping cylinder the pair with $D$ is $m$-connected, by
+Hurewicz and the homotopy sequence. Its relative homotopy group
+in degree $m+1$ is isomorphic to the relative homology group and
+hence to $H_{m+1}(Y)$. These classes lift to absolute sphere maps
+because $\pi_m D\to\pi_m Y$ is injective. Now apply homological
+Whitehead to the combined sphere maps.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:targets}]
+For $n\ge4$ use Proposition~\ref{prop:diagram} and
+Lemma~\ref{lem:extension}. Each enlarged terminal is simply connected,
+since its nonbasepoint cells have dimension at least two. We check
+that its reduced homology is supported in at most two consecutive
+degrees. This is explicit for $J_a,E,C_k$. For $A_k,B_k,D,G$ we
+have $h_0=0$. If $h_3>0$, some $F^{U_v}$ admits three rooks.
+At least two lie in $F$, so an outer row is met. Hence $h_1=0$
+for $B_k,D,G$. In $A_k$ the added column is empty, so all three
+rooks lie in $F$ and $r_W=0$. Each middle-row cell is disjoint
+from at least one of the two outer rooks, which occupy distinct
+columns. Thus $\iota=0$ and $h_1=0$ in this case as well.
+This proves the required support, including reflections. Apply
+the two-degree argument to each terminal separately.
+
+For $n=3$ start with the simply connected $M_3$. Each joining edge
+leaves at least three of the original four specified matching
+edges available in its link, preserving simple connectivity.
+The states are $A_2[2]$ and $(J_3\oplus J_6)[3]$ in the size grading.
+Homology is possible only in dimensions $2,3,4$. A nonzero group
+in dimension four requires a joining triple in $A_2$. Then all
+rows are met, two disjoint edges exist and the image table gives
+zero in dimension two. There is no extra low class in residue two.
+The two-degree argument applies again.
+
+For $n=2$ denote the left vertices by $a,b,c$ and the right ones
+by $A,B,C$ in row order. In $M_2$ put
+\[
+ x=ab,\quad y=bc,\quad u=aA,\quad v=bB,\quad w=cC,\quad
+ \alpha=AB,\quad\beta=BC .
+\]
+In the old $M_2$ collapse the triangles $xw\alpha,yu\beta,uvw$ across
+$w\alpha,u\beta,uw$ respectively. The graph left has three
+paths from $x$ to $y$,
+\[
+ P_\alpha=x\alpha y,\qquad P_\beta=x\beta y,\qquad P_0=xwvuy.
+\]
+First allow just one joining edge at a time in a matching. This
+attaches cones on the old subcomplexes $U_r$ leaving the vertex
+of row bit $r$ in the last column unused. They are the trees
+\[
+ U_1=y\beta xwv,\qquad U_2=xwuy,\qquad U_4=x\alpha yuv.
+\]
+Retract this stage to $M_2$ before applying the triangle collapses
+to read the attaching loops. The paths in the three trees from
+$x$ to $y$ project to $P_\beta,P_0,P_\alpha$ respectively.
+
+Each disjoint pair in rows $r,s$ now attaches a contractible piece
+along the suspension of $U_r\cap U_s$. The intersections for
+$(1,2),(2,4),(1,4)$ are respectively
+\[
+ [x,w]\sqcup\{y\},\qquad [y,u]\sqcup\{x\},\qquad \{x,y,v\}.
+\]
+In the first two cases an attaching loop compares the two tree
+paths from $x$ to $y$. Thus these pairs kill, respectively, the
+free generators $P_\beta P_0^{-1}$ and $P_\alpha P_0^{-1}$ up to
+inversion. An outer pair compares paths from $x$ to both $y$ and
+$v$. This gives $P_\beta P_\alpha^{-1}$ and $P_0P_\alpha^{-1}$,
+killing both generators. These loop calculations use the two halves
+of the suspension, one in each cone retracted to its tree.
+Different pair pieces meet only in the preceding stage.
+
+With no pair the answer is two circles. If just one adjacent pair
+type occurs, its first copy leaves a circle. All further copies
+attach along null loops and add two-spheres. Otherwise the result
+is simply connected. Each triple attaches along
+$\partial\Delta^2*M_1\cong S^2$, preserving simple connectivity.
+The only state $A_1[1]$ gives free homology in dimensions at most
+three, so the two-degree argument finishes the proof. The case
+$n=1$ was settled after Lemma~\ref{lem:board}.
+\end{proof}

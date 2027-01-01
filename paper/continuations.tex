@@ -1,29 +1,56 @@
 \newpage
 \section{Attaching an arbitrary graph}\label{sec:tail}
 
-The two high spheres at ten columns admit a stronger interpretation
-than their multiplicity alone suggests. The return to the fully
-occupied label produces pieces which persist when the grid is joined
-to an arbitrary graph at its last column.
+Fix $\ell\ge4$ and a finite simple graph $H$ disjoint from $G_\ell$.
+Allow any set $F$ of joining edges from the last column to $H$.
+Write $T_H=\M(H)$ and
+\[
+ i_{H,F}:M_\ell*T_H=X_{H,\varnothing}\longrightarrow X_{H,F}
+   =\M(G_\ell\sqcup H+F)
+\]
+for the inclusion. The join here is simplicial, so an edgeless $H$
+leaves the source unchanged. Use the fixed base vertex of
+Proposition~\ref{prop:diagram}. Naturality will mean compatibility
+with inclusions $H\subseteq H'$, $F\subseteq F'$ fixing the grid,
+in the based homotopy category. We use
+$T_H^\diamond=|S^0*T_H|$ based at one pole. It is $S^0$ for edgeless
+$H$, with no choice of a vertex of $T_H$ required.
 
 \begin{theorem}\label{thm:tail}
-Let $\ell\ge10$. Start with $G_\ell$ and a disjoint finite simple
-graph $H$. Add any set of edges from the last column of $G_\ell$
-to vertices of $H$, obtaining a graph $G$. Put
-\[
- d_{\ell,j}=[x^\ell]\left(\frac{R(x)}{Q(x)}\right)^j.
-\]
-Then $\M(G)$ has a wedge summand homotopy equivalent to
+With $d_{\ell,j}=[x^\ell](R/Q)^j$ put
 \begin{equation}\label{eq:tail}
- A=\bigvee_{j=1}^{\lfloor\ell/10\rfloor}
-     \bigvee^{d_{\ell,j}}\Sigma^{\ell+j}\M(H).
+ A=\bigvee_{j=1}^{\lfloor\ell/10\rfloor}\bigvee^{d_{\ell,j}}
+   S^{\ell+j-1},\qquad A_H=A\wedge T_H^\diamond.
 \end{equation}
-If $H$ has no edges, take each displayed suspended factor to mean
-$S^{\ell+j-1}$. In particular for $\ell=10$ this gives two copies
-of $\Sigma^{11}\M(H)$.
+There are natural equivalences $X_{H,F}\simeq A_H\vee D_{H,F}$
+under which $i_{H,F}$ is the identity on $A_H$ wedged with a map
+of complements. Thus for every coefficient group the image of
+$(i_{H,F})_*$ on reduced homology contains $\HH_*(A_H)$ as a direct
+summand.
+
+For every $H$ this lower bound is attained after allowing new
+isolated vertices of $H$, which leave the source unchanged. With
+one private leaf at each last-column vertex, the map of complements
+is nullhomotopic. In particular the bound concerns the image from
+the original complex, with no upper bound asserted on the homology
+created by the attachment.
 \end{theorem}
 
-\begin{proof}
+When $H$ has edges the sphere of dimension $\ell+j-1$ gives a copy
+of $\Sigma^{\ell+j}T_H$ up to homotopy, by collapsing a suspension
+interval over any vertex. At $\ell=10$ this yields two copies of
+$\Sigma^{11}T_H$. The statement includes graphs with torsion in
+their matching complexes.
+
+The graph $U_n$ in~\cite[Section~3.1.2 and Claim~3.2]{CSS}
+is the line graph for one private leaf at a corner, up to reflection.
+For general splitting criteria in independence complexes see
+\cite[Theorem~3.11]{Engstrom} and~\cite[Theorem~4.1]{AdaSplit}.
+Here the joining edges may include disjoint pairs. We compute the
+common summand from the grid with its entire boundary diagram.
+
+\subsection{Counting returns}
+
 Regard the direct sums in \eqref{eq:transitions} as choices of
 successive labelled states, keeping multiplicities. A return is a positive-time visit
 to $J_7$. Put $a(X)=1$ for $A_k,B_k,D,G$ and zero otherwise,
@@ -53,84 +80,109 @@ its suffix starting at $J_3$. We omit the shifts.
  \longrightarrow J_7 .
 \]
 
-Use the lifted transitions of Section~\ref{sec:geometry}. Each of
-the indicated copies now gives a sphere with cell label $7$ in
-dimension $\ell+j+2$. Introduce the vertices of $H$ and install the
-joining edges first. They add no nonbasepoint cells on this sphere,
-since the label blocks each of their endpoints on the grid side.
-Forget the grid bits and install the edges of $H$. The reduced cone
-operation commutes with suspension. A two-sphere with empty label
-would give $\sus\M(H)$ by the comparison in Lemma~\ref{lem:comparison}.
-Thus a sphere of dimension $\ell+j+2$ gives its $(\ell+j)$-fold
-suspension. The argument respects the other wedge summands throughout.
-Writing $X=\M(G)$, we have obtained a wedge summand $\Sigma^3 A$
-of $\Sigma^3 X$. If $H$ has an edge we base $\M(H)$ at any vertex,
-using the interval collapse of Section~\ref{sec:geometry} even if
-it is disconnected. For edgeless $H$ use $\sus\{\varnothing\}=S^2$.
-The section and retraction require pointed inverses only after
-forgetting labels.
+\subsection{All exterior edges at once}\label{sec:extension}
 
-We verify that this summand descends to $X$. Let $r$ be the matching
-number of $H$, and set
+Let $K$ be the matching complex on just the edges in $H$ and $F$.
+For a face $\sigma$ of $K$ let $\lambda(\sigma)$ be the mask left
+free in the last column. In particular $\lambda(\varnothing)=7$.
+For any finite labelled space $W$ as in Section~\ref{sec:geometry}
+and an auxiliary vertex $v$ form the based space
 \[
- m=\lfloor3\ell/2\rfloor,\qquad h=\lfloor(3\ell+3)/2\rfloor,\qquad
- c=\lfloor(m+r-1)/2\rfloor-1,\qquad a=\ell+\lfloor(r-1)/2\rfloor .
+ \mathcal E_K(W)=
+ \frac{\displaystyle\bigcup_{\sigma\in K}
+       W(\lambda(\sigma))\times |v*\sigma|}
+ {\displaystyle\{*\}\times|v*K|\ \cup\
+    \bigcup_{\varnothing\ne\sigma\in K}
+       W(\lambda(\sigma))\times|\sigma|}.
 \]
-The matching number of $G$ lies between $m+r$ and $h+r$.
-For the upper bound a matching can use at most three joining edges.
-One using $s$ of them uses at most
-$\lfloor(3\ell-s)/2\rfloor$ more grid edges. By the connectivity
-estimate in Section~\ref{sec:geometry}, $X$ is at least $c$-connected
-and $A$ at least $a$-connected, also when $r=0$. The dimension bounds
-are
+The numerator is a subspace of $W(7)\times |v*K|$.
+For $\sigma=\varnothing$ the simplex $v*\sigma$ is a point.
+With $F=\varnothing$ this gives
+$\mathcal E_{T_H}(W)= W(7)\wedge T_H^\diamond$, using the cone on
+$T_H$ modulo its base. For $T_H=\{\varnothing\}$ the result is
+$W(7)$, corresponding to the nonbase pole of $S^0$. When a first
+exterior edge is added to $H$, this pole maps to the cone vertex
+and the other pole to the collapsed base.
+
+\begin{lemma}\label{lem:extension}
+There is a natural homotopy equivalence
+$X_{H,F}\to\mathcal E_K(M_\ell)$. The construction $\mathcal E_K$
+preserves based wedges and carries level equivalences to homotopy
+equivalences, naturally in the exterior graph.
+\end{lemma}
+\begin{proof}
+Collapse the cone $u_0*K$ in $X_{H,F}$. The result is homeomorphic
+to $\mathcal E_K(M_\ell)$. Indeed the coordinate of $v$ is the total
+barycentric weight of grid edges. At positive weight multiply the
+normalized grid point by this weight and keep the exterior
+coordinates. At zero weight the resulting face is entirely exterior
+and hence collapsed. These formulas on the product pieces give
+a continuous bijection from the displayed quotient to the collapsed
+complex, a homeomorphism by compactness. Collapsing the contractible
+subcomplex is a homotopy equivalence. The quotient works for all
+inclusions at once.
+
+The wedge assertion follows directly from the formula. Start with
+$W(7)$ and add the exterior faces in order of increasing size.
+For $|\sigma|=m\ge1$ put $Z=W(\lambda(\sigma))$. Attach
+$Z\times\Delta^m$ along
 \[
- \dim A\le \ell+r+\lfloor\ell/10\rfloor-1\le 2c+1,\qquad
- \dim X\le h+r-1\le 2a+1,\qquad
- \dim X<a+c+2.
+ (Z\times\partial\Delta^m)\cup(\{*\}\times\Delta^m).
 \]
-Indeed $m\ge\ell+\lfloor\ell/10\rfloor+2$, $h\le2\ell$ and
-$a+c+2\ge\ell+r+\lfloor(m-1)/2\rfloor\ge h+r$ for $\ell\ge10$.
-For the last inequality use $h\le m+2$ and
-$\ell+\lfloor(m-1)/2\rfloor-m-2=\lceil\ell/4\rceil-3\ge0$.
-The difference $(a+c+2)-(h+r-1)$ is one exactly at $\ell=11$
-with $r$ even, as one sees by separating the parities.
+The face opposite $v$ goes to the basepoint. The other faces use
+the inclusions into the levels for smaller faces. These are CW
+attaching pairs. A level equivalence induces equivalences on the
+pieces and the attaching subspaces, using gluing along the basepoint
+faces. The inclusion into the product piece is a cofibration. Thus the
+ordinary pushout computes the homotopy pushout by the double mapping
+cylinder comparison~\cite[p.~80]{May}, even though the face opposite
+$v$ maps to a point. Gluing proves the assertion inductively. All
+maps are induced by the single labelled map.
+\end{proof}
 
-For a based finite CW complex $D$ and a $b$-connected based CW
-complex $Z$, $b\ge1$, suspension
-$[D,Z]_*\to[\Sigma D,\Sigma Z]_*$ is surjective for
-$\dim D\le2b+1$. Indeed the unit $Z\to\Omega\Sigma Z$ is
-$(2b+1)$-connected by Freudenthal. Apply cellular compression to its
-reduced mapping cylinder $B$, relative to the basepoint
-\cite[Lemma~4.6 and Corollary~4.24]{Hatcher}. Indeed
-$\pi_i(B,Z)=0$ for $i\le2b+1$, so the adjoint $D\to\Omega\Sigma Z$
-can be deformed in $B$ into $Z$. The bound continues to hold under
-simultaneous suspension. Hence the suspended section and
-retraction lift to maps $s:A\to X$ and $p:X\to A$. The composite
-$ps$ induces the identity in homology by naturality. It is a homotopy
-equivalence, so adjust $p$ by an inverse to make $ps\simeq\id_A$.
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Apply the lemma to the fixed zigzag of Proposition~\ref{prop:diagram}.
+Every terminal $J_7$ gives a sphere whose sole nonbasepoint cell
+has label $7$. Every exterior face using a joining edge requires
+a proper level, on which this summand is a point. Its contribution
+is therefore unchanged from $F=\varnothing$. The return calculation
+gives exactly $A_H$. The other terminal states supply $D_{H,F}$.
+This is a zigzag of natural maps which are objectwise equivalences,
+so its inverses in the based homotopy category are natural there.
 
-Finally take $s$ cellular and let $C_s$ be its mapping cone, with map
-$q:X\to C_s$. The cone is simply connected by van Kampen, and its
-reduced homology is a quotient of that of $X$ since $s_*$ splits.
-Thus $C_s$ is $c$-connected. The pair
-$(A\times C_s,A\vee C_s)$ has quotient $A\wedge C_s$. Its relative
-homology vanishes below degree $a+c+2$ by the reduced K\"unneth
-formula~\cite[Section~3.B]{Hatcher}. Both spaces in the pair are
-simply connected. Successive relative Hurewicz isomorphisms give the
-same relative homotopy vanishing. Since $\dim X<a+c+2$, cellular
-compression factors $(p,q)$ up to homotopy through $A\vee C_s$.
-On reduced homology the projections of this factor are $p_*$ and
-$q_*$. Together they give an isomorphism since $p_*s_*=\id$ and
-$q_*$ induces the quotient by the image of $s_*$. All spaces are
-simply connected, so the factor is a homotopy equivalence. The lifts
-are made for each fixed attachment. No simultaneous natural choice
-of these desuspensions is asserted.
+For sharpness add three isolated vertices to $H$ and join them to
+distinct last-column vertices, one apiece, with no other joins.
+Let $U=M_\ell$ and $P\subset U$ consist of matchings missing at
+least one last-column vertex. In the matching complex $U^+$ of the
+grid with these leaves the matchings with grid part in $P$ form
+the union of the three closed stars of the leaf edges. This is a
+contractible star cluster~\cite[Lemma~3.2]{Barmak}. Indeed every
+nonempty intersection is the star of the corresponding face,
+since the leaf edges are disjoint and compatibility is pairwise.
+The union is contractible by gluing. Its collapse identifies
+$U\to U^+$ with $U\to U/P$ up to a target equivalence.
+
+Here $P$ is the union of the three levels $3,5,6$. Intersections
+are levels, so gluing transports this union and the quotient map
+through the zigzag of Proposition~\ref{prop:diagram}. On a terminal
+$J_7$ the quotient is the identity. On $J_3,J_6$ it is constant.
+The states $C_k,D$ are contractible after forgetting labels. In
+$A_k,B_k,G,E$ the full-label cells, if present, lie one dimension
+above the only homology degree. The sphere maps giving a basis can
+be made cellular and therefore land in the union of the proper
+levels. This proves nullity on the old complement, including reflections.
+Projection onto the target complement preserves this nullhomotopy.
+Finally the given graph $H$ is disjoint from the grid with leaves.
+Joining the arrow with $T_H$ amounts up to equivalence to smashing
+it with $T_H^\diamond$, by the cone collapse of
+Lemma~\ref{lem:extension} with no joining edges. This proves equality
+on the image, also with arbitrary coefficients.
 \end{proof}
 
 \paragraph{A geometric check at ten.}
 For $\ell=10$ one can see the two summands before suspension.
 Both $F_\pm$ of Section~\ref{sec:witness} cover the last column,
-so in $\M(G)$ their links are precisely $T=\M(H)$. Delete all
+so in $X_{H,F}$ their links are precisely $T=\M(H)$. Delete all
 cofaces of the two markers, including the markers themselves.
 To restore one marker $F$ one attaches the contractible complex
 $\Delta(F)*T$ along $\partial\Delta(F)*T$. The latter inclusion
@@ -141,7 +193,7 @@ cofibrations, each restoration splits off the suspension of
 $\partial\Delta(F)*T$, hence $\Sigma^{11}T$. If $H$ is edgeless,
 joining simplicially with $\{\varnothing\}$ leaves the other factor
 unchanged and we obtain $S^{10}$. This verifies the same summand
-types without identifying these maps with any chosen desuspensions.
+types without identifying the two choices of sphere maps.
 
 \begin{corollary}
 Join the last column of $G_{10}$ to the complete graph $K_7$ by

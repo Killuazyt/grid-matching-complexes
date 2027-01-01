@@ -14,8 +14,12 @@ $$
 The polynomials are from the [integral rank calculation](graded-series.md).
 For edgeless $H$ replace each suspended factor by $S^{\ell+j-1}$.
 No bound on the degrees of the three attachment vertices is imposed.
-This is an existence theorem. It does not assert that a chosen set
-of representatives is natural under graph inclusions.
+The argument below preserves the existence proof of the
+[earlier manuscript](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper).
+The current theorem supplies a natural splitting for inclusions
+of the exterior data with fixed grid. See the
+[direct proof](../../paper/continuations.tex) and the
+[exact image calculation](../../paper/patterns.tex).
 
 ## Why the factors survive
 
@@ -39,7 +43,7 @@ is compatible with every added edge, including those internal to $H$.
 Consequently the formula holds after three suspensions.
 
 For the unsuspended claim, write $A$ for the proposed summand and
-$X$ for the full space. The manuscript bounds the dimensions of
+$X$ for the full space. The earlier manuscript bounds the dimensions of
 both $A$ and $X$ in terms of the matching number of $H$. These
 bounds allow both a section and a retraction to be desuspended.
 The composite on $A$ induces the identity on homology. The cofiber

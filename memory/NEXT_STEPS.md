@@ -10,6 +10,11 @@ including proofs in terms of independence complexes of line graphs.
 Record any new report against the precise version reviewed. The full
 homotopy proof is still open to independent human scrutiny.
 
+Check future revisions of the direct proof against the fixed
+tables and exact replay at `30972e4`. Keep the reports referring to
+their own snapshots. See [earlier and related work](../docs/three-row-audit/exterior.md)
+for the scope of the fixed-attachment claims.
+
 ## Further research
 
 1. Extend [the decision tree](../research/proofs/rectangle-depth.md)

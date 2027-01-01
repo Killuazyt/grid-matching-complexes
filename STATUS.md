@@ -1,6 +1,11 @@
 # Status · 2027-01-01 UTC
 
-The [new independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
+The [39-page first manuscript](paper) now gives the full formula,
+the direct proof from four columns, the common summand and the
+fixed-attachment calculations. [What this adds](docs/three-row-audit/exterior.md)
+lists independent precedents and overlap with the other project papers.
+
+The [original independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
 [SCOPE had already refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
 See the [replay and prior work](docs/three-row-literature.md) and
 [three source reviews](docs/three-row-audit). The [public event archive](docs/three-row-audit/public-events.md)
@@ -43,7 +48,7 @@ first ten cases. See their clarification about attaching maps in §8.3.
 | [PROVED, internal review] | Fixed attachments and inclusions have the bare grid denominator for ranks and elementary divisors, and a common integral torsion annihilator in all degrees | [Two proofs and three section reviews](research/reviews/three-exterior) |
 | [PROVED, internal review] | All homotopy types for joining the last column to an independent vertex set, with one torus exception at length one | [Board argument, formulas and independent checks](research/reviews/three-exterior/targets/report.md) |
 | [PROVED, internal review] | Sharp natural summand for the image from the unjoined complex. Exact image table for edgeless tails. | [Two reports and checks](research/reviews/three-attachments), [prior work](docs/three-row-audit/attachments.md) |
-| [PROVED, internal review] | Wedge summands after arbitrary attachments, including a 3-torsion example | [Theorem 7.1 and Corollary 7.2](output/pdf/three-row-matching-complexes.pdf), [explanation](research/proofs/continuations.md) |
+| [PROVED, internal review] | Wedge summands after arbitrary attachments, including a 3-torsion example | [Theorem 7.1 and Corollary 7.3](output/pdf/three-row-matching-complexes.pdf), [explanation](research/proofs/continuations.md) |
 | [PROVED, internal review] | Every rectangle has homotopical depth $d=\lceil(mn-4)/3\rceil$ and a vertex-decomposable $d$-skeleton. With both sides nontrivial the connectivity is $d-1$. | [Depth paper](output/pdf/depth-of-grid-matching-complexes.pdf), [block proof](research/proofs/rectangle-depth.md), [sharpness](research/proofs/detection.md) |
 | [PROVED, internal review] | The same sharp depth, connectivity and skeleton results for cylinders and tori | [Fixed point proof](research/proofs/periodic-depth.md) |
 | [PROVED, internal review] | Integral sphere retracts from prescribed planar path triples, bottom wedge for rectangles and cylinders | [Proof](research/proofs/planar-path-retracts.md), [diagram review](research/reviews/planar-sweep.md) |

@@ -1,5 +1,15 @@
 # State · 2027-01-01 UTC
 
+## Revised first paper
+
+Read the [39-page version](../paper) through §6 for the complete
+classification. The remaining sections are independent extensions.
+The [suspended proof at d8f3c69](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper)
+remains available. The new proof starts at four columns. The source
+review following `30972e4` is `18967e1`. The fixed verification
+revision in §11 is `30972e4`. The PDF rebuild is reproducible.
+See the journal for the replay and the corrections to the draft.
+
 ## Source comparisons for the extensions
 
 Following `30972e4` the new [result-by-result account](../docs/three-row-audit/exterior.md)
@@ -31,7 +41,7 @@ ranks and elementary divisors. New tests are `make check-three-exterior`
 and `make check-three-exterior-review`. Keep the unsigned translation
 comparison, separate integral and field bounds, and use $h_1h_3=0$
 for a single enlarged terminal over an edgeless tail. Check the
-typeset text and literature comparisons on revision.
+[typeset text](../paper) alongside the [source comparisons](../docs/three-row-audit/exterior.md).
 
 ## First manuscript re-examination
 
@@ -209,7 +219,7 @@ The enumerator check now compares all matching sizes at every length
 from 0 through 40 by two methods. The manuscript review prompted this
 additional test after 9ccca5a.
 
-The [23-page revised manuscript](../output/pdf/three-row-matching-complexes.pdf)
+The [23-page revision](https://github.com/Killuazyt/grid-matching-complexes/blob/d8f3c691700a150c89e9e93c5b793abe48cbf57b/output/pdf/three-row-matching-complexes.pdf)
 and [source](../paper) consolidate the proof and add a theorem for
 [arbitrary attachments](../research/proofs/continuations.md). In the
 paper $Q$ denotes the polynomial called $Q_0$ in the proof notes.

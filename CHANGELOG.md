@@ -36,6 +36,9 @@
 * Compared the strengthened claims with earlier work on chessboard
   complexes, folded grids, fixed-degree torsion and graded modules.
   Identified the overlap with the project's low-dimensional theorem.
+* Integrated the direct proof, finite formula, map calculations and
+  attachment theorems in the 39-page first manuscript. Revised the
+  attribution and checked the reproducible build against the sources.
 
 ## 2026-12-31
 

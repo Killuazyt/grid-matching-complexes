@@ -1,5 +1,11 @@
 # From labelled chains to the homotopy type
 
+This note preserves the suspended argument of the
+[earlier manuscript](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper).
+The [current proof](../../paper/geometry.tex) realizes the entire
+boundary diagram directly from length four. See the
+[independent checks](../reviews/three-direct).
+
 **[PROVED, internal review]** For every $n\ge1$ the matching complex of
 $P_3\square P_n$ is homotopy equivalent to
 
