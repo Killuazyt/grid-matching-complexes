@@ -1,5 +1,10 @@
 # What had been solved before the three-row manuscript?
 
+**Three distinct questions.** The [wording comparison](questions.md)
+covers the negative answer to Conjecture 4.1, the affirmative answer
+to the variable-dimension problem on MathDB, and the finite formula
+for Question 20.
+
 **Added 1 January 2027.** The [WRS comparison and search record](wrs)
 correct a further omission. [Zixuan He, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)
 already gives integral counterexamples at all multiples of twelve,

@@ -20,7 +20,8 @@ check that draft, including two new derivations of the first ten cases.
 checked the classification, attachment maps and integral proof.
 [Five further readers](research/reviews/three-row-cutoff) checked the next
 versions, including the independent deletion proof and the uniform bound
-for all six integral groups. These are AI reviews. There has been no
+for all six integral groups. A [fresh reading of the 54-page paper](research/reviews/three-row-3b40443)
+led to two local clarifications. These are AI reviews. There has been no
 independent human peer review.
 
 **[FORMALIZED]** [Lean now proves the integral homology formula](research/proofs/grid-homology.md)
@@ -43,6 +44,12 @@ homotopy classification for **every** length and the attachment theorems. See
 [the earlier certificates and our replay](docs/three-row-literature.md)
 and [the detailed priority audit](docs/three-row-audit), including
 [two archived public events](docs/three-row-audit/public-events.md).
+
+**Allow different dimensions and the answer is yes.**
+[MathDB problem je01aed97bfe](https://mathdb.com/p/je01aed97bfe/wedge-of-spheres-conjecture-for-matching-complexes-of-3-n-gr) asks this for every
+$n\ge2$. Theorem 1.1 proves it and gives the complete list of sphere
+dimensions and multiplicities. The entry's progress summary dates from
+September 2026. [Compare the three formulations](docs/three-row-audit/questions.md).
 
 **What the classification answers.** [Goyal, Shukla and Singh, Question 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=25)
 ask for a closed formula for the homotopy type in three rows.

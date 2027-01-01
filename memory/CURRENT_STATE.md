@@ -55,6 +55,12 @@ cycle as the project. Assess the full classification separately.
 
 ## Revised first paper
 
+[The next report](../research/reviews/three-row-3b40443) led to two local
+clarifications and [a separate question comparison](../docs/three-row-audit/questions.md).
+The revised 54 pages have SHA-256
+`3b4c04516d270c544251b49a98bb3d193b31571468c4409a713ac3be8d5b0a6c`.
+All the previous theorem numbers and command pins are retained.
+
 The 51-page PDF at `f2c3644` has SHA-256
 `9a1c78c378cd6c2892dea72001cef10fd6fffa4e9d47d153e39b36abb2fe86f4`.
 [Six reports and the source recovery script](../research/reviews/three-row-cutoff)
@@ -62,7 +68,7 @@ cover the drafts leading to that version. Use the 51-page proof of
 Theorem 9.6 for the $3M+16$ bound. The working papers in this review
 folder give independent arguments and earlier, weaker estimates.
 
-The 54-page PDF has SHA-256
+The 54-page PDF reviewed at `3b40443` has SHA-256
 `d827f1421ea107721b7d70c38a7e3d021511a0335ad1161ba6cf103e4f5eb6aa`.
 The [new test revision](../research/reviews/three-row-interaction) is
 `c17bb7f` for §12.5 and the comparison with He. The original

@@ -9,9 +9,11 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **结论**　猜想恰在 $1\le n\le9$ 成立。所有长度的同伦型、各维球面个数的公式和证明，见[英文论文和源码](paper)。论文的主证明不依赖有限样本的外推。
 
+**允许球面维数不同，答案变为肯定。** [MathDB 条目 je01aed97bfe](https://mathdb.com/p/je01aed97bfe/wedge-of-spheres-conjecture-for-matching-complexes-of-3-n-gr)明确提出这一问题，范围为 $n\ge2$。第一篇的定理 1.1 给出了所有长度的证明和每一维的重数。该条目进度摘要停在 2026 年 9 月，开放标记不能证明优先权。[三个问法的原文对照](docs/three-row-audit/questions.md)
+
 **本项目回答的另一个问题**　[Goyal、Shukla 和 Singh 于 2021 年提出的第 20 问](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=25)要求给出三行网格匹配复形同伦型的闭式公式。该文[已撤稿](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p16)。这里独立证明了球面楔和分解，给出[两种无递推的有限二项式求和](research/proofs/finite-multiplicities.md)，可直接求任意列数和维数的重数。按允许有限求和的含义，这回答了第 20 问。紧接着的第 21 猜想涉及任意行数，仍超出这份证明的范围。
 
-[三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。[修订说明](research/reviews/three-row-ade4516/response.md)逐项列出改动。[另两位 AI 审稿人](research/reviews/three-row-736c636)独立复核了修订稿，其中一位用另一种删边法重新确定了十列的同伦型。[第二轮修订](research/reviews/three-row-736c636/response.md)在此前 23 页稿中补全两个循环的提升、首次返回的计数和形式验证的适用范围。[第三轮独立审稿](research/reviews/three-row-d8f3c69)检查了该版正文，两套新删边算法都从网格得到相同的前十列结果。[39 页稿的三份新报告](research/reviews/three-row-a2346a1)检查了全长证明、外接图映射和整数论证，并保存了审稿时的准确版本。[又五位 AI 读者的六份报告](research/reviews/three-row-cutoff)涵盖 47 页稿的主证明、自然收缩及几个版本的统一上界。另有 17 个可复现的独立核查程序。尚无人类同行独立评审。
+[三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。[修订说明](research/reviews/three-row-ade4516/response.md)逐项列出改动。[另两位 AI 审稿人](research/reviews/three-row-736c636)独立复核了修订稿，其中一位用另一种删边法重新确定了十列的同伦型。[第二轮修订](research/reviews/three-row-736c636/response.md)在此前 23 页稿中补全两个循环的提升、首次返回的计数和形式验证的适用范围。[第三轮独立审稿](research/reviews/three-row-d8f3c69)检查了该版正文，两套新删边算法都从网格得到相同的前十列结果。[39 页稿的三份新报告](research/reviews/three-row-a2346a1)检查了全长证明、外接图映射和整数论证，并保存了审稿时的准确版本。[又五位 AI 读者的六份报告](research/reviews/three-row-cutoff)涵盖 47 页稿的主证明、自然收缩及几个版本的统一上界。另有 17 个可复现的独立核查程序。[针对 54 页版本的新审稿](research/reviews/three-row-3b40443)又指出两处易被误读的表述，现已限定初始链复形并明确坐标行块。尚无人类同行独立评审。
 
 **[FORMALIZED]** [Lean 已从网格定义证明所有列数的整数同调](research/proofs/grid-homology.md)。[最终定理](formalization/lean/GridTheorem.lean)从按端点判定匹配、带符号删边、循环模边界出发，推出各维无挠、全部秩的公式、十列时的秩 273 和 2。它没有假设转移表或初值正确。[独立复核](research/reviews/three-grid)又检查了另一种链群表示和商群运算，并用另一套整数消元重算前十列。从同调群到球面楔和还需论文第 6 节的拓扑证明。
 

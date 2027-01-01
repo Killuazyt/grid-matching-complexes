@@ -1,5 +1,11 @@
 # Status · 2027-01-01 UTC
 
+[The fresh review](research/reviews/three-row-3b40443) led to two wording changes.
+The first manuscript [answers the variable-dimension question](docs/three-row-audit/questions.md)
+on MathDB affirmatively. The database cites the paper containing the
+stronger CSS claim with its known negative answer. The page status
+alone cannot settle priority.
+
 [PROVED, internal review] The [algebra supplement](research/reviews/three-row-interaction)
 classifies all possible second differences under coefficient reduction,
 with sharp presentation bounds for separated intervals and a specified

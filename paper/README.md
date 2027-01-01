@@ -7,6 +7,11 @@
 [Six reports and responses leading to the 51-page revision](../research/reviews/three-row-cutoff) include the exact sources for the 47-page draft.
 [Another review and two sets of tests](../research/reviews/three-row-interaction) concern the new Theorem 9.6.
 
+A [fresh review of the 54-page draft](../research/reviews/three-row-3b40443) covers
+the two witnesses, the main proof and the extended arguments. See
+[the wording of the three questions](../docs/three-row-audit/questions.md)
+for the mixed-dimension version on MathDB.
+
 Revised draft, 1 January 2027. The mathematical proof is
 self-contained apart from the cited general results. There has been
 no external peer review. The project has made no submission.

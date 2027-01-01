@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Distinguished the mixed-dimension question listed on MathDB from
+  Conjecture 4.1. Applied the [54-page referee's clarifications](research/reviews/three-row-3b40443)
+  to the initial state and the row-block argument.
+
 * Classified [the two connected three-vertex tails](paper/tails),
   including the distinction between graded and spatial retractions
   and the fewest exterior vertices for failure.
