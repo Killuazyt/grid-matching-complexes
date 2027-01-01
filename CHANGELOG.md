@@ -48,6 +48,10 @@
   denominator and eventual support. Characterized natural retractions
   for independent exterior vertices. Added four section readings
   and three comparison programs, including 2,780 pullbacks.
+* Connected reduced outputs to the next inputs in Lean. Checked
+  the two column signs and the quotient on the iterated terminal
+  list. Added a finite verification on 53 states and on the
+  inclusion maps of all comparable levels through five columns.
 
 ## 2026-12-31
 

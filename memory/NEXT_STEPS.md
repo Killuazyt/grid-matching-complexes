@@ -22,12 +22,11 @@ assuming all levels simply connected and use fixed homotopy inverses
 on one-sphere summands. The protection of the varying image when
 the exterior graph acquires edges needs its own argument.
 
-The next useful step in the Lean verification is to compare
-translated and reflected column operations on signed chains and
-pass from each reduced output vector to the tuple of next inputs.
-The [window review](../research/reviews/three-windows/report.md)
-distinguishes these steps from local fillings and the separate
-count of branch weights. Keep the topological claims separate.
+For the [next-input verification](../research/proofs/column-iteration.md)
+the main remaining step on chains is to pass a labelled retraction
+through another raw column and distribute that operation over
+the sum. Identify the resulting words with grid matchings and
+check the augmented boundary. Keep the geometric proof separate.
 
 ## Further research
 

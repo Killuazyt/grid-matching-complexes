@@ -437,3 +437,7 @@ check-three-effective-review:
 	$(PYTHON) -B research/reviews/three-effective/coefficients/check.py
 	$(PYTHON) -B research/reviews/three-effective/coefficients/support.py
 	$(PYTHON) -B research/reviews/three-effective/short/check_small.py
+
+.PHONY: check-three-bridge-review
+check-three-bridge-review:
+	$(PYTHON) -B $(CUTOFF_PATH)/replay_lean.py --bridge-only

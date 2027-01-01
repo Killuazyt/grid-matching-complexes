@@ -2,7 +2,7 @@
 
 Use --case A0 to replay just one book. With no case option the final
 modules combine all 30 theorems and check the action on chains and the
-ordinary homology of the input states. No cached project imports are used.
+ordinary homology on the iterated list of states. No cached project imports are used.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -23,7 +24,11 @@ BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
         "ColumnBijection", "ColumnActions", "ColumnCones", "ConeCodes",
         "ConeReindex", "ConeRows", "ColumnMaps", "ColumnGrading",
         "ColumnBlank", "ColumnForget", "ColumnTerminal", "ColumnHomology",
-        "ColumnWindow", "ColumnFill", "ColumnBranches", "ColumnStart")
+        "ColumnWindow", "ColumnFill", "ColumnBranches", "ColumnStart",
+        "ColumnHandoff", "ColumnTuple", "ColumnBlocks", "ColumnCopies",
+        "ColumnNoDrop", "ColumnSum", "ColumnList", "ColumnEnumerate",
+        "ColumnTransport", "ColumnTransportVectors", "ColumnTransportRows",
+        "ColumnTransportTables")
 
 
 def generate(work, tags):
@@ -46,6 +51,17 @@ def compile_one(work, stem):
     print(f"  {time.monotonic()-start:.1f} s", flush=True)
 
 
+def bridge_test(work):
+    review = ROOT / "research" / "reviews" / "three-bridge"
+    shutil.copyfile(review / "Dump.lean", work / "Dump.lean")
+    with (work / "dump.tsv").open("w", encoding="utf8") as out:
+        subprocess.run(["lean", "-j1", "-DwarningAsError=true", "Dump.lean"],
+                       stdout=out, cwd=work, check=True,
+                       env=dict(os.environ, LEAN_PATH=str(work)))
+    subprocess.run([sys.executable, "-B", str(review / "independent.py")],
+                   cwd=work, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=lean_proof.CASES, action="append",
@@ -54,7 +70,11 @@ def main():
                         help="run only the correspondence checks on the selected books")
     parser.add_argument("--emit", type=Path, metavar="DIR",
                         help="only generate .lean sources, in a new directory")
+    parser.add_argument("--bridge-only", action="store_true",
+                        help="compare an export of the compiled tables and stop")
     args = parser.parse_args()
+    if args.bridge_only and (args.case or args.models_only or args.emit):
+        parser.error("run --bridge-only on its own")
     tags = list(dict.fromkeys(args.case or lean_proof.CASES))
     if args.emit is not None:
         args.emit.mkdir()
@@ -66,6 +86,9 @@ def main():
         generate(work, tags)
         for name in BASE:
             compile_one(work, name)
+            if name == "ColumnSum" and args.bridge_only:
+                bridge_test(work)
+                return
         for tag in tags:
             compile_one(work, "sites/" + tag)
         if not args.models_only:
@@ -76,7 +99,8 @@ def main():
             compile_one(work, "ColumnComplete")
             print("Complete proof of all_equations, all_models, all_sublevels, "
                   "full_columns, full_grading, input_complex, terminal_homology, "
-                  "full_windows and start_filling.")
+                  "full_windows, start_filling, next_inputs, move_column, "
+                  "and state_sum.")
         else:
             print("Partial replay only. Final assembly was skipped.")
 

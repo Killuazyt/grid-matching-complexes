@@ -192,7 +192,9 @@ paper. This includes the naming of the two copies of a surplus pair,
 the convention for translating degrees, and the interpretation of
 reflection. See [the terminal calculation](terminal-homology.md) for
 the ordinary homology proof and [the window proof](column-windows.md)
-for the algebraic hypotheses of the direct realization.
+for the algebraic hypotheses of the direct realization. The
+[change of tables](column-iteration.md) includes the signs in the
+translation and reflection of a column.
 The identification of the column operation on the actual grid
 and the geometric realization are distinct mathematical steps. The result above
 certifies the integer matrices and named models. It does not

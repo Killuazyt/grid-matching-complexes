@@ -83,10 +83,8 @@ reflection sign fails at five.
 The rank statement in `degree_three` is the terminal weight
 evaluated at matching size four. Its interpretation uses [the
 terminal calculation](terminal-homology.md) and additivity.
-The occurrence list and the comparison of named cells are separate
-theorems. In this version the identification of the integer vectors
-between one reduced output and the next direct sum is made in the
-written argument. Transport of signs through the actual column
-operation, the comparison with the grid and the passage to spaces
-also use the manuscript. No general topological theorem is asserted
-by these Lean files.
+See the [occurrence proof](column-iteration.md) for the integral
+quotient on this list, the identification of output arrays with the
+next inputs and the signs under reflection and translation.
+The passage to spaces uses the manuscript. No general topological
+theorem is asserted by these Lean files.

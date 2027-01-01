@@ -3,11 +3,16 @@ import ColumnHomology
 import ColumnBijection
 import ColumnGrading
 import ColumnStart
+import ColumnEnumerate
+import ColumnNoDrop
+import ColumnTransportVectors
+import ColumnTransportTables
 
 /-!
 The same tables which match the named models give a graded
 retraction on integer vectors, for every input state and mask.
-For reflected states use the reflection argument of the paper.
+We also compare the next input vectors, reflected columns and
+terminal homology on the full list of occurrences.
 -/
 
 namespace ThreeColumnData
@@ -24,6 +29,18 @@ theorem input_complex {s : ThreeRanks.St} {v : ColumnActions.Vec}
 theorem full_windows : ColumnWindow.Windows := ColumnWindow.windows evidence
 theorem start_filling : ColumnStart.Start := ColumnStart.start evidence
 
+theorem next_inputs : ColumnHandoff.Isomorphism :=
+  ColumnHandoff.isomorphism evidence
+
+theorem move_column (a : ColumnBranches.Block) (r : Int) :
+    ColumnTransport.Vectors.Compatible a r :=
+  ColumnTransport.Vectors.compatible evidence a r
+
+theorem state_sum : ColumnSum.EveryLength := ColumnSum.full_sum evidence
+
+#print axioms next_inputs
+#print axioms move_column
+#print axioms state_sum
 #print axioms full_windows
 #print axioms start_filling
 #print axioms terminal_homology

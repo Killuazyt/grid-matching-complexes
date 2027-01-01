@@ -188,7 +188,12 @@ The [four-column calculation](../../research/proofs/column-windows.md)
 adds the algebraic hypotheses of the new direct geometric proof,
 including `full_windows` and `start_filling`. The earlier Freudenthal
 estimates remain separate. See the [independent audit](../../research/reviews/three-windows/report.md)
-for the exact scope and limits.
+for the exact scope and limits. The [next-input proof](../../research/proofs/column-iteration.md)
+adds `next_inputs`, `move_column` and `state_sum`. It checks the
+identification with the next X blocks, both signs and the actual
+quotient by boundaries for every terminal list. The additional
+[finite audit](../../research/reviews/three-bridge) uses an export
+from the compiled Lean definitions.
 Run from the repository root with Lean 4.37.1 and Python 3.9 or later.
 
 ~~~sh
@@ -196,6 +201,7 @@ make check-three-tables-data
 make check-three-tables-review
 make check-three-terminal-review
 make check-three-windows-review
+make check-three-bridge-review
 make check-three-tables-lean
 ~~~
 

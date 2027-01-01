@@ -77,7 +77,10 @@ sign table and a general size bound proved in Lean. The [kernel verification](re
 checks the actual tables, the named models and the equations on every
 sublevel, for all indices. At the [last step](research/proofs/terminal-homology.md)
 it identifies cycles modulo boundaries with free integer groups in every
-degree. The [coefficient proof](research/proofs/normalized-ranks.md)
+degree. The [change of tables](research/proofs/column-iteration.md)
+checks which copy receives each signed term, verifies both signs in
+translated and reflected columns and proves the integral homology
+formula for the terminal sum. The [coefficient proof](research/proofs/normalized-ranks.md)
 checks the rank and return series from these transitions and compares
 the alternating sum to the grid's signed matching count at all lengths.
 The [sign distribution proof](research/proofs/sign-runs.md)

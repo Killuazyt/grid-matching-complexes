@@ -88,5 +88,6 @@ using exact determinants.
 
 This removes a separate algebraic assumption at the terminal step.
 It gives no license to replace a labelled state by its ordinary
-homology before taking a column. It also leaves the interpretation
-of the grid, iteration and the homotopy arguments as written proofs.
+homology before taking a column. See [the occurrence proof](column-iteration.md)
+for the direct sum over all terminal occurrences and the precise
+scope of the transition checks.
