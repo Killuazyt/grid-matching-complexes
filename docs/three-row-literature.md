@@ -29,6 +29,15 @@ questions. An earlier **retracted** paper did predict nonzero homology
 in degree ten at that length. Any history of this example should mention
 that prediction and the earlier reported failure at length nine.
 
+**Additional correction, 1 January 2027 UTC.** The preceding searches
+missed [Zixuan He, Theorem 1, WRS-P005521-v1](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2),
+dated 10 December 2026 by the site. At $12k$ columns a copy of $\mathbb Z$
+splits off in dimension $13k-1$. The local cycle in (1) has the same
+twelve oriented triangles as the antiprism calculation here. See
+[the direct comparison and replayable catalogue search](three-row-audit/wrs).
+The earlier result also uses a maximal matching to detect a joined class.
+It neither computes the least failure nor gives all homology groups.
+
 The search separately investigated propagation by ten columns and
 eleven suspensions, the highest nonzero degree
 $n-1+\lfloor n/10\rfloor$, a full Betti formula, and a homotopy classification.

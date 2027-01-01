@@ -1,5 +1,13 @@
 # State · 2027-01-01 UTC
 
+## Credit before discussing novelty
+
+Read the [WRS comparison](../docs/three-row-audit/wrs) alongside the
+[October evidence](../docs/three-row-audit/public-events.md). The
+answer to CSS was already negative, including an integral infinite
+family in He, Theorem 1, and this construction uses the same perimeter
+cycle as the project. Assess the full classification separately.
+
 ## Revised first paper
 
 The 51-page PDF at `f2c3644` has SHA-256

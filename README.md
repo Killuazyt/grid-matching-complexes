@@ -35,9 +35,11 @@ uses the topological argument in §6 of the paper.
 explicitly refutes Conjecture 4.1 at ten columns over $\mathbb F_2$.
 Together with the original nine cases this settles the first failure.
 An [11 October record](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)
-already contains the sign obstruction at 17. The results to compare
-separately here are the integral groups, the homotopy classification
-for **every** length and the attachment theorem. See
+already contains the sign obstruction at 17. [Zixuan He, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)
+gives a split integral class at **every multiple of twelve**, with
+[the very same twelve triangles on the eight-cycle](docs/three-row-audit/wrs).
+The results to compare separately are the exact wedge at ten, the
+homotopy classification for **every** length and the attachment theorems. See
 [the earlier certificates and our replay](docs/three-row-literature.md)
 and [the detailed priority audit](docs/three-row-audit), including
 [two archived public events](docs/three-row-audit/public-events.md).
@@ -110,7 +112,7 @@ was written after that manuscript.
 
 | Manuscript | Pages | Proof and reproduction guide |
 |---|---:|---|
-| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 39 | [Source and guide](paper/README.md) |
+| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 51 | [Source and guide](paper/README.md) |
 | [Depth of rectangles, cylinders and tori](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [Source and guide](paper/depth/README.md) |
 | [Three-row strips with two boundaries and cylinders](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [Source and guide](paper/cylinders/README.md) |
 | [Four-row strips with closing edges](output/pdf/four-row-closures.pdf) | 57 | [Source and guide](paper/four/README.md) |

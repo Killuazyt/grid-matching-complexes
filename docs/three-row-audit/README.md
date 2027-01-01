@@ -1,5 +1,11 @@
 # What had been solved before the three-row manuscript?
 
+**Added 1 January 2027.** The [WRS comparison and search record](wrs)
+correct a further omission. [Zixuan He, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)
+already gives integral counterexamples at all multiples of twelve,
+using the same local two-cycle and detection by a maximal matching.
+The signed coefficients have been checked separately.
+
 For a result-by-result account see [what the three-row results add](exterior.md).
 Two additional source reviews cover [boards](boards/report.md)
 and [integral homology with attachments](integral/report.md).
@@ -36,7 +42,7 @@ dates are 11 October and 18 October.
 |---|---|
 | Finite calculation at 10 | Both mod-two ranks occur in the earlier record. We [replayed it and lifted both orders to integer coefficients](../../research/reviews/three-row-ade4516/integer-replay.md). The lift uses standard integral Morse theory. |
 | Exact wedge at 10 | The signed matrices, the two adjacent cell dimensions and Hurewicz suffice. The two binary ranks alone give no integral Smith form. No earlier proof of this integral wedge was located. |
-| Failure at **every** length from 10 onward | The two dated obstructions at 10 and 17 alone leave infinitely many lengths undetermined. The manuscript gives the entire range. |
+| Failure at **every** length from 10 onward | The published obstructions at 10, 17 and $12k$ as stated leave infinitely many lengths undetermined. The manuscript gives the entire range. |
 | Full classification | The actual wedge, all graded multiplicities with support through $n-1+\lfloor n/10\rfloor$ and the version with an arbitrary right attachment are the principal results to compare. No earlier valid proof of these statements was found in the searches below. Priority remains uncertain. |
 
 A [retracted 2021 paper](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p16)
@@ -163,6 +169,7 @@ replay of the specific October computation is described separately in
 原始猜想的否定答案和首个失败列数已有公开依据。SCOPE 在 2026 年
 10 月 18 日明确给出了十列的模二反例。10 月 11 日的另一份计算已经
 包含十七列的欧拉示性数反例。我们复核了原始矩阵，并另外计算了整数边界。
+[He 的定理 1](wrs) 还在 $12k$ 列给出整数反例，使用相同的八边形局部循环。
 十列的整数楔分解、所有列数的完整同伦分类及接图定理仍有独立比较的价值。
 本次检索未找到更早且有效的相同分类证明。公开资料的覆盖范围有限，
 不能据此断言全球首创。以上均为 AI 内部复核，尚无人类同行评审。

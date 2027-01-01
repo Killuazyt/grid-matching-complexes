@@ -15,7 +15,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **[FORMALIZED]** [Lean 已从网格定义证明所有列数的整数同调](research/proofs/grid-homology.md)。[最终定理](formalization/lean/GridTheorem.lean)从按端点判定匹配、带符号删边、循环模边界出发，推出各维无挠、全部秩的公式、十列时的秩 273 和 2。它没有假设转移表或初值正确。[独立复核](research/reviews/three-grid)又检查了另一种链群表示和商群运算，并用另一套整数消元重算前十列。从同调群到球面楔和还需论文第 6 节的拓扑证明。
 
-**反例已有先行解答**　[SCOPE 的 2026 年 10 月 18 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)明确用模 2 同调反驳了第 10 列的猜想。结合原作者的前 9 列，首次失败的位置也已确定。[10 月 11 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已给出 17 列的符号障碍。[GitHub 公开事件档案](docs/three-row-audit/public-events.md)独立确认，这两项工作至迟分别于 10 月 25 日和 12 日已公开。两种证书已由本项目复算。本文需要另行评价的贡献是整数结论、所有长度的同伦型及外接图定理。[文献与复验](docs/three-row-literature.md) · [优先权核查和检索记录](docs/three-row-audit) · [四个分类和历史提交补查](docs/three-row-audit/follow-up.md)
+**反例已有先行解答**　[SCOPE 的 2026 年 10 月 18 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)明确用模 2 同调反驳了第 10 列的猜想。结合原作者的前 9 列，首次失败的位置也已确定。[10 月 11 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已给出 17 列的符号障碍。[GitHub 公开事件档案](docs/three-row-audit/public-events.md)独立确认，这两项工作至迟分别于 10 月 25 日和 12 日已公开。两种证书已由本项目复算。[Zixuan He 的定理 1（文稿标注 2026 年 12 月 10 日）](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)还给出了所有 $12k$ 列的整数反例，八边形上的 12 个三角形及定向与我们的一致。[逐项对照和检索复验](docs/three-row-audit/wrs)记录了这处重合。需要另行评价的贡献是十列的精确楔分解、所有长度的完整公式与同伦型，以及外接图定理。[文献与复验](docs/three-row-literature.md) · [优先权核查和检索记录](docs/three-row-audit) · [四个分类和历史提交补查](docs/three-row-audit/follow-up.md)
 
 **原创性判断**　[逐项对照](docs/three-row-audit/exterior.md)列出了复算、先行工作和本项目的增量。我们还没有找到更早的正确全长分类，检索不足以证明全球首创。[新稿第 9 和 10 节](research/reviews/three-exterior)进一步证明，对固定的外接图及加边方式，所有列数、所有维数的整数同调挠元都有统一零化子。若新增顶点之间没有边，还可算出全部同伦型。唯一例外是单列网格加上完整的三行四列接边棋盘，所得空间同伦等价于环面与六个圆的楔和。
 
@@ -35,7 +35,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 | 研究方向 | 页数 | 证明与复现 |
 |---|---:|---|
-| [三行网格的完整分类与外接图](output/pdf/three-row-matching-complexes.pdf) | 39 | [源码与说明](paper/README.md) |
+| [三行网格的完整分类与外接图](output/pdf/three-row-matching-complexes.pdf) | 51 | [源码与说明](paper/README.md) |
 | [矩形、圆柱和环面的深度](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [源码与说明](paper/depth/README.md) |
 | [三行条带的两端条件与圆柱](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [源码与说明](paper/cylinders/README.md) |
 | [四行条带的闭合与扭结](output/pdf/four-row-closures.pdf) | 57 | [源码与说明](paper/four/README.md) |

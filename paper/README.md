@@ -30,7 +30,9 @@ no external peer review. The project has made no submission.
 | 50–51 | References | [Bibliography](references.bib) |
 
 SCOPE [previously refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
-We compare this result and earlier signed counts with our full
+[He, Theorem 1](../docs/three-row-audit/wrs) also gives an integral family
+at multiples of twelve with the same local cycle on an eight-cycle.
+We compare these results and earlier signed counts with our full
 classification in the [source audit](../docs/three-row-audit). The
 [short proof](../research/proofs/ten-column-witness.md) gives a
 direct geometric obstruction and describes the separate finite

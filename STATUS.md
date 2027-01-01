@@ -21,7 +21,10 @@ See the [replay and prior work](docs/three-row-literature.md) and
 anchors both earlier results to October independently of commit dates.
 The [additional searches](docs/three-row-audit/follow-up.md) screen
 7,871 arXiv entries and check the coverage of archive identifiers.
-The project makes no priority claim for the disproof or the threshold.
+[The WRS search](docs/three-row-audit/wrs) recovered He's integral family
+at lengths $12k$ with the identical signed perimeter cycle.
+The project makes no priority claim for the disproof, the threshold,
+an integer family, or the local cycle.
 The [revised paper](paper) incorporates the [responses to the referees](research/reviews/three-row-ade4516/response.md).
 A [second round](research/reviews/three-row-736c636) checked the revised
 arguments and an alternative finite derivation of the exact wedge at ten.

@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+* Corrected the attribution for the perimeter cycle and infinite
+  integral counterexamples. Published a [replayable WRS search](docs/three-row-audit/wrs),
+  including all selected version identifiers and an orientation check.
+
 * Recorded six further reports on the first paper, precise source
   reconstruction and 17 regression programs. Rebuilt the reviewed
   47-page draft byte for byte.

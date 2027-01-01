@@ -16,6 +16,12 @@ The negative answer at ten was already public in
 See the [priority audit](../../docs/three-row-audit) and
 [replay over the integers](../reviews/three-row-ade4516/integer-replay.md).
 
+[Zixuan He, Theorem 1 and (1)](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)
+already uses the same signed local cycle and an extremal face of a join
+to produce a split integral class at every width divisible by twelve.
+See [exact overlap and checks](../../docs/three-row-audit/wrs). We do not
+claim the first integral counterexamples or the perimeter construction.
+
 ## The sphere on an eight-cycle
 
 Number the consecutive edges of a simple eight-cycle $0,\ldots,7$.

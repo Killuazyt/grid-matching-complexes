@@ -17,6 +17,12 @@ They are evidence about the literature. They cannot certify priority.
   computation, checked its two signed integral lifts and supplied
   [geometric certificates](../../research/proofs/ten-column-witness.md).
   The refutation and the first failure belong to the earlier record.
+* **Earlier integral family.** [He, Theorem 1](https://worldresearchstate.com/research/papers/WRS-P005521/v/1/paper.pdf#page=2)
+  splits a copy of $\mathbb Z$ in degree $13k-1$ at $12k$ columns.
+  His joining argument uses the same oriented local cycle.
+  See the [coefficient comparison and search](wrs). In particular
+  neither an explicit infinite family nor the local certificate in
+  isolation is a basis for claiming priority.
 * **Existing problem, proposed solution.** [Goyal, Shukla and Singh,
   Question 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i4p16/pdf#page=25)
   asks for a closed formula for the spheres in the three-row case.
