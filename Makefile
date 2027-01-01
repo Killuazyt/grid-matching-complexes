@@ -382,3 +382,7 @@ check-three-tables-review:
 .PHONY: check-three-cones-review
 check-three-cones-review:
 	$(PYTHON) -B research/reviews/three-cones/semantic_check.py
+
+.PHONY: check-three-terminal-review
+check-three-terminal-review:
+	$(PYTHON) -B research/reviews/three-terminal/check_terminal_bases.py

@@ -19,6 +19,8 @@
 * Recorded two fresh reviews of the 23-page manuscript, two new
   calculations through length ten, a cocycle for the torsion example
   and a replay of every displayed command in §8.
+* Identified all terminal integral homology groups with the zero-step
+  ranks in Lean. Added a separate basis proof and 528 integer tests.
 
 ## 2026-12-31
 

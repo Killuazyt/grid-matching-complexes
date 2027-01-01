@@ -12,7 +12,7 @@ mathematical reasoning.
 ## Reading the result
 
 Read [ColumnConclusion.lean](../../formalization/lean/ColumnConclusion.lean)
-first. Its three theorems have no certificate hypothesis. The two
+first. Its three theorems have no certificate hypothesis. The four
 further statements in [ColumnComplete.lean](../../formalization/lean/ColumnComplete.lean)
 act directly on integer chains. The quantifier
 $s$ ranges over the states in [ThreeRanks.lean](../../formalization/lean/ThreeRanks.lean),
@@ -27,6 +27,8 @@ letters `J` and `U` denote $J_7$ and $J_3$.
 | `all_sublevels` | The same equations hold on retaining only the rows and columns allowed by any mask. |
 | `full_columns` | At every state the section, projection and homotopy give a retraction of the raw column to the small output on every sublevel. |
 | `full_grading` | The differentials lower degree by one, both maps preserve degree, and the homotopy raises it by one. |
+| `input_complex` | The input differential squares to zero on the chains supported in the input. |
+| `terminal_homology` | The quotient of cycles by boundaries in every degree is additively isomorphic to the specified free group at zero further columns. |
 
 The verifier uses only Lean 4.37.1 with its standard library. The
 printed dependencies of the closed theorems are `propext`,
@@ -179,7 +181,7 @@ $(d_Yx+u+v,-d_Yu,-d_Yv)$. This formula exhibits the role of the sign.
 | [ColumnGrading](../../formalization/lean/ColumnGrading.lean) | Check degrees for every homogeneous integer chain, including cone components. |
 
 Run [the full replay](../../formalization/lean/README.md#all-column-tables)
-to check all five conclusions. The comparison of $W$ and $V(Z)$
+to check all seven conclusions. The comparison of $W$ and $V(Z)$
 is needed only in the split cases. In the singleton cases the
 conclusion uses the original arrays directly.
 
@@ -188,8 +190,9 @@ conclusion uses the original arrays directly.
 The model lists need to be read against the definitions in the
 paper. This includes the naming of the two copies of a surplus pair,
 the convention for translating degrees, and the interpretation of
-reflection. The proof of ordinary homology, the identification of
-the column operation on the actual grid, and realization and
-desuspension are distinct mathematical steps. The result above
+reflection. See [the terminal calculation](terminal-homology.md) for
+the ordinary homology proof. The identification of the column operation
+on the actual grid, realization and desuspension are distinct
+mathematical steps. The result above
 certifies the integer matrices and named models. It does not
 certify the homotopy type of a space in Lean.

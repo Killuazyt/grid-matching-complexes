@@ -94,8 +94,12 @@ checked semantic details and identified the hand steps at the cones.
 [extension](../formalization/lean/ColumnComplete.lean) now checks
 `full_columns` and `full_grading` unconditionally for all indices and
 all sublevels with the homotopy and actual chain maps. Use the same
-full replay command. Reflection, shifts of the whole column, terminal
-homology and topological use still have written arguments.
+full replay command. It also checks `input_complex` and `terminal_homology`,
+identifying the [quotient of cycles by boundaries](../research/proofs/terminal-homology.md)
+with the zero-step ranks over the integers. The [separate reader](../research/reviews/three-terminal)
+gives a basis argument. Run `make check-three-terminal-review`.
+Reflection, shifts of the whole column, iteration and topological use
+still have written arguments.
 
 The [recurrence proof](../research/proofs/normalized-ranks.md)
 formalizes the two different terminal rules of the first paper.

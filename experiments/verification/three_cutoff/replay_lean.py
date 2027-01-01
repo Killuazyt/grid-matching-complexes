@@ -1,7 +1,8 @@
 """Build a fresh proof of all the integer equations and model comparisons.
 
 Use --case A0 to replay just one book. With no case option the final
-modules combine all 30 theorems and check the action on chains. No cached project imports are used.
+modules combine all 30 theorems and check the action on chains and the
+ordinary homology of the input states. No cached project imports are used.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -20,7 +21,8 @@ LEAN = ROOT / "formalization" / "lean"
 BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
         "ThreeRanks", "ColumnStatement", "ColumnModels", "ColumnCounts", "ColumnRestriction",
         "ColumnBijection", "ColumnActions", "ColumnCones", "ConeCodes",
-        "ConeReindex", "ConeRows", "ColumnMaps", "ColumnGrading")
+        "ConeReindex", "ConeRows", "ColumnMaps", "ColumnGrading",
+        "ColumnBlank", "ColumnForget", "ColumnTerminal", "ColumnHomology")
 
 
 def generate(work, tags):
@@ -72,7 +74,7 @@ def main():
             compile_one(work, "ColumnConclusion")
             compile_one(work, "ColumnComplete")
             print("Complete proof of all_equations, all_models, all_sublevels, "
-                  "full_columns and full_grading.")
+                  "full_columns, full_grading, input_complex and terminal_homology.")
         else:
             print("Partial replay only. Final assembly was skipped.")
 

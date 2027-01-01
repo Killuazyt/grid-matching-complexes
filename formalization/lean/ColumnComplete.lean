@@ -1,4 +1,5 @@
 import ColumnConclusion
+import ColumnHomology
 import ColumnBijection
 import ColumnGrading
 
@@ -13,6 +14,14 @@ namespace ThreeColumnData
 theorem full_columns : ColumnMaps.Complete := ColumnMaps.complete evidence
 theorem full_grading : ColumnMaps.Graded := ColumnMaps.graded evidence
 
+theorem terminal_homology : ColumnBlank.StateHomology := ColumnBlank.state_homology evidence
+
+theorem input_complex {s : ThreeRanks.St} {v : ColumnActions.Vec}
+    (hv : ColumnBlank.Whole s v) : ColumnBlank.d s (ColumnBlank.d s v) = 0 :=
+  ColumnBlank.d_squared evidence hv
+
+#print axioms terminal_homology
+#print axioms input_complex
 #print axioms full_columns
 #print axioms full_grading
 

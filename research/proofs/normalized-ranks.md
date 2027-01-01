@@ -182,7 +182,9 @@ between the strict threshold and the dimension upper bound equals
 one precisely at strip length eleven with even matching number of
 the attachment. The realization lemma, Hurewicz, Freudenthal and the
 passage from these inequalities to a wedge have ordinary written
-proofs, as does the use of the chain transitions as the input ranks.
+proofs. The [terminal groups](terminal-homology.md) are checked in Lean
+as additive quotients with the indicated zero-step ranks. The application
+of the transitions iteratively to the grid still has a written proof.
 
 ### Comparison with the actual signed count
 

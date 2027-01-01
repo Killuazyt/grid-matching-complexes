@@ -180,12 +180,16 @@ lists the exact conclusions and the remaining mathematical steps.
 and `full_grading`, the retractions of the whole column on integer chains
 at each sublevel with checks of degrees. These include the two cone
 extensions and the change of basis between their coordinates and those
-of the fourth table object.
+of the fourth table object. With [four more modules](../../research/proofs/terminal-homology.md)
+it checks `input_complex` and `terminal_homology`. These give the
+square-zero differential and an additive bijection on the quotient by
+boundaries in every degree for each input state.
 Run from the repository root with Lean 4.37.1 and Python 3.9 or later.
 
 ~~~sh
 make check-three-tables-data
 make check-three-tables-review
+make check-three-terminal-review
 make check-three-tables-lean
 ~~~
 
