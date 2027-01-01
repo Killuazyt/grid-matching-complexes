@@ -96,3 +96,9 @@ from edges. The calculator reuses the **formula** from
 [grid_check.py](second/grid_check.py), whose separate direct calculation
 is the check. The test logs record representative runs. Timings depend
 on the machine.
+
+[The last raw map check](selected/arrows.py) works on labelled
+chains of the grid, including the two sample diagrams at 8, the
+connecting maps on two branches at 8 and 9, the torsion comparison
+through 11 and the six degree-13 relative counts at 11.
+It is included in `make check-three-tails-selected`.

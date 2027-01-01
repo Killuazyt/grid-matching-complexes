@@ -144,6 +144,34 @@ $$
 $$
 all have $d=0$. At the middle centre the endpoints have opposite colours and the three interior boards have none. Deleting any object restores a retraction. Thus testing only three-object subdiagrams would miss this failure. A coefficient-sensitive fork is $252\subset253,254$, where the single doubled row is 1 throughout. The two colours at the row-2 centre conflict exactly when $3D\ne0$.
 
+## Sharp cell counts and what restriction preserves
+
+A model labelled on the full Boolean lattice has sublevels $X_F$, with each cell present precisely above its smallest label. Put $X_{<F}=\bigcup_{E\subsetneq F} X_E$, using the basepoint for $F=\varnothing$. Level equivalences preserve $H_q(X_F,X_{<F})$. Indeed intersections of sublevels are sublevels at meets, and induction by finite CW gluing gives the equivalence on the union. Since a cell of exact label $F$ contributes one relative chain generator, these relative ranks bound each cell count separately.
+
+For a nonempty matching $F$ of size $r$, write $L_F$ for the matching complex of the fixed graph with all vertices covered by $F$ deleted. The new simplices give
+$$
+ H_q(X_F,X_{<F})=\widetilde H_{q-r}(L_F).
+$$
+This follows by removing $F$ from every surviving face and using the augmented differential. In particular the empty residual complex has augmented degree $-1$. For a nonmatching $F$ no cell is needed. If $\beta_i$ denotes augmented Betti number and $M_n(U)$ denotes the level of allowed last-column masks contained in $U$, the nonzero possibilities are
+
+| Label | Number of nonbasepoint $q$-cells |
+|---|---|
+| Empty | $(|E(H)|-1)\beta_{q-1}(M_n)$ |
+| Path centre singleton in row $r$ | $\beta_{q-1}(M_n(7-r))$ |
+| Pair leaving row $i$ | $\beta_{q-2}(M_n(i))$ |
+| Triple | $\beta_{q-3}(M_n(0))$ |
+
+To attain the bounds use the cone description of the new piece $\Delta(F)*L_F$, attached along $\partial\Delta(F)*L_F$. The cone point can be the barycentre of $\Delta(F)$. Start with a smallest wedge for the empty board. Inductively the comparison on the union of proper sublevels is an equivalence. Choose a wedge of spheres equivalent to the attaching space, transport its map to that union through a homotopy inverse, and attach a disk over each sphere. Extend the comparison using the chosen homotopy on a collar and the cone map on the remaining disk. The model by individual disks has the homotopy type of the cone attachment because collapsing the radial tree over the common wedge point gives the same reduced cone. Empty attaching spaces add a vertex and $S^0$ adds an interval with its two endpoints treated separately. Make each choice at the exact label and use it unchanged on larger boards.
+
+The needed grid restrictions for $n\ge4$ are wedges of spheres by the level equivalences and the free adjacent-degree restriction homology on each simply connected terminal. For $n=3$ the one-bit restriction adds a cone on a tree to $M_2$. A two-bit restriction is simply connected by the two-column loop calculation. The two outer horizontals kill both free loops, or an adjacent pair is followed by a vertical coning off $M_2$, which still surjects on fundamental groups. For $n=2$ the possibly disconnected zero- and one-bit restrictions have contractible components and occur after at least one suspension in the attaching space. At $n=1$ the two old graphs are $K_{2,2}$ and $K_{2,3}$, with an extra vertex only at the middle path centre label. All other attaching spaces in this case are empty, spheres or contractible.
+
+Thus the sharp ranges of nonbasepoint dimensions on the full lattices are
+$$
+ K_3:\ [n,\ n+1+\lfloor(n-1)/10\rfloor],\qquad
+ P_3:\ [n-\mathbf 1_{n\equiv1\pmod3},\ n+1+\lfloor(n-1)/10\rfloor].
+$$
+The extra path cell comes from the middle centre in the no-return $A_{n-1}$ when $3\mid n-1$. For $n\ge2$ a triple forces the top endpoint by the support of $M_{n-1}$. The return count bounds all other labels, since a path of length $10j$ making $j$ returns ends at $J_7$. The direct one-column count gives the same endpoints. These bounds need **not** be minimal after deleting labels. For example, on just the full triangle board at $n=1$ the six triple disks are unnecessary. A graph with fourteen loops suffices.
+
 ## The fixed-tail minimum and small lengths
 
 At one column the six-vertex graphs for the path and triangle have matching complexes in which every triangular face has a private edge. Pointwise collapses give graphs. The path may have one extra isolated middle-centre vertex. A simultaneous retraction at this length is easy on the full triangle. Send a join to its opposite tail edge, send a disjoint pair of joins along the path between their images through one fixed grid point, and fill each triple in that tree. On the one-join pieces this vertex rule is simplicial and fixes the old graph. The path uses completion followed by folding the third old tail point.
@@ -171,6 +199,7 @@ Run the following commands with assertions enabled in this directory.
 ~~~sh
 python3 -B direct_grid.py 12 9
 python3 -B selected_boards.py
+python3 -B arrows.py
 ~~~
 
 The first program starts with all rows blocked at a fictitious initial boundary, appends actual horizontal and vertical grid matchings and cancels integral unit pairs only at equal occupied masks. It then appends the exterior matchings and cancels only at equal joining labels. It checks the differential and labels, absolute and relative integer groups, the injectivity criterion and the torsion series. It covers both tails on all 512 boards for lengths one through nine and 51 boards each at lengths ten through twelve. This is 9,522 fixed-tail instances. The per-board homology computations use unit elimination and Euclidean integer diagonalization. The resulting full-board data are below, with the two free ranks in dimensions $n,n+1$ and the number of order-three factors in dimension $n$.
@@ -187,3 +216,8 @@ The first program starts with all rows blocked at a fictitious initial boundary,
 At length eight the old path source has rank 94. The two forcing branches have image rank 94, their union rank 92 and the full board rank 90. The latter also has the two old torsion factors.
 
 The second program enumerates the 724,260 forks with one lower object and two incomparable upper boards. It compresses them by the local data for each centre row and solves the corresponding independent linear systems over $\mathbb F_2,\mathbb F_3,\mathbb F_5$ for $1\le s\le4$. It also checks selected multi-object families. The systems take their coefficients from the three terms of the signed triple boundary. The row counts for $d=0,1,2,3$ are $469,39,3,1$, and the counts for $t=0,1,2,3,4,6$ are $265,150,69,18,9,1$. The saved runs are [direct_run.txt](direct_run.txt) and [selected_run.txt](selected_run.txt). The tests concern finite algebraic calculations. The naturality, realization and all-length assertions use the arguments above.
+
+
+The third program checks maps on the raw labelled grid chains. It retains the edge $xy$ as an extra label and computes Bockstein images by lifting dependencies modulo three to boundaries modulo nine and dividing by three. The integer calculations exclude order-nine factors. The ranks on source, image and target agree on the four double-centre boards and equal $2,8,18,36$ at lengths eight through eleven. In length eight the two three-object spatial obstructions each give ranks $2,2,0$ for the images of the two upper-cycle spaces and of their common support after applying the Bockstein into the largest board. In length nine the same check on the triangle boards $494,478\subset510$ gives $2,2,0$. At length eleven each of the six exact triple labels has rank two in dimension 13 for each tail.
+
+For an independent check of the selected path examples, the third program computes the colimit of the actual degree-eight homology diagram over each of the three fields above. In these examples the old maps identify a common quotient on each connected component. Its map to the colimit must be injective for a natural retraction, and over a field this suffices by extending linear functionals. The three-object fork with common board 32 and the five-object example both lose two ranks from 94. Every one-object deletion of the five-object example restores injectivity on each component. On $252\subset253,254$ the retained ranks are $90,92,90$ out of 92 over the fields of orders $2,3,5$, respectively. The captured output is [arrows_run.txt](arrows_run.txt).

@@ -571,6 +571,7 @@ check-three-tails-long:
 check-three-tails-selected:
 	$(PYTHON) -B $(THREE_TAILS)/selected/direct_grid.py
 	$(PYTHON) -B $(THREE_TAILS)/selected/selected_boards.py
+	$(PYTHON) -B $(THREE_TAILS)/selected/arrows.py
 	$(PYTHON) -B $(THREE_TAILS)/calculator/check.py
 
 .PHONY: check-three-tails-extended

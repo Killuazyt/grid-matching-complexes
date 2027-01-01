@@ -1,0 +1,21 @@
+path colimit 2 [32, 98, 161] [(94, 92)]
+path colimit 2 [161, 33, 35, 34, 98] [(94, 92)]
+path colimit 2 [252, 253, 254] [(92, 90)]
+path colimit 3 [32, 98, 161] [(94, 92)]
+path colimit 3 [161, 33, 35, 34, 98] [(94, 92)]
+path colimit 3 [252, 253, 254] [(92, 92)]
+path colimit 5 [32, 98, 161] [(94, 92)]
+path colimit 5 [161, 33, 35, 34, 98] [(94, 92)]
+path colimit 5 [252, 253, 254] [(92, 90)]
+verified every one-object deletion of the zigzag
+top kernel overlap Bockstein ranks 8 P 507 479 511 (2, 2, 0)
+top kernel overlap Bockstein ranks 8 K 510 509 511 (2, 2, 0)
+path-to-triangle torsion 8 source/image/target (2, 2, 2) on four boards
+top kernel overlap Bockstein ranks 9 P 507 479 511 (8, 8, 0)
+top kernel overlap Bockstein ranks 9 K 510 509 511 (8, 8, 0)
+three-triple overlap Bockstein ranks 9 K 494 478 510 (2, 2, 0)
+path-to-triangle torsion 9 source/image/target (8, 8, 8) on four boards
+path-to-triangle torsion 10 source/image/target (18, 18, 18) on four boards
+path-to-triangle torsion 11 source/image/target (36, 36, 36) on four boards
+degree 13 exact counts K [(84, 2), (98, 2), (140, 2), (161, 2), (266, 2), (273, 2)]
+degree 13 exact counts P [(84, 2), (98, 2), (140, 2), (161, 2), (266, 2), (273, 2)]
