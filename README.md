@@ -16,6 +16,8 @@ addresses their requests. [Two additional readers](research/reviews/three-row-73
 checked the revision. The [second response](research/reviews/three-row-736c636/response.md)
 explains the changes in the 23-page draft. [Two further reports](research/reviews/three-row-d8f3c69)
 check that draft, including two new derivations of the first ten cases.
+[Three readers of the expanded manuscript](research/reviews/three-row-a2346a1)
+checked the classification, attachment maps and integral proof.
 These are AI reviews. There has been no independent human peer review.
 
 **The disproof was already public.** [SCOPE, 18 October 2026](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)

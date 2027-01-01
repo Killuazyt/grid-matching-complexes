@@ -419,3 +419,11 @@ check-three-exterior-review:
 	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/check.py
 	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/board.py 9
 	$(PYTHON) -B $(EXTERIOR_REVIEW)/targets/pi.py
+
+.PHONY: check-three-long-review
+check-three-long-review:
+	$(PYTHON) -B research/reviews/three-row-a2346a1/core/grid.py
+	$(PYTHON) -B research/reviews/three-row-a2346a1/core/ten.py
+	$(PYTHON) -B research/reviews/three-row-a2346a1/core/arithmetic.py
+	$(PYTHON) -B research/reviews/three-row-a2346a1/topology/check.py
+	$(PYTHON) -B research/reviews/three-row-a2346a1/integral/check.py

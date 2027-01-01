@@ -5,6 +5,11 @@ the direct proof from four columns, the common summand and the
 fixed-attachment calculations. [What this adds](docs/three-row-audit/exterior.md)
 lists independent precedents and overlap with the other project papers.
 
+The [three reviews of the 39-page draft](research/reviews/three-row-a2346a1) include
+two complete readings of §§2–6, a new proof at ten and an independent
+calculation of all eight sublevels through length seventeen. The
+response specifies which claims depend on the labelled theorem.
+
 The [original independent AI reviews](research/reviews/three-row-ade4516) cover the first manuscript.
 [SCOPE had already refuted the conjecture at ten columns](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13).
 See the [replay and prior work](docs/three-row-literature.md) and

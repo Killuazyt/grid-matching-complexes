@@ -8,7 +8,9 @@ The [suspended proof at d8f3c69](https://github.com/Killuazyt/grid-matching-comp
 remains available. The new proof starts at four columns. The source
 review following `30972e4` is `18967e1`. The fixed verification
 revision in §11 is `30972e4`. The PDF rebuild is reproducible.
-See the journal for the replay and the corrections to the draft.
+The [three new reports](../research/reviews/three-row-a2346a1) and `make check-three-long-review`
+cover the draft at `a2346a1` and its precise reviewed predecessor.
+Use the included patch in a scratch export to recover that predecessor.
 
 ## Source comparisons for the extensions
 

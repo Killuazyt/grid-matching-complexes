@@ -1,0 +1,44 @@
+\subsection{Exact denominators and eventual support}\label{sec:sharp}
+
+\begin{corollary}\label{cor:sharp}
+Let $u_{n,j}$ be any one of the dimensions, coefficient lengths,
+free ranks or individual elementary divisor counts above. If the
+series for $n\ge1$ is nonzero, its reduced denominator in
+$\mathbb Q[x,t]$, normalized at the origin, is exactly $Q-tR$.
+For some integer $c$ and every sufficiently large $j$,
+\[
+ u_{n,j}>0\quad\Longleftrightarrow\quad n\ge 10j+c.
+\]
+Every elementary divisor occurring anywhere in one of the six
+groups occurs in that group at every sufficiently large length,
+allowing the dimension to vary. Thus for each group the least
+positive integer annihilating its torsion in all dimensions at
+length $n$ eventually equals the least one valid at all lengths.
+\end{corollary}
+\begin{proof}
+Write $C=R/Q$. With the artificial term at length zero restored,
+the series is $N/(1-tC)$, where $N$ counts paths without a return
+with the chosen statistic on their last states. This holds also for
+the integral groups by additivity on direct sums. In particular
+$N$ has nonnegative coefficients and bounded $t$-degree $h$.
+Since $C$ has leading term $2x^{10}$ and positive coefficients at
+all powers thereafter, prefixing $q\ge1$ returns gives
+\[
+ u_{n+10q+r,j+q}\ge 2^q u_{n,j}\qquad(n\ge1,\ r\ge0).
+\]
+For elementary divisors this gives the persistence in length.
+There are only finitely many types by Theorem~\ref{thm:annihilator},
+so a single threshold suffices for all of them.
+
+In particular a nonzero series cannot be a polynomial. The
+remainders of $R/(2x^{10})$ modulo $1-x$, $1+x+x^2$ and
+$1-x-x^3$ are $16$, $2(x+1)$ and $3(x+1)$, respectively. Hence
+$\gcd(Q,R)=1$ and $Q-tR$ is irreducible, being primitive and
+linear in $t$. This proves the denominator assertion.
+
+Take $c$ to be the least $m-10k$ for which $[x^mt^k]N>0$,
+allowing $m=0$. For $j>h$ each such term contributes at degree
+$j$ in $t$ by multiplication by $C^{j-k}$. This gives positive
+coefficients from length $m+10(j-k)$ onward and none earlier.
+Taking the minimum proves the assertion.
+\end{proof}

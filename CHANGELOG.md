@@ -39,6 +39,8 @@
 * Integrated the direct proof, finite formula, map calculations and
   attachment theorems in the 39-page first manuscript. Revised the
   attribution and checked the reproducible build against the sources.
+* Recorded three fresh referee reports, the reviewed text, the response
+  and five independent programs for the 39-page version.
 
 ## 2026-12-31
 
