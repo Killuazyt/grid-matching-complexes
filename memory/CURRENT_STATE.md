@@ -1,5 +1,17 @@
 # State · 2027-01-01 UTC
 
+## Verified handoff
+
+All 13 PDF files rebuilt byte for byte from the clean archive at
+[4ed914d](https://github.com/Killuazyt/grid-matching-complexes/tree/4ed914ddd26706d65075910535dd8f12be641819)
+using `make check-papers`. The [first paper](../paper) is at
+`1286621`. Read the [three distinct questions](../docs/three-row-audit/questions.md)
+before making any originality claim. The first-disproof question
+is settled by earlier work. The mixed-dimension question is answered
+affirmatively by Theorem 1.1. The universal integral proof in Lean
+and the geometric realization in §6 have distinct scopes. No external
+review or formal submission has occurred. No computation is pending.
+
 The [algebra draft](../paper/profiles) uses checks at `f23ea8c` and
 `80be8e8`, plus `make check-profile-manuscript`. SHA-256
 `435512cae7862985acbdd3d4cc9b645750130a5b99abec9cd6d6e30ec8898065`. The finite-primary hypothesis applies to

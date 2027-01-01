@@ -32,7 +32,8 @@ including proofs in terms of independence complexes of line graphs.
 Record any new report against the precise version reviewed. The full
 homotopy proof is still open to independent human scrutiny.
 
-To check any further reduction of $\max\{16,15+\lfloor(M-1)/2\rfloor\}$, compare all three maps
+To improve the [periodic bound](../research/reviews/three-row-interaction/periods/report.md)
+$15+\lceil8M/19\rceil$ for simple joins, compare all three maps
 including the shifted connecting map. Use the [reconstructed submissions](../research/reviews/three-row-cutoff)
 for earlier line references. The [shorter bound](../paper/uniform.tex)
 uses row and column cuts. See the [scope of its independent review](../research/reviews/three-row-interaction)
