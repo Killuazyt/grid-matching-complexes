@@ -2,6 +2,11 @@
 
 ## 2027-01-01
 
+* Incorporated the [comparison with He](paper/witness.tex) and reduced
+  the [simultaneous computation length](paper/uniform.tex) to
+  $\max\{16,15+\lfloor(M-1)/2\rfloor\}$. Included independent checks of the
+  matrices and mixed coefficients in the 54-page manuscript.
+
 * Added the [equivariant splitting](paper/symmetry) for each of the
   three involutions with a calculator, independent integer checks,
   comparisons with earlier results and the orbit homotopy types.

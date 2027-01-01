@@ -243,6 +243,41 @@ independent vertices.
 make check-three-effective-review
 \end{quote}
 
+\subsection{Checking the shorter cutoff}
+The tests in this subsection and the comparison with He are
+at \href{\repo/tree/c17bb7f688c1b1992caf8b279cf03324839dacc8}{revision
+\texttt{c17bb7f}}. Run
+\begin{quote}\small\ttfamily
+python3 -B docs/three-row-audit/wrs/witness.py\\
+make check-three-interaction
+\end{quote}
+The first program orients the antiprism by cancelling its
+edges and reports the coefficients for comparison with
+\cite[equation~(1)]{He}. It checks the two sets of marks on
+the twelve-column layout, including the seam conditions in
+Remark~\ref{rem:he}.
+
+For Theorem~\ref{thm:cutoff} the
+\href{\repo/tree/c17bb7f688c1b1992caf8b279cf03324839dacc8/research/reviews/three-row-interaction}{independent programs}
+use two different calculations. One constructs the lists from the
+raw states by integral unit pivots, recovers the two variable matrices
+from the shifts, and tests the bounds on shared rows and columns.
+The $2437$ tests of nested attachments include all $3^7$ choices on two
+external vertices, since each of the six joining edges and the internal
+edge has three possible statuses. They cover $419\,091$ presentations.
+The second calculation embeds $Y$ into two copies of chains with
+coefficient modulus $p^{a+e}$, multiplying its first coordinate by
+$p^e$. The actual incoming images are spanned by
+\[
+ (p^e d_S x,d_T f(x)),\qquad (0,p^a d_T y).
+\]
+This permits direct comparison on unreduced chains, independently of
+the omissions in the smaller presentation. There were $6426$ comparisons
+of homology length vectors at primes two, three and five. Separate
+finite abelian group tests of Lemma~\ref{lem:pencil} include all
+$5422$ relations on the ten small groups in that test.
+No finite check is used to deduce an eventual affine law.
+
 \subsection{Limits and further questions}
 
 The proof concerns the open rectangular strip with three rows.
@@ -266,4 +301,7 @@ cross-checked with AI assistance. This manuscript has no independent
 human peer review. The topological proof has not been formalized in
 Lean. Source versions and bibliographic checks are recorded in the
 \href{\auditrepo/docs/three-row-audit}{source audit} of
-31 December 2026 and 1 January 2027. We claim no priority for the disproof or the threshold.
+31 December 2026, extended on 1 January 2027 in the
+\href{\repo/tree/c17bb7f688c1b1992caf8b279cf03324839dacc8/docs/three-row-audit/wrs}{comparison with He}.
+We claim no priority for the disproof, the threshold, the local
+eight-cycle construction or an infinite family of integral counterexamples.

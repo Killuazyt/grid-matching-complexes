@@ -23,7 +23,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 [整数计算与自然收缩的复核](research/reviews/three-effective)给出了求最小公共零化子的终止算法，还说明何时能对全部无边外接图同时收缩到随接法变化的像。精确范围是 $2\le\ell\le10$。两列时必须选基本群的自由基，报告中有选错环路的反例。
 
-**固定外接图要算到多少列**　[新版定理 9.6](paper/uniform.tex)给出线性上界。设 $M$ 是较大外接图连同接边的匹配总数，包含空匹配。只需计算至 **$3M+16$ 列**，就能确定两个空间、相对同调以及映射的核、像、余核在所有列数、所有维数的整数初等因子。$M$ 本身可能随边数指数增长。另见[第 11 节](paper/obstructions.tex)中关于固定四边形的障碍，它对整数系数和所有列数都成立。
+**固定外接图要算到多少列**　[新版定理 9.6](paper/uniform.tex)给出线性上界。设 $M$ 是较大外接图连同接边的匹配总数，包含空匹配。只需计算至 **$\max\{16,15+\lfloor(M-1)/2\rfloor\}$ 列**，就能确定两个空间、相对同调以及映射的核、像、余核在所有列数、所有维数的整数初等因子。$M$ 本身可能随边数指数增长。[独立复核与代码](research/reviews/three-row-interaction)包含全部双顶点嵌套外接图。另见[第 11 节](paper/obstructions.tex)中关于固定四边形的障碍，它对整数系数和所有列数都成立。
 
 **三种对称作用**　[对称性研究稿](paper/symmetry)给出行反射、列反转、半转各自的等变同伦型，以及固定点和商空间的全部同伦型。十列时，对列反转取商，在第七维产生 11 个二阶循环群。二十四列时，列反转在第二十五维同时出现 2 个平凡、30 个符号和 2,508 个正则模。这里按三个对合分别分类。两个镜面对整数同调的联合作用尚未完全确定。[证明复核](research/reviews/three-symmetry) · [先行工作](docs/three-row-audit/symmetry.md)
 
@@ -37,7 +37,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 | 研究方向 | 页数 | 证明与复现 |
 |---|---:|---|
-| [三行网格的完整分类与外接图](output/pdf/three-row-matching-complexes.pdf) | 51 | [源码与说明](paper/README.md) |
+| [三行网格的完整分类与外接图](output/pdf/three-row-matching-complexes.pdf) | 54 | [源码与说明](paper/README.md) |
 | [矩形、圆柱和环面的深度](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [源码与说明](paper/depth/README.md) |
 | [三行条带的两端条件与圆柱](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [源码与说明](paper/cylinders/README.md) |
 | [四行条带的闭合与扭结](output/pdf/four-row-closures.pdf) | 57 | [源码与说明](paper/four/README.md) |

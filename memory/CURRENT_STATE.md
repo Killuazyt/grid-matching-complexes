@@ -28,7 +28,13 @@ cover the drafts leading to that version. Use the 51-page proof of
 Theorem 9.6 for the $3M+16$ bound. The working papers in this review
 folder give independent arguments and earlier, weaker estimates.
 
-Read the [51-page version](../paper) through §6 for the complete
+The 54-page PDF has SHA-256
+`d827f1421ea107721b7d70c38a7e3d021511a0335ad1161ba6cf103e4f5eb6aa`.
+The [new test revision](../research/reviews/three-row-interaction) is
+`c17bb7f` for §12.5 and the comparison with He. The original
+21 commands in §§12.1–12.4 still use `a4c1f95`.
+
+Read the [54-page version](../paper) through §6 for the complete
 classification. The remaining sections are independent extensions.
 The [suspended proof at d8f3c69](https://github.com/Killuazyt/grid-matching-complexes/tree/d8f3c691700a150c89e9e93c5b793abe48cbf57b/paper)
 remains available. The new proof starts at four columns. The source
@@ -39,10 +45,11 @@ cover the draft at `a2346a1` and its precise reviewed predecessor.
 Use the included patch in a scratch export to recover that predecessor.
 
 The revised §9 gives the effective calculation and a bound of
-$3M+16$ on the maximum required length, simultaneous in
+$\max\{16,15+\lfloor(M-1)/2\rfloor\}$ on the maximum required length, simultaneous in
 the prime and power. It uses primitive integral kernels in
-each degree and one generic evaluation. The order bound of
-Corollary 9.9 uses a separate determinantal argument. The optimal order example is for general presentations.
+each degree, generic evaluation, intersections of the two coefficient
+images and the dual calculation on the source. The order bound of
+Corollary 9.10 uses a separate determinantal argument. The optimal order example is for general presentations.
 Sections 10 and 11 distinguish the pointwise homotopy classification
 from retractions across the whole diagram. The four-cycle obstruction
 is for the old image from a disjoint union with a fixed tail.

@@ -79,7 +79,7 @@ admits natural retractions for independent exterior vertices.
 **How far must one compute?** For a fixed attachment inclusion,
 let $M$ count the matchings of the larger exterior, including
 joining edges and the empty matching. [Theorem 9.6](paper/uniform.tex)
-shows that lengths through **$3M+16$** determine every integral
+shows that lengths through **$\max\{16,15+\lfloor(M-1)/2\rfloor\}$** determine every integral
 elementary divisor series for the two spaces, their relative pair
 and all three map groups. The same cutoff applies to lengths
 over every $\mathbb Z/p^a$. The number $M$ can itself be
@@ -120,7 +120,7 @@ was written after that manuscript.
 
 | Manuscript | Pages | Proof and reproduction guide |
 |---|---:|---|
-| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 51 | [Source and guide](paper/README.md) |
+| [Three-row classification and attachments](output/pdf/three-row-matching-complexes.pdf) | 54 | [Source and guide](paper/README.md) |
 | [Depth of rectangles, cylinders and tori](output/pdf/depth-of-grid-matching-complexes.pdf) | 10 | [Source and guide](paper/depth/README.md) |
 | [Three-row strips with two boundaries and cylinders](output/pdf/three-row-strips-and-cylinders.pdf) | 77 | [Source and guide](paper/cylinders/README.md) |
 | [Four-row strips with closing edges](output/pdf/four-row-closures.pdf) | 57 | [Source and guide](paper/four/README.md) |

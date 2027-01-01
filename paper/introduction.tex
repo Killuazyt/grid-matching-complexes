@@ -12,8 +12,8 @@ This gives a sharp common summand under attachments at one end.
 For fixed attachments we compute the least positive integer killing torsion
 in all lengths and degrees, the exact denominators and the eventual
 support of nonzero multiplicity series. With $M$ exterior matchings
-it suffices to inspect lengths through $3M+16$. When the new vertices are
-independent we classify the resulting spaces and show that the grid
+it suffices to inspect lengths through $\max\{16,15+\lfloor(M-1)/2\rfloor\}$.
+For independent new vertices we classify the spaces and show the grid
 image in homology retracts naturally exactly at lengths two through
 ten. For a fixed exterior four-cycle the image from the disjoint
 union admits no such retraction at any length over the integers.
@@ -103,15 +103,13 @@ for all lengths considered here. Braun and Hough~\cite{BraunHough}
 studied a family including the line graphs of two-row grids.
 Matsushita~\cite{Matsushita} obtained the corresponding homotopy types.
 
-A 2021 paper by Goyal, Shukla and Singh~\cite{GSS} proposed a
-classification with largest sphere dimension $n-1+\lfloor n/9\rfloor$.
-The paper was retracted. The corrigendum explains a problem with
-inclusions of independence complexes and records the discrepancy at
-$n=9$. That earlier prediction already allowed higher spheres at ten
-columns. Question~20 of the journal version asks for a closed formula
-in three rows. Conjecture~21 asks for a wedge of spheres for arbitrary
-rectangles, with no restriction to a single dimension. Our argument is
-independent of the retracted proof and concerns three rows.
+Goyal, Shukla and Singh~\cite{GSS} predicted largest dimension
+$n-1+\lfloor n/9\rfloor$, already allowing higher spheres at ten.
+The paper was retracted. The corrigendum explains the error about
+inclusions and records the discrepancy at $n=9$. Our independent
+proof answers Question~20 of the journal version on a closed formula
+in three rows. Conjecture~21 asks for a wedge in arbitrary rectangles
+and remains outside our scope.
 
 For $n\ge2$, Chauhan, Sharma and Shukla~\cite[Theorem~1.2]{CSS}
 prove vanishing through degree $n-2$ and in the top simplicial
@@ -132,16 +130,17 @@ and a value at seventeen columns which itself contradicts the conjecture.
 \href{\auditfile/docs/three-row-audit/public-events.md}{Archived GitHub events}
 place the sign calculation at seventeen and the explicit refutation
 at ten in public snapshots by 12 and 25 October, respectively.
-Section~\ref{sec:sign} gives a short verification of that obstruction
-and a separate geometric construction starting at ten.
+He~\cite[Theorem~1]{He} exhibits a split integral class in degree
+$13k-1$ for every length $12k$, using a join and a maximal matching.
+We compare the local cycle in Section~\ref{sec:witness} and give a
+different layout starting at ten.
 
 \subsection{Plan of proof}
 Sections~\ref{sec:chains} and~\ref{sec:states} track all eight
 restrictions of the chains at the moving boundary.
 Section~\ref{sec:series} sums the transitions and answers the counting
 part of Question~20. Section~\ref{sec:geometry} realizes the transitions
-by relative Hurewicz, starting at four columns. Theorem~\ref{thm:main}
-is complete there.
+by relative Hurewicz, starting at four columns. This proves Theorem~\ref{thm:main}.
 
 Sections~\ref{sec:tail} and~\ref{sec:patterns} give a common wedge
 summand for attachments and minimize the surviving image.

@@ -21,6 +21,8 @@ already uses the same signed local cycle and an extremal face of a join
 to produce a split integral class at every width divisible by twelve.
 See [exact overlap and checks](../../docs/three-row-audit/wrs). We do not
 claim the first integral counterexamples or the perimeter construction.
+[Remark 2.3 and Figure 2](../../paper/witness.tex) give a different
+marking of He's layout compatible with both ten-column pieces.
 
 ## The sphere on an eight-cycle
 

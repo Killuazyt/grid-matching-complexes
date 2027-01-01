@@ -69,11 +69,19 @@ The comparison in the integral review used a preliminary numerator
 bound with additive constant $18$. Expanding the multipliers keeps
 the increase over $3aM+4$ at most twelve. The earlier proof gave
 $3aM+16$ over $\mathbb Z/p^a$ and $3M+16$ over fields. The
-[51-page revision](../../paper/uniform.tex) gives a new proof for
+[51-page revision](https://github.com/Killuazyt/grid-matching-complexes/blob/f2c3644d5b09a23bc815b37199492f1272580816/paper/uniform.tex) gives a new proof for
 $3M+16$ simultaneously over all these coefficients and for the
 integral elementary divisor multiplicities, including those of the
 map groups. The [reports](../../research/reviews/three-row-cutoff)
 specify which estimates were reviewed at each step. We count exterior matchings including the empty one.
+
+The [54-page revision](../../paper/uniform.tex) lowers the bound to
+$\max\{16,15+\lfloor(M-1)/2\rfloor\}$. Besides generic evaluation, it uses
+the overlap of the two coefficient images, a quotient on the source
+and the precise supports of the exterior deletion maps. See the
+[independent check, caveats and tests](../../research/reviews/three-row-interaction).
+This is a sufficient inspection length. Optimality for actual
+attachments is open.
 
 The same project's earlier [endpoint calculation](../../paper/cylinders/series.tex)
 concerns a finite list of restrictions at the two ends. It uses the

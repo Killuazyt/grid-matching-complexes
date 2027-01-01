@@ -7,7 +7,8 @@ matchings in independence complexes~\cite[Lemma~2.2 and Propositions
 3.1 and 4.3]{Adamaszek}. An induced matching in the line graph of
 $G_n$ uses three distinct grid vertices per pair, with no overlap
 between pairs. Its cross-polytope sphere has dimension at most $n-1$.
-To gain a dimension we use three eight-cycles.
+To gain a dimension we use three eight-cycles, as in the twelve-column
+construction of He~\cite{He}.
 
 \begin{proposition}\label{prop:marker}
 For $n\ge3$, a wedge summand of $M_n$ has homotopy type
@@ -27,7 +28,11 @@ two-sphere. Indeed for $E_j=2j$, $O_j=2j+5$ modulo eight, the first
 triangles are $E_jE_{j+1}O_j$ and $O_jO_{j+1}E_{j+1}$, $j$ modulo
 four. They form the sides of a square antiprism. The last four
 triangles cap its two squares. We only use this subcomplex, since
-the full matching complex also has tetrahedra. Mark the triangle $025$.
+the full matching complex also has tetrahedra. Oriented with
+coefficient $+1$ at $024$, this sphere has precisely the cycle
+in~\cite[equation~(1)]{He}. Indeed its triangles have the same
+support, and cancelling along each common edge determines all signs.
+Mark the triangle $025$.
 
 \begin{figure}[htbp]
 \centering
@@ -115,3 +120,63 @@ facets in reverse order splits off a sphere for each word. For
 fixed $j$ there are $n-9j$ letters, of which $j$ have a choice of
 two signs. This gives the asserted multiplicity.
 \end{proof}
+
+\begin{remark}\label{rem:he}
+There is a simple way to use both layouts at once. In the
+twelve-column block of~\cite{He}, take three consecutive
+$2\times4$ perimeters in rows $a,b$ and four consecutive
+three-vertex paths in row $c$. Number each perimeter clockwise
+from its upper left corner. Change the marks to $257,136,136$
+and the four left path edges. The unused columns in rows $a,b,c$
+are respectively
+\[
+ \{2,5,9\},\quad\{4,7,11\},\quad\{3,6,9,12\}.
+\]
+They form an independent set. Call this piece $H_+$, shown in
+Figure~\ref{fig:twelve}, and its reflection $H_-$. Insert them before $+,-,I$ in that order.
+The first mark uses $a_1b_1$, absent from the second support.
+Both marks cross the cut after column ten, distinguishing them
+from either ten-column piece, and cross the first cut, distinguishing
+them from $I$. They cover the left boundary and leave a single
+outer vertex on the right. Start any following run of singles by
+leaving the other outer row free. The same deletion argument
+therefore gives simultaneous multiplicities at least
+\[
+ [x^nt^j]\frac{1}{1-x-2t(x^{10}+x^{12})}.
+\]
+For example it gives eight twelve-spheres at twelve columns.
+The exact multiplicity in Theorem~\ref{thm:main} is $44$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.77cm,line cap=round,line join=round]
+  \foreach \r/\y in {a/2,b/1,c/0}{
+    \node[anchor=east,font=\small] at (.68,\y) {$\r$};
+    \draw[slate!43,densely dashed,line width=.55pt] (1,\y)--(12,\y);
+    \foreach \i in {1,...,12}{\coordinate (\r\i) at (\i,\y);}
+  }
+  \foreach \i in {1,...,12}{
+    \node[above,font=\footnotesize\sffamily,text=slate] at (\i,2.15) {\i};
+    \draw[slate!43,densely dashed,line width=.55pt] (a\i)--(c\i);
+  }
+  \draw[teal,line width=1.25pt]
+      (a1) rectangle (b4) (a5) rectangle (b8) (a9) rectangle (b12)
+      (c1)--(c3) (c4)--(c6) (c7)--(c9) (c10)--(c12);
+  \draw[clay,line width=3.8pt]
+      (a1)--(b1) (a3)--(a4) (b2)--(b3)
+      (a6)--(a7) (a8)--(b8) (b5)--(b6)
+      (a10)--(a11) (a12)--(b12) (b9)--(b10)
+      (c1)--(c2) (c4)--(c5) (c7)--(c8) (c10)--(c11);
+  \foreach \r in {a,b,c}{\foreach \i in {1,...,12}{
+    \fill[ink] (\r\i) circle (2.2pt);
+  }}
+  \foreach \p in {a2,a5,a9,b4,b7,b11,c3,c6,c9,c12}{
+    \draw[teal,fill=white,line width=1.03pt] (\p) circle (2.9pt);
+  }
+\end{tikzpicture}
+\caption{The twelve-column layout of~\cite{He} with our choice
+of thirteen marked edges. Covering the entire left column allows
+the preceding piece to end in any of the three rows.}
+\label{fig:twelve}
+\end{figure}
