@@ -495,7 +495,7 @@ theorem coefficient (f : Int → StreamZ) (base : ∀ j n, n < 0 → f j n = 0)
   simp only [deg, z, show ¬ (n : Int) < 0 by omega, ite_false, Int.toNat_natCast,
     show ((n : Int) + j) - n - 0 = j by omega]
 
-/-- Freudenthal's surjectivity range for the three suspensions in Section 6.
+/-- Freudenthal's range in the earlier three-suspension proof at d8f3c69.
 Here q counts matching edges, i.e. the homology dimension is q-1. -/
 theorem strip_window (n q : Int) (hn : 3 ≤ n) (hq : q ≤ 3*n/2) :
     ∀ t : Int, 0 ≤ t → q-1+t ≤ 2*(n-2+t)+1 := by

@@ -53,6 +53,11 @@ elementary divisors. When the new vertices are independent, the
 only exception to the wedge classification is a torus with six
 circles at length one. See [what was already known](docs/three-row-audit/exterior.md).
 
+The [direct proof in §6](research/proofs/column-windows.md) now has
+a Lean verification of its local degree and integral filling
+conditions. A [separate reading](research/reviews/three-windows/report.md)
+explains why those conditions must be used one summand at a time.
+
 ### Reading guide
 
 Start with the [two ten-spheres](research/proofs/ten-column-witness.md).

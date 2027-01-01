@@ -41,6 +41,9 @@
   attribution and checked the reproducible build against the sources.
 * Recorded three fresh referee reports, the reviewed text, the response
   and five independent programs for the 39-page version.
+* Checked the local degree windows, integral bottom fillings and
+  four-column start in Lean. Added an independent comparison of
+  signs and all shifted and reflected layers on representative cases.
 
 ## 2026-12-31
 

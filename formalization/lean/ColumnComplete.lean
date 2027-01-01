@@ -2,6 +2,7 @@ import ColumnConclusion
 import ColumnHomology
 import ColumnBijection
 import ColumnGrading
+import ColumnStart
 
 /-!
 The same tables which match the named models give a graded
@@ -20,6 +21,11 @@ theorem input_complex {s : ThreeRanks.St} {v : ColumnActions.Vec}
     (hv : ColumnBlank.Whole s v) : ColumnBlank.d s (ColumnBlank.d s v) = 0 :=
   ColumnBlank.d_squared evidence hv
 
+theorem full_windows : ColumnWindow.Windows := ColumnWindow.windows evidence
+theorem start_filling : ColumnStart.Start := ColumnStart.start evidence
+
+#print axioms full_windows
+#print axioms start_filling
 #print axioms terminal_homology
 #print axioms input_complex
 #print axioms full_columns

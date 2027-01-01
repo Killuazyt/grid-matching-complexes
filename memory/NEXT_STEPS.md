@@ -15,6 +15,13 @@ tables and exact replay at `30972e4`. Keep the reports referring to
 their own snapshots. See [earlier and related work](../docs/three-row-audit/exterior.md)
 for the scope of the fixed-attachment claims.
 
+The next useful step in the Lean verification is to compare
+translated and reflected column operations on signed chains and
+pass from each reduced output vector to the tuple of next inputs.
+The [window review](../research/reviews/three-windows/report.md)
+distinguishes these steps from local fillings and the separate
+count of branch weights. Keep the topological claims separate.
+
 ## Further research
 
 1. Extend [the decision tree](../research/proofs/rectangle-depth.md)

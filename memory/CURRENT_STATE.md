@@ -12,6 +12,15 @@ The [three new reports](../research/reviews/three-row-a2346a1) and `make check-t
 cover the draft at `a2346a1` and its precise reviewed predecessor.
 Use the included patch in a scratch export to recover that predecessor.
 
+## Local algebra of the direct proof
+
+After `a8881c9` the [four-column formal check](../research/proofs/column-windows.md)
+uses the tables at all indices to obtain the degree and filling
+conditions. Its two make targets are `check-three-tables-lean` and
+`check-three-windows-review`. The two whole-sum counterexamples
+explain why the argument has to run on individual summands.
+The older pin `30972e4` predates this addition.
+
 ## Source comparisons for the extensions
 
 Following `30972e4` the new [result-by-result account](../docs/three-row-audit/exterior.md)

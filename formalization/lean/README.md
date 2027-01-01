@@ -160,7 +160,7 @@ the translation to the paper.
 
 | File | Formal statement |
 |---|---|
-| [ThreeRanks.lean](ThreeRanks.lean) | The shifts and terminal numbers of Proposition 4.1 give the unique solutions of the two coefficient equations for the rank series and the return series. The full support, both leading terms, the counts at ten and the arithmetic bounds in Sections 6–7 are checked. |
+| [ThreeRanks.lean](ThreeRanks.lean) | The shifts and terminal numbers of Proposition 4.1 give the unique solutions of the two coefficient equations for the rank series and the return series. The full support, both leading terms, the counts at ten and the dimension estimates of the older suspension proof are checked. |
 | [ThreeEulerCheck.lean](ThreeEulerCheck.lean) | At all lengths, the alternating sum of the first solution agrees with the signed enumeration of actual matching words from `GridEuler.lean`. |
 
 The second comparison works directly from the two recurrences.
@@ -184,12 +184,18 @@ of the fourth table object. With [four more modules](../../research/proofs/termi
 it checks `input_complex` and `terminal_homology`. These give the
 square-zero differential and an additive bijection on the quotient by
 boundaries in every degree for each input state.
+The [four-column calculation](../../research/proofs/column-windows.md)
+adds the algebraic hypotheses of the new direct geometric proof,
+including `full_windows` and `start_filling`. The earlier Freudenthal
+estimates remain separate. See the [independent audit](../../research/reviews/three-windows/report.md)
+for the exact scope and limits.
 Run from the repository root with Lean 4.37.1 and Python 3.9 or later.
 
 ~~~sh
 make check-three-tables-data
 make check-three-tables-review
 make check-three-terminal-review
+make check-three-windows-review
 make check-three-tables-lean
 ~~~
 

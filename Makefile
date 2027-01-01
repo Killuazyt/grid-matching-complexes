@@ -427,3 +427,7 @@ check-three-long-review:
 	$(PYTHON) -B research/reviews/three-row-a2346a1/core/arithmetic.py
 	$(PYTHON) -B research/reviews/three-row-a2346a1/topology/check.py
 	$(PYTHON) -B research/reviews/three-row-a2346a1/integral/check.py
+
+.PHONY: check-three-windows-review
+check-three-windows-review:
+	$(PYTHON) -B research/reviews/three-windows/review.py formalization/lean/ThreeColumnData.lean

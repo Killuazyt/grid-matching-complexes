@@ -22,7 +22,8 @@ BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
         "ThreeRanks", "ColumnStatement", "ColumnModels", "ColumnCounts", "ColumnRestriction",
         "ColumnBijection", "ColumnActions", "ColumnCones", "ConeCodes",
         "ConeReindex", "ConeRows", "ColumnMaps", "ColumnGrading",
-        "ColumnBlank", "ColumnForget", "ColumnTerminal", "ColumnHomology")
+        "ColumnBlank", "ColumnForget", "ColumnTerminal", "ColumnHomology",
+        "ColumnWindow", "ColumnFill", "ColumnBranches", "ColumnStart")
 
 
 def generate(work, tags):
@@ -74,7 +75,8 @@ def main():
             compile_one(work, "ColumnConclusion")
             compile_one(work, "ColumnComplete")
             print("Complete proof of all_equations, all_models, all_sublevels, "
-                  "full_columns, full_grading, input_complex and terminal_homology.")
+                  "full_columns, full_grading, input_complex, terminal_homology, "
+                  "full_windows and start_filling.")
         else:
             print("Partial replay only. Final assembly was skipped.")
 
