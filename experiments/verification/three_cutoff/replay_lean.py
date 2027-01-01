@@ -2,7 +2,8 @@
 
 Use --case A0 to replay just one book. With no case option the final
 modules combine all 30 theorems and check the action on chains and the
-ordinary homology on the iterated list of states. No cached project imports are used.
+reduced integral homology from the grid's signed deletion boundary.
+No cached project imports are used.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -28,11 +29,21 @@ BASE = ("MarkedGap", "ColumnTables", "ThreeColumnData", "ColumnEquations",
         "ColumnHandoff", "ColumnTuple", "ColumnBlocks", "ColumnCopies",
         "ColumnNoDrop", "ColumnSum", "ColumnList", "ColumnEnumerate",
         "ColumnTransport", "ColumnTransportVectors", "ColumnTransportRows",
-        "ColumnTransportTables")
+        "ColumnTransportTables",
+        "ColumnSpace", "ColumnT", "ColumnTHorizontal", "ColumnTGood", "ColumnTRetr",
+        "ColumnGrid", "ColumnEdges", "ColumnRepresent", "ColumnDeletion",
+        "ColumnBoundary", "ColumnFaces", "ColumnGridChains", "ColumnAtoms",
+        "ColumnSections", "ColumnPairs", "ColumnDistribute", "ColumnSplice",
+        "ColumnIteration", "ColumnClasses", "ColumnLengths", "ColumnRanks",
+        "ColumnRaw", "ColumnRawNames", "ColumnRawLink", "ColumnRawTypes",
+        "ColumnRawColumn", "ColumnRawMatrix", "ColumnRawSpike", "ColumnEncoding",
+        "ColumnLocal", "ColumnOutput", "ColumnRawSpace", "ColumnNext", "ColumnCellular",
+        "GridPresentation", "GridOrder", "GridChains", "GridQuotient")
+FINAL = ("ColumnConclusion", "ColumnComplete", "GridIntegral", "GridTheorem")
 
 
 def generate(work, tags):
-    for name in (*BASE, "ColumnConclusion", "ColumnComplete"):
+    for name in (*BASE, *FINAL):
         shutil.copyfile(LEAN / (name + ".lean"), work / (name + ".lean"))
     for directory, generator in (("logs", lean_proof), ("sites", lean_models)):
         (work / directory).mkdir()
@@ -72,7 +83,11 @@ def main():
                         help="only generate .lean sources, in a new directory")
     parser.add_argument("--bridge-only", action="store_true",
                         help="compare an export of the compiled tables and stop")
+    parser.add_argument("--recheck", action="store_true",
+                        help="after the full proof, replay the imports with leanchecker")
     args = parser.parse_args()
+    if args.recheck and (args.case or args.models_only or args.emit or args.bridge_only):
+        parser.error("run --recheck on its own")
     if args.bridge_only and (args.case or args.models_only or args.emit):
         parser.error("run --bridge-only on its own")
     tags = list(dict.fromkeys(args.case or lean_proof.CASES))
@@ -95,12 +110,17 @@ def main():
             for tag in tags:
                 compile_one(work, "logs/" + tag)
         if not args.models_only and not args.case:
-            compile_one(work, "ColumnConclusion")
-            compile_one(work, "ColumnComplete")
+            for name in FINAL:
+                compile_one(work, name)
             print("Complete proof of all_equations, all_models, all_sublevels, "
                   "full_columns, full_grading, input_complex, terminal_homology, "
                   "full_windows, start_filling, next_inputs, move_column, "
-                  "and state_sum.")
+                  "state_sum, grid_retraction and GridPresentation.classification.")
+            if args.recheck:
+                subprocess.run(["leanchecker", "-v", "--fresh", "GridTheorem"],
+                               cwd=work, check=True, env=dict(
+                                   os.environ, LEAN_PATH=str(work), LEAN_NUM_THREADS="1"))
+                print("Replayed GridTheorem and its imports in a fresh kernel.")
         else:
             print("Partial replay only. Final assembly was skipped.")
 

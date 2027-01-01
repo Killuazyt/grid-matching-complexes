@@ -2,7 +2,7 @@ import ColumnTransport
 import ColumnBijection
 
 /-!
-Recover a Y matrix entry from the signed lists used in the column model.
+Recover a differential matrix entry from the signed lists used in the column model.
 Both the diagonal and the predecessor are needed. The six direct cases
 already include the verticals, whereas the other Y matrices are horizontal.
 -/
@@ -15,27 +15,38 @@ open ColumnActions (Live)
 open ThreeColumnData (positions period tables Evidence specialize)
 open ThreeRanks (St)
 
-def wire (r c : Nat) (u : Wire) : Int :=
-  if u.1 = 1 ∧ u.2.1 = c ∧ u.2.2.1 = r then ColumnTables.sign u.2.2.2 else 0
+def op : Object → Role
+  | .source => .X
+  | .raw => .Y
+  | .reduced => .Z
+  | .cones => .W
+  | .result => .B
+
+theorem op_rule (o : Object) :
+    delta (op o) = -1 ∧ domain (op o) = index o ∧ ColumnTables.codomain (op o) = index o := by
+  cases o <;> decide
+
+def wire (k r c : Nat) (u : Wire) : Int :=
+  if u.1 = k ∧ u.2.1 = c ∧ u.2.2.1 = r then ColumnTables.sign u.2.2.2 else 0
 
 def sourceCode (s : St) (i j : Nat) :=
   matrix (tables s) (period s) (positions s) .Y i j
 
-theorem matchArrow (ev : Evidence) {s : St} {i j r c : Nat}
-    (hr : Live s 1 i r) (hc : Live s 1 j c) (t : Arrow)
+theorem matchArrow (ev : Evidence) (o : Object) {s : St} {i j r c : Nat}
+    (hr : Live s (index o) i r) (hc : Live s (index o) j c) (t : Arrow)
     (ht : t ∈ (ConeCodes.layer s i j).arrows) :
-    scalar t .Y r c =
+    scalar t (op o) r c =
       if delta t.kind == -1 then
-        wire (symbol (family s) r) (symbol (family s) c)
+        wire (index o) (symbol (family s) r) (symbol (family s) c)
           (domain t.kind,symbol (family s) t.col,symbol (family s) t.row,t.neg)
       else 0 := by
   obtain ⟨ar,ac,mr,mc,_⟩ :=
     (ColumnTables.allowed (specialize ev s) rfl hr.1 hc.1).2.2.2 t ht
-  have y : delta t.kind = -1 ∧ domain t.kind = 1 ↔ t.kind = .Y := by
-    cases t.kind <;> decide
+  have y : delta t.kind = -1 ∧ domain t.kind = index o ↔ t.kind = op o := by
+    cases o <;> cases t.kind <;> decide
   unfold scalar wire
-  by_cases h : t.kind = .Y ∧ t.row = r ∧ t.col = c
-  · simp only [h.1,h.2.1,h.2.2,↓reduceIte,and_self,delta,domain,beq_self_eq_true]
+  by_cases h : t.kind = op o ∧ t.row = r ∧ t.col = c
+  · simp only [h.1,h.2.1,h.2.2,↓reduceIte,and_self,(op_rule o).1,(op_rule o).2.1,beq_self_eq_true]
   rw [ite_eq_right h]
   split
   · next hd =>
@@ -43,28 +54,28 @@ theorem matchArrow (ev : Evidence) {s : St} {i j r c : Nat}
     apply ite_eq_right
     rintro ⟨hty,col,row⟩
     have e := y.mp ⟨beq_iff_eq.mp hd,hty⟩
-    have rr : t.row/10000 = r/10000 := by rw [ar,hr.2.2,e]; rfl
-    have cc : t.col/10000 = c/10000 := by rw [ac,hc.2.2,e]; rfl
+    have rr : t.row/10000 = r/10000 := by rw [ar,hr.2.2,e,(op_rule o).2.2]
+    have cc : t.col/10000 = c/10000 := by rw [ac,hc.2.2,e,(op_rule o).2.1]
     exact h ⟨e,(ColumnModels.distinct s i).2 _ mr _ hr.2.1 rr row,
       (ColumnModels.distinct s j).2 _ mc _ hc.2.1 cc col⟩
   · rfl
 
-theorem fromArrows (ev : Evidence) {s : St} {i j r c : Nat}
-    (hr : Live s 1 i r) (hc : Live s 1 j c) :
-    sourceCode s i j r c =
+theorem fromArrows (ev : Evidence) (o : Object) {s : St} {i j r c : Nat}
+    (hr : Live s (index o) i r) (hc : Live s (index o) j c) :
+    matrix (tables s) (period s) (positions s) (op o) i j r c =
       ((ColumnModels.differential (family s) (ConeCodes.layer s i j)).map
-        (wire (symbol (family s) r) (symbol (family s) c))).sum := by
-  change entry (ConeCodes.layer s i j).arrows .Y r c = _
+        (wire (index o) (symbol (family s) r) (symbol (family s) c))).sum := by
+  change entry (ConeCodes.layer s i j).arrows (op o) r c = _
   unfold entry ColumnModels.differential
   have aux (u : List Arrow) (hu : ∀ t ∈ u, t ∈ (ConeCodes.layer s i j).arrows) :
-      (u.map fun t => scalar t .Y r c).sum =
+      (u.map fun t => scalar t (op o) r c).sum =
         ((u.filterMap fun t => if delta t.kind == -1 then some
           (domain t.kind,symbol (family s) t.col,symbol (family s) t.row,t.neg)
-          else none).map (wire (symbol (family s) r) (symbol (family s) c))).sum := by
+          else none).map (wire (index o) (symbol (family s) r) (symbol (family s) c))).sum := by
     induction u with
     | nil => rfl
     | cons t u ih =>
-      rw [List.map_cons,List.sum_cons,matchArrow ev hr hc t (hu t (by simp)),
+      rw [List.map_cons,List.sum_cons,matchArrow ev o hr hc t (hu t (by simp)),
         ih (fun a h => hu a (by simp [h])),List.filterMap_cons]
       split <;> simp
   exact aux _ (fun _ h => h)
@@ -83,9 +94,9 @@ def wires (o : Object) (prev : Bool) (xs : Site) : List Wire :=
     x.bd.filterMap fun t =>
       if t.prev == prev then some (index o,x.name,t.name,t.neg) else none
 
-theorem fromFaces (o : Object) (prev : Bool) (r c : Nat) (xs : Site) :
-    ((wires o prev xs).map (wire r c)).sum =
-      if index o = 1 then value (if prev then .prior else .same) r c xs else 0 := by
+theorem fromFaces (k : Nat) (o : Object) (prev : Bool) (r c : Nat) (xs : Site) :
+    ((wires o prev xs).map (wire k r c)).sum =
+      if index o = k then value (if prev then .prior else .same) r c xs else 0 := by
   induction xs with
   | nil => simp [wires,value]
   | cons x xs ih =>
@@ -98,18 +109,18 @@ theorem fromFaces (o : Object) (prev : Bool) (r c : Nat) (xs : Site) :
     | cons t l h =>
       simp only [List.filterMap_cons,List.map_cons,List.sum_cons]
       cases prev <;> cases ht : t.prev <;>
-        by_cases e : index o = 1 <;> by_cases d : x.name = c <;> by_cases a : t.name = r <;>
+        by_cases e : index o = k <;> by_cases d : x.name = c <;> by_cases a : t.name = r <;>
         simp [e,d,a,wire,test,readFace,ht,Int.add_assoc] at h ⊢ <;> omega
 
-theorem named (f : Family) (a : Nat) (t : ColumnModels.Place) (prev : Bool)
+theorem named (obj : Object) (f : Family) (a : Nat) (t : ColumnModels.Place) (prev : Bool)
     (r c : Nat) :
-    ((ColumnModels.faces f a t prev).map (wire r c)).sum =
-      value (if prev then .prior else .same) r c (model f a t .raw) := by
+    ((ColumnModels.faces f a t prev).map (wire (index obj) r c)).sum =
+      value (if prev then .prior else .same) r c (model f a t obj) := by
   change ((ColumnModels.objects.flatMap (fun o => wires o prev (model f a t o))).map
-    (wire r c)).sum = _
+    (wire (index obj) r c)).sum = _
   simp only [ColumnModels.objects,List.flatMap_cons,List.flatMap_nil,List.map_append,
     List.sum_append,fromFaces]
-  simp [index]
+  cases obj <;> simp [index]
 
 theorem distant (r c : Nat) (xs : Site) : value .far r c xs = 0 := by
   have z (u : Slot) : test .far r u = 0 := by
@@ -133,18 +144,25 @@ theorem sum_perm {α : Type} {u v : List α} (p : u.Perm v) (f : α → Int) :
   simpa only [evaluate,List.map_map,Function.comp_def,Int.mul_one] using
     evaluate_perm (p.map fun t => (t,1)) f
 
-/-- Every live Y entry equals the sum over actual cells and signed faces.
+/-- Every live differential entry equals the sum over actual cells and signed faces.
 Both source and target use the names of the dictionary for this family. -/
+theorem matrix_object (o : Object) (ev : Evidence) (am : AllModels) {s : St} {i j r c : Nat}
+    (hr : Live s (index o) i r) (hc : Live s (index o) j c) :
+    matrix (tables s) (period s) (positions s) (op o) i j r c =
+      value (rowType i j) (symbol (family s) r) (symbol (family s) c)
+        (model (family s) (residue s) (atPos s j) o) := by
+  rw [fromArrows ev o hr hc,sum_perm (am s i j hr.1 hc.1).2.1]
+  cases rowType i j
+  · exact named o _ _ _ false _ _
+  · exact named o _ _ _ true _ _
+  · exact (distant ..).symm
+
 theorem matrix_entry (ev : Evidence) (am : AllModels) {s : St} {i j r c : Nat}
     (hr : Live s 1 i r) (hc : Live s 1 j c) :
     sourceCode s i j r c =
       value (rowType i j) (symbol (family s) r) (symbol (family s) c)
-        (model (family s) (residue s) (atPos s j) .raw) := by
-  rw [fromArrows ev hr hc,sum_perm (am s i j hr.1 hc.1).2.1]
-  cases rowType i j
-  · exact named _ _ _ false _ _
-  · exact named _ _ _ true _ _
-  · exact (distant ..).symm
+        (model (family s) (residue s) (atPos s j) .raw) :=
+  matrix_object .raw ev am hr hc
 
 /-- Old names fit in the two decimal digits left by the horizontal
 prefix. This also applies to the old predecessor faces. -/

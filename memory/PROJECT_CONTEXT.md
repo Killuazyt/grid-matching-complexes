@@ -12,6 +12,11 @@ After checking git status and the remote, read the documents listed in
 matchings and only faces extendible to perfect matchings is essential.
 No proof marked here has independent human review unless explicitly noted.
 
+The [Lean classification](../research/proofs/grid-homology.md) now
+starts from integer sums of oriented grid matchings. Use
+`make check-three-tables-lean`. Keep the separate geometric proof of
+the homotopy type, even when the question is only about the threshold.
+
 The three-row manuscript is in [paper](../paper). Credit SCOPE for the
 disproof and CSS for the preceding positive cases. The [comparison](../docs/three-row-audit/exterior.md)
 distinguishes this from the homotopy classification and the formula

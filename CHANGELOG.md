@@ -52,6 +52,10 @@
   the two column signs and the quotient on the iterated terminal
   list. Added a finite verification on 53 states and on the
   inclusion maps of all comparable levels through five columns.
+* Proved the classification of integral homology in Lean, including
+  the passage from graph matchings to column words, signed deletion,
+  iteration and the actual quotient of cycles by boundaries. Added
+  two readings and supplementary Lean checks of signs and indexing.
 
 ## 2026-12-31
 

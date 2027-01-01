@@ -81,9 +81,10 @@ boundary relation before descending to the quotient.
 The [assembly](../../formalization/lean/ColumnComplete.lean) supplies
 the checked tables to `next_inputs`, `move_column` and `state_sum`.
 These statements concern the local identifications and the terminal
-sum. The induction that carries a retraction through a further column
-and the identification with grid chains are separate steps. No result
-here constructs a homotopy of topological spaces.
+sum. The [full proof on grid matchings](grid-homology.md) now
+carries a retraction through a further column and identifies the
+resulting differential with simplicial deletion. The homotopy type
+still requires the argument on spaces in §6.
 
 ## Running the checks
 

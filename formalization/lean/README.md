@@ -1,5 +1,19 @@
 # Checks for the three-row grid in Lean 4
 
+## The integral groups at every length
+
+**[FORMALIZED]** [GridTheorem.lean](GridTheorem.lean) proves
+`GridPresentation.classification`. Its input is the definition of
+[cycles and boundaries on matchings](GridPresentation.lean) with
+[Manhattan adjacency](ColumnEdges.lean). It takes no recurrence,
+table or initial case as a hypothesis. The [guide](../../research/proofs/grid-homology.md)
+gives the precise statement, boundary sign and proof dependencies.
+Run `make check-three-tables-lean` from the repository root with
+Lean 4.37.1 and Python 3.9+. The last file imports [GridIntegral](GridIntegral.lean)
+and [GridQuotient](GridQuotient.lean). The proof concerns chain
+complexes. The homotopy equivalence with a wedge of spheres
+requires the geometric proof in the manuscript.
+
 ## Two independent classes at ten
 
 **[FORMALIZED]** [StripWitness.lean](StripWitness.lean) imports only
@@ -122,9 +136,9 @@ any need to materialize the list of $32^{17}$ unfiltered words.
 Lean checks the face-count definition in this grid encoding. The facts
 that reduced Euler characteristic is invariant under homotopy and that a
 wedge of $r$ even-dimensional spheres has reduced Euler characteristic
-$r$ are applied in the written proof. The topological arguments for the
-full homotopy type, the first occurrence at 10 and the integral chain
-reductions remain separate mathematical proofs.
+$r$ are applied in the written proof. This signed-count argument alone does not identify individual
+homology groups. The integral classification above uses a different
+grid encoding.
 
 ## Finite bound for matrix verification
 
@@ -164,8 +178,8 @@ the translation to the paper.
 | [ThreeEulerCheck.lean](ThreeEulerCheck.lean) | At all lengths, the alternating sum of the first solution agrees with the signed enumeration of actual matching words from `GridEuler.lean`. |
 
 The second comparison works directly from the two recurrences.
-The computation of each individual homology group still requires
-the integral column reductions. The files do not formalize the
+The integral classification above adds the column reductions and
+identifies each group. The files do not formalize the
 homotopy equivalences. All printed dependencies are among
 `propext`, `Classical.choice` and `Quot.sound`.
 

@@ -22,11 +22,12 @@ assuming all levels simply connected and use fixed homotopy inverses
 on one-sphere summands. The protection of the varying image when
 the exterior graph acquires edges needs its own argument.
 
-For the [next-input verification](../research/proofs/column-iteration.md)
-the main remaining step on chains is to pass a labelled retraction
-through another raw column and distribute that operation over
-the sum. Identify the resulting words with grid matchings and
-check the augmented boundary. Keep the geometric proof separate.
+For the [formalized integral classification](../research/proofs/grid-homology.md)
+preserve the distinction between checking the hypotheses of
+the realization argument and constructing actual maps of spaces.
+The grid equivalence, all iterations and integral quotient are now
+checked. A next application on chains would be an explicit all-length
+formula for the induced homology maps between the eight sublevels.
 
 ## Further research
 

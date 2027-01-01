@@ -22,6 +22,17 @@ on the retraction range. The old homology image in a general
 attachment can strictly exceed the surviving part calculated by
 separating the joining endpoints from the tail graph.
 
+## From grid chains to the series
+
+After `c3dc3c0` the [complete integral proof](../research/proofs/grid-homology.md)
+connects the augmented deletion boundary of the actual graph to
+the integral quotient at every degree. `GridPresentation.classification`
+has no assumptions. The [grid and sign reviews](../research/reviews/three-bridge)
+cover several components, with their additional Lean tests. Run
+`make check-three-tables-lean` in a fresh environment. Allow tens of
+minutes. All sublevels share the retraction, the rank formula uses
+the full level. The statements do not formalize CW realization.
+
 ## Connecting the tables
 
 After `156c553` the [occurrence proof](../research/proofs/column-iteration.md)

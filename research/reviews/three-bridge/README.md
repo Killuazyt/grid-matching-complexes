@@ -30,3 +30,37 @@ The last test uses the terminal ranks. It does not enumerate the
 ten-column grid. The tests of inclusion ranks at small lengths
 cannot identify an arbitrary diagram of groups up to isomorphism.
 See [the all-index proofs](../../proofs/column-iteration.md).
+
+## Additional checks and their scope
+
+Two separate AI readers worked on the passage to the complete
+chain proof. Both used already compiled prerequisites in testing
+their additions. These reports describe the scope **at the step
+each reader worked on**. For the final assembly and fresh build
+see [the full integral theorem](../../proofs/grid-homology.md).
+
+* The [first report](report.md) identifies which implications
+  were still missing at the output-to-input step. The
+  [supplement](supplement.md) verifies the graph and the complete
+  augmented chain boundary. [Check.lean](Check.lean) and
+  [Probes.lean](Probes.lean) print the principal declarations and
+  dependencies.
+* The [second report](transport.md) follows shifts, reflection,
+  the eight masks and the two orientations to the actual array
+  coordinates. [Application.lean](Application.lean) checks the
+  two final applications and an extra formula for entries of
+  the section. This formula is independent of the homology proof.
+
+To check the small supplemental files as well, use a directory
+with the compiled imports from the full build. The
+[runner](../../../experiments/verification/three_cutoff/replay_lean.py)
+has a `--emit` option for keeping sources. Compile them in the
+order described in [the guide](../../../formalization/lean/README.md#all-column-tables).
+Then from the repository root, with `LEAN_PATH` pointing to
+that directory, run
+
+~~~sh
+for name in Check Probes Application; do
+  lean -j1 -DElab.async=false -DwarningAsError=true "research/reviews/three-bridge/$name.lean" || exit 1
+done
+~~~

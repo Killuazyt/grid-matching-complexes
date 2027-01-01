@@ -7,6 +7,7 @@ import ColumnEnumerate
 import ColumnNoDrop
 import ColumnTransportVectors
 import ColumnTransportTables
+import ColumnCellular
 
 /-!
 The same tables which match the named models give a graded
@@ -38,6 +39,15 @@ theorem move_column (a : ColumnBranches.Block) (r : Int) :
 
 theorem state_sum : ColumnSum.EveryLength := ColumnSum.full_sum evidence
 
+open ColumnSpace (Retr block blocks)
+open ColumnSpace.Cellular (translate front)
+
+theorem cellular_column (a : ColumnBranches.Block) :
+    Retr (translate (-1) (blocks (ColumnHandoff.step a)))
+      (front (translate (-1) (block a))) :=
+  ColumnSpace.Cellular.cells evidence all_models a
+
+#print axioms cellular_column
 #print axioms next_inputs
 #print axioms move_column
 #print axioms state_sum
