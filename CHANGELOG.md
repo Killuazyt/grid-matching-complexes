@@ -16,6 +16,9 @@
   in Lean. Pinned all the checks in §8 to `6a23b28`.
 * Screened four arXiv categories by date and cross-checked the SCOPE
   archive against commit subjects. Published both search scripts.
+* Recorded two fresh reviews of the 23-page manuscript, two new
+  calculations through length ten, a cocycle for the torsion example
+  and a replay of every displayed command in §8.
 
 ## 2026-12-31
 

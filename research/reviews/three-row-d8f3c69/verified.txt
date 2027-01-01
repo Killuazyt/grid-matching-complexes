@@ -1,0 +1,18 @@
+Grid counts agree through 40. Signed prefix: [1, 1, 2, 5, 9, 16, 31, 55, 94, 163, 271, 432, 673, 993, 1346, 1605, 1369, -320]
+Exact polynomial and rank-table checks passed.
+M(K7) presentation: one generator, relation gcd 3, marked cycle = +1.
+Mask Euler identities passed. Raw totals A, B, C, fixed: [99861, 128337, 60441, 82] pairs: 19248
+1 [(1, 1)]
+2 [(2, 2)]
+3 [(3, 5)]
+4 [(4, 9)]
+5 [(5, 16)]
+6 [(6, 31)]
+7 [(7, 55)]
+8 [(8, 94)]
+9 [(9, 163)]
+10 [(10, 273), (11, 2)]
+Distinct edge sets including terminal calls 11288 351
+Four exception masks and deleted edges agree with the text.
+K7 alternating cochain over F3 checked on 105 edges and 105 triangles.
+Evaluation on the marked cycle 1

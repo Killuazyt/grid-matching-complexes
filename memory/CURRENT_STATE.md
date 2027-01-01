@@ -52,7 +52,12 @@ ten-column model with 402 internal nodes. Run `make check-three-revision`.
 The [second response](../research/reviews/three-row-736c636/response.md)
 describes the 23-page revision of 1 January. Its §8 points to the
 fixed code, review reports and tests at `6a23b28`. The results do not
-require those tests.
+require those tests. [Two more readers](../research/reviews/three-row-d8f3c69)
+reviewed the exact 23-page revision `d8f3c69` without prior reports or
+project code. No mathematical blocker. Preserve the transported
+inclusion when collapsing the arc in §8.3, even with a disconnected
+deletion. All twelve extracted commands passed. Run
+`make check-three-paper-review` for the new deletion and cocycle checks.
 
 A [finite-word calculation](../research/proofs/uniform-columns.md)
 now verifies the three infinite rows of Proposition 4.1 by integral

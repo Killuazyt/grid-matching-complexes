@@ -13,6 +13,9 @@ A [second round](research/reviews/three-row-736c636) checked the revised
 arguments and an alternative finite derivation of the exact wedge at ten.
 The [second response](research/reviews/three-row-736c636/response.md) lists the
 changes in the 23-page draft and the exact revision used in §8.
+[Two readers of the 23-page text](research/reviews/three-row-d8f3c69)
+confirmed the written arguments and independently recomputed the
+first ten cases. See their clarification about attaching maps in §8.3.
 
 | Tag | Statement | Evidence |
 |---|---|---|

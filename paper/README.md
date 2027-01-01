@@ -2,7 +2,7 @@
 
 [Read the 23-page manuscript](../output/pdf/three-row-matching-complexes.pdf) ·
 [Source](main.tex) · [Bibliography](references.bib) ·
-[Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636)
+[Computations](../experiments/README.md) · [Reviews](../research/reviews/three-row-ade4516) · [Response](../research/reviews/three-row-ade4516/response.md) · [Revision reviews](../research/reviews/three-row-736c636) · [23-page reviews](../research/reviews/three-row-d8f3c69)
 
 Revised draft, 1 January 2027. The mathematical proof is
 self-contained apart from the cited general results. There has been
@@ -50,6 +50,8 @@ from the edge data in the source.
 For a short verification run, use `make check`. To check the arithmetic
 in Lean see the [formalization](../formalization/lean). The new referee
 checks in `make check-three-reviews` use only the Python standard library.
+The [review of the 23-page text](../research/reviews/three-row-d8f3c69) adds
+`make check-three-paper-review` and reports the complete §8 replay.
 An [earlier diagnostic](../research/reviews/manuscript-review.md) uses SymPy.
 
 ## Other manuscripts

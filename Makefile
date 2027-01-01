@@ -318,6 +318,10 @@ check-three-revision:
 	$(PYTHON) -B $(REVISED_PATH)/algebra/check_lifts.py --through 100
 	$(PYTHON) -B $(REVISED_PATH)/algebra/check_counts.py --direct 22 --paths 150
 
+.PHONY: check-three-paper-review
+check-three-paper-review:
+	$(PYTHON) -B research/reviews/three-row-d8f3c69/verify.py
+
 UNIFORM_PATH = experiments/verification/three_uniform
 UNIFORM_REVIEW = research/reviews/three-uniform
 .PHONY: check-three-uniform check-three-uniform-review

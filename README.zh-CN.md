@@ -9,7 +9,7 @@ $(n-1)$ 维球面的楔和同伦等价？这是 [Chauhan、Sharma 和 Shukla
 
 **结论**　猜想恰在 $1\le n\le9$ 成立。所有长度的同伦型、各维球面个数的公式和证明，见[英文论文和源码](paper)。论文的主证明不依赖有限样本的外推。
 
-[三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。[修订说明](research/reviews/three-row-ade4516/response.md)逐项列出改动。[另两位 AI 审稿人](research/reviews/three-row-736c636)独立复核了修订稿，其中一位用另一种删边法重新确定了十列的同伦型。[第二轮修订](research/reviews/three-row-736c636/response.md)在 23 页新版中补全两个循环的提升、首次返回的计数和形式验证的适用范围。尚无人类同行独立评审。
+[三份独立 AI 审稿报告](research/reviews/three-row-ade4516)逐段核查了第一篇论文的反例、完整分类和外接图定理，均建议小修。[修订说明](research/reviews/three-row-ade4516/response.md)逐项列出改动。[另两位 AI 审稿人](research/reviews/three-row-736c636)独立复核了修订稿，其中一位用另一种删边法重新确定了十列的同伦型。[第二轮修订](research/reviews/three-row-736c636/response.md)在 23 页新版中补全两个循环的提升、首次返回的计数和形式验证的适用范围。[第三轮独立审稿](research/reviews/three-row-d8f3c69)检查了新版正文，两套新删边算法都从网格得到相同的前十列结果。尚无人类同行独立评审。
 
 **已有先行解答**　[SCOPE 的 2026 年 10 月 18 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/18/degree-ten-mod-two-homology-at-the-first-uncomputed-three-row-gr--c4be8d96c6fd/RESULT.md#L3-L13)明确用模 2 同调反驳了第 10 列的猜想。结合原作者的前 9 列，首次失败的位置也已确定。[10 月 11 日记录](https://github.com/SCOPE-Science/SCOPE2026/blob/213b68b61c092f4355816dd0f2f5120641e70332/2026/10/11/half-turn-lefschetz-characters-and-full-symmetry-quotients-of-3--e4fab66f9a1a/RESULT.md#L72-L85)已给出 17 列的符号障碍。[GitHub 公开事件档案](docs/three-row-audit/public-events.md)独立确认，这两项工作至迟分别于 10 月 25 日和 12 日已公开。两种证书已由本项目复算。本文需要另行评价的贡献是整数结论、所有长度的同伦型及外接图定理。[文献与复验](docs/three-row-literature.md) · [优先权核查和检索记录](docs/three-row-audit) · [四个分类和历史提交补查](docs/three-row-audit/follow-up.md)
 
