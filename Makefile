@@ -508,3 +508,16 @@ check-three-orbits:
 	$(PYTHON) -B $(THREE_SYM)/blind/crosscheck.py --rawOrbit 7
 	$(PYTHON) -B $(THREE_SYM)/blind/crosscheck.py --first 11 --last 20 --fixedOnly --rawFixed 14
 	$(PYTHON) -B $(THREE_SYM)/actions/quotient_morse.py 2 3 4 5 6 7 8 9 10 11
+
+THREE_INTERACTION = research/reviews/three-row-interaction
+.PHONY: check-three-interaction
+check-three-interaction:
+	$(PYTHON) -B $(THREE_INTERACTION)/limits/check_presentations.py
+	$(PYTHON) -B $(THREE_INTERACTION)/limits/check_states.py
+	$(PYTHON) -B $(THREE_INTERACTION)/refined/check_base.py
+	$(PYTHON) -B $(THREE_INTERACTION)/refined/check_refinement.py
+	$(PYTHON) -B $(THREE_INTERACTION)/refined/check_mixed.py
+	$(PYTHON) -B $(THREE_INTERACTION)/refined/check_reindex.py
+	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_cut.py
+	$(PYTHON) -B $(THREE_INTERACTION)/cuts/check_lengths.py
+	$(PYTHON) -B $(THREE_INTERACTION)/relations/verify.py
